@@ -1,0 +1,38 @@
+% Written by code/scripts/recent_price.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Ex-ante model prices for announcements scheduled after the 12 October 2026 close, computed from that snapshot only. Event: date and timing (A after close, B before open, A* timing not yet announced, treated as after close). Exp./DTE: nearest expiration containing the event, the shorter of the two calibration expirations (the two shortest that contain the event, as in Section~\ref{sec:recent}), and trading days to it; every other column refers to that expiration. ATM IV: the at-the-money implied volatility the calibration uses (strike nearest the spot); Mkt move: straddle-implied move, mid of the ATM straddle / spot at the strike nearest the spot whose call and put both pass the quote filters of Section~\ref{sec:recent} (-- if no strike does); $\sigma_J^{Q}$: two-expiry implied announcement s.d.; $\sigma_J^{P}$: diffusion-corrected historical announcement s.d.; P move: the same straddle / spot under Kou-SEJ-P (-- without a historical law); last two columns: Kou-SEJ-Q minus market IV at the 25-delta put and call among the quotes that pass the filters (vol.\ points). All in \%.}
+\label{tab:exante}
+\scriptsize
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{llrlrrrrrrr}
+\toprule
+Firm & Event & Spot & Exp./DTE & ATM IV & Mkt move & $\sigma_J^{Q}$ & $\sigma_J^{P}$ & P move & 25$\Delta$P & 25$\Delta$C \\
+\midrule
+TSLA & 10-21 A & 378.25 & 10-26/10 & 46.7 & 7.4 & 6.0 & 9.5 & 9.7 & 0.5 & 0.5 \\
+NVDA & 11-18 A* & 226.67 & 11-20/29 & 34.3 & 9.3 & 4.4 & 7.4 & 9.0 & $-$2.3 & 2.1 \\
+META & 11-04 A* & 742.38 & 11-06/19 & 44.3 & 9.7 & 8.1 & 12.4 & 14.1 & 0.1 & 0.3 \\
+NFLX & 10-20 A & 70.63 & 10-23/9 & 54.7 & 8.3 & 8.4 & 12.0 & 10.1 & 0.9 & 1.7 \\
+AMD & 11-03 A & 594.73 & 11-06/19 & 52.0 & 11.4 & 7.4 & 7.8 & 12.6 & $-$1.0 & 0.5 \\
+AMZN & 10-29 A* & 258.99 & 11-06/19 & 39.2 & 8.6 & 6.7 & 6.3 & 7.2 & 0.4 & 0.2 \\
+GOOGL & 10-28 A & 352.61 & 11-06/19 & 36.2 & 8.0 & 6.1 & 5.1 & 6.5 & 0.5 & 0.4 \\
+MSFT & 10-28 A & 540.58 & 11-06/19 & 30.6 & 6.7 & 4.5 & 4.3 & 6.0 & $-$0.9 & 0.9 \\
+AAPL & 11-02 A & 340.97 & 11-06/19 & 25.9 & 5.7 & 3.9 & 3.8 & 5.5 & $-$1.3 & 1.7 \\
+PLTR & 11-02 A* & 208.99 & 11-06/19 & 55.3 & 12.1 & 8.3 & 15.3 & 15.1 & $-$1.9 & 2.1 \\
+COIN & 10-29 A* & 180.16 & 11-06/19 & 65.7 & -- & 10.2 & 12.2 & -- & $-$10.4 & -- \\
+SMCI & 11-03 A* & 39.95 & 11-06/19 & 78.2 & 17.1 & 6.8 & 13.9 & 16.9 & 1.5 & $-$2.8 \\
+INTC & 10-29 A & 101.36 & 11-06/19 & 60.4 & 13.2 & 8.9 & 9.3 & 16.3 & 0.3 & $-$1.9 \\
+UBER & 11-04 B & 71.45 & 11-06/19 & 41.5 & 9.1 & 8.2 & 5.1 & 6.9 & 0.9 & 0.1 \\
+HOOD & 10-27 A & 109.26 & 11-06/19 & 62.9 & 13.7 & 9.1 & 9.4 & 15.8 & 0.8 & $-$0.5 \\
+DIS & 11-12 A* & 108.57 & 11-20/29 & 31.5 & 8.7 & 7.6 & 6.5 & 8.2 & 4.3 & 2.0 \\
+BA & 10-27 B & 189.65 & 11-06/19 & 34.5 & 7.6 & 3.8 & 3.5 & 7.5 & $-$0.6 & $-$0.4 \\
+PYPL & 10-27 B & 56.09 & 11-06/19 & 42.9 & 10.2 & 7.6 & 10.4 & 10.3 & 0.8 & $-$1.9 \\
+ROKU & 10-29 A* & 152.74 & 11-06/19 & 19.0 & -- & 3.5 & -- & -- & -- & -- \\
+CVNA & 10-28 A & 59.56 & 11-06/19 & 77.0 & 16.9 & 12.9 & -- & -- & $-$3.6 & 3.0 \\
+MRNA & 11-05 A* & 213.78 & 11-06/19 & 105.4 & 23.0 & 20.0 & 9.7 & 19.4 & 6.1 & $-$5.1 \\
+ABNB & 11-05 A & 163.64 & 11-06/19 & 44.7 & -- & 8.9 & 7.7 & -- & 0.2 & 1.9 \\
+NOW & 10-28 A & 140.22 & 11-06/19 & 58.5 & 12.8 & 10.1 & 6.1 & 10.9 & 1.2 & $-$0.8 \\
+TTD & 11-05 A* & 11.95 & 11-06/19 & 58.7 & -- & 11.9 & 23.9 & -- & -- & 2.3 \\
+\bottomrule
+\end{tabular}}
+\end{table}

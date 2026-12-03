@@ -1,0 +1,31 @@
+code/scripts/estimate_text.py: started 2026-10-15 18:50:00
+statement check: the firm-level data screen flags 0 moves (the text says none)
+statement checks (Sections 6.3, 6.4, 6.7, Appendix C): all hold
+(a) dev: 8,407 primary-sample events with a move, 3,002 with n_past >= 4 (35.7%), n_past median 5 (p10 4, p90 7, max 7)
+(a) holdout: 13,197 primary-sample events with a move, 12,016 with n_past >= 4 (91.1%), n_past median 11 (p10 6, p90 17, max 21)
+(a) all: 21,604 primary-sample events with a move, 15,018 with n_past >= 4 (69.5%), n_past median 9 (p10 5, p90 16, max 21)
+(b) dev Kou-SEJ-P: 1,448 priced of 1,644 with n_past >= 4 (196 corrected second moment <= 0); median p 0.500, eta1 29.1, eta2 28.5, sd(Z) 5.35%; rate > 1000: 3 (0.21%); eta1 at floor: 0; median var_P / hist_sigma_J^2 0.758 (p10 0.362)
+(b) dev Kou-SEJ-Q: 3,650 exact of 3,845 (94.9%); residual quantiles (vol pts) 0.5: 1.74e-09, 0.9: 6.53e-07, 0.99: 1.62e+00, 1.0: 1.24e+01; shape source {'symmetric': 2093, 'firm': 1448, 'pooled': 304}; median J2_Q/dj_J2 1.141 [p10 1.036, p90 1.248]; by source firm: 1.162 (n=1384), pooled: 1.126 (n=278), symmetric: 1.133 (n=1980); median sig_bg_Q/dj_sigma_bg 0.9886
+(b) dev Kou-SEJ-Q-prereg: 3,645 priced, 1,714 clipped (47.0%); median p 0.727 (ok 0.600, clipped 0.899); clipped with the market slope steeper: 1507 (median slope market -0.0409, model -0.0181); p at upper bound 155, at lower bound 110; skew kind {'quad': 2320, 'lin': 1325}
+(b) holdout Kou-SEJ-P: 5,631 priced of 5,776 with n_past >= 4 (145 corrected second moment <= 0); median p 0.500, eta1 26.5, eta2 26.3, sd(Z) 5.56%; rate > 1000: 1 (0.02%); eta1 at floor: 0; median var_P / hist_sigma_J^2 0.828 (p10 0.516)
+(b) holdout Kou-SEJ-Q: 5,992 exact of 6,132 (97.7%); residual quantiles (vol pts) 0.5: 3.84e-09, 0.9: 3.34e-07, 0.99: 7.20e-01, 1.0: 2.22e+01; shape source {'firm': 5628, 'pooled': 504}; median J2_Q/dj_J2 1.175 [p10 1.054, p90 1.318]; by source firm: 1.177 (n=5496), pooled: 1.164 (n=494); median sig_bg_Q/dj_sigma_bg 0.9832
+(b) holdout Kou-SEJ-Q-prereg: 6,003 priced, 2,458 clipped (40.9%); median p 0.707 (ok 0.606, clipped 0.897); clipped with the market slope steeper: 2265 (median slope market -0.0433, model -0.0211); p at upper bound 106, at lower bound 48; skew kind {'quad': 3920, 'lin': 2083}
+(b) all Kou-SEJ-P: 7,079 priced of 7,420 with n_past >= 4 (341 corrected second moment <= 0); median p 0.500, eta1 26.9, eta2 26.6, sd(Z) 5.50%; rate > 1000: 4 (0.06%); eta1 at floor: 0; median var_P / hist_sigma_J^2 0.817 (p10 0.478)
+(b) all Kou-SEJ-Q: 9,642 exact of 9,977 (96.6%); residual quantiles (vol pts) 0.5: 2.84e-09, 0.9: 4.04e-07, 0.99: 1.14e+00, 1.0: 2.22e+01; shape source {'firm': 7076, 'symmetric': 2093, 'pooled': 808}; median J2_Q/dj_J2 1.160 [p10 1.046, p90 1.300]; by source firm: 1.174 (n=6880), pooled: 1.149 (n=772), symmetric: 1.133 (n=1980); median sig_bg_Q/dj_sigma_bg 0.9856
+(b) all Kou-SEJ-Q-prereg: 9,648 priced, 4,172 clipped (43.2%); median p 0.714 (ok 0.604, clipped 0.897); clipped with the market slope steeper: 3772 (median slope market -0.0427, model -0.0198); p at upper bound 261, at lower bound 158; skew kind {'quad': 6240, 'lin': 3408}
+(b) attempted / exact / shape-source / clipped counts agree with output/results_price_summary.json
+(c) sJ=0.04 s=0.05: lin   33.1% vs MC   33.1% (1 quote), lin   22.5% vs MC   22.4% (2 quotes); P(neg) lin   0.1% vs MC   0.0%
+(c) sJ=0.04 s=0.10: lin   66.2% vs MC   65.5% (1 quote), lin   45.0% vs MC   44.4% (2 quotes); P(neg) lin   6.5% vs MC   7.1%
+(c) sJ=0.04 s=0.20: lin  132.4% vs MC  134.1% (1 quote), lin   89.9% vs MC   89.1% (2 quotes); P(neg) lin  22.5% vs MC  23.7%
+(c) sJ=0.06 s=0.05: lin   18.3% vs MC   18.4% (1 quote), lin   12.5% vs MC   12.6% (2 quotes); P(neg) lin   0.0% vs MC   0.0%
+(c) sJ=0.06 s=0.10: lin   36.5% vs MC   36.4% (1 quote), lin   24.9% vs MC   25.1% (2 quotes); P(neg) lin   0.3% vs MC   0.0%
+(c) sJ=0.06 s=0.20: lin   73.1% vs MC   73.7% (1 quote), lin   49.9% vs MC   49.6% (2 quotes); P(neg) lin   8.6% vs MC   9.9%
+(c) sJ=0.08 s=0.05: lin   13.1% vs MC   13.2% (1 quote), lin    9.0% vs MC    9.1% (2 quotes); P(neg) lin   0.0% vs MC   0.0%
+(c) sJ=0.08 s=0.10: lin   26.2% vs MC   26.3% (1 quote), lin   18.0% vs MC   17.8% (2 quotes); P(neg) lin   0.0% vs MC   0.0%
+(c) sJ=0.08 s=0.20: lin   52.4% vs MC   52.1% (1 quote), lin   35.9% vs MC   35.7% (2 quotes); P(neg) lin   2.8% vs MC   1.7%
+(c) sJ=0.10 s=0.05: lin   10.7% vs MC   10.7% (1 quote), lin    7.4% vs MC    7.4% (2 quotes); P(neg) lin   0.0% vs MC   0.0%
+(c) sJ=0.10 s=0.10: lin   21.4% vs MC   21.7% (1 quote), lin   14.8% vs MC   14.8% (2 quotes); P(neg) lin   0.0% vs MC   0.0%
+(c) sJ=0.10 s=0.20: lin   42.9% vs MC   43.1% (1 quote), lin   29.5% vs MC   29.5% (2 quotes); P(neg) lin   1.0% vs MC   0.0%
+(c) max |lin/MC - 1|: one quote 1.0% over 8 cells with < 1% negative estimates (1.3% over all 12); two quotes 1.4% (1.4%)
+macro clash check: none
+wrote tables/est_text_macros.tex (143 macros), output/estimation_text.json; 0.9 s

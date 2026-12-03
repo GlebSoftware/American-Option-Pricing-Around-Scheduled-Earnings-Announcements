@@ -1,0 +1,52 @@
+% Written by code/scripts/estimate_mc.py -- do not edit by hand
+\begin{table}[t]
+\centering
+\caption{Monte Carlo behavior of the closed-form estimator of the double-exponential announcement law from $n$ announcement returns, with diffusion contamination and AIC model selection.}
+\label{tab:est-delaw}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{relative bias (\%)} & \multicolumn{2}{c}{sd/truth} & \multicolumn{3}{c}{90\% coverage (\%)} & \multicolumn{2}{c}{samples (\%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-6}\cmidrule(lr){7-9}\cmidrule(lr){10-11}
+$n$ & $\hat\eta_{1,E}$ & $\hat\eta_{2,E}$ & $\widehat{\mathrm{sd}}(Z)$ & $\hat\eta_{1,E}$ & $\hat\sigma_J^2$ & $\eta_{1,E}$ Wald & $\eta_{1,E}$ exact & $\pE$ exact & $n_+\le1$ & $n_+\le2$ \\
+\midrule
+\multicolumn{11}{l}{\emph{A. Announcement returns observed without diffusion noise: MLE}} \\
+8 & +44.7 & +34.5 & $-$0.2 & 1.04 & 0.81 & 92.1 & 89.6 & 97.6 & 6.4 & 21.3 \\
+12 & +26.8 & +21.4 & $-$0.8 & 0.72 & 0.66 & 92.4 & 90.7 & 92.3 & 0.8 & 4.5 \\
+20 & +14.4 & +10.7 & $-$0.4 & 0.45 & 0.50 & 91.7 & 90.4 & 96.3 & 0.0 & 0.1 \\
+40 & +5.4 & +5.3 & +0.1 & 0.27 & 0.36 & 90.4 & 90.0 & 91.9 & 0.0 & 0.0 \\
+\multicolumn{11}{l}{\emph{B. As A, bias-corrected rates $\tilde\eta=(n_\pm-1)/\sum|z|$ (undefined when $n_\pm\le1$)}} \\
+8 & $-$0.6 & $-$0.6 & +38.7 & 0.74 & 0.81 & 80.8 & -- & -- & 6.4 & 21.3 \\
+12 & $-$0.4 & +1.0 & +21.0 & 0.56 & 0.66 & 85.1 & -- & -- & 0.8 & 4.5 \\
+20 & +0.5 & +0.2 & +11.0 & 0.38 & 0.50 & 88.0 & -- & -- & 0.0 & 0.1 \\
+40 & $-$0.7 & +0.4 & +5.4 & 0.25 & 0.36 & 88.6 & -- & -- & 0.0 & 0.0 \\
+\multicolumn{11}{l}{\emph{C. Observed move $=Z+$ diffusion noise, $\sigma_d\sqrt{k}=2.83\%$: naive MLE}} \\
+8 & +20.7 & +20.2 & +8.8 & 0.79 & 0.85 & 89.9 & 90.4 & 97.6 & 6.0 & 21.7 \\
+12 & +10.8 & +8.4 & +8.7 & 0.63 & 0.68 & 90.2 & 90.3 & 92.9 & 0.8 & 3.7 \\
+20 & +0.6 & +0.5 & +9.4 & 0.38 & 0.53 & 89.1 & 89.9 & 95.8 & 0.0 & 0.1 \\
+40 & $-$6.4 & $-$3.7 & +9.8 & 0.22 & 0.37 & 85.9 & 87.2 & 92.6 & 0.0 & 0.0 \\
+\multicolumn{11}{l}{\emph{D. As C, second-moment correction: $\tilde\eta_j=\hat\eta_j\sqrt{m_2/(m_2-k\sigma_d^2)}$, $\tilde\sigma_J^2=m_2-k\sigma_d^2$}} \\
+8 & +40.4 & +40.9 & +0.5 & 1.09 & 0.85 & 90.9 & -- & -- & 6.0 & 21.7 \\
+12 & +23.5 & +21.7 & +1.1 & 0.77 & 0.68 & 90.8 & -- & -- & 0.8 & 3.7 \\
+20 & +9.1 & +9.4 & +2.4 & 0.44 & 0.53 & 90.8 & -- & -- & 0.0 & 0.1 \\
+40 & +0.2 & +3.2 & +3.3 & 0.25 & 0.37 & 88.9 & -- & -- & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{truth $\DE$: AIC picks (\%)} & \multicolumn{3}{c}{truth Gaussian: AIC picks (\%)} & \multicolumn{2}{c}{$\hat\sigma_J^2$ bias (\%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+$n$ & $\DE$ & Gaussian & $t_4$ & $\DE$ & Gaussian & $t_4$ & naive (C) & corrected (D) \\
+\midrule
+8 & 22.3 & 56.7 & 20.9 & 7.2 & 79.6 & 13.3 & +11.9 & $-$0.3 \\
+12 & 25.0 & 48.0 & 27.0 & 6.4 & 79.6 & 14.0 & +10.8 & $-$1.4 \\
+20 & 31.7 & 34.7 & 33.6 & 5.1 & 80.8 & 14.1 & +11.9 & $-$0.3 \\
+40 & 43.8 & 19.0 & 37.2 & 3.4 & 85.2 & 11.3 & +12.2 & 0.0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.96\linewidth}\footnotesize
+5,000 replications per row.  Truth $Z\sim\DE(\pE,\etaE{1},\etaE{2})=\DE(0.45,20,16)$: mean up move $1/\etaE{1}=5.0\%$, mean down move $1/\etaE{2}=6.25\%$, $\mathrm{sd}(Z)=8.00\%$, $\E Z^2=0.00655$.  Closed-form MLE $\hat\pE=n_+/n$, $\hat\eta_{1,E}=n_+/\sum_{z_i>0}z_i$, $\hat\eta_{2,E}=n_-/\sum_{z_i<0}|z_i|$; $\widehat{\mathrm{sd}}(Z)$ is the standard deviation implied by the fitted law and $\hat\sigma_J^2=n^{-1}\sum z_i^2$ the mean squared announcement return (the DJ-hist estimator), whose relative bias is zero in A and B by construction.  The rate estimators have no finite mean, because $n_\pm=1$ has positive probability at every $n$ and $\E[1/\sum z_i^+\mid n_+=1]=\infty$, and no finite variance, because $n_\pm=2$ has positive probability; Monte Carlo means and standard deviations over all samples therefore change from seed to seed.  The relative bias of a rate is the bias of its mean over the samples with $n_\pm\ge2$, and its sd/truth is computed over the samples with $n_\pm\ge3$ ($n_+$ for $\eta_{1,E}$, $n_-$ for $\eta_{2,E}$; the last two columns give the shares of samples left out for $\eta_{1,E}$; $n_-\le1$ occurs in 1.7\% of the samples at $n=8$).  Conditional on $n_+$ the relative bias of $\hat\eta_{1,E}$ is exactly $1/(n_+-1)$, and with the binomial law of $n_+$ the exact values for A at $n=8, 12, 20, 40$ are a bias of $+46.2, +27.7, +13.8, +6.1\%$ and an sd/truth of $1.10, 0.81, 0.48, 0.27$ (bias-corrected rate: bias 0, sd/truth $0.77, 0.61, 0.41, 0.26$); at $n=8$ the Monte Carlo sd is itself imprecise, because the fourth moment of the rate is finite only for $n_+\ge5$.  The median relative bias of $\hat\eta_{1,E}$ over all samples, which needs no conditioning, is $+9.6, +8.7, +5.3, +1.6\%$ in A and $-3.0, -4.6, -6.4, -10.0\%$ in C.  Wald intervals are $\hat\eta\pm1.645\,\hat\eta/\sqrt{n_\pm}$; exact intervals use $\etaE{1}\sum z_i^+\sim\Gamma(n_+,1)$ and, for $\pE$, Clopper--Pearson.  In C each observed move is $Z$ plus $\mathcal N(0,k\sigma_d^2)$ with $k=2$ trading days and $\sigma_d=2\%$, which adds 12\% to the second moment; in D the correction subtracts $k\sigma_d^2$ from $m_2=n^{-1}\sum x_i^2$ and rescales both rates ($m_2-k\sigma_d^2$ is floored at $m_2/4$, which binds in at most 1.2\% of the samples).  AIC $=2k-2\loglik$ with $k=3$ ($\DE$), $2$ (Gaussian), $2$ (Student $t$ with 4 degrees of freedom, location and scale); the Gaussian truth has the same standard deviation as $Z$.  Written by \texttt{code/scripts/estimate\_mc.py}; numbers in \texttt{output/estimation\_mc.json}.
+\end{minipage}
+\end{table}

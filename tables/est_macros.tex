@@ -1,0 +1,1174 @@
+% Written by code/scripts/estimate_firms.py -- do not edit by hand.  Numbers quoted in Section 6, from
+% output/estimation_firms.json and output/estimation_mc.json.  Load once in main.tex:
+%   \InputIfFileExists{tables/est_macros}{}{}
+\newcommand{\EstPremDev}{1.70}% premium ratio mean sJ2_Q / mean z2, dev
+\newcommand{\EstPremDevLo}{1.60}% 5th percentile, dev
+\newcommand{\EstPremDevHi}{1.82}% 95th percentile, dev
+\newcommand{\EstPremDevN}{8,226}% primary-sample events with both sJ2_Q and z2, dev
+\newcommand{\EstPremDevSdRatio}{1.31}% square root of the premium ratio, dev
+\newcommand{\EstPremDevNegShare}{9.4}% percent of events with sJ2_Q < 0, dev
+\newcommand{\EstPremVixLowDev}{1.14}% premium ratio, VIX tercile 1, dev
+\newcommand{\EstPremVixLowDevLo}{1.01}% 5th pct, VIX tercile 1, dev
+\newcommand{\EstPremVixLowDevHi}{1.31}% 95th pct, VIX tercile 1, dev
+\newcommand{\EstPremPastLowDev}{2.10}% premium ratio, by_past_move tercile 1, dev
+\newcommand{\EstPremPriceLowDev}{1.71}% premium ratio, by_price tercile 1, dev
+\newcommand{\EstPremVixMidDev}{1.79}% premium ratio, VIX tercile 2, dev
+\newcommand{\EstPremVixMidDevLo}{1.63}% 5th pct, VIX tercile 2, dev
+\newcommand{\EstPremVixMidDevHi}{1.96}% 95th pct, VIX tercile 2, dev
+\newcommand{\EstPremPastMidDev}{1.73}% premium ratio, by_past_move tercile 2, dev
+\newcommand{\EstPremPriceMidDev}{2.02}% premium ratio, by_price tercile 2, dev
+\newcommand{\EstPremVixHighDev}{2.16}% premium ratio, VIX tercile 3, dev
+\newcommand{\EstPremVixHighDevLo}{1.96}% 5th pct, VIX tercile 3, dev
+\newcommand{\EstPremVixHighDevHi}{2.39}% 95th pct, VIX tercile 3, dev
+\newcommand{\EstPremPastHighDev}{1.78}% premium ratio, by_past_move tercile 3, dev
+\newcommand{\EstPremPriceHighDev}{1.36}% premium ratio, by_price tercile 3, dev
+\newcommand{\EstImplOverHistDev}{0.90}% mean sJ2_Q / mean hist sJ2, dev
+\newcommand{\EstHistOverRealDev}{1.50}% mean hist sJ2 / mean z2, dev
+\newcommand{\EstHistNDev}{2,997}% events in panel F (n_past >= 4), dev
+\newcommand{\EstImplOverHistScreenDev}{0.90}% implied_over_hist without flagged moves (events and prior sets), dev
+\newcommand{\EstImplOverHistScreenDevLo}{0.86}% 5th pct, implied_over_hist without flagged moves, dev
+\newcommand{\EstImplOverHistScreenDevHi}{0.95}% 95th pct, implied_over_hist without flagged moves, dev
+\newcommand{\EstHistOverRealScreenDev}{1.50}% hist_over_realized without flagged moves (events and prior sets), dev
+\newcommand{\EstHistOverRealScreenDevLo}{1.34}% 5th pct, hist_over_realized without flagged moves, dev
+\newcommand{\EstHistOverRealScreenDevHi}{1.67}% 95th pct, hist_over_realized without flagged moves, dev
+\newcommand{\EstHistScreenNDev}{2,997}% events in the panel F rows without flagged moves, dev
+\newcommand{\EstHistScreenAffectedDev}{0}% panel F events with the flagged move in their prior set, dev
+\newcommand{\EstAbsRealDev}{3.35}% median realized |x| (%), dev
+\newcommand{\EstAbsStraddleDev}{7.80}% median ATM straddle / spot (%), dev
+\newcommand{\EstAbsImplGaussDev}{4.86}% median implied E|Z| Gaussian (%), dev
+\newcommand{\EstAbsImplDEDev}{4.54}% median implied E|Z| firm DE shape (%), dev
+\newcommand{\EstAbsHistDev}{5.24}% median historical mean |x| (%), dev
+\newcommand{\EstAbsHistPDev}{3.74}% median E|Z| of the Kou-SEJ-P law (%), dev
+\newcommand{\EstAbsRatioDev}{0.88}% median implied/historical E|Z|, dev
+\newcommand{\EstAbsNDev}{2,603}% events in the absolute-move comparison, dev
+\newcommand{\EstPremHold}{1.14}% premium ratio mean sJ2_Q / mean z2, holdout
+\newcommand{\EstPremHoldLo}{1.09}% 5th percentile, holdout
+\newcommand{\EstPremHoldHi}{1.19}% 95th percentile, holdout
+\newcommand{\EstPremHoldN}{13,009}% primary-sample events with both sJ2_Q and z2, holdout
+\newcommand{\EstPremHoldSdRatio}{1.07}% square root of the premium ratio, holdout
+\newcommand{\EstPremHoldNegShare}{6.1}% percent of events with sJ2_Q < 0, holdout
+\newcommand{\EstPremVixLowHold}{1.13}% premium ratio, VIX tercile 1, holdout
+\newcommand{\EstPremVixLowHoldLo}{1.05}% 5th pct, VIX tercile 1, holdout
+\newcommand{\EstPremVixLowHoldHi}{1.20}% 95th pct, VIX tercile 1, holdout
+\newcommand{\EstPremPastLowHold}{1.39}% premium ratio, by_past_move tercile 1, holdout
+\newcommand{\EstPremPriceLowHold}{1.21}% premium ratio, by_price tercile 1, holdout
+\newcommand{\EstPremVixMidHold}{1.13}% premium ratio, VIX tercile 2, holdout
+\newcommand{\EstPremVixMidHoldLo}{1.06}% 5th pct, VIX tercile 2, holdout
+\newcommand{\EstPremVixMidHoldHi}{1.22}% 95th pct, VIX tercile 2, holdout
+\newcommand{\EstPremPastMidHold}{1.25}% premium ratio, by_past_move tercile 2, holdout
+\newcommand{\EstPremPriceMidHold}{1.22}% premium ratio, by_price tercile 2, holdout
+\newcommand{\EstPremVixHighHold}{1.19}% premium ratio, VIX tercile 3, holdout
+\newcommand{\EstPremVixHighHoldLo}{1.08}% 5th pct, VIX tercile 3, holdout
+\newcommand{\EstPremVixHighHoldHi}{1.32}% 95th pct, VIX tercile 3, holdout
+\newcommand{\EstPremPastHighHold}{1.04}% premium ratio, by_past_move tercile 3, holdout
+\newcommand{\EstPremPriceHighHold}{0.98}% premium ratio, by_price tercile 3, holdout
+\newcommand{\EstImplOverHistHold}{1.30}% mean sJ2_Q / mean hist sJ2, holdout
+\newcommand{\EstHistOverRealHold}{0.88}% mean hist sJ2 / mean z2, holdout
+\newcommand{\EstHistNHold}{11,933}% events in panel F (n_past >= 4), holdout
+\newcommand{\EstImplOverHistScreenHold}{1.30}% implied_over_hist without flagged moves (events and prior sets), holdout
+\newcommand{\EstImplOverHistScreenHoldLo}{1.27}% 5th pct, implied_over_hist without flagged moves, holdout
+\newcommand{\EstImplOverHistScreenHoldHi}{1.33}% 95th pct, implied_over_hist without flagged moves, holdout
+\newcommand{\EstHistOverRealScreenHold}{0.88}% hist_over_realized without flagged moves (events and prior sets), holdout
+\newcommand{\EstHistOverRealScreenHoldLo}{0.85}% 5th pct, hist_over_realized without flagged moves, holdout
+\newcommand{\EstHistOverRealScreenHoldHi}{0.92}% 95th pct, hist_over_realized without flagged moves, holdout
+\newcommand{\EstHistScreenNHold}{11,933}% events in the panel F rows without flagged moves, holdout
+\newcommand{\EstHistScreenAffectedHold}{0}% panel F events with the flagged move in their prior set, holdout
+\newcommand{\EstAbsRealHold}{4.40}% median realized |x| (%), holdout
+\newcommand{\EstAbsStraddleHold}{8.01}% median ATM straddle / spot (%), holdout
+\newcommand{\EstAbsImplGaussHold}{5.54}% median implied E|Z| Gaussian (%), holdout
+\newcommand{\EstAbsImplDEHold}{5.12}% median implied E|Z| firm DE shape (%), holdout
+\newcommand{\EstAbsHistHold}{4.97}% median historical mean |x| (%), holdout
+\newcommand{\EstAbsHistPHold}{3.94}% median E|Z| of the Kou-SEJ-P law (%), holdout
+\newcommand{\EstAbsRatioHold}{1.07}% median implied/historical E|Z|, holdout
+\newcommand{\EstAbsNHold}{11,483}% events in the absolute-move comparison, holdout
+\newcommand{\EstPremAll}{1.31}% premium ratio mean sJ2_Q / mean z2, all
+\newcommand{\EstPremAllLo}{1.27}% 5th percentile, all
+\newcommand{\EstPremAllHi}{1.36}% 95th percentile, all
+\newcommand{\EstPremAllN}{21,235}% primary-sample events with both sJ2_Q and z2, all
+\newcommand{\EstPremAllSdRatio}{1.15}% square root of the premium ratio, all
+\newcommand{\EstPremAllNegShare}{7.4}% percent of events with sJ2_Q < 0, all
+\newcommand{\EstPremVixLowAll}{1.13}% premium ratio, VIX tercile 1, all
+\newcommand{\EstPremVixLowAllLo}{1.07}% 5th pct, VIX tercile 1, all
+\newcommand{\EstPremVixLowAllHi}{1.20}% 95th pct, VIX tercile 1, all
+\newcommand{\EstPremPastLowAll}{1.65}% premium ratio, by_past_move tercile 1, all
+\newcommand{\EstPremPriceLowAll}{1.38}% premium ratio, by_price tercile 1, all
+\newcommand{\EstPremVixMidAll}{1.29}% premium ratio, VIX tercile 2, all
+\newcommand{\EstPremVixMidAllLo}{1.22}% 5th pct, VIX tercile 2, all
+\newcommand{\EstPremVixMidAllHi}{1.36}% 95th pct, VIX tercile 2, all
+\newcommand{\EstPremPastMidAll}{1.35}% premium ratio, by_past_move tercile 2, all
+\newcommand{\EstPremPriceMidAll}{1.44}% premium ratio, by_price tercile 2, all
+\newcommand{\EstPremVixHighAll}{1.61}% premium ratio, VIX tercile 3, all
+\newcommand{\EstPremVixHighAllLo}{1.50}% 5th pct, VIX tercile 3, all
+\newcommand{\EstPremVixHighAllHi}{1.74}% 95th pct, VIX tercile 3, all
+\newcommand{\EstPremPastHighAll}{1.22}% premium ratio, by_past_move tercile 3, all
+\newcommand{\EstPremPriceHighAll}{1.08}% premium ratio, by_price tercile 3, all
+\newcommand{\EstImplOverHistAll}{1.22}% mean sJ2_Q / mean hist sJ2, all
+\newcommand{\EstHistOverRealAll}{0.97}% mean hist sJ2 / mean z2, all
+\newcommand{\EstHistNAll}{14,930}% events in panel F (n_past >= 4), all
+\newcommand{\EstImplOverHistScreenAll}{1.22}% implied_over_hist without flagged moves (events and prior sets), all
+\newcommand{\EstImplOverHistScreenAllLo}{1.19}% 5th pct, implied_over_hist without flagged moves, all
+\newcommand{\EstImplOverHistScreenAllHi}{1.24}% 95th pct, implied_over_hist without flagged moves, all
+\newcommand{\EstHistOverRealScreenAll}{0.97}% hist_over_realized without flagged moves (events and prior sets), all
+\newcommand{\EstHistOverRealScreenAllLo}{0.93}% 5th pct, hist_over_realized without flagged moves, all
+\newcommand{\EstHistOverRealScreenAllHi}{1.00}% 95th pct, hist_over_realized without flagged moves, all
+\newcommand{\EstHistScreenNAll}{14,930}% events in the panel F rows without flagged moves, all
+\newcommand{\EstHistScreenAffectedAll}{0}% panel F events with the flagged move in their prior set, all
+\newcommand{\EstAbsRealAll}{4.21}% median realized |x| (%), all
+\newcommand{\EstAbsStraddleAll}{7.97}% median ATM straddle / spot (%), all
+\newcommand{\EstAbsImplGaussAll}{5.40}% median implied E|Z| Gaussian (%), all
+\newcommand{\EstAbsImplDEAll}{5.02}% median implied E|Z| firm DE shape (%), all
+\newcommand{\EstAbsHistAll}{5.01}% median historical mean |x| (%), all
+\newcommand{\EstAbsHistPAll}{3.91}% median E|Z| of the Kou-SEJ-P law (%), all
+\newcommand{\EstAbsRatioAll}{1.04}% median implied/historical E|Z|, all
+\newcommand{\EstAbsNAll}{14,086}% events in the absolute-move comparison, all
+\newcommand{\EstPremYearTwenty}{1.88}% premium ratio, year 2020
+\newcommand{\EstPremYearTwentyLo}{1.72}% 5th pct, year 2020
+\newcommand{\EstPremYearTwentyHi}{2.06}% 95th pct, year 2020
+\newcommand{\EstPremYearTwentyOne}{1.47}% premium ratio, year 2021
+\newcommand{\EstPremYearTwentyOneLo}{1.32}% 5th pct, year 2021
+\newcommand{\EstPremYearTwentyOneHi}{1.61}% 95th pct, year 2021
+\newcommand{\EstPremYearTwentyTwo}{1.14}% premium ratio, year 2022
+\newcommand{\EstPremYearTwentyTwoLo}{1.05}% 5th pct, year 2022
+\newcommand{\EstPremYearTwentyTwoHi}{1.24}% 95th pct, year 2022
+\newcommand{\EstPremYearTwentyThree}{1.05}% premium ratio, year 2023
+\newcommand{\EstPremYearTwentyThreeLo}{0.97}% 5th pct, year 2023
+\newcommand{\EstPremYearTwentyThreeHi}{1.13}% 95th pct, year 2023
+\newcommand{\EstPremYearTwentyFour}{1.22}% premium ratio, year 2024
+\newcommand{\EstPremYearTwentyFourLo}{1.14}% 5th pct, year 2024
+\newcommand{\EstPremYearTwentyFourHi}{1.32}% 95th pct, year 2024
+\newcommand{\EstPremYearTwentyFive}{1.23}% premium ratio, year 2025
+\newcommand{\EstPremYearTwentyFiveLo}{1.09}% 5th pct, year 2025
+\newcommand{\EstPremYearTwentyFiveHi}{1.40}% 95th pct, year 2025
+\newcommand{\EstPremDroppedZ}{293}% dj_available events without sigma_hv (z2 missing)
+\newcommand{\EstPremTrBelowPct}{87.2}% percent of events whose trading-clock sJ2_Q is below the calendar-clock one
+\newcommand{\EstPremTrRatioUpPct}{89.2}% percent of pairs whose T1/(T2-T1) is larger on the trading clock than on the calendar clock
+\newcommand{\EstPremGapCal}{28}% median calendar days between the two expirations
+\newcommand{\EstPremGapTr}{19}% median trading days between the two expirations
+\newcommand{\EstPremTrDev}{1.52}% premium ratio on the trading clock, dev
+\newcommand{\EstPremTrDevLo}{1.42}% 5th pct, trading clock, dev
+\newcommand{\EstPremTrDevHi}{1.63}% 95th pct, trading clock, dev
+\newcommand{\EstPremTrDevNegShare}{12.8}% percent of events with sJ2_Q < 0, trading clock, dev
+\newcommand{\EstPremWkDevLo}{1.50}% 5th pct, announcement-week clusters, calendar clock, dev
+\newcommand{\EstPremWkDevHi}{1.94}% 95th pct, announcement-week clusters, calendar clock, dev
+\newcommand{\EstPremWkDevWeeks}{99}% announcement weeks, dev
+\newcommand{\EstPremVixDiffDev}{1.02}% premium ratio top minus bottom VIX tercile, calendar clock, dev
+\newcommand{\EstPremVixDiffDevLo}{0.77}% 5th pct, top minus bottom VIX tercile, calendar clock, dev
+\newcommand{\EstPremVixDiffDevHi}{1.29}% 95th pct, top minus bottom VIX tercile, calendar clock, dev
+\newcommand{\EstPremTrWkDevLo}{1.34}% 5th pct, announcement-week clusters, trading clock, dev
+\newcommand{\EstPremTrWkDevHi}{1.72}% 95th pct, announcement-week clusters, trading clock, dev
+\newcommand{\EstPremTrVixDiffDev}{0.88}% premium ratio top minus bottom VIX tercile, trading clock, dev
+\newcommand{\EstPremTrVixDiffDevLo}{0.64}% 5th pct, top minus bottom VIX tercile, trading clock, dev
+\newcommand{\EstPremTrVixDiffDevHi}{1.13}% 95th pct, top minus bottom VIX tercile, trading clock, dev
+\newcommand{\EstPremTrVixLowDev}{1.04}% premium ratio, trading clock, VIX tercile 1, dev
+\newcommand{\EstPremTrVixLowDevLo}{0.92}% 5th pct, trading clock, VIX tercile 1, dev
+\newcommand{\EstPremTrVixLowDevHi}{1.20}% 95th pct, trading clock, VIX tercile 1, dev
+\newcommand{\EstPremTrVixMidDev}{1.57}% premium ratio, trading clock, VIX tercile 2, dev
+\newcommand{\EstPremTrVixMidDevLo}{1.43}% 5th pct, trading clock, VIX tercile 2, dev
+\newcommand{\EstPremTrVixMidDevHi}{1.72}% 95th pct, trading clock, VIX tercile 2, dev
+\newcommand{\EstPremTrVixHighDev}{1.92}% premium ratio, trading clock, VIX tercile 3, dev
+\newcommand{\EstPremTrVixHighDevLo}{1.73}% 5th pct, trading clock, VIX tercile 3, dev
+\newcommand{\EstPremTrVixHighDevHi}{2.13}% 95th pct, trading clock, VIX tercile 3, dev
+\newcommand{\EstPlacPostNDev}{7,882}% events with placebo post, dev
+\newcommand{\EstPlacPostDev}{0.48}% mean placebo post / mean z2, calendar clock, dev
+\newcommand{\EstPlacPostDevLo}{0.43}% 5th pct, placebo post, calendar clock, dev
+\newcommand{\EstPlacPostDevHi}{0.54}% 95th pct, placebo post, calendar clock, dev
+\newcommand{\EstPlacPostPosDev}{59.5}% percent positive placebo post, calendar clock, dev
+\newcommand{\EstPlacPostRDev}{1.73}% premium ratio on the events of placebo post, calendar clock, dev
+\newcommand{\EstPlacPostVixLowDev}{0.26}% placebo post / z2, calendar clock, VIX tercile 1, dev
+\newcommand{\EstPlacPostVixMidDev}{0.36}% placebo post / z2, calendar clock, VIX tercile 2, dev
+\newcommand{\EstPlacPostVixHighDev}{0.77}% placebo post / z2, calendar clock, VIX tercile 3, dev
+\newcommand{\EstPlacPostVixDiffDev}{0.51}% placebo post, top minus bottom VIX tercile, calendar clock, dev
+\newcommand{\EstPlacPostVixDiffDevLo}{0.38}% 5th pct, same, dev
+\newcommand{\EstPlacPostVixDiffDevHi}{0.64}% 95th pct, same, dev
+\newcommand{\EstPlacPostTrDev}{0.38}% mean placebo post / mean z2, trading clock, dev
+\newcommand{\EstPlacPostTrDevLo}{0.33}% 5th pct, placebo post, trading clock, dev
+\newcommand{\EstPlacPostTrDevHi}{0.43}% 95th pct, placebo post, trading clock, dev
+\newcommand{\EstPlacPostTrPosDev}{52.8}% percent positive placebo post, trading clock, dev
+\newcommand{\EstPlacPostTrRDev}{1.54}% premium ratio on the events of placebo post, trading clock, dev
+\newcommand{\EstPlacPostTrVixLowDev}{0.20}% placebo post / z2, trading clock, VIX tercile 1, dev
+\newcommand{\EstPlacPostTrVixMidDev}{0.25}% placebo post / z2, trading clock, VIX tercile 2, dev
+\newcommand{\EstPlacPostTrVixHighDev}{0.63}% placebo post / z2, trading clock, VIX tercile 3, dev
+\newcommand{\EstPlacPostTrVixDiffDev}{0.43}% placebo post, top minus bottom VIX tercile, trading clock, dev
+\newcommand{\EstPlacPostTrVixDiffDevLo}{0.30}% 5th pct, same, dev
+\newcommand{\EstPlacPostTrVixDiffDevHi}{0.56}% 95th pct, same, dev
+\newcommand{\EstPlacBgNDev}{6,568}% events with placebo bg, dev
+\newcommand{\EstPlacBgDev}{0.41}% mean placebo bg / mean z2, calendar clock, dev
+\newcommand{\EstPlacBgDevLo}{0.34}% 5th pct, placebo bg, calendar clock, dev
+\newcommand{\EstPlacBgDevHi}{0.49}% 95th pct, placebo bg, calendar clock, dev
+\newcommand{\EstPlacBgPosDev}{53.8}% percent positive placebo bg, calendar clock, dev
+\newcommand{\EstPlacBgRDev}{1.69}% premium ratio on the events of placebo bg, calendar clock, dev
+\newcommand{\EstPlacBgTrDev}{0.30}% mean placebo bg / mean z2, trading clock, dev
+\newcommand{\EstPlacBgTrDevLo}{0.23}% 5th pct, placebo bg, trading clock, dev
+\newcommand{\EstPlacBgTrDevHi}{0.38}% 95th pct, placebo bg, trading clock, dev
+\newcommand{\EstPlacBgTrPosDev}{44.1}% percent positive placebo bg, trading clock, dev
+\newcommand{\EstPlacBgTrRDev}{1.50}% premium ratio on the events of placebo bg, trading clock, dev
+\newcommand{\EstPremTrHold}{1.06}% premium ratio on the trading clock, holdout
+\newcommand{\EstPremTrHoldLo}{1.01}% 5th pct, trading clock, holdout
+\newcommand{\EstPremTrHoldHi}{1.11}% 95th pct, trading clock, holdout
+\newcommand{\EstPremTrHoldNegShare}{7.8}% percent of events with sJ2_Q < 0, trading clock, holdout
+\newcommand{\EstPremWkHoldLo}{1.08}% 5th pct, announcement-week clusters, calendar clock, holdout
+\newcommand{\EstPremWkHoldHi}{1.22}% 95th pct, announcement-week clusters, calendar clock, holdout
+\newcommand{\EstPremWkHoldWeeks}{169}% announcement weeks, holdout
+\newcommand{\EstPremVixDiffHold}{0.07}% premium ratio top minus bottom VIX tercile, calendar clock, holdout
+\newcommand{\EstPremVixDiffHoldLo}{\ensuremath{-}0.06}% 5th pct, top minus bottom VIX tercile, calendar clock, holdout
+\newcommand{\EstPremVixDiffHoldHi}{0.22}% 95th pct, top minus bottom VIX tercile, calendar clock, holdout
+\newcommand{\EstPremTrWkHoldLo}{0.99}% 5th pct, announcement-week clusters, trading clock, holdout
+\newcommand{\EstPremTrWkHoldHi}{1.13}% 95th pct, announcement-week clusters, trading clock, holdout
+\newcommand{\EstPremTrVixDiffHold}{0.02}% premium ratio top minus bottom VIX tercile, trading clock, holdout
+\newcommand{\EstPremTrVixDiffHoldLo}{\ensuremath{-}0.10}% 5th pct, top minus bottom VIX tercile, trading clock, holdout
+\newcommand{\EstPremTrVixDiffHoldHi}{0.17}% 95th pct, top minus bottom VIX tercile, trading clock, holdout
+\newcommand{\EstPremTrVixLowHold}{1.06}% premium ratio, trading clock, VIX tercile 1, holdout
+\newcommand{\EstPremTrVixLowHoldLo}{0.99}% 5th pct, trading clock, VIX tercile 1, holdout
+\newcommand{\EstPremTrVixLowHoldHi}{1.13}% 95th pct, trading clock, VIX tercile 1, holdout
+\newcommand{\EstPremTrVixMidHold}{1.04}% premium ratio, trading clock, VIX tercile 2, holdout
+\newcommand{\EstPremTrVixMidHoldLo}{0.98}% 5th pct, trading clock, VIX tercile 2, holdout
+\newcommand{\EstPremTrVixMidHoldHi}{1.13}% 95th pct, trading clock, VIX tercile 2, holdout
+\newcommand{\EstPremTrVixHighHold}{1.08}% premium ratio, trading clock, VIX tercile 3, holdout
+\newcommand{\EstPremTrVixHighHoldLo}{0.97}% 5th pct, trading clock, VIX tercile 3, holdout
+\newcommand{\EstPremTrVixHighHoldHi}{1.20}% 95th pct, trading clock, VIX tercile 3, holdout
+\newcommand{\EstPlacPostNHold}{12,140}% events with placebo post, holdout
+\newcommand{\EstPlacPostHold}{0.37}% mean placebo post / mean z2, calendar clock, holdout
+\newcommand{\EstPlacPostHoldLo}{0.34}% 5th pct, placebo post, calendar clock, holdout
+\newcommand{\EstPlacPostHoldHi}{0.40}% 95th pct, placebo post, calendar clock, holdout
+\newcommand{\EstPlacPostPosHold}{73.4}% percent positive placebo post, calendar clock, holdout
+\newcommand{\EstPlacPostRHold}{1.14}% premium ratio on the events of placebo post, calendar clock, holdout
+\newcommand{\EstPlacPostVixLowHold}{0.33}% placebo post / z2, calendar clock, VIX tercile 1, holdout
+\newcommand{\EstPlacPostVixMidHold}{0.36}% placebo post / z2, calendar clock, VIX tercile 2, holdout
+\newcommand{\EstPlacPostVixHighHold}{0.46}% placebo post / z2, calendar clock, VIX tercile 3, holdout
+\newcommand{\EstPlacPostVixDiffHold}{0.13}% placebo post, top minus bottom VIX tercile, calendar clock, holdout
+\newcommand{\EstPlacPostVixDiffHoldLo}{0.05}% 5th pct, same, holdout
+\newcommand{\EstPlacPostVixDiffHoldHi}{0.21}% 95th pct, same, holdout
+\newcommand{\EstPlacPostTrHold}{0.32}% mean placebo post / mean z2, trading clock, holdout
+\newcommand{\EstPlacPostTrHoldLo}{0.29}% 5th pct, placebo post, trading clock, holdout
+\newcommand{\EstPlacPostTrHoldHi}{0.35}% 95th pct, placebo post, trading clock, holdout
+\newcommand{\EstPlacPostTrPosHold}{65.4}% percent positive placebo post, trading clock, holdout
+\newcommand{\EstPlacPostTrRHold}{1.05}% premium ratio on the events of placebo post, trading clock, holdout
+\newcommand{\EstPlacPostTrVixLowHold}{0.29}% placebo post / z2, trading clock, VIX tercile 1, holdout
+\newcommand{\EstPlacPostTrVixMidHold}{0.31}% placebo post / z2, trading clock, VIX tercile 2, holdout
+\newcommand{\EstPlacPostTrVixHighHold}{0.38}% placebo post / z2, trading clock, VIX tercile 3, holdout
+\newcommand{\EstPlacPostTrVixDiffHold}{0.09}% placebo post, top minus bottom VIX tercile, trading clock, holdout
+\newcommand{\EstPlacPostTrVixDiffHoldLo}{0.01}% 5th pct, same, holdout
+\newcommand{\EstPlacPostTrVixDiffHoldHi}{0.16}% 95th pct, same, holdout
+\newcommand{\EstPlacBgNHold}{9,304}% events with placebo bg, holdout
+\newcommand{\EstPlacBgHold}{0.29}% mean placebo bg / mean z2, calendar clock, holdout
+\newcommand{\EstPlacBgHoldLo}{0.27}% 5th pct, placebo bg, calendar clock, holdout
+\newcommand{\EstPlacBgHoldHi}{0.32}% 95th pct, placebo bg, calendar clock, holdout
+\newcommand{\EstPlacBgPosHold}{63.0}% percent positive placebo bg, calendar clock, holdout
+\newcommand{\EstPlacBgRHold}{1.14}% premium ratio on the events of placebo bg, calendar clock, holdout
+\newcommand{\EstPlacBgTrHold}{0.24}% mean placebo bg / mean z2, trading clock, holdout
+\newcommand{\EstPlacBgTrHoldLo}{0.21}% 5th pct, placebo bg, trading clock, holdout
+\newcommand{\EstPlacBgTrHoldHi}{0.26}% 95th pct, placebo bg, trading clock, holdout
+\newcommand{\EstPlacBgTrPosHold}{51.5}% percent positive placebo bg, trading clock, holdout
+\newcommand{\EstPlacBgTrRHold}{1.04}% premium ratio on the events of placebo bg, trading clock, holdout
+\newcommand{\EstPremTrAll}{1.20}% premium ratio on the trading clock, all
+\newcommand{\EstPremTrAllLo}{1.15}% 5th pct, trading clock, all
+\newcommand{\EstPremTrAllHi}{1.24}% 95th pct, trading clock, all
+\newcommand{\EstPremTrAllNegShare}{9.7}% percent of events with sJ2_Q < 0, trading clock, all
+\newcommand{\EstPremWkAllLo}{1.23}% 5th pct, announcement-week clusters, calendar clock, all
+\newcommand{\EstPremWkAllHi}{1.42}% 95th pct, announcement-week clusters, calendar clock, all
+\newcommand{\EstPremWkAllWeeks}{268}% announcement weeks, all
+\newcommand{\EstPremVixDiffAll}{0.48}% premium ratio top minus bottom VIX tercile, calendar clock, all
+\newcommand{\EstPremVixDiffAllLo}{0.35}% 5th pct, top minus bottom VIX tercile, calendar clock, all
+\newcommand{\EstPremVixDiffAllHi}{0.62}% 95th pct, top minus bottom VIX tercile, calendar clock, all
+\newcommand{\EstPremTrWkAllLo}{1.12}% 5th pct, announcement-week clusters, trading clock, all
+\newcommand{\EstPremTrWkAllHi}{1.29}% 95th pct, announcement-week clusters, trading clock, all
+\newcommand{\EstPremTrVixDiffAll}{0.39}% premium ratio top minus bottom VIX tercile, trading clock, all
+\newcommand{\EstPremTrVixDiffAllLo}{0.27}% 5th pct, top minus bottom VIX tercile, trading clock, all
+\newcommand{\EstPremTrVixDiffAllHi}{0.52}% 95th pct, top minus bottom VIX tercile, trading clock, all
+\newcommand{\EstPremTrVixLowAll}{1.05}% premium ratio, trading clock, VIX tercile 1, all
+\newcommand{\EstPremTrVixLowAllLo}{0.99}% 5th pct, trading clock, VIX tercile 1, all
+\newcommand{\EstPremTrVixLowAllHi}{1.12}% 95th pct, trading clock, VIX tercile 1, all
+\newcommand{\EstPremTrVixMidAll}{1.17}% premium ratio, trading clock, VIX tercile 2, all
+\newcommand{\EstPremTrVixMidAllLo}{1.10}% 5th pct, trading clock, VIX tercile 2, all
+\newcommand{\EstPremTrVixMidAllHi}{1.24}% 95th pct, trading clock, VIX tercile 2, all
+\newcommand{\EstPremTrVixHighAll}{1.44}% premium ratio, trading clock, VIX tercile 3, all
+\newcommand{\EstPremTrVixHighAllLo}{1.33}% 5th pct, trading clock, VIX tercile 3, all
+\newcommand{\EstPremTrVixHighAllHi}{1.56}% 95th pct, trading clock, VIX tercile 3, all
+\newcommand{\EstPlacPostNAll}{20,022}% events with placebo post, all
+\newcommand{\EstPlacPostAll}{0.41}% mean placebo post / mean z2, calendar clock, all
+\newcommand{\EstPlacPostAllLo}{0.38}% 5th pct, placebo post, calendar clock, all
+\newcommand{\EstPlacPostAllHi}{0.43}% 95th pct, placebo post, calendar clock, all
+\newcommand{\EstPlacPostPosAll}{68.0}% percent positive placebo post, calendar clock, all
+\newcommand{\EstPlacPostRAll}{1.32}% premium ratio on the events of placebo post, calendar clock, all
+\newcommand{\EstPlacPostVixLowAll}{0.31}% placebo post / z2, calendar clock, VIX tercile 1, all
+\newcommand{\EstPlacPostVixMidAll}{0.36}% placebo post / z2, calendar clock, VIX tercile 2, all
+\newcommand{\EstPlacPostVixHighAll}{0.60}% placebo post / z2, calendar clock, VIX tercile 3, all
+\newcommand{\EstPlacPostVixDiffAll}{0.28}% placebo post, top minus bottom VIX tercile, calendar clock, all
+\newcommand{\EstPlacPostVixDiffAllLo}{0.21}% 5th pct, same, all
+\newcommand{\EstPlacPostVixDiffAllHi}{0.36}% 95th pct, same, all
+\newcommand{\EstPlacPostTrAll}{0.34}% mean placebo post / mean z2, trading clock, all
+\newcommand{\EstPlacPostTrAllLo}{0.31}% 5th pct, placebo post, trading clock, all
+\newcommand{\EstPlacPostTrAllHi}{0.36}% 95th pct, placebo post, trading clock, all
+\newcommand{\EstPlacPostTrPosAll}{60.4}% percent positive placebo post, trading clock, all
+\newcommand{\EstPlacPostTrRAll}{1.20}% premium ratio on the events of placebo post, trading clock, all
+\newcommand{\EstPlacPostTrVixLowAll}{0.27}% placebo post / z2, trading clock, VIX tercile 1, all
+\newcommand{\EstPlacPostTrVixMidAll}{0.29}% placebo post / z2, trading clock, VIX tercile 2, all
+\newcommand{\EstPlacPostTrVixHighAll}{0.49}% placebo post / z2, trading clock, VIX tercile 3, all
+\newcommand{\EstPlacPostTrVixDiffAll}{0.22}% placebo post, top minus bottom VIX tercile, trading clock, all
+\newcommand{\EstPlacPostTrVixDiffAllLo}{0.15}% 5th pct, same, all
+\newcommand{\EstPlacPostTrVixDiffAllHi}{0.29}% 95th pct, same, all
+\newcommand{\EstPlacBgNAll}{15,872}% events with placebo bg, all
+\newcommand{\EstPlacBgAll}{0.33}% mean placebo bg / mean z2, calendar clock, all
+\newcommand{\EstPlacBgAllLo}{0.30}% 5th pct, placebo bg, calendar clock, all
+\newcommand{\EstPlacBgAllHi}{0.36}% 95th pct, placebo bg, calendar clock, all
+\newcommand{\EstPlacBgPosAll}{59.2}% percent positive placebo bg, calendar clock, all
+\newcommand{\EstPlacBgRAll}{1.32}% premium ratio on the events of placebo bg, calendar clock, all
+\newcommand{\EstPlacBgTrAll}{0.26}% mean placebo bg / mean z2, trading clock, all
+\newcommand{\EstPlacBgTrAllLo}{0.23}% 5th pct, placebo bg, trading clock, all
+\newcommand{\EstPlacBgTrAllHi}{0.29}% 95th pct, placebo bg, trading clock, all
+\newcommand{\EstPlacBgTrPosAll}{48.4}% percent positive placebo bg, trading clock, all
+\newcommand{\EstPlacBgTrRAll}{1.19}% premium ratio on the events of placebo bg, trading clock, all
+\newcommand{\EstPlacBgLag}{20}% placebo 2: minimum trading days after d_post
+\newcommand{\EstPlacBgTol}{7}% placebo 2: largest calendar-day distance to the event pair's maturities
+\newcommand{\EstScreenN}{0}% moves flagged by the data screen
+\newcommand{\EstScreenMult}{20}% screen multiple of the leave-one-out firm RMS
+\newcommand{\EstScreenMinMoves}{8}% firms with at least this many primary-sample moves are screened
+\newcommand{\EstPremScreenDev}{1.70}% premium ratio without flagged moves, dev
+\newcommand{\EstPremScreenDevLo}{1.60}% 5th pct without flagged moves, dev
+\newcommand{\EstPremScreenDevHi}{1.82}% 95th pct without flagged moves, dev
+\newcommand{\EstPremScreenVixLowDev}{1.14}% premium ratio without flagged moves, VIX tercile 1, dev
+\newcommand{\EstPremScreenVixLowDevLo}{1.01}% 5th pct, without flagged moves, VIX tercile 1, dev
+\newcommand{\EstPremScreenVixLowDevHi}{1.31}% 95th pct, without flagged moves, VIX tercile 1, dev
+\newcommand{\EstPremScreenVixMidDev}{1.79}% premium ratio without flagged moves, VIX tercile 2, dev
+\newcommand{\EstPremScreenVixMidDevLo}{1.63}% 5th pct, without flagged moves, VIX tercile 2, dev
+\newcommand{\EstPremScreenVixMidDevHi}{1.96}% 95th pct, without flagged moves, VIX tercile 2, dev
+\newcommand{\EstPremScreenVixHighDev}{2.16}% premium ratio without flagged moves, VIX tercile 3, dev
+\newcommand{\EstPremScreenVixHighDevLo}{1.96}% 5th pct, without flagged moves, VIX tercile 3, dev
+\newcommand{\EstPremScreenVixHighDevHi}{2.39}% 95th pct, without flagged moves, VIX tercile 3, dev
+\newcommand{\EstPremScreenHold}{1.14}% premium ratio without flagged moves, holdout
+\newcommand{\EstPremScreenHoldLo}{1.09}% 5th pct without flagged moves, holdout
+\newcommand{\EstPremScreenHoldHi}{1.19}% 95th pct without flagged moves, holdout
+\newcommand{\EstPremScreenVixLowHold}{1.13}% premium ratio without flagged moves, VIX tercile 1, holdout
+\newcommand{\EstPremScreenVixLowHoldLo}{1.05}% 5th pct, without flagged moves, VIX tercile 1, holdout
+\newcommand{\EstPremScreenVixLowHoldHi}{1.20}% 95th pct, without flagged moves, VIX tercile 1, holdout
+\newcommand{\EstPremScreenVixMidHold}{1.13}% premium ratio without flagged moves, VIX tercile 2, holdout
+\newcommand{\EstPremScreenVixMidHoldLo}{1.06}% 5th pct, without flagged moves, VIX tercile 2, holdout
+\newcommand{\EstPremScreenVixMidHoldHi}{1.22}% 95th pct, without flagged moves, VIX tercile 2, holdout
+\newcommand{\EstPremScreenVixHighHold}{1.19}% premium ratio without flagged moves, VIX tercile 3, holdout
+\newcommand{\EstPremScreenVixHighHoldLo}{1.08}% 5th pct, without flagged moves, VIX tercile 3, holdout
+\newcommand{\EstPremScreenVixHighHoldHi}{1.32}% 95th pct, without flagged moves, VIX tercile 3, holdout
+\newcommand{\EstPremScreenAll}{1.31}% premium ratio without flagged moves, all
+\newcommand{\EstPremScreenAllLo}{1.27}% 5th pct without flagged moves, all
+\newcommand{\EstPremScreenAllHi}{1.36}% 95th pct without flagged moves, all
+\newcommand{\EstPremScreenVixLowAll}{1.13}% premium ratio without flagged moves, VIX tercile 1, all
+\newcommand{\EstPremScreenVixLowAllLo}{1.07}% 5th pct, without flagged moves, VIX tercile 1, all
+\newcommand{\EstPremScreenVixLowAllHi}{1.20}% 95th pct, without flagged moves, VIX tercile 1, all
+\newcommand{\EstPremScreenVixMidAll}{1.29}% premium ratio without flagged moves, VIX tercile 2, all
+\newcommand{\EstPremScreenVixMidAllLo}{1.22}% 5th pct, without flagged moves, VIX tercile 2, all
+\newcommand{\EstPremScreenVixMidAllHi}{1.36}% 95th pct, without flagged moves, VIX tercile 2, all
+\newcommand{\EstPremScreenVixHighAll}{1.61}% premium ratio without flagged moves, VIX tercile 3, all
+\newcommand{\EstPremScreenVixHighAllLo}{1.50}% 5th pct, without flagged moves, VIX tercile 3, all
+\newcommand{\EstPremScreenVixHighAllHi}{1.74}% 95th pct, without flagged moves, VIX tercile 3, all
+\newcommand{\EstPremScreenYearTwenty}{1.88}% premium ratio without flagged moves, 2020
+\newcommand{\EstPremScreenYearTwentyOne}{1.47}% premium ratio without flagged moves, 2021
+\newcommand{\EstPremScreenYearTwentyTwo}{1.14}% premium ratio without flagged moves, 2022
+\newcommand{\EstPremScreenYearTwentyThree}{1.05}% premium ratio without flagged moves, 2023
+\newcommand{\EstPremScreenYearTwentyFour}{1.22}% premium ratio without flagged moves, 2024
+\newcommand{\EstPremScreenYearTwentyFive}{1.23}% premium ratio without flagged moves, 2025
+\newcommand{\EstMovesNDev}{8,407}% primary-sample events with a move, dev
+\newcommand{\EstMovesFirmsDev}{1,577}% firms, dev
+\newcommand{\EstMovesUpDev}{50.2}% percent positive moves, dev
+\newcommand{\EstMovesMeanUpDev}{5.26}% mean up move (%), dev
+\newcommand{\EstMovesMeanDownDev}{5.48}% mean down move (%), dev
+\newcommand{\EstMovesMeanAbsDev}{5.37}% mean |x| (%), dev
+\newcommand{\EstMovesRMSDev}{7.71}% RMS of x (%), dev
+\newcommand{\EstMovesSJcDev}{6.96}% sqrt mean z2 (%), dev
+\newcommand{\EstMovesDiffShareDev}{18.8}% diffusion share of mean x2 (%), dev
+\newcommand{\EstMovesNoSigmaDev}{129}% moves without sigma_hv, left out of the corrected sigma_J, dev
+\newcommand{\EstFirmsSigmaFilledDev}{64}% moves whose sigma_hv takes the firm median in the per-firm laws, dev
+\newcommand{\EstStdKurtDev}{4.82}% excess kurtosis of firm-standardized moves, dev
+\newcommand{\EstStdSkewDev}{\ensuremath{-}0.34}% skewness of firm-standardized moves, dev
+\newcommand{\EstStdNuDev}{3.7}% ML t degrees of freedom, standardized, dev
+\newcommand{\EstStdLapGainDev}{0.072}% Laplace minus Gaussian log-lik per event, dev
+\newcommand{\EstStdTGainDev}{0.075}% t minus Gaussian log-lik per event, dev
+\newcommand{\EstStdDEGainDev}{0.072}% DE minus Gaussian log-lik per event, dev
+\newcommand{\EstStdDENGainDev}{0.107}% DE-with-diffusion MLE minus Gaussian, dev
+\newcommand{\EstStdUpDownDev}{0.948}% mean up / mean down standardized move, dev
+\newcommand{\EstStdTailDev}{3.26}% percent |u| > 3, dev
+\newcommand{\EstFirmsAICDevN}{264}% firms in the AIC comparison, dev
+\newcommand{\EstFirmsAICDevMin}{8}% minimum events per firm for AIC/MLE, dev
+\newcommand{\EstFirmsAICDEDev}{12}% percent of firms where AIC picks DE, dev
+\newcommand{\EstFirmsAICOneDEDev}{11.7}% percent of firms where AIC picks DE, one decimal, dev
+\newcommand{\EstFirmsAICGaussDev}{71}% percent of firms where AIC picks Gaussian, dev
+\newcommand{\EstFirmsAICOneGaussDev}{70.8}% percent of firms where AIC picks Gaussian, one decimal, dev
+\newcommand{\EstFirmsAICTDev}{17}% percent of firms where AIC picks t4, dev
+\newcommand{\EstFirmsAICOneTDev}{17.4}% percent of firms where AIC picks t4, one decimal, dev
+\newcommand{\EstFirmsAICMedNDev}{8}% median number of announcements of the AIC firms, dev
+\newcommand{\EstFirmsSimDiffShareDev}{23.2}% median diffusion share of the AIC firms (%), dev
+\newcommand{\EstFirmsSimDEtrueDEDev}{12.7}% firm-matched simulation: AIC picks DE when DE is true (%), dev
+\newcommand{\EstFirmsSimDEtrueGaussDev}{70.0}% firm-matched simulation: AIC picks Gaussian when DE is true (%), dev
+\newcommand{\EstFirmsSimDEtrueTDev}{17.2}% firm-matched simulation: AIC picks t4 when DE is true (%), dev
+\newcommand{\EstFirmsSimGtrueDEDev}{7.2}% firm-matched simulation: AIC picks DE when Gaussian is true (%), dev
+\newcommand{\EstFirmsSimGtrueGaussDev}{79.8}% firm-matched simulation: AIC picks Gaussian when Gaussian is true (%), dev
+\newcommand{\EstFirmsSimGtrueTDev}{13.0}% firm-matched simulation: AIC picks t4 when Gaussian is true (%), dev
+\newcommand{\EstFirmsEtaOneCFDev}{30.9}% median eta1 pricing estimator, dev
+\newcommand{\EstFirmsEtaTwoCFDev}{29.1}% median eta2 pricing estimator, dev
+\newcommand{\EstFirmsEtaOneMLDev}{31.5}% median eta1 MLE with diffusion, dev
+\newcommand{\EstFirmsEtaTwoMLDev}{24.6}% median eta2 MLE with diffusion, dev
+\newcommand{\EstFirmsMLNDev}{264}% firms with the DE-with-diffusion MLE, dev
+\newcommand{\EstFirmsMLInteriorDev}{230}% firms with an interior MLE, dev
+\newcommand{\EstFirmsMLBoundDev}{12.9}% percent of MLEs on a bound, dev
+\newcommand{\EstFirmsSdCorrDev}{0.97}% corr of sd(Z): pricing estimator vs MLE, dev
+\newcommand{\EstSignDispDev}{1.18}% dispersion ratio of p_E across firms, dev
+\newcommand{\EstSignDispPDev}{0.02}% chi2 homogeneity p-value, dev
+\newcommand{\EstSignPbarDev}{0.505}% common share of positive moves, dev
+\newcommand{\EstMovesNHold}{13,197}% primary-sample events with a move, holdout
+\newcommand{\EstMovesFirmsHold}{1,702}% firms, holdout
+\newcommand{\EstMovesUpHold}{51.0}% percent positive moves, holdout
+\newcommand{\EstMovesMeanUpHold}{5.76}% mean up move (%), holdout
+\newcommand{\EstMovesMeanDownHold}{6.38}% mean down move (%), holdout
+\newcommand{\EstMovesMeanAbsHold}{6.07}% mean |x| (%), holdout
+\newcommand{\EstMovesRMSHold}{8.57}% RMS of x (%), holdout
+\newcommand{\EstMovesSJcHold}{8.26}% sqrt mean z2 (%), holdout
+\newcommand{\EstMovesDiffShareHold}{7.1}% diffusion share of mean x2 (%), holdout
+\newcommand{\EstMovesNoSigmaHold}{166}% moves without sigma_hv, left out of the corrected sigma_J, holdout
+\newcommand{\EstFirmsSigmaFilledHold}{121}% moves whose sigma_hv takes the firm median in the per-firm laws, holdout
+\newcommand{\EstStdKurtHold}{3.76}% excess kurtosis of firm-standardized moves, holdout
+\newcommand{\EstStdSkewHold}{\ensuremath{-}0.37}% skewness of firm-standardized moves, holdout
+\newcommand{\EstStdNuHold}{5.9}% ML t degrees of freedom, standardized, holdout
+\newcommand{\EstStdLapGainHold}{0.016}% Laplace minus Gaussian log-lik per event, holdout
+\newcommand{\EstStdTGainHold}{0.034}% t minus Gaussian log-lik per event, holdout
+\newcommand{\EstStdDEGainHold}{0.017}% DE minus Gaussian log-lik per event, holdout
+\newcommand{\EstStdDENGainHold}{0.035}% DE-with-diffusion MLE minus Gaussian, holdout
+\newcommand{\EstStdUpDownHold}{0.981}% mean up / mean down standardized move, holdout
+\newcommand{\EstStdTailHold}{1.84}% percent |u| > 3, holdout
+\newcommand{\EstFirmsAICHoldN}{296}% firms in the AIC comparison, holdout
+\newcommand{\EstFirmsAICHoldMin}{12}% minimum events per firm for AIC/MLE, holdout
+\newcommand{\EstFirmsAICDEHold}{4}% percent of firms where AIC picks DE, holdout
+\newcommand{\EstFirmsAICOneDEHold}{4.1}% percent of firms where AIC picks DE, one decimal, holdout
+\newcommand{\EstFirmsAICGaussHold}{77}% percent of firms where AIC picks Gaussian, holdout
+\newcommand{\EstFirmsAICOneGaussHold}{77.0}% percent of firms where AIC picks Gaussian, one decimal, holdout
+\newcommand{\EstFirmsAICTHold}{19}% percent of firms where AIC picks t4, holdout
+\newcommand{\EstFirmsAICOneTHold}{18.9}% percent of firms where AIC picks t4, one decimal, holdout
+\newcommand{\EstFirmsAICMedNHold}{12}% median number of announcements of the AIC firms, holdout
+\newcommand{\EstFirmsSimDiffShareHold}{7.6}% median diffusion share of the AIC firms (%), holdout
+\newcommand{\EstFirmsSimDEtrueDEHold}{18.0}% firm-matched simulation: AIC picks DE when DE is true (%), holdout
+\newcommand{\EstFirmsSimDEtrueGaussHold}{55.6}% firm-matched simulation: AIC picks Gaussian when DE is true (%), holdout
+\newcommand{\EstFirmsSimDEtrueTHold}{26.5}% firm-matched simulation: AIC picks t4 when DE is true (%), holdout
+\newcommand{\EstFirmsSimGtrueDEHold}{6.3}% firm-matched simulation: AIC picks DE when Gaussian is true (%), holdout
+\newcommand{\EstFirmsSimGtrueGaussHold}{79.9}% firm-matched simulation: AIC picks Gaussian when Gaussian is true (%), holdout
+\newcommand{\EstFirmsSimGtrueTHold}{13.8}% firm-matched simulation: AIC picks t4 when Gaussian is true (%), holdout
+\newcommand{\EstFirmsEtaOneCFHold}{23.7}% median eta1 pricing estimator, holdout
+\newcommand{\EstFirmsEtaTwoCFHold}{24.7}% median eta2 pricing estimator, holdout
+\newcommand{\EstFirmsEtaOneMLHold}{21.6}% median eta1 MLE with diffusion, holdout
+\newcommand{\EstFirmsEtaTwoMLHold}{21.7}% median eta2 MLE with diffusion, holdout
+\newcommand{\EstFirmsMLNHold}{296}% firms with the DE-with-diffusion MLE, holdout
+\newcommand{\EstFirmsMLInteriorHold}{295}% firms with an interior MLE, holdout
+\newcommand{\EstFirmsMLBoundHold}{0.3}% percent of MLEs on a bound, holdout
+\newcommand{\EstFirmsSdCorrHold}{0.97}% corr of sd(Z): pricing estimator vs MLE, holdout
+\newcommand{\EstSignDispHold}{1.04}% dispersion ratio of p_E across firms, holdout
+\newcommand{\EstSignDispPHold}{0.29}% chi2 homogeneity p-value, holdout
+\newcommand{\EstSignPbarHold}{0.520}% common share of positive moves, holdout
+\newcommand{\EstMovesNAll}{21,604}% primary-sample events with a move, all
+\newcommand{\EstMovesFirmsAll}{1,918}% firms, all
+\newcommand{\EstMovesUpAll}{50.7}% percent positive moves, all
+\newcommand{\EstMovesMeanUpAll}{5.57}% mean up move (%), all
+\newcommand{\EstMovesMeanDownAll}{6.03}% mean down move (%), all
+\newcommand{\EstMovesMeanAbsAll}{5.79}% mean |x| (%), all
+\newcommand{\EstMovesRMSAll}{8.25}% RMS of x (%), all
+\newcommand{\EstMovesSJcAll}{7.78}% sqrt mean z2 (%), all
+\newcommand{\EstMovesDiffShareAll}{11.0}% diffusion share of mean x2 (%), all
+\newcommand{\EstMovesNoSigmaAll}{295}% moves without sigma_hv, left out of the corrected sigma_J, all
+\newcommand{\EstFirmsSigmaFilledAll}{237}% moves whose sigma_hv takes the firm median in the per-firm laws, all
+\newcommand{\EstStdKurtAll}{3.38}% excess kurtosis of firm-standardized moves, all
+\newcommand{\EstStdSkewAll}{\ensuremath{-}0.34}% skewness of firm-standardized moves, all
+\newcommand{\EstStdNuAll}{5.3}% ML t degrees of freedom, standardized, all
+\newcommand{\EstStdLapGainAll}{0.027}% Laplace minus Gaussian log-lik per event, all
+\newcommand{\EstStdTGainAll}{0.040}% t minus Gaussian log-lik per event, all
+\newcommand{\EstStdDEGainAll}{0.027}% DE minus Gaussian log-lik per event, all
+\newcommand{\EstStdDENGainAll}{0.045}% DE-with-diffusion MLE minus Gaussian, all
+\newcommand{\EstStdUpDownAll}{0.965}% mean up / mean down standardized move, all
+\newcommand{\EstStdTailAll}{1.78}% percent |u| > 3, all
+\newcommand{\EstFirmsAICAllN}{1,017}% firms in the AIC comparison, all
+\newcommand{\EstFirmsAICAllMin}{12}% minimum events per firm for AIC/MLE, all
+\newcommand{\EstFirmsAICDEAll}{11}% percent of firms where AIC picks DE, all
+\newcommand{\EstFirmsAICOneDEAll}{10.8}% percent of firms where AIC picks DE, one decimal, all
+\newcommand{\EstFirmsAICGaussAll}{66}% percent of firms where AIC picks Gaussian, all
+\newcommand{\EstFirmsAICOneGaussAll}{65.8}% percent of firms where AIC picks Gaussian, one decimal, all
+\newcommand{\EstFirmsAICTAll}{23}% percent of firms where AIC picks t4, all
+\newcommand{\EstFirmsAICOneTAll}{23.4}% percent of firms where AIC picks t4, one decimal, all
+\newcommand{\EstFirmsAICMedNAll}{16}% median number of announcements of the AIC firms, all
+\newcommand{\EstFirmsSimDiffShareAll}{12.5}% median diffusion share of the AIC firms (%), all
+\newcommand{\EstFirmsSimDEtrueDEAll}{17.3}% firm-matched simulation: AIC picks DE when DE is true (%), all
+\newcommand{\EstFirmsSimDEtrueGaussAll}{54.3}% firm-matched simulation: AIC picks Gaussian when DE is true (%), all
+\newcommand{\EstFirmsSimDEtrueTAll}{28.5}% firm-matched simulation: AIC picks t4 when DE is true (%), all
+\newcommand{\EstFirmsSimGtrueDEAll}{5.7}% firm-matched simulation: AIC picks DE when Gaussian is true (%), all
+\newcommand{\EstFirmsSimGtrueGaussAll}{80.4}% firm-matched simulation: AIC picks Gaussian when Gaussian is true (%), all
+\newcommand{\EstFirmsSimGtrueTAll}{13.9}% firm-matched simulation: AIC picks t4 when Gaussian is true (%), all
+\newcommand{\EstFirmsEtaOneCFAll}{24.3}% median eta1 pricing estimator, all
+\newcommand{\EstFirmsEtaTwoCFAll}{23.6}% median eta2 pricing estimator, all
+\newcommand{\EstFirmsEtaOneMLAll}{22.2}% median eta1 MLE with diffusion, all
+\newcommand{\EstFirmsEtaTwoMLAll}{21.5}% median eta2 MLE with diffusion, all
+\newcommand{\EstFirmsMLNAll}{1,017}% firms with the DE-with-diffusion MLE, all
+\newcommand{\EstFirmsMLInteriorAll}{1,009}% firms with an interior MLE, all
+\newcommand{\EstFirmsMLBoundAll}{0.8}% percent of MLEs on a bound, all
+\newcommand{\EstFirmsSdCorrAll}{0.97}% corr of sd(Z): pricing estimator vs MLE, all
+\newcommand{\EstSignDispAll}{1.06}% dispersion ratio of p_E across firms, all
+\newcommand{\EstSignDispPAll}{0.10}% chi2 homogeneity p-value, all
+\newcommand{\EstSignPbarAll}{0.512}% common share of positive moves, all
+\newcommand{\EstPredGaussDev}{1.293}% mean log score, G, dev
+\newcommand{\EstPredGaussDevCov}{90.6}% 90% interval coverage (%), G, dev
+\newcommand{\EstPredTfourDev}{1.363}% mean log score, T4, dev
+\newcommand{\EstPredTfourDevCov}{88.1}% 90% interval coverage (%), T4, dev
+\newcommand{\EstPredTfourDevDiff}{+0.070}% log score minus Gaussian, T4, dev
+\newcommand{\EstPredTfourDevDiffLo}{+0.046}% 5th pct, T4, dev
+\newcommand{\EstPredTfourDevDiffHi}{+0.100}% 95th pct, T4, dev
+\newcommand{\EstPredTfourDevMedDiff}{+0.118}% median per-event log score minus Gaussian, T4, dev
+\newcommand{\EstPredTfourDevBetter}{61.2}% percent of events with a higher log score than Gaussian, T4, dev
+\newcommand{\EstPredLapDev}{1.360}% mean log score, LAP, dev
+\newcommand{\EstPredLapDevCov}{90.2}% 90% interval coverage (%), LAP, dev
+\newcommand{\EstPredLapDevDiff}{+0.067}% log score minus Gaussian, LAP, dev
+\newcommand{\EstPredLapDevDiffLo}{+0.043}% 5th pct, LAP, dev
+\newcommand{\EstPredLapDevDiffHi}{+0.094}% 95th pct, LAP, dev
+\newcommand{\EstPredLapDevMedDiff}{+0.011}% median per-event log score minus Gaussian, LAP, dev
+\newcommand{\EstPredLapDevBetter}{50.7}% percent of events with a higher log score than Gaussian, LAP, dev
+\newcommand{\EstPredDEDev}{0.904}% mean log score, DE, dev
+\newcommand{\EstPredDEDevCov}{83.8}% 90% interval coverage (%), DE, dev
+\newcommand{\EstPredDEDevDiff}{\ensuremath{-}0.389}% log score minus Gaussian, DE, dev
+\newcommand{\EstPredDEDevDiffLo}{\ensuremath{-}0.638}% 5th pct, DE, dev
+\newcommand{\EstPredDEDevDiffHi}{\ensuremath{-}0.213}% 95th pct, DE, dev
+\newcommand{\EstPredDEDevMedDiff}{\ensuremath{-}0.021}% median per-event log score minus Gaussian, DE, dev
+\newcommand{\EstPredDEDevBetter}{48.6}% percent of events with a higher log score than Gaussian, DE, dev
+\newcommand{\EstPredGaussPDev}{1.232}% mean log score, GP, dev
+\newcommand{\EstPredGaussPDevCov}{87.2}% 90% interval coverage (%), GP, dev
+\newcommand{\EstPredGaussPDevDiff}{\ensuremath{-}0.061}% log score minus Gaussian, GP, dev
+\newcommand{\EstPredGaussPDevDiffLo}{\ensuremath{-}0.084}% 5th pct, GP, dev
+\newcommand{\EstPredGaussPDevDiffHi}{\ensuremath{-}0.039}% 95th pct, GP, dev
+\newcommand{\EstPredGaussPDevMedDiff}{+0.023}% median per-event log score minus Gaussian, GP, dev
+\newcommand{\EstPredGaussPDevBetter}{69.7}% percent of events with a higher log score than Gaussian, GP, dev
+\newcommand{\EstPredDEPDev}{1.191}% mean log score, DEP, dev
+\newcommand{\EstPredDEPDevCov}{82.7}% 90% interval coverage (%), DEP, dev
+\newcommand{\EstPredDEPDevDiff}{\ensuremath{-}0.102}% log score minus Gaussian, DEP, dev
+\newcommand{\EstPredDEPDevDiffLo}{\ensuremath{-}0.143}% 5th pct, DEP, dev
+\newcommand{\EstPredDEPDevDiffHi}{\ensuremath{-}0.062}% 95th pct, DEP, dev
+\newcommand{\EstPredDEPDevMedDiff}{+0.120}% median per-event log score minus Gaussian, DEP, dev
+\newcommand{\EstPredDEPDevBetter}{58.1}% percent of events with a higher log score than Gaussian, DEP, dev
+\newcommand{\EstPredDEPDevVsGP}{\ensuremath{-}0.041}% log score minus corrected Gaussian, DEP, dev
+\newcommand{\EstPredDEPDevVsGPLo}{\ensuremath{-}0.087}% 5th pct, DEP, dev
+\newcommand{\EstPredDEPDevVsGPHi}{+0.004}% 95th pct, DEP, dev
+\newcommand{\EstPredTPoolDev}{1.379}% mean log score, TPOOL, dev
+\newcommand{\EstPredTPoolDevCov}{87.4}% 90% interval coverage (%), TPOOL, dev
+\newcommand{\EstPredTPoolDevDiff}{+0.069}% log score minus Gaussian, TPOOL, dev
+\newcommand{\EstPredTPoolDevDiffLo}{+0.038}% 5th pct, TPOOL, dev
+\newcommand{\EstPredTPoolDevDiffHi}{+0.108}% 95th pct, TPOOL, dev
+\newcommand{\EstPredTPoolDevMedDiff}{+0.143}% median per-event log score minus Gaussian, TPOOL, dev
+\newcommand{\EstPredTPoolDevBetter}{60.1}% percent of events with a higher log score than Gaussian, TPOOL, dev
+\newcommand{\EstPredDEPoolDev}{1.379}% mean log score, DEPOOL, dev
+\newcommand{\EstPredDEPoolDevCov}{90.7}% 90% interval coverage (%), DEPOOL, dev
+\newcommand{\EstPredDEPoolDevDiff}{+0.069}% log score minus Gaussian, DEPOOL, dev
+\newcommand{\EstPredDEPoolDevDiffLo}{+0.040}% 5th pct, DEPOOL, dev
+\newcommand{\EstPredDEPoolDevDiffHi}{+0.102}% 95th pct, DEPOOL, dev
+\newcommand{\EstPredDEPoolDevMedDiff}{+0.020}% median per-event log score minus Gaussian, DEPOOL, dev
+\newcommand{\EstPredDEPoolDevBetter}{51.0}% percent of events with a higher log score than Gaussian, DEPOOL, dev
+\newcommand{\EstPredDEPPoolDev}{1.347}% mean log score, DEPPOOL, dev
+\newcommand{\EstPredDEPPoolDevCov}{87.1}% 90% interval coverage (%), DEPPOOL, dev
+\newcommand{\EstPredDEPPoolDevDiff}{+0.037}% log score minus Gaussian, DEPPOOL, dev
+\newcommand{\EstPredDEPPoolDevDiffLo}{+0.009}% 5th pct, DEPPOOL, dev
+\newcommand{\EstPredDEPPoolDevDiffHi}{+0.069}% 95th pct, DEPPOOL, dev
+\newcommand{\EstPredDEPPoolDevMedDiff}{+0.095}% median per-event log score minus Gaussian, DEPPOOL, dev
+\newcommand{\EstPredDEPPoolDevBetter}{57.6}% percent of events with a higher log score than Gaussian, DEPPOOL, dev
+\newcommand{\EstPredDEPPoolDevVsGP}{+0.096}% log score minus corrected Gaussian, DEPPOOL, dev
+\newcommand{\EstPredDEPPoolDevVsGPLo}{+0.060}% 5th pct, DEPPOOL, dev
+\newcommand{\EstPredDEPPoolDevVsGPHi}{+0.139}% 95th pct, DEPPOOL, dev
+\newcommand{\EstPredDEPPoolDevVsDEP}{+0.128}% pooled-shape minus firm-shape Kou-SEJ-P law, dev
+\newcommand{\EstPredDEPPoolDevVsDEPLo}{+0.098}% 5th pct, dev
+\newcommand{\EstPredDEPPoolDevVsDEPHi}{+0.156}% 95th pct, dev
+\newcommand{\EstPredQGaussDev}{1.347}% mean log score, QG, dev
+\newcommand{\EstPredQGaussDevCov}{92.1}% 90% interval coverage (%), QG, dev
+\newcommand{\EstPredQGaussDevDiff}{+0.080}% log score minus Gaussian, QG, dev
+\newcommand{\EstPredQGaussDevDiffLo}{+0.044}% 5th pct, QG, dev
+\newcommand{\EstPredQGaussDevDiffHi}{+0.120}% 95th pct, QG, dev
+\newcommand{\EstPredQGaussDevMedDiff}{+0.010}% median per-event log score minus Gaussian, QG, dev
+\newcommand{\EstPredQGaussDevBetter}{52.6}% percent of events with a higher log score than Gaussian, QG, dev
+\newcommand{\EstPredQGaussDevVsGP}{+0.139}% log score minus corrected Gaussian, QG, dev
+\newcommand{\EstPredQGaussDevVsGPLo}{+0.086}% 5th pct, QG, dev
+\newcommand{\EstPredQGaussDevVsGPHi}{+0.195}% 95th pct, QG, dev
+\newcommand{\EstPredQGaussDevVsTfour}{+0.010}% option-implied Gaussian minus Student t4, dev
+\newcommand{\EstPredQGaussDevVsTfourLo}{\ensuremath{-}0.012}% 5th pct, dev
+\newcommand{\EstPredQGaussDevVsTfourHi}{+0.032}% 95th pct, dev
+\newcommand{\EstPredQDEDev}{1.176}% mean log score, QDE, dev
+\newcommand{\EstPredQDEDevCov}{86.5}% 90% interval coverage (%), QDE, dev
+\newcommand{\EstPredQDEDevDiff}{\ensuremath{-}0.091}% log score minus Gaussian, QDE, dev
+\newcommand{\EstPredQDEDevDiffLo}{\ensuremath{-}0.240}% 5th pct, QDE, dev
+\newcommand{\EstPredQDEDevDiffHi}{+0.012}% 95th pct, QDE, dev
+\newcommand{\EstPredQDEDevMedDiff}{+0.041}% median per-event log score minus Gaussian, QDE, dev
+\newcommand{\EstPredQDEDevBetter}{53.6}% percent of events with a higher log score than Gaussian, QDE, dev
+\newcommand{\EstPredQDEDevVsGP}{\ensuremath{-}0.032}% log score minus corrected Gaussian, QDE, dev
+\newcommand{\EstPredQDEDevVsGPLo}{\ensuremath{-}0.181}% 5th pct, QDE, dev
+\newcommand{\EstPredQDEDevVsGPHi}{+0.080}% 95th pct, QDE, dev
+\newcommand{\EstPredNDev}{2,622}% events in the predictive comparison, dev
+\newcommand{\EstPredScreenedDev}{0}% evaluated events whose prior set lost a flagged move, dev
+\newcommand{\EstPredDEDegenNDev}{11}% events with a sign-split rate above 1000, dev
+\newcommand{\EstPredDEDegenMaxRateDev}{\ensuremath{1.3\times10^{4}}}% largest sign-split rate, dev
+\newcommand{\EstPredDEWorstDev}{\ensuremath{-}338}% worst per-event log score difference vs Gaussian, DE, dev
+\newcommand{\EstPredDEWorstShareDev}{\ensuremath{-}0.129}% worst event's contribution to the mean difference, dev
+\newcommand{\EstPredDEDiffNoDegenDev}{\ensuremath{-}0.218}% mean difference vs Gaussian without the near-degenerate fits, dev
+\newcommand{\EstPredDEScoreNoDegenDev}{1.074}% mean DE log score without the near-degenerate fits, dev
+\newcommand{\EstPredGaussScoreNoDegenDev}{1.292}% mean Gaussian log score on the same events, dev
+\newcommand{\EstPredGaussHold}{1.061}% mean log score, G, holdout
+\newcommand{\EstPredGaussHoldCov}{84.8}% 90% interval coverage (%), G, holdout
+\newcommand{\EstPredTfourHold}{1.120}% mean log score, T4, holdout
+\newcommand{\EstPredTfourHoldCov}{81.7}% 90% interval coverage (%), T4, holdout
+\newcommand{\EstPredTfourHoldDiff}{+0.059}% log score minus Gaussian, T4, holdout
+\newcommand{\EstPredTfourHoldDiffLo}{+0.041}% 5th pct, T4, holdout
+\newcommand{\EstPredTfourHoldDiffHi}{+0.080}% 95th pct, T4, holdout
+\newcommand{\EstPredTfourHoldMedDiff}{+0.017}% median per-event log score minus Gaussian, T4, holdout
+\newcommand{\EstPredTfourHoldBetter}{51.5}% percent of events with a higher log score than Gaussian, T4, holdout
+\newcommand{\EstPredLapHold}{1.116}% mean log score, LAP, holdout
+\newcommand{\EstPredLapHoldCov}{84.4}% 90% interval coverage (%), LAP, holdout
+\newcommand{\EstPredLapHoldDiff}{+0.055}% log score minus Gaussian, LAP, holdout
+\newcommand{\EstPredLapHoldDiffLo}{+0.038}% 5th pct, LAP, holdout
+\newcommand{\EstPredLapHoldDiffHi}{+0.073}% 95th pct, LAP, holdout
+\newcommand{\EstPredLapHoldMedDiff}{\ensuremath{-}0.095}% median per-event log score minus Gaussian, LAP, holdout
+\newcommand{\EstPredLapHoldBetter}{42.0}% percent of events with a higher log score than Gaussian, LAP, holdout
+\newcommand{\EstPredDEHold}{0.175}% mean log score, DE, holdout
+\newcommand{\EstPredDEHoldCov}{79.9}% 90% interval coverage (%), DE, holdout
+\newcommand{\EstPredDEHoldDiff}{\ensuremath{-}0.886}% log score minus Gaussian, DE, holdout
+\newcommand{\EstPredDEHoldDiffLo}{\ensuremath{-}2.363}% 5th pct, DE, holdout
+\newcommand{\EstPredDEHoldDiffHi}{\ensuremath{-}0.127}% 95th pct, DE, holdout
+\newcommand{\EstPredDEHoldMedDiff}{\ensuremath{-}0.108}% median per-event log score minus Gaussian, DE, holdout
+\newcommand{\EstPredDEHoldBetter}{41.7}% percent of events with a higher log score than Gaussian, DE, holdout
+\newcommand{\EstPredGaussPHold}{0.972}% mean log score, GP, holdout
+\newcommand{\EstPredGaussPHoldCov}{82.8}% 90% interval coverage (%), GP, holdout
+\newcommand{\EstPredGaussPHoldDiff}{\ensuremath{-}0.089}% log score minus Gaussian, GP, holdout
+\newcommand{\EstPredGaussPHoldDiffLo}{\ensuremath{-}0.119}% 5th pct, GP, holdout
+\newcommand{\EstPredGaussPHoldDiffHi}{\ensuremath{-}0.063}% 95th pct, GP, holdout
+\newcommand{\EstPredGaussPHoldMedDiff}{+0.007}% median per-event log score minus Gaussian, GP, holdout
+\newcommand{\EstPredGaussPHoldBetter}{60.1}% percent of events with a higher log score than Gaussian, GP, holdout
+\newcommand{\EstPredDEPHold}{0.965}% mean log score, DEP, holdout
+\newcommand{\EstPredDEPHoldCov}{78.9}% 90% interval coverage (%), DEP, holdout
+\newcommand{\EstPredDEPHoldDiff}{\ensuremath{-}0.096}% log score minus Gaussian, DEP, holdout
+\newcommand{\EstPredDEPHoldDiffLo}{\ensuremath{-}0.115}% 5th pct, DEP, holdout
+\newcommand{\EstPredDEPHoldDiffHi}{\ensuremath{-}0.077}% 95th pct, DEP, holdout
+\newcommand{\EstPredDEPHoldMedDiff}{\ensuremath{-}0.016}% median per-event log score minus Gaussian, DEP, holdout
+\newcommand{\EstPredDEPHoldBetter}{48.4}% percent of events with a higher log score than Gaussian, DEP, holdout
+\newcommand{\EstPredDEPHoldVsGP}{\ensuremath{-}0.007}% log score minus corrected Gaussian, DEP, holdout
+\newcommand{\EstPredDEPHoldVsGPLo}{\ensuremath{-}0.041}% 5th pct, DEP, holdout
+\newcommand{\EstPredDEPHoldVsGPHi}{+0.030}% 95th pct, DEP, holdout
+\newcommand{\EstPredTPoolHold}{1.117}% mean log score, TPOOL, holdout
+\newcommand{\EstPredTPoolHoldCov}{81.5}% 90% interval coverage (%), TPOOL, holdout
+\newcommand{\EstPredTPoolHoldDiff}{+0.056}% log score minus Gaussian, TPOOL, holdout
+\newcommand{\EstPredTPoolHoldDiffLo}{+0.038}% 5th pct, TPOOL, holdout
+\newcommand{\EstPredTPoolHoldDiffHi}{+0.076}% 95th pct, TPOOL, holdout
+\newcommand{\EstPredTPoolHoldMedDiff}{+0.016}% median per-event log score minus Gaussian, TPOOL, holdout
+\newcommand{\EstPredTPoolHoldBetter}{51.3}% percent of events with a higher log score than Gaussian, TPOOL, holdout
+\newcommand{\EstPredDEPoolHold}{1.116}% mean log score, DEPOOL, holdout
+\newcommand{\EstPredDEPoolHoldCov}{84.4}% 90% interval coverage (%), DEPOOL, holdout
+\newcommand{\EstPredDEPoolHoldDiff}{+0.055}% log score minus Gaussian, DEPOOL, holdout
+\newcommand{\EstPredDEPoolHoldDiffLo}{+0.038}% 5th pct, DEPOOL, holdout
+\newcommand{\EstPredDEPoolHoldDiffHi}{+0.074}% 95th pct, DEPOOL, holdout
+\newcommand{\EstPredDEPoolHoldMedDiff}{\ensuremath{-}0.100}% median per-event log score minus Gaussian, DEPOOL, holdout
+\newcommand{\EstPredDEPoolHoldBetter}{41.8}% percent of events with a higher log score than Gaussian, DEPOOL, holdout
+\newcommand{\EstPredDEPPoolHold}{1.086}% mean log score, DEPPOOL, holdout
+\newcommand{\EstPredDEPPoolHoldCov}{82.1}% 90% interval coverage (%), DEPPOOL, holdout
+\newcommand{\EstPredDEPPoolHoldDiff}{+0.025}% log score minus Gaussian, DEPPOOL, holdout
+\newcommand{\EstPredDEPPoolHoldDiffLo}{+0.010}% 5th pct, DEPPOOL, holdout
+\newcommand{\EstPredDEPPoolHoldDiffHi}{+0.041}% 95th pct, DEPPOOL, holdout
+\newcommand{\EstPredDEPPoolHoldMedDiff}{\ensuremath{-}0.029}% median per-event log score minus Gaussian, DEPPOOL, holdout
+\newcommand{\EstPredDEPPoolHoldBetter}{46.6}% percent of events with a higher log score than Gaussian, DEPPOOL, holdout
+\newcommand{\EstPredDEPPoolHoldVsGP}{+0.114}% log score minus corrected Gaussian, DEPPOOL, holdout
+\newcommand{\EstPredDEPPoolHoldVsGPLo}{+0.083}% 5th pct, DEPPOOL, holdout
+\newcommand{\EstPredDEPPoolHoldVsGPHi}{+0.149}% 95th pct, DEPPOOL, holdout
+\newcommand{\EstPredDEPPoolHoldVsDEP}{+0.121}% pooled-shape minus firm-shape Kou-SEJ-P law, holdout
+\newcommand{\EstPredDEPPoolHoldVsDEPLo}{+0.109}% 5th pct, holdout
+\newcommand{\EstPredDEPPoolHoldVsDEPHi}{+0.134}% 95th pct, holdout
+\newcommand{\EstPredQGaussHold}{1.090}% mean log score, QG, holdout
+\newcommand{\EstPredQGaussHoldCov}{89.9}% 90% interval coverage (%), QG, holdout
+\newcommand{\EstPredQGaussHoldDiff}{+0.038}% log score minus Gaussian, QG, holdout
+\newcommand{\EstPredQGaussHoldDiffLo}{\ensuremath{-}0.009}% 5th pct, QG, holdout
+\newcommand{\EstPredQGaussHoldDiffHi}{+0.075}% 95th pct, QG, holdout
+\newcommand{\EstPredQGaussHoldMedDiff}{\ensuremath{-}0.019}% median per-event log score minus Gaussian, QG, holdout
+\newcommand{\EstPredQGaussHoldBetter}{44.8}% percent of events with a higher log score than Gaussian, QG, holdout
+\newcommand{\EstPredQGaussHoldVsGP}{+0.129}% log score minus corrected Gaussian, QG, holdout
+\newcommand{\EstPredQGaussHoldVsGPLo}{+0.071}% 5th pct, QG, holdout
+\newcommand{\EstPredQGaussHoldVsGPHi}{+0.185}% 95th pct, QG, holdout
+\newcommand{\EstPredQGaussHoldVsTfour}{\ensuremath{-}0.019}% option-implied Gaussian minus Student t4, holdout
+\newcommand{\EstPredQGaussHoldVsTfourLo}{\ensuremath{-}0.063}% 5th pct, holdout
+\newcommand{\EstPredQGaussHoldVsTfourHi}{+0.015}% 95th pct, holdout
+\newcommand{\EstPredQDEHold}{1.039}% mean log score, QDE, holdout
+\newcommand{\EstPredQDEHoldCov}{85.4}% 90% interval coverage (%), QDE, holdout
+\newcommand{\EstPredQDEHoldDiff}{\ensuremath{-}0.014}% log score minus Gaussian, QDE, holdout
+\newcommand{\EstPredQDEHoldDiffLo}{\ensuremath{-}0.038}% 5th pct, QDE, holdout
+\newcommand{\EstPredQDEHoldDiffHi}{+0.013}% 95th pct, QDE, holdout
+\newcommand{\EstPredQDEHoldMedDiff}{\ensuremath{-}0.067}% median per-event log score minus Gaussian, QDE, holdout
+\newcommand{\EstPredQDEHoldBetter}{44.1}% percent of events with a higher log score than Gaussian, QDE, holdout
+\newcommand{\EstPredQDEHoldVsGP}{+0.077}% log score minus corrected Gaussian, QDE, holdout
+\newcommand{\EstPredQDEHoldVsGPLo}{+0.036}% 5th pct, QDE, holdout
+\newcommand{\EstPredQDEHoldVsGPHi}{+0.125}% 95th pct, QDE, holdout
+\newcommand{\EstPredNHold}{11,553}% events in the predictive comparison, holdout
+\newcommand{\EstPredScreenedHold}{0}% evaluated events whose prior set lost a flagged move, holdout
+\newcommand{\EstPredDEDegenNHold}{4}% events with a sign-split rate above 1000, holdout
+\newcommand{\EstPredDEDegenMaxRateHold}{\ensuremath{3.4\times10^{5}}}% largest sign-split rate, holdout
+\newcommand{\EstPredDEWorstHold}{\ensuremath{-}8,546}% worst per-event log score difference vs Gaussian, DE, holdout
+\newcommand{\EstPredDEWorstShareHold}{\ensuremath{-}0.740}% worst event's contribution to the mean difference, holdout
+\newcommand{\EstPredDEDiffNoDegenHold}{\ensuremath{-}0.136}% mean difference vs Gaussian without the near-degenerate fits, holdout
+\newcommand{\EstPredDEScoreNoDegenHold}{0.925}% mean DE log score without the near-degenerate fits, holdout
+\newcommand{\EstPredGaussScoreNoDegenHold}{1.061}% mean Gaussian log score on the same events, holdout
+\newcommand{\EstPredGaussAll}{1.104}% mean log score, G, all
+\newcommand{\EstPredGaussAllCov}{85.8}% 90% interval coverage (%), G, all
+\newcommand{\EstPredTfourAll}{1.165}% mean log score, T4, all
+\newcommand{\EstPredTfourAllCov}{82.9}% 90% interval coverage (%), T4, all
+\newcommand{\EstPredTfourAllDiff}{+0.061}% log score minus Gaussian, T4, all
+\newcommand{\EstPredTfourAllDiffLo}{+0.045}% 5th pct, T4, all
+\newcommand{\EstPredTfourAllDiffHi}{+0.078}% 95th pct, T4, all
+\newcommand{\EstPredTfourAllMedDiff}{+0.038}% median per-event log score minus Gaussian, T4, all
+\newcommand{\EstPredTfourAllBetter}{53.3}% percent of events with a higher log score than Gaussian, T4, all
+\newcommand{\EstPredLapAll}{1.161}% mean log score, LAP, all
+\newcommand{\EstPredLapAllCov}{85.5}% 90% interval coverage (%), LAP, all
+\newcommand{\EstPredLapAllDiff}{+0.057}% log score minus Gaussian, LAP, all
+\newcommand{\EstPredLapAllDiffLo}{+0.042}% 5th pct, LAP, all
+\newcommand{\EstPredLapAllDiffHi}{+0.073}% 95th pct, LAP, all
+\newcommand{\EstPredLapAllMedDiff}{\ensuremath{-}0.078}% median per-event log score minus Gaussian, LAP, all
+\newcommand{\EstPredLapAllBetter}{43.6}% percent of events with a higher log score than Gaussian, LAP, all
+\newcommand{\EstPredDEAll}{0.310}% mean log score, DE, all
+\newcommand{\EstPredDEAllCov}{80.6}% 90% interval coverage (%), DE, all
+\newcommand{\EstPredDEAllDiff}{\ensuremath{-}0.794}% log score minus Gaussian, DE, all
+\newcommand{\EstPredDEAllDiffLo}{\ensuremath{-}1.997}% 5th pct, DE, all
+\newcommand{\EstPredDEAllDiffHi}{\ensuremath{-}0.159}% 95th pct, DE, all
+\newcommand{\EstPredDEAllMedDiff}{\ensuremath{-}0.095}% median per-event log score minus Gaussian, DE, all
+\newcommand{\EstPredDEAllBetter}{43.0}% percent of events with a higher log score than Gaussian, DE, all
+\newcommand{\EstPredGaussPAll}{1.020}% mean log score, GP, all
+\newcommand{\EstPredGaussPAllCov}{83.6}% 90% interval coverage (%), GP, all
+\newcommand{\EstPredGaussPAllDiff}{\ensuremath{-}0.084}% log score minus Gaussian, GP, all
+\newcommand{\EstPredGaussPAllDiffLo}{\ensuremath{-}0.107}% 5th pct, GP, all
+\newcommand{\EstPredGaussPAllDiffHi}{\ensuremath{-}0.064}% 95th pct, GP, all
+\newcommand{\EstPredGaussPAllMedDiff}{+0.009}% median per-event log score minus Gaussian, GP, all
+\newcommand{\EstPredGaussPAllBetter}{61.8}% percent of events with a higher log score than Gaussian, GP, all
+\newcommand{\EstPredDEPAll}{1.007}% mean log score, DEP, all
+\newcommand{\EstPredDEPAllCov}{79.6}% 90% interval coverage (%), DEP, all
+\newcommand{\EstPredDEPAllDiff}{\ensuremath{-}0.097}% log score minus Gaussian, DEP, all
+\newcommand{\EstPredDEPAllDiffLo}{\ensuremath{-}0.116}% 5th pct, DEP, all
+\newcommand{\EstPredDEPAllDiffHi}{\ensuremath{-}0.078}% 95th pct, DEP, all
+\newcommand{\EstPredDEPAllMedDiff}{+0.003}% median per-event log score minus Gaussian, DEP, all
+\newcommand{\EstPredDEPAllBetter}{50.2}% percent of events with a higher log score than Gaussian, DEP, all
+\newcommand{\EstPredDEPAllVsGP}{\ensuremath{-}0.013}% log score minus corrected Gaussian, DEP, all
+\newcommand{\EstPredDEPAllVsGPLo}{\ensuremath{-}0.040}% 5th pct, DEP, all
+\newcommand{\EstPredDEPAllVsGPHi}{+0.018}% 95th pct, DEP, all
+\newcommand{\EstPredTPoolAll}{1.159}% mean log score, TPOOL, all
+\newcommand{\EstPredTPoolAllCov}{82.5}% 90% interval coverage (%), TPOOL, all
+\newcommand{\EstPredTPoolAllDiff}{+0.058}% log score minus Gaussian, TPOOL, all
+\newcommand{\EstPredTPoolAllDiffLo}{+0.042}% 5th pct, TPOOL, all
+\newcommand{\EstPredTPoolAllDiffHi}{+0.076}% 95th pct, TPOOL, all
+\newcommand{\EstPredTPoolAllMedDiff}{+0.032}% median per-event log score minus Gaussian, TPOOL, all
+\newcommand{\EstPredTPoolAllBetter}{52.7}% percent of events with a higher log score than Gaussian, TPOOL, all
+\newcommand{\EstPredDEPoolAll}{1.158}% mean log score, DEPOOL, all
+\newcommand{\EstPredDEPoolAllCov}{85.5}% 90% interval coverage (%), DEPOOL, all
+\newcommand{\EstPredDEPoolAllDiff}{+0.057}% log score minus Gaussian, DEPOOL, all
+\newcommand{\EstPredDEPoolAllDiffLo}{+0.042}% 5th pct, DEPOOL, all
+\newcommand{\EstPredDEPoolAllDiffHi}{+0.074}% 95th pct, DEPOOL, all
+\newcommand{\EstPredDEPoolAllMedDiff}{\ensuremath{-}0.083}% median per-event log score minus Gaussian, DEPOOL, all
+\newcommand{\EstPredDEPoolAllBetter}{43.3}% percent of events with a higher log score than Gaussian, DEPOOL, all
+\newcommand{\EstPredDEPPoolAll}{1.128}% mean log score, DEPPOOL, all
+\newcommand{\EstPredDEPPoolAllCov}{82.9}% 90% interval coverage (%), DEPPOOL, all
+\newcommand{\EstPredDEPPoolAllDiff}{+0.027}% log score minus Gaussian, DEPPOOL, all
+\newcommand{\EstPredDEPPoolAllDiffLo}{+0.014}% 5th pct, DEPPOOL, all
+\newcommand{\EstPredDEPPoolAllDiffHi}{+0.042}% 95th pct, DEPPOOL, all
+\newcommand{\EstPredDEPPoolAllMedDiff}{\ensuremath{-}0.014}% median per-event log score minus Gaussian, DEPPOOL, all
+\newcommand{\EstPredDEPPoolAllBetter}{48.4}% percent of events with a higher log score than Gaussian, DEPPOOL, all
+\newcommand{\EstPredDEPPoolAllVsGP}{+0.111}% log score minus corrected Gaussian, DEPPOOL, all
+\newcommand{\EstPredDEPPoolAllVsGPLo}{+0.085}% 5th pct, DEPPOOL, all
+\newcommand{\EstPredDEPPoolAllVsGPHi}{+0.140}% 95th pct, DEPPOOL, all
+\newcommand{\EstPredDEPPoolAllVsDEP}{+0.122}% pooled-shape minus firm-shape Kou-SEJ-P law, all
+\newcommand{\EstPredDEPPoolAllVsDEPLo}{+0.110}% 5th pct, all
+\newcommand{\EstPredDEPPoolAllVsDEPHi}{+0.134}% 95th pct, all
+\newcommand{\EstPredQGaussAll}{1.137}% mean log score, QG, all
+\newcommand{\EstPredQGaussAllCov}{90.3}% 90% interval coverage (%), QG, all
+\newcommand{\EstPredQGaussAllDiff}{+0.045}% log score minus Gaussian, QG, all
+\newcommand{\EstPredQGaussAllDiffLo}{+0.007}% 5th pct, QG, all
+\newcommand{\EstPredQGaussAllDiffHi}{+0.075}% 95th pct, QG, all
+\newcommand{\EstPredQGaussAllMedDiff}{\ensuremath{-}0.013}% median per-event log score minus Gaussian, QG, all
+\newcommand{\EstPredQGaussAllBetter}{46.2}% percent of events with a higher log score than Gaussian, QG, all
+\newcommand{\EstPredQGaussAllVsGP}{+0.130}% log score minus corrected Gaussian, QG, all
+\newcommand{\EstPredQGaussAllVsGPLo}{+0.084}% 5th pct, QG, all
+\newcommand{\EstPredQGaussAllVsGPHi}{+0.175}% 95th pct, QG, all
+\newcommand{\EstPredQGaussAllVsTfour}{\ensuremath{-}0.014}% option-implied Gaussian minus Student t4, all
+\newcommand{\EstPredQGaussAllVsTfourLo}{\ensuremath{-}0.049}% 5th pct, all
+\newcommand{\EstPredQGaussAllVsTfourHi}{+0.013}% 95th pct, all
+\newcommand{\EstPredQDEAll}{1.064}% mean log score, QDE, all
+\newcommand{\EstPredQDEAllCov}{85.6}% 90% interval coverage (%), QDE, all
+\newcommand{\EstPredQDEAllDiff}{\ensuremath{-}0.028}% log score minus Gaussian, QDE, all
+\newcommand{\EstPredQDEAllDiffLo}{\ensuremath{-}0.063}% 5th pct, QDE, all
+\newcommand{\EstPredQDEAllDiffHi}{+0.002}% 95th pct, QDE, all
+\newcommand{\EstPredQDEAllMedDiff}{\ensuremath{-}0.048}% median per-event log score minus Gaussian, QDE, all
+\newcommand{\EstPredQDEAllBetter}{45.8}% percent of events with a higher log score than Gaussian, QDE, all
+\newcommand{\EstPredQDEAllVsGP}{+0.057}% log score minus corrected Gaussian, QDE, all
+\newcommand{\EstPredQDEAllVsGPLo}{+0.011}% 5th pct, QDE, all
+\newcommand{\EstPredQDEAllVsGPHi}{+0.099}% 95th pct, QDE, all
+\newcommand{\EstPredNAll}{14,175}% events in the predictive comparison, all
+\newcommand{\EstPredScreenedAll}{0}% evaluated events whose prior set lost a flagged move, all
+\newcommand{\EstPredDEDegenNAll}{15}% events with a sign-split rate above 1000, all
+\newcommand{\EstPredDEDegenMaxRateAll}{\ensuremath{3.4\times10^{5}}}% largest sign-split rate, all
+\newcommand{\EstPredDEWorstAll}{\ensuremath{-}8,546}% worst per-event log score difference vs Gaussian, DE, all
+\newcommand{\EstPredDEWorstShareAll}{\ensuremath{-}0.603}% worst event's contribution to the mean difference, all
+\newcommand{\EstPredDEDiffNoDegenAll}{\ensuremath{-}0.151}% mean difference vs Gaussian without the near-degenerate fits, all
+\newcommand{\EstPredDEScoreNoDegenAll}{0.953}% mean DE log score without the near-degenerate fits, all
+\newcommand{\EstPredGaussScoreNoDegenAll}{1.104}% mean Gaussian log score on the same events, all
+\newcommand{\EstPoolNuMin}{3.1}% smallest quarterly pooled t degree of freedom
+\newcommand{\EstPoolNuMax}{4.6}% largest quarterly pooled t degree of freedom
+\newcommand{\EstPoolQuarters}{17}% quarters with a pooled shape
+\newcommand{\EstPoolFirst}{2021Q2}% first quarter with a pooled shape
+\newcommand{\EstTopN}{20}% firms in the firm table
+\newcommand{\EstFirmsSimReps}{100}% simulated samples per firm in the firm-matched AIC simulation
+\newcommand{\EstMCFast}{no}% whether estimation_mc.json comes from a --fast run
+\newcommand{\EstThReps}{2,000}% replications, threshold study
+\newcommand{\EstThLamInf}{0.317}% large-sample limit of lambda_hat on jump-free data, per day
+\newcommand{\EstThLamInfYear}{80.0}% same, per year
+\newcommand{\EstThEtaInf}{32.8}% large-sample limit of eta_hat, Gaussian null
+\newcommand{\EstThVarRatioInf}{2.48}% large-sample variance ratio, Gaussian null
+\newcommand{\EstThVolRatioInf}{1.57}% large-sample volatility ratio, Gaussian null
+\newcommand{\EstThEZ}{1.525}% E[Z | Z > 1]
+\newcommand{\EstThJumpEvery}{3.15}% one flagged jump every ... days on jump-free data
+\newcommand{\EstThGaussLamEighty}{0.324}% mean lambda_hat, Gaussian design, n=80
+\newcommand{\EstThGaussVarRatioEighty}{2.48}% mean variance ratio, Gaussian design, n=80
+\newcommand{\EstThKouLamEighty}{0.170}% mean lambda_hat, Kou design, n=80
+\newcommand{\EstThKouEtaOneEighty}{15.6}% mean eta1_hat, Kou design, n=80
+\newcommand{\EstThKouEtaTwoEighty}{12.7}% mean eta2_hat, Kou design, n=80
+\newcommand{\EstThKouSigmaEighty}{0.625}% mean sigma_hat, Kou design, n=80
+\newcommand{\EstThKouVarRatioEighty}{2.34}% mean variance ratio, Kou design, n=80
+\newcommand{\EstThGaussLamTwoFiveTwenty}{0.318}% mean lambda_hat, Gaussian design, n=2520
+\newcommand{\EstThGaussVarRatioTwoFiveTwenty}{2.48}% mean variance ratio, Gaussian design, n=2520
+\newcommand{\EstThKouLamTwoFiveTwenty}{0.149}% mean lambda_hat, Kou design, n=2520
+\newcommand{\EstThKouEtaOneTwoFiveTwenty}{13.8}% mean eta1_hat, Kou design, n=2520
+\newcommand{\EstThKouEtaTwoTwoFiveTwenty}{11.0}% mean eta2_hat, Kou design, n=2520
+\newcommand{\EstThKouSigmaTwoFiveTwenty}{0.643}% mean sigma_hat, Kou design, n=2520
+\newcommand{\EstThKouVarRatioTwoFiveTwenty}{2.25}% mean variance ratio, Kou design, n=2520
+\newcommand{\EstThAnnLam}{0.229}% mean lambda_hat, 72 Gaussian + 8 announcement days
+\newcommand{\EstThAnnLamLo}{0.113}% 5th pct
+\newcommand{\EstThAnnLamHi}{0.338}% 95th pct
+\newcommand{\EstThAnnEventShare}{29}% percent of flagged days that are announcement days
+\newcommand{\EstThAnnEventsFlagged}{60}% percent of announcement days flagged
+\newcommand{\EstThAnnVarRatio}{2.28}% mean variance ratio, announcement design
+\newcommand{\EstThKouTotalVol}{0.643}% true total volatility, Kou design
+\newcommand{\EstMleNfft}{16,384}% FFT grid points of the likelihood
+\newcommand{\EstMleRepsEighty}{200}% MLE replications, n=80
+\newcommand{\EstMleLamMedEighty}{134.9}% median lambda_hat per year, n=80
+\newcommand{\EstMleLamLoEighty}{47.5}% 5th pct lambda_hat, n=80
+\newcommand{\EstMleLamHiEighty}{1553.9}% 95th pct lambda_hat, n=80
+\newcommand{\EstMleSigmaMedEighty}{0.260}% median sigma_hat, n=80
+\newcommand{\EstMleEtaOneMedEighty}{35.5}% median eta1_hat, n=80
+\newcommand{\EstMleEtaTwoMedEighty}{22.4}% median eta2_hat, n=80
+\newcommand{\EstMleLamSEEighty}{1.01}% median SE/truth of lambda, n=80
+\newcommand{\EstMleLamMCsdEighty}{7.22}% MC sd/truth of lambda, n=80
+\newcommand{\EstMleJumpShareEighty}{0.862}% median jump share of variance, n=80
+\newcommand{\EstMleTotVolEighty}{0.6259}% median total vol, n=80
+\newcommand{\EstMleHessOKEighty}{84.5}% percent Hessian invertible, n=80
+\newcommand{\EstMleAtLamBoundEighty}{3.0}% percent at lambda bound, n=80
+\newcommand{\EstMleAtSigmaBoundEighty}{12.0}% percent with sigma_hat at its lower bound, n=80
+\newcommand{\EstMleAnyBoundEighty}{15.0}% percent with any estimate on a bound, n=80
+\newcommand{\EstMleHessFailEighty}{31}% samples without an invertible Hessian, n=80
+\newcommand{\EstMleHessFailBoundEighty}{30}% of which with an estimate on a bound, n=80
+\newcommand{\EstMleRepsTwoFifty}{200}% MLE replications, n=250
+\newcommand{\EstMleLamMedTwoFifty}{82.0}% median lambda_hat per year, n=250
+\newcommand{\EstMleLamLoTwoFifty}{46.8}% 5th pct lambda_hat, n=250
+\newcommand{\EstMleLamHiTwoFifty}{179.1}% 95th pct lambda_hat, n=250
+\newcommand{\EstMleSigmaMedTwoFifty}{0.293}% median sigma_hat, n=250
+\newcommand{\EstMleEtaOneMedTwoFifty}{26.2}% median eta1_hat, n=250
+\newcommand{\EstMleEtaTwoMedTwoFifty}{20.7}% median eta2_hat, n=250
+\newcommand{\EstMleLamSETwoFifty}{0.42}% median SE/truth of lambda, n=250
+\newcommand{\EstMleLamMCsdTwoFifty}{1.18}% MC sd/truth of lambda, n=250
+\newcommand{\EstMleJumpShareTwoFifty}{0.792}% median jump share of variance, n=250
+\newcommand{\EstMleTotVolTwoFifty}{0.6407}% median total vol, n=250
+\newcommand{\EstMleHessOKTwoFifty}{99.5}% percent Hessian invertible, n=250
+\newcommand{\EstMleAtLamBoundTwoFifty}{0.0}% percent at lambda bound, n=250
+\newcommand{\EstMleAtSigmaBoundTwoFifty}{0.5}% percent with sigma_hat at its lower bound, n=250
+\newcommand{\EstMleAnyBoundTwoFifty}{0.5}% percent with any estimate on a bound, n=250
+\newcommand{\EstMleHessFailTwoFifty}{1}% samples without an invertible Hessian, n=250
+\newcommand{\EstMleHessFailBoundTwoFifty}{1}% of which with an estimate on a bound, n=250
+\newcommand{\EstMleRepsThousand}{200}% MLE replications, n=1000
+\newcommand{\EstMleLamMedThousand}{75.5}% median lambda_hat per year, n=1000
+\newcommand{\EstMleLamLoThousand}{58.0}% 5th pct lambda_hat, n=1000
+\newcommand{\EstMleLamHiThousand}{101.4}% 95th pct lambda_hat, n=1000
+\newcommand{\EstMleSigmaMedThousand}{0.298}% median sigma_hat, n=1000
+\newcommand{\EstMleEtaOneMedThousand}{25.2}% median eta1_hat, n=1000
+\newcommand{\EstMleEtaTwoMedThousand}{19.9}% median eta2_hat, n=1000
+\newcommand{\EstMleLamSEThousand}{0.18}% median SE/truth of lambda, n=1000
+\newcommand{\EstMleLamMCsdThousand}{0.19}% MC sd/truth of lambda, n=1000
+\newcommand{\EstMleJumpShareThousand}{0.787}% median jump share of variance, n=1000
+\newcommand{\EstMleTotVolThousand}{0.6428}% median total vol, n=1000
+\newcommand{\EstMleHessOKThousand}{100.0}% percent Hessian invertible, n=1000
+\newcommand{\EstMleAtLamBoundThousand}{0.0}% percent at lambda bound, n=1000
+\newcommand{\EstMleAtSigmaBoundThousand}{0.0}% percent with sigma_hat at its lower bound, n=1000
+\newcommand{\EstMleAnyBoundThousand}{0.0}% percent with any estimate on a bound, n=1000
+\newcommand{\EstMleHessFailThousand}{0}% samples without an invertible Hessian, n=1000
+\newcommand{\EstMleHessFailBoundThousand}{0}% of which with an estimate on a bound, n=1000
+\newcommand{\EstMleRepsTwoFiveTwenty}{50}% MLE replications, n=2520
+\newcommand{\EstMleLamMedTwoFiveTwenty}{76.9}% median lambda_hat per year, n=2520
+\newcommand{\EstMleLamLoTwoFiveTwenty}{66.9}% 5th pct lambda_hat, n=2520
+\newcommand{\EstMleLamHiTwoFiveTwenty}{92.5}% 95th pct lambda_hat, n=2520
+\newcommand{\EstMleSigmaMedTwoFiveTwenty}{0.301}% median sigma_hat, n=2520
+\newcommand{\EstMleEtaOneMedTwoFiveTwenty}{25.7}% median eta1_hat, n=2520
+\newcommand{\EstMleEtaTwoMedTwoFiveTwenty}{20.2}% median eta2_hat, n=2520
+\newcommand{\EstMleLamSETwoFiveTwenty}{0.12}% median SE/truth of lambda, n=2520
+\newcommand{\EstMleLamMCsdTwoFiveTwenty}{0.11}% MC sd/truth of lambda, n=2520
+\newcommand{\EstMleJumpShareTwoFiveTwenty}{0.779}% median jump share of variance, n=2520
+\newcommand{\EstMleTotVolTwoFiveTwenty}{0.6426}% median total vol, n=2520
+\newcommand{\EstMleHessOKTwoFiveTwenty}{100.0}% percent Hessian invertible, n=2520
+\newcommand{\EstMleAtLamBoundTwoFiveTwenty}{0.0}% percent at lambda bound, n=2520
+\newcommand{\EstMleAtSigmaBoundTwoFiveTwenty}{0.0}% percent with sigma_hat at its lower bound, n=2520
+\newcommand{\EstMleAnyBoundTwoFiveTwenty}{0.0}% percent with any estimate on a bound, n=2520
+\newcommand{\EstMleHessFailTwoFiveTwenty}{0}% samples without an invertible Hessian, n=2520
+\newcommand{\EstMleHessFailBoundTwoFiveTwenty}{0}% of which with an estimate on a bound, n=2520
+\newcommand{\EstMleJumpShareTrue}{0.782}% true jump share of variance
+\newcommand{\EstMleTotVolTrue}{0.6431}% true total volatility
+\newcommand{\EstRidgeLamMedTwoFifty}{2520}% median lambda_hat on jump-free data, n=250
+\newcommand{\EstRidgeLamLoTwoFifty}{144.5}% 5th pct, n=250
+\newcommand{\EstRidgeAtBoundTwoFifty}{78}% percent at the lambda bound, n=250
+\newcommand{\EstRidgeLamBigTwoFifty}{92}% percent lambda_hat > 252, n=250
+\newcommand{\EstRidgeJumpShareTwoFifty}{0.389}% median jump share, jump-free, n=250
+\newcommand{\EstRidgeJumpShareHiTwoFifty}{0.996}% 95th pct jump share, n=250
+\newcommand{\EstRidgeTotVolTwoFifty}{1.0054}% median total vol / truth, n=250
+\newcommand{\EstRidgeTotVolLoTwoFifty}{0.9236}% 5th pct total vol / truth, n=250
+\newcommand{\EstRidgeTotVolHiTwoFifty}{1.0681}% 95th pct total vol / truth, n=250
+\newcommand{\EstRidgeLRTwoFifty}{0.86}% median LR statistic vs Gaussian, n=250
+\newcommand{\EstRidgeLRsmallTwoFifty}{74}% percent LR < 2, n=250
+\newcommand{\EstRidgeLamMedTwoFiveTwenty}{2520}% median lambda_hat on jump-free data, n=2520
+\newcommand{\EstRidgeLamLoTwoFiveTwenty}{36.5}% 5th pct, n=2520
+\newcommand{\EstRidgeAtBoundTwoFiveTwenty}{84}% percent at the lambda bound, n=2520
+\newcommand{\EstRidgeLamBigTwoFiveTwenty}{88}% percent lambda_hat > 252, n=2520
+\newcommand{\EstRidgeJumpShareTwoFiveTwenty}{0.124}% median jump share, jump-free, n=2520
+\newcommand{\EstRidgeJumpShareHiTwoFiveTwenty}{0.306}% 95th pct jump share, n=2520
+\newcommand{\EstRidgeTotVolTwoFiveTwenty}{0.9988}% median total vol / truth, n=2520
+\newcommand{\EstRidgeTotVolLoTwoFiveTwenty}{0.9767}% 5th pct total vol / truth, n=2520
+\newcommand{\EstRidgeTotVolHiTwoFiveTwenty}{1.0222}% 95th pct total vol / truth, n=2520
+\newcommand{\EstRidgeLRTwoFiveTwenty}{0.41}% median LR statistic vs Gaussian, n=2520
+\newcommand{\EstRidgeLRsmallTwoFiveTwenty}{80}% percent LR < 2, n=2520
+\newcommand{\EstProfileRange}{0.47}% median range of the profile log-likelihood
+\newcommand{\EstDeEtaOneBiasCondEight}{44.7}% relative bias eta1 MLE given n+ >= 2, MC (%), n=8
+\newcommand{\EstDeEtaOneBiasExactEight}{46.2}% exact relative bias eta1 MLE given n+ >= 2 (%), n=8
+\newcommand{\EstDeEtaOneBiasMedEight}{9.6}% median relative bias eta1 MLE (%), n=8
+\newcommand{\EstDeEtaTwoBiasCondEight}{34.5}% relative bias eta2 MLE given n- >= 2, MC (%), n=8
+\newcommand{\EstDeEtaTwoBiasExactEight}{35.6}% exact relative bias eta2 MLE given n- >= 2 (%), n=8
+\newcommand{\EstDeEtaOneBiasUCondEight}{\ensuremath{-}0.6}% relative bias of the corrected eta1 given n+ >= 2, MC (%), n=8
+\newcommand{\EstDeEtaOneBiasUMedEight}{\ensuremath{-}21.9}% median relative bias of the corrected eta1 (%), n=8
+\newcommand{\EstDeSdBiasEight}{\ensuremath{-}0.2}% relative bias sd(Z) (%), n=8
+\newcommand{\EstDeEtaOneSdCondEight}{1.04}% MC sd/truth eta1 MLE given n+ >= 3, n=8
+\newcommand{\EstDeEtaOneSdExactEight}{1.10}% exact sd/truth eta1 MLE given n+ >= 3, n=8
+\newcommand{\EstDeEtaOneSdUCondEight}{0.74}% MC sd/truth corrected eta1 given n+ >= 3, n=8
+\newcommand{\EstDeEtaOneSdUExactEight}{0.77}% exact sd/truth corrected eta1 given n+ >= 3, n=8
+\newcommand{\EstDeShareKleOneEight}{6.4}% percent of samples with n+ <= 1, n=8
+\newcommand{\EstDeShareKleTwoEight}{21.3}% percent of samples with n+ <= 2, n=8
+\newcommand{\EstDeProbKleOneEight}{6.3}% exact P(n+ <= 1) (%), n=8
+\newcommand{\EstDeProbKleTwoEight}{22.0}% exact P(n+ <= 2) (%), n=8
+\newcommand{\EstDeSigJSdEight}{0.81}% MC sd/truth of sigma_J^2 = mean z^2, n=8
+\newcommand{\EstDeCovWaldEight}{92.1}% Wald coverage eta1 (%), n=8
+\newcommand{\EstDeCovExactEight}{89.6}% exact coverage eta1 (%), n=8
+\newcommand{\EstDeCovPEight}{97.6}% Clopper-Pearson coverage p (%), n=8
+\newcommand{\EstDeContSdNaiveEight}{8.8}% contaminated sd(Z) bias, naive (%), n=8
+\newcommand{\EstDeContSdCorrEight}{0.5}% contaminated sd(Z) bias, corrected (%), n=8
+\newcommand{\EstDeContSigNaiveEight}{11.9}% contaminated sigma_J^2 bias, naive (%), n=8
+\newcommand{\EstDeContSigCorrEight}{\ensuremath{-}0.3}% contaminated sigma_J^2 bias, corrected (%), n=8
+\newcommand{\EstDeContEtaOneNaiveCondEight}{20.7}% contaminated eta1 bias given n+ >= 2, naive (%), n=8
+\newcommand{\EstDeContEtaOneCorrCondEight}{40.4}% contaminated eta1 bias given n+ >= 2, corrected (%), n=8
+\newcommand{\EstDeContEtaOneNaiveMedEight}{\ensuremath{-}3.0}% contaminated eta1 median relative bias, naive (%), n=8
+\newcommand{\EstDeContEtaOneCorrMedEight}{6.5}% contaminated eta1 median relative bias, corrected (%), n=8
+\newcommand{\EstAicDEtrueDEEight}{22.3}% AIC picks DE when DE is true (%), n=8
+\newcommand{\EstAicDEtrueGaussEight}{56.7}% AIC picks Gaussian when DE is true (%), n=8
+\newcommand{\EstAicDEtrueTEight}{20.9}% AIC picks t4 when DE is true (%), n=8
+\newcommand{\EstAicGtrueGaussEight}{79.6}% AIC picks Gaussian when Gaussian is true (%), n=8
+\newcommand{\EstAicGtrueDEEight}{7.2}% AIC picks DE when Gaussian is true (%), n=8
+\newcommand{\EstAicGtrueTEight}{13.3}% AIC picks t4 when Gaussian is true (%), n=8
+\newcommand{\EstDeEtaOneBiasCondTwelve}{26.8}% relative bias eta1 MLE given n+ >= 2, MC (%), n=12
+\newcommand{\EstDeEtaOneBiasExactTwelve}{27.7}% exact relative bias eta1 MLE given n+ >= 2 (%), n=12
+\newcommand{\EstDeEtaOneBiasMedTwelve}{8.7}% median relative bias eta1 MLE (%), n=12
+\newcommand{\EstDeEtaTwoBiasCondTwelve}{21.4}% relative bias eta2 MLE given n- >= 2, MC (%), n=12
+\newcommand{\EstDeEtaTwoBiasExactTwelve}{20.3}% exact relative bias eta2 MLE given n- >= 2 (%), n=12
+\newcommand{\EstDeEtaOneBiasUCondTwelve}{\ensuremath{-}0.4}% relative bias of the corrected eta1 given n+ >= 2, MC (%), n=12
+\newcommand{\EstDeEtaOneBiasUMedTwelve}{\ensuremath{-}13.6}% median relative bias of the corrected eta1 (%), n=12
+\newcommand{\EstDeSdBiasTwelve}{\ensuremath{-}0.8}% relative bias sd(Z) (%), n=12
+\newcommand{\EstDeEtaOneSdCondTwelve}{0.72}% MC sd/truth eta1 MLE given n+ >= 3, n=12
+\newcommand{\EstDeEtaOneSdExactTwelve}{0.81}% exact sd/truth eta1 MLE given n+ >= 3, n=12
+\newcommand{\EstDeEtaOneSdUCondTwelve}{0.56}% MC sd/truth corrected eta1 given n+ >= 3, n=12
+\newcommand{\EstDeEtaOneSdUExactTwelve}{0.61}% exact sd/truth corrected eta1 given n+ >= 3, n=12
+\newcommand{\EstDeShareKleOneTwelve}{0.8}% percent of samples with n+ <= 1, n=12
+\newcommand{\EstDeShareKleTwoTwelve}{4.5}% percent of samples with n+ <= 2, n=12
+\newcommand{\EstDeProbKleOneTwelve}{0.8}% exact P(n+ <= 1) (%), n=12
+\newcommand{\EstDeProbKleTwoTwelve}{4.2}% exact P(n+ <= 2) (%), n=12
+\newcommand{\EstDeSigJSdTwelve}{0.66}% MC sd/truth of sigma_J^2 = mean z^2, n=12
+\newcommand{\EstDeCovWaldTwelve}{92.4}% Wald coverage eta1 (%), n=12
+\newcommand{\EstDeCovExactTwelve}{90.7}% exact coverage eta1 (%), n=12
+\newcommand{\EstDeCovPTwelve}{92.3}% Clopper-Pearson coverage p (%), n=12
+\newcommand{\EstDeContSdNaiveTwelve}{8.7}% contaminated sd(Z) bias, naive (%), n=12
+\newcommand{\EstDeContSdCorrTwelve}{1.1}% contaminated sd(Z) bias, corrected (%), n=12
+\newcommand{\EstDeContSigNaiveTwelve}{10.8}% contaminated sigma_J^2 bias, naive (%), n=12
+\newcommand{\EstDeContSigCorrTwelve}{\ensuremath{-}1.4}% contaminated sigma_J^2 bias, corrected (%), n=12
+\newcommand{\EstDeContEtaOneNaiveCondTwelve}{10.8}% contaminated eta1 bias given n+ >= 2, naive (%), n=12
+\newcommand{\EstDeContEtaOneCorrCondTwelve}{23.5}% contaminated eta1 bias given n+ >= 2, corrected (%), n=12
+\newcommand{\EstDeContEtaOneNaiveMedTwelve}{\ensuremath{-}4.6}% contaminated eta1 median relative bias, naive (%), n=12
+\newcommand{\EstDeContEtaOneCorrMedTwelve}{3.9}% contaminated eta1 median relative bias, corrected (%), n=12
+\newcommand{\EstAicDEtrueDETwelve}{25.0}% AIC picks DE when DE is true (%), n=12
+\newcommand{\EstAicDEtrueGaussTwelve}{48.0}% AIC picks Gaussian when DE is true (%), n=12
+\newcommand{\EstAicDEtrueTTwelve}{27.0}% AIC picks t4 when DE is true (%), n=12
+\newcommand{\EstAicGtrueGaussTwelve}{79.6}% AIC picks Gaussian when Gaussian is true (%), n=12
+\newcommand{\EstAicGtrueDETwelve}{6.4}% AIC picks DE when Gaussian is true (%), n=12
+\newcommand{\EstAicGtrueTTwelve}{14.0}% AIC picks t4 when Gaussian is true (%), n=12
+\newcommand{\EstDeEtaOneBiasCondTwenty}{14.4}% relative bias eta1 MLE given n+ >= 2, MC (%), n=20
+\newcommand{\EstDeEtaOneBiasExactTwenty}{13.8}% exact relative bias eta1 MLE given n+ >= 2 (%), n=20
+\newcommand{\EstDeEtaOneBiasMedTwenty}{5.3}% median relative bias eta1 MLE (%), n=20
+\newcommand{\EstDeEtaTwoBiasCondTwenty}{10.7}% relative bias eta2 MLE given n- >= 2, MC (%), n=20
+\newcommand{\EstDeEtaTwoBiasExactTwenty}{10.6}% exact relative bias eta2 MLE given n- >= 2 (%), n=20
+\newcommand{\EstDeEtaOneBiasUCondTwenty}{0.5}% relative bias of the corrected eta1 given n+ >= 2, MC (%), n=20
+\newcommand{\EstDeEtaOneBiasUMedTwenty}{\ensuremath{-}6.8}% median relative bias of the corrected eta1 (%), n=20
+\newcommand{\EstDeSdBiasTwenty}{\ensuremath{-}0.4}% relative bias sd(Z) (%), n=20
+\newcommand{\EstDeEtaOneSdCondTwenty}{0.45}% MC sd/truth eta1 MLE given n+ >= 3, n=20
+\newcommand{\EstDeEtaOneSdExactTwenty}{0.48}% exact sd/truth eta1 MLE given n+ >= 3, n=20
+\newcommand{\EstDeEtaOneSdUCondTwenty}{0.38}% MC sd/truth corrected eta1 given n+ >= 3, n=20
+\newcommand{\EstDeEtaOneSdUExactTwenty}{0.41}% exact sd/truth corrected eta1 given n+ >= 3, n=20
+\newcommand{\EstDeShareKleOneTwenty}{0.0}% percent of samples with n+ <= 1, n=20
+\newcommand{\EstDeShareKleTwoTwenty}{0.1}% percent of samples with n+ <= 2, n=20
+\newcommand{\EstDeProbKleOneTwenty}{0.0}% exact P(n+ <= 1) (%), n=20
+\newcommand{\EstDeProbKleTwoTwenty}{0.1}% exact P(n+ <= 2) (%), n=20
+\newcommand{\EstDeSigJSdTwenty}{0.50}% MC sd/truth of sigma_J^2 = mean z^2, n=20
+\newcommand{\EstDeCovWaldTwenty}{91.7}% Wald coverage eta1 (%), n=20
+\newcommand{\EstDeCovExactTwenty}{90.4}% exact coverage eta1 (%), n=20
+\newcommand{\EstDeCovPTwenty}{96.3}% Clopper-Pearson coverage p (%), n=20
+\newcommand{\EstDeContSdNaiveTwenty}{9.4}% contaminated sd(Z) bias, naive (%), n=20
+\newcommand{\EstDeContSdCorrTwenty}{2.4}% contaminated sd(Z) bias, corrected (%), n=20
+\newcommand{\EstDeContSigNaiveTwenty}{11.9}% contaminated sigma_J^2 bias, naive (%), n=20
+\newcommand{\EstDeContSigCorrTwenty}{\ensuremath{-}0.3}% contaminated sigma_J^2 bias, corrected (%), n=20
+\newcommand{\EstDeContEtaOneNaiveCondTwenty}{0.6}% contaminated eta1 bias given n+ >= 2, naive (%), n=20
+\newcommand{\EstDeContEtaOneCorrCondTwenty}{9.1}% contaminated eta1 bias given n+ >= 2, corrected (%), n=20
+\newcommand{\EstDeContEtaOneNaiveMedTwenty}{\ensuremath{-}6.4}% contaminated eta1 median relative bias, naive (%), n=20
+\newcommand{\EstDeContEtaOneCorrMedTwenty}{0.6}% contaminated eta1 median relative bias, corrected (%), n=20
+\newcommand{\EstAicDEtrueDETwenty}{31.7}% AIC picks DE when DE is true (%), n=20
+\newcommand{\EstAicDEtrueGaussTwenty}{34.7}% AIC picks Gaussian when DE is true (%), n=20
+\newcommand{\EstAicDEtrueTTwenty}{33.6}% AIC picks t4 when DE is true (%), n=20
+\newcommand{\EstAicGtrueGaussTwenty}{80.8}% AIC picks Gaussian when Gaussian is true (%), n=20
+\newcommand{\EstAicGtrueDETwenty}{5.1}% AIC picks DE when Gaussian is true (%), n=20
+\newcommand{\EstAicGtrueTTwenty}{14.1}% AIC picks t4 when Gaussian is true (%), n=20
+\newcommand{\EstDeEtaOneBiasCondForty}{5.4}% relative bias eta1 MLE given n+ >= 2, MC (%), n=40
+\newcommand{\EstDeEtaOneBiasExactForty}{6.1}% exact relative bias eta1 MLE given n+ >= 2 (%), n=40
+\newcommand{\EstDeEtaOneBiasMedForty}{1.6}% median relative bias eta1 MLE (%), n=40
+\newcommand{\EstDeEtaTwoBiasCondForty}{5.3}% relative bias eta2 MLE given n- >= 2, MC (%), n=40
+\newcommand{\EstDeEtaTwoBiasExactForty}{4.9}% exact relative bias eta2 MLE given n- >= 2 (%), n=40
+\newcommand{\EstDeEtaOneBiasUCondForty}{\ensuremath{-}0.7}% relative bias of the corrected eta1 given n+ >= 2, MC (%), n=40
+\newcommand{\EstDeEtaOneBiasUMedForty}{\ensuremath{-}4.3}% median relative bias of the corrected eta1 (%), n=40
+\newcommand{\EstDeSdBiasForty}{0.1}% relative bias sd(Z) (%), n=40
+\newcommand{\EstDeEtaOneSdCondForty}{0.27}% MC sd/truth eta1 MLE given n+ >= 3, n=40
+\newcommand{\EstDeEtaOneSdExactForty}{0.27}% exact sd/truth eta1 MLE given n+ >= 3, n=40
+\newcommand{\EstDeEtaOneSdUCondForty}{0.25}% MC sd/truth corrected eta1 given n+ >= 3, n=40
+\newcommand{\EstDeEtaOneSdUExactForty}{0.26}% exact sd/truth corrected eta1 given n+ >= 3, n=40
+\newcommand{\EstDeShareKleOneForty}{0.0}% percent of samples with n+ <= 1, n=40
+\newcommand{\EstDeShareKleTwoForty}{0.0}% percent of samples with n+ <= 2, n=40
+\newcommand{\EstDeProbKleOneForty}{0.0}% exact P(n+ <= 1) (%), n=40
+\newcommand{\EstDeProbKleTwoForty}{0.0}% exact P(n+ <= 2) (%), n=40
+\newcommand{\EstDeSigJSdForty}{0.36}% MC sd/truth of sigma_J^2 = mean z^2, n=40
+\newcommand{\EstDeCovWaldForty}{90.4}% Wald coverage eta1 (%), n=40
+\newcommand{\EstDeCovExactForty}{90.0}% exact coverage eta1 (%), n=40
+\newcommand{\EstDeCovPForty}{91.9}% Clopper-Pearson coverage p (%), n=40
+\newcommand{\EstDeContSdNaiveForty}{9.8}% contaminated sd(Z) bias, naive (%), n=40
+\newcommand{\EstDeContSdCorrForty}{3.3}% contaminated sd(Z) bias, corrected (%), n=40
+\newcommand{\EstDeContSigNaiveForty}{12.2}% contaminated sigma_J^2 bias, naive (%), n=40
+\newcommand{\EstDeContSigCorrForty}{\ensuremath{-}0.0}% contaminated sigma_J^2 bias, corrected (%), n=40
+\newcommand{\EstDeContEtaOneNaiveCondForty}{\ensuremath{-}6.4}% contaminated eta1 bias given n+ >= 2, naive (%), n=40
+\newcommand{\EstDeContEtaOneCorrCondForty}{0.2}% contaminated eta1 bias given n+ >= 2, corrected (%), n=40
+\newcommand{\EstDeContEtaOneNaiveMedForty}{\ensuremath{-}10.0}% contaminated eta1 median relative bias, naive (%), n=40
+\newcommand{\EstDeContEtaOneCorrMedForty}{\ensuremath{-}3.9}% contaminated eta1 median relative bias, corrected (%), n=40
+\newcommand{\EstAicDEtrueDEForty}{43.8}% AIC picks DE when DE is true (%), n=40
+\newcommand{\EstAicDEtrueGaussForty}{19.0}% AIC picks Gaussian when DE is true (%), n=40
+\newcommand{\EstAicDEtrueTForty}{37.2}% AIC picks t4 when DE is true (%), n=40
+\newcommand{\EstAicGtrueGaussForty}{85.2}% AIC picks Gaussian when Gaussian is true (%), n=40
+\newcommand{\EstAicGtrueDEForty}{3.4}% AIC picks DE when Gaussian is true (%), n=40
+\newcommand{\EstAicGtrueTForty}{11.3}% AIC picks t4 when Gaussian is true (%), n=40
+\newcommand{\EstDeReps}{5,000}% replications, DE-law study
+\newcommand{\EstDeNoiseShare}{12}% diffusion noise as percent of E Z^2
+\newcommand{\EstTwoSEFourFive}{33}% SE of sigma_J^2 / truth (%), sJ=0.04, spread=0.05
+\newcommand{\EstTwoNegFourFive}{0.0}% percent negative sigma_J^2, sJ=0.04, spread=0.05
+\newcommand{\EstTwoSETwoFourFive}{22}% SE/truth with 2 quotes (%), sJ=0.04, spread=0.05
+\newcommand{\EstTwoBiasFourFive}{\ensuremath{-}0.1}% relative bias of sigma_J^2 (%), sJ=0.04, spread=0.05
+\newcommand{\EstTwoSEFourTen}{66}% SE of sigma_J^2 / truth (%), sJ=0.04, spread=0.1
+\newcommand{\EstTwoNegFourTen}{7.1}% percent negative sigma_J^2, sJ=0.04, spread=0.1
+\newcommand{\EstTwoSETwoFourTen}{44}% SE/truth with 2 quotes (%), sJ=0.04, spread=0.1
+\newcommand{\EstTwoBiasFourTen}{\ensuremath{-}0.6}% relative bias of sigma_J^2 (%), sJ=0.04, spread=0.1
+\newcommand{\EstTwoSEFourTwenty}{134}% SE of sigma_J^2 / truth (%), sJ=0.04, spread=0.2
+\newcommand{\EstTwoNegFourTwenty}{23.7}% percent negative sigma_J^2, sJ=0.04, spread=0.2
+\newcommand{\EstTwoSETwoFourTwenty}{89}% SE/truth with 2 quotes (%), sJ=0.04, spread=0.2
+\newcommand{\EstTwoBiasFourTwenty}{0.7}% relative bias of sigma_J^2 (%), sJ=0.04, spread=0.2
+\newcommand{\EstTwoSESixFive}{18}% SE of sigma_J^2 / truth (%), sJ=0.06, spread=0.05
+\newcommand{\EstTwoNegSixFive}{0.0}% percent negative sigma_J^2, sJ=0.06, spread=0.05
+\newcommand{\EstTwoSETwoSixFive}{13}% SE/truth with 2 quotes (%), sJ=0.06, spread=0.05
+\newcommand{\EstTwoBiasSixFive}{0.2}% relative bias of sigma_J^2 (%), sJ=0.06, spread=0.05
+\newcommand{\EstTwoSESixTen}{36}% SE of sigma_J^2 / truth (%), sJ=0.06, spread=0.1
+\newcommand{\EstTwoNegSixTen}{0.0}% percent negative sigma_J^2, sJ=0.06, spread=0.1
+\newcommand{\EstTwoSETwoSixTen}{25}% SE/truth with 2 quotes (%), sJ=0.06, spread=0.1
+\newcommand{\EstTwoBiasSixTen}{0.8}% relative bias of sigma_J^2 (%), sJ=0.06, spread=0.1
+\newcommand{\EstTwoSESixTwenty}{74}% SE of sigma_J^2 / truth (%), sJ=0.06, spread=0.2
+\newcommand{\EstTwoNegSixTwenty}{9.9}% percent negative sigma_J^2, sJ=0.06, spread=0.2
+\newcommand{\EstTwoSETwoSixTwenty}{50}% SE/truth with 2 quotes (%), sJ=0.06, spread=0.2
+\newcommand{\EstTwoBiasSixTwenty}{0.6}% relative bias of sigma_J^2 (%), sJ=0.06, spread=0.2
+\newcommand{\EstTwoSEEightFive}{13}% SE of sigma_J^2 / truth (%), sJ=0.08, spread=0.05
+\newcommand{\EstTwoNegEightFive}{0.0}% percent negative sigma_J^2, sJ=0.08, spread=0.05
+\newcommand{\EstTwoSETwoEightFive}{9}% SE/truth with 2 quotes (%), sJ=0.08, spread=0.05
+\newcommand{\EstTwoBiasEightFive}{0.1}% relative bias of sigma_J^2 (%), sJ=0.08, spread=0.05
+\newcommand{\EstTwoSEEightTen}{26}% SE of sigma_J^2 / truth (%), sJ=0.08, spread=0.1
+\newcommand{\EstTwoNegEightTen}{0.0}% percent negative sigma_J^2, sJ=0.08, spread=0.1
+\newcommand{\EstTwoSETwoEightTen}{18}% SE/truth with 2 quotes (%), sJ=0.08, spread=0.1
+\newcommand{\EstTwoBiasEightTen}{0.1}% relative bias of sigma_J^2 (%), sJ=0.08, spread=0.1
+\newcommand{\EstTwoSEEightTwenty}{52}% SE of sigma_J^2 / truth (%), sJ=0.08, spread=0.2
+\newcommand{\EstTwoNegEightTwenty}{1.7}% percent negative sigma_J^2, sJ=0.08, spread=0.2
+\newcommand{\EstTwoSETwoEightTwenty}{36}% SE/truth with 2 quotes (%), sJ=0.08, spread=0.2
+\newcommand{\EstTwoBiasEightTwenty}{1.8}% relative bias of sigma_J^2 (%), sJ=0.08, spread=0.2
+\newcommand{\EstTwoSETenFive}{11}% SE of sigma_J^2 / truth (%), sJ=0.1, spread=0.05
+\newcommand{\EstTwoNegTenFive}{0.0}% percent negative sigma_J^2, sJ=0.1, spread=0.05
+\newcommand{\EstTwoSETwoTenFive}{7}% SE/truth with 2 quotes (%), sJ=0.1, spread=0.05
+\newcommand{\EstTwoBiasTenFive}{0.1}% relative bias of sigma_J^2 (%), sJ=0.1, spread=0.05
+\newcommand{\EstTwoSETenTen}{22}% SE of sigma_J^2 / truth (%), sJ=0.1, spread=0.1
+\newcommand{\EstTwoNegTenTen}{0.0}% percent negative sigma_J^2, sJ=0.1, spread=0.1
+\newcommand{\EstTwoSETwoTenTen}{15}% SE/truth with 2 quotes (%), sJ=0.1, spread=0.1
+\newcommand{\EstTwoBiasTenTen}{0.5}% relative bias of sigma_J^2 (%), sJ=0.1, spread=0.1
+\newcommand{\EstTwoSETenTwenty}{43}% SE of sigma_J^2 / truth (%), sJ=0.1, spread=0.2
+\newcommand{\EstTwoNegTenTwenty}{0.0}% percent negative sigma_J^2, sJ=0.1, spread=0.2
+\newcommand{\EstTwoSETwoTenTwenty}{29}% SE/truth with 2 quotes (%), sJ=0.1, spread=0.2
+\newcommand{\EstTwoBiasTenTwenty}{0.7}% relative bias of sigma_J^2 (%), sJ=0.1, spread=0.2
+\newcommand{\EstTwoReps}{5,000}% replications, two-expiry study
+\newcommand{\EstRmseDeEtaOneCondEight}{110}% RMSE/truth of eta1 MLE given n+ >= 3, MC (%), n=8
+\newcommand{\EstRmseDeEtaOneExactEight}{115}% exact RMSE/truth of eta1 MLE given n+ >= 3 (%), n=8
+\newcommand{\EstRmseDeEtaOneUCondEight}{74}% RMSE/truth of the corrected eta1 given n+ >= 3, MC (%), n=8
+\newcommand{\EstRmseDeEtaOneUExactEight}{77}% exact RMSE/truth of the corrected eta1 given n+ >= 3 (%), n=8
+\newcommand{\EstRmseDeSdEight}{36}% RMSE/truth of sd(Z) (%), n=8
+\newcommand{\EstRmseDeSigJEight}{81}% RMSE/truth of sigma_J^2 = mean z^2 (%), n=8
+\newcommand{\EstRmseDeEtaOneCondTwelve}{76}% RMSE/truth of eta1 MLE given n+ >= 3, MC (%), n=12
+\newcommand{\EstRmseDeEtaOneExactTwelve}{85}% exact RMSE/truth of eta1 MLE given n+ >= 3 (%), n=12
+\newcommand{\EstRmseDeEtaOneUCondTwelve}{56}% RMSE/truth of the corrected eta1 given n+ >= 3, MC (%), n=12
+\newcommand{\EstRmseDeEtaOneUExactTwelve}{61}% exact RMSE/truth of the corrected eta1 given n+ >= 3 (%), n=12
+\newcommand{\EstRmseDeSdTwelve}{29}% RMSE/truth of sd(Z) (%), n=12
+\newcommand{\EstRmseDeSigJTwelve}{66}% RMSE/truth of sigma_J^2 = mean z^2 (%), n=12
+\newcommand{\EstRmseDeEtaOneCondTwenty}{47}% RMSE/truth of eta1 MLE given n+ >= 3, MC (%), n=20
+\newcommand{\EstRmseDeEtaOneExactTwenty}{49}% exact RMSE/truth of eta1 MLE given n+ >= 3 (%), n=20
+\newcommand{\EstRmseDeEtaOneUCondTwenty}{38}% RMSE/truth of the corrected eta1 given n+ >= 3, MC (%), n=20
+\newcommand{\EstRmseDeEtaOneUExactTwenty}{41}% exact RMSE/truth of the corrected eta1 given n+ >= 3 (%), n=20
+\newcommand{\EstRmseDeSdTwenty}{22}% RMSE/truth of sd(Z) (%), n=20
+\newcommand{\EstRmseDeSigJTwenty}{50}% RMSE/truth of sigma_J^2 = mean z^2 (%), n=20
+\newcommand{\EstRmseDeEtaOneCondForty}{27}% RMSE/truth of eta1 MLE given n+ >= 3, MC (%), n=40
+\newcommand{\EstRmseDeEtaOneExactForty}{28}% exact RMSE/truth of eta1 MLE given n+ >= 3 (%), n=40
+\newcommand{\EstRmseDeEtaOneUCondForty}{25}% RMSE/truth of the corrected eta1 given n+ >= 3, MC (%), n=40
+\newcommand{\EstRmseDeEtaOneUExactForty}{26}% exact RMSE/truth of the corrected eta1 given n+ >= 3 (%), n=40
+\newcommand{\EstRmseDeSdForty}{16}% RMSE/truth of sd(Z) (%), n=40
+\newcommand{\EstRmseDeSigJForty}{36}% RMSE/truth of sigma_J^2 = mean z^2 (%), n=40
+\newcommand{\EstRmseMleLamEighty}{819}% RMSE/truth of lambda_hat (%), n=80
+\newcommand{\EstRmseMleSigmaEighty}{44}% RMSE/truth of sigma_hat (%), n=80
+\newcommand{\EstRmseMleTotVolEighty}{23.0}% RMSE/truth of total vol (%), n=80
+\newcommand{\EstRmseMleLamTwoFifty}{123}% RMSE/truth of lambda_hat (%), n=250
+\newcommand{\EstRmseMleSigmaTwoFifty}{13}% RMSE/truth of sigma_hat (%), n=250
+\newcommand{\EstRmseMleTotVolTwoFifty}{11.5}% RMSE/truth of total vol (%), n=250
+\newcommand{\EstRmseMleLamThousand}{19}% RMSE/truth of lambda_hat (%), n=1000
+\newcommand{\EstRmseMleSigmaThousand}{4}% RMSE/truth of sigma_hat (%), n=1000
+\newcommand{\EstRmseMleTotVolThousand}{5.6}% RMSE/truth of total vol (%), n=1000
+\newcommand{\EstRmseMleLamTwoFiveTwenty}{11}% RMSE/truth of lambda_hat (%), n=2520
+\newcommand{\EstRmseMleSigmaTwoFiveTwenty}{3}% RMSE/truth of sigma_hat (%), n=2520
+\newcommand{\EstRmseMleTotVolTwoFiveTwenty}{3.5}% RMSE/truth of total vol (%), n=2520
+\newcommand{\EstRmseTwoFourFive}{33}% RMSE/truth of sigma_J^2 (%), sJ=0.04, spread=0.05
+\newcommand{\EstRmseTwoFourTen}{66}% RMSE/truth of sigma_J^2 (%), sJ=0.04, spread=0.1
+\newcommand{\EstRmseTwoFourTwenty}{134}% RMSE/truth of sigma_J^2 (%), sJ=0.04, spread=0.2
+\newcommand{\EstRmseTwoSixFive}{18}% RMSE/truth of sigma_J^2 (%), sJ=0.06, spread=0.05
+\newcommand{\EstRmseTwoSixTen}{36}% RMSE/truth of sigma_J^2 (%), sJ=0.06, spread=0.1
+\newcommand{\EstRmseTwoSixTwenty}{74}% RMSE/truth of sigma_J^2 (%), sJ=0.06, spread=0.2
+\newcommand{\EstRmseTwoEightFive}{13}% RMSE/truth of sigma_J^2 (%), sJ=0.08, spread=0.05
+\newcommand{\EstRmseTwoEightTen}{26}% RMSE/truth of sigma_J^2 (%), sJ=0.08, spread=0.1
+\newcommand{\EstRmseTwoEightTwenty}{52}% RMSE/truth of sigma_J^2 (%), sJ=0.08, spread=0.2
+\newcommand{\EstRmseTwoTenFive}{11}% RMSE/truth of sigma_J^2 (%), sJ=0.1, spread=0.05
+\newcommand{\EstRmseTwoTenTen}{22}% RMSE/truth of sigma_J^2 (%), sJ=0.1, spread=0.1
+\newcommand{\EstRmseTwoTenTwenty}{43}% RMSE/truth of sigma_J^2 (%), sJ=0.1, spread=0.2
+\newcommand{\EstRmseThKouLamEighty}{46}% RMSE/truth of lambda_hat, Kou design (%), n=80
+\newcommand{\EstRmseThKouSigmaEighty}{117}% RMSE/truth of sigma_hat, Kou design (%), n=80
+\newcommand{\EstRmseThKouLamTwoFiveTwenty}{50}% RMSE/truth of lambda_hat, Kou design (%), n=2520
+\newcommand{\EstRmseThKouSigmaTwoFiveTwenty}{115}% RMSE/truth of sigma_hat, Kou design (%), n=2520

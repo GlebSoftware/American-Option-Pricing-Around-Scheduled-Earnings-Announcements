@@ -1,0 +1,481 @@
+% 05_verification.tex -- Section 5: verification of the IMEX-CNAB/LCP solver.
+% Every number in the prose comes from output/verification.json (written by code/scripts/verify_core.py
+% and code/scripts/verify_scheduled.py) or from output/results_price_checks.json (the grid study of the
+% production configuration, Section 5.6), or from the tables/verif_*.tex files those scripts write.  The prose
+% quotes them through the macros \Ver... of tables/verif_macros.tex, which code/scripts/verif_macros.py writes
+% from the JSON files and the logs, each with its JSON path; the comments below name the JSON keys of each
+% paragraph, and "derived" marks the ratios or differences of JSON numbers, with the arithmetic shown.
+% Tables are \input from tables/ and carry the captions the scripts wrote; the figure captions are mine.
+% The Black-Scholes limit (tables/verif_bs.tex), the European scheduled-jump table (tables/verif_sej.tex), the
+% temporal ladders (verif_temporal.tex), the American calls (verif_calls.tex), the published benchmark with an
+% announcement (verif_ls.tex), the secondary checks (operator identities, the S0 = 90 ladder in detail, the
+% volatility sweep, kernel resolution and stability demonstrations, the sign diagnostic, the Greeks, the run times,
+% the skew orientation) and the densities and smiles of the same-variance comparison (fig_models.pdf), with their
+% floats, are in Appendix B (sections/B_numerics.tex).
+\providecommand{\FloatBarrier}{}
+% \VerFloatAnywhere{file}: input a script-written table whose float is [t] only with placement [tbp], so that it
+% can float near its first reference instead of waiting for a page top.  The redefinition is local to the group.
+% (tables/verif_american.tex is written with [tbp] and is input directly.)
+\providecommand{\VerFloatAnywhere}[1]{%
+  \begingroup
+  \let\VerOrigTable\table
+  \let\VerOrigEndTable\endtable
+  \renewenvironment{table}[1][]{\VerOrigTable[tbp]}{\VerOrigEndTable}%
+  \input{#1}%
+  \endgroup}
+\section{Verification}\label{sec:verification}
+
+The solver of Section~\ref{sec:method} is tested against benchmarks that are exact or published, each of which
+isolates one part of the scheme, and against consistency checks that the model supplies at no cost.  Every number
+quoted in this section is written by the verification scripts together with the tables and figures
+(Appendix~\ref{app:num-reproduce}), except those of Section~\ref{sec:verif-prod}, which come from the grid study of the
+pricing script.  I report the convergence orders
+as observed, including the places where they are not two.  Appendix~\ref{app:numerics} gives the implementation, the
+commands and the secondary checks with their tables and figures, and Section~\ref{sec:verif-gaps} lists what the suite
+does not test.  The fixed-step temporal ladders, the binomial reference of Table~\ref{tab:verif-american}, the American
+calls, the Greeks with the announcement and the comparison with the published prices with an announcement were added
+after the specification freeze of Section~\ref{sec:results}; they test the frozen code and changed nothing in it.
+
+\subsection{Design of the suite}\label{sec:verif-design}
+
+\paragraph{What each benchmark isolates.}
+With $\lambda=0$ and no announcement the PIDE \eqref{eq:pide} is the Black--Scholes equation, so the closed form of
+\citet{bsm1973} tests the differential operator $D$ of \eqref{eq:D}, the Crank--Nicolson step with its Rannacher
+start, the Dirichlet data \eqref{eq:bc} and the log grid, and nothing else; with the exercise constraint added, a
+converged binomial reference, the binomial Black--Scholes method with Richardson extrapolation of
+\citet{broadiedetemple1996}, tests the three LCP solvers of Section~\ref{sec:lcp} without jumps.  With $\lambda>0$ the
+cosine expansion of \citet{fang2008} applied to the Kou characteristic function \eqref{eq:cf} is an independent
+European price, and because $D$ is already verified the comparison isolates the jump operator $J$: the hat weights,
+the tails, the orientation of the correlation and the explicit Adams--Bashforth treatment.  The American put
+reference values of the same test case, as \citet{salmi2011} list them, then test the complementarity problem with
+jumps.  With an announcement inside the option's life, the product characteristic function of
+Proposition~\ref{prop:cf}(i) gives a European price by the same cosine method, and the mixture formula of
+Proposition~\ref{prop:cf}(iii) gives the same price by adaptive quadrature of Black--Scholes values, a computation that
+shares no code with the cosine expansion; this comparison isolates the announcement step \eqref{eq:pstep} together with
+the restart and the two-leg bookkeeping of Section~\ref{sec:astep}.  For the American option with an announcement
+there is no closed form.  The one published benchmark, the Fourier-transform prices of \citet{leung2014} for Kou
+dynamics with a double-exponential announcement jump, is printed to two decimals, and Section~\ref{sec:verif-sej}
+compares the solver with it at that resolution.  Beyond it I rely on self-convergence, on the agreement of the three
+LCP solvers, and on the properties proved in Section~\ref{sec:pricing}: the continuation value at the announcement
+never falls below the payoff (Theorem~\ref{thm:noexercise}), the European price does not depend on $\tE$
+(Proposition~\ref{prop:cf}(v)), the American price is nonincreasing in $\tE$ (Proposition~\ref{prop:monotone}), and the
+put's exercise boundary falls to zero as $t$ increases to $\tE$ (Corollary~\ref{cor:boundary}), so that on a finite
+grid the exercise region empties before the announcement.
+
+\paragraph{Conventions.}
+% core.T2.error_split; core.T8.split; scheduled.S6.share_ladder_grid
+A convergence ladder refines $\Mx$ and $\Nt$ together with $\Nt=\Mx/2$, so the observed order is a joint order in
+$(\dx,\dtau)$.  How much of the error is temporal is measured separately, by refining time alone at fixed $\dx$
+(Section~\ref{sec:verif-time}).  At this ratio the error is almost entirely spatial for the European Kou put, whose
+temporal part is $\VerSplitShareEu$ percent of the error on the $(800,400)$ grid, and for the Kou American put with the
+splitting ($\VerSplitShareKouIT$ percent there), but not with the announcement: on the $(1600,800)$ grid the temporal
+part is $\VerShareSchedIT$ percent of the American error and $\VerShareSchedEEPIT$ percent of the error of the
+early-exercise premium.  Where an exact reference exists the error is
+$\abs{V_{\mathrm{FD}}(S_0)-V_{\mathrm{ref}}(S_0)}$ at a grid node and the order is $\log_2$ of the ratio of successive
+errors; where none exists I report the difference $\Delta$ between successive grid values and the ratio of successive
+differences, which is four for second order.  Richardson extrapolation uses the two finest grids and assumes order two
+in $\dx$ and $\dtau$ jointly, an assumption that the American ladders satisfy in space but not in time
+(Section~\ref{sec:verif-time}).  Prices are in currency units with $K=100$.
+
+\paragraph{The Black--Scholes limit.}
+% core.T1.put.rows[*].err / .order; core.T1.*.richardson residual
+On four grids from $(\Mx,\Nt)=(100,50)$ to $(800,400)$ the at-the-money European put with $\sigma=0.3$, $r=0.05$ and
+$T=0.5$ converges at observed order $\VerBSOrd$ at every level, its error falling from $\VerBSPutErrCoarse$ to
+$\VerBSPutErrFine$, and Richardson extrapolation leaves a residual of $\VerBSRichResid$ against the closed form, which is
+what a pure second-order error leaves behind; the call behaves the same way (Table~\ref{tab:verif-bs} in
+Appendix~\ref{sec:verif-bs}).
+
+\subsection{The jump operator: the Kou European put against COS}\label{sec:verif-cos}
+
+\VerFloatAnywhere{tables/verif_cos}
+
+% core.T2.kappa; core.T2.cos_put_ref (N = 2^14, L_c = 20), cos_put_check (2^16, 30), cos_ref_selfdiff,
+% cos_Lc12_minus_ref, cos_put_12 (default), cos_ref_minus_literature
+The parameters of Table~\ref{tab:verif-cos} are those of the test case of \citet{toivanen2008}: $\sigma=0.15$,
+$\lambda=0.1$, $p=0.3445$, $\eta_1=3.0465$, $\eta_2=3.0775$, $r=0.05$, $K=100$, $T=0.25$, so $\lambda T=0.025$ and
+$\kappa=\VerKouKappa$.  The reference values use $N=2^{\VerCosRefNExp}$ cosine terms and the truncation width
+$L_c=\VerCosRefLc$; raising $N$ to $2^{\VerCosCheckNExp}$ and $L_c$ to $\VerCosCheckLc$ changes them by at most
+$\VerCosRefSelfDiff$.  A narrower interval is not enough for this kernel: at $L_c=12$ the cumulant interval cuts off the
+rare large jumps (the mean jump sizes $1/\eta_1$ and $1/\eta_2$ are about a third) and the value is off by up to
+$\VerCosLcTwelveErrMax$.  The default setting $N=2^{12}$, $L_c=10$ differs from the reference by $\VerCosSetDiffNinety$,
+$\VerCosSetDiffAtm$ and $\VerCosSetDiffOneTen$ at $S_0=90$, $100$ and $110$, which is the error of the default setting.
+The European values that \citet{salmi2011} list for this test case agree with the reference to within
+$\VerCosLitEuroMax$, the rounding of their six decimals.  Calls are priced through put--call parity.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_convergence.pdf}
+\caption{Convergence of the price at $S=K=100$ along the ladders $\Nt=\Mx/2$ (both axes logarithmic;
+the dotted line has slope $-2$).  Every series is an error against an independent reference: the
+Black--Scholes closed form (Table~\ref{tab:verif-bs} in Appendix~\ref{sec:verif-bs}), the COS value of the Kou put at $S_0=100$
+(Table~\ref{tab:verif-cos}), the product-characteristic-function COS value with the announcement at
+$\tE=T/2$ (Table~\ref{tab:verif-sej} in Appendix~\ref{app:verif-sej}), the binomial reference of case~1 in Panel~A of
+Table~\ref{tab:verif-american} for the Black--Scholes American put, and the time-converged exact-LCP value of
+Section~\ref{sec:verif-time} for the Kou American put at $S_0=100$.  All five series run parallel to the
+reference slope over the grids shown; the constants differ between problems, the slopes do not.}
+\label{fig:convergence}
+\end{figure}
+
+\paragraph{Convergence.}
+% core.T2.ladder.100.rows[*].err / .order; lam_dt from 5.0e-4 to 7.8e-6
+At $S_0=100$ the error falls from $\VerKouErrAtmA$ on the $(100,50)$ grid to $\VerKouErrAtmG$ on the
+$(6400,3200)$ grid with observed orders $\VerKouOrdAtmB$, $\VerKouOrdAtmC$, $\VerKouOrdAtmD$, $\VerKouOrdAtmE$,
+$\VerKouOrdAtmF$ and $\VerKouOrdAtmG$ (Figure~\ref{fig:convergence}).  At $S_0=110$ and $S_0=90$ the non-nested coarse
+grids distort the start of the ladders; from the second refinement on the orders lie between $\VerKouOrdOffFineMin$ and
+$\VerKouOrdOffFineMax$ (Appendix~\ref{app:verif-checks}).  The explicit treatment of the integral is far from its
+stability limit throughout: $\lambda\dtau$ runs from $\VerKouLamDtMax$ to $\VerKouLamDtMin$.
+
+\paragraph{Where the error comes from.}
+% core.T2.error_split: err_800_400 / err_800_3200 / err_6400_400; core.T2.domain_check.change;
+% core.T2.rannacher_variants_400_200
+On the $(800,400)$ grid the error at $S_0=100$ is $\VerSplitErrBase$.  Refining time alone to
+$(800,3200)$ leaves it at $\VerSplitErrTime$; refining space alone to $(6400,400)$ reduces it to
+$\VerSplitErrSpace$.  The error of this European ladder is therefore spatial, which is why its joint order coincides
+with the spatial one; its temporal order, measured on its own in Section~\ref{sec:verif-time}, is two.  Doubling the
+half-width at fixed $\dx$ changes $V(100)$ by $\VerDomainChange$, so the localization of Remark~\ref{rem:localization} is
+not a visible source of error at $L\approx\VerDomainL$.  The Rannacher start matters for the derivatives
+(Appendix~\ref{sec:verif-gamma}) and not for this price: with $0$, $2$ and $4$ implicit-Euler half steps the
+$(400,200)$ error is $\VerRannErrZero$, $\VerRannErrTwo$ and $\VerRannErrFour$.
+
+\paragraph{Operator identities and stability.}
+% core.T2.operator_checks.hat/trap mass_error; dense_fft; dense_recursion; core.T2.stability_kernel.max_root
+The hat weights conserve mass to $\VerMassHat$ on the $(400,200)$ grid, as Lemma~\ref{lem:weights}(i) says (the
+trapezoid weights to $\VerMassTrap$); the dense, FFT and recursive evaluations of $J$ agree to $\VerDenseFFT$ and
+$\VerDenseRec$; the orientation check of Section~\ref{sec:jump} would expose a reflected kernel; and with the discrete
+symbols of $D$ and $J$ on the $(400,200)$ grid the largest amplification modulus stays below one up to $\lambda\dtau=8$
+($\VerStabKerE$ there), far beyond the generic bound of Lemma~\ref{lem:cnab} (Appendix~\ref{app:verif-checks}).
+
+\subsection{The complementarity problem: American puts}\label{sec:verif-american}
+
+\input{tables/verif_american}
+
+\paragraph{Without jumps (Panel A).}
+% core.T3.case1/case2: ref (BBSR, n = 40000), binomial.ref_minus_crr_rich, binomial.bbsr_change; rows[*].err,
+% .order, .ratio; rows_bs[*].ratio; rows_time8[*].ratio, richardson_time8_minus_ref; richardson_minus_ref;
+% psor_200_100: max_grid_diff, bs_psor_grid_diff, sweeps
+For the at-the-money American put with $\sigma=0.3$, $T=0.5$ (case 1) and $\sigma=0.2$, $T=1$ (case 2), the reference
+is the binomial Black--Scholes price with Richardson extrapolation at $40\,000$ steps, $\VerAmRefOne$ and $\VerAmRefTwo$;
+the Richardson value of the even-step binomial tree agrees with it to $\VerAmRefCRRDiffMax$, and the reference changes
+by at most $\VerAmRefUnc$ from $20\,000$ to $40\,000$ steps.  Against it the splitting converges in case 1 with observed
+orders $\VerAmCaseOneOrdB$, $\VerAmCaseOneOrdC$, $\VerAmCaseOneOrdD$ and $\VerAmCaseOneOrdE$ (ratios of successive
+differences $\VerAmCaseOneRatioA$, $\VerAmCaseOneRatioB$ and $\VerAmCaseOneRatioC$), that is, at order two.  In case 2
+the orders rise toward the fine end, $\VerAmCaseTwoOrdB$, $\VerAmCaseTwoOrdC$, $\VerAmCaseTwoOrdD$ and
+$\VerAmCaseTwoOrdE$ (ratios $\VerAmCaseTwoRatioA$, $\VerAmCaseTwoRatioB$ and $\VerAmCaseTwoRatioC$), because at
+$\Nt=\Mx/2$ the temporal error of the splitting is positive and cancels a growing part of the negative spatial error.
+Two runs on the same grids show this: with eight times the time steps the splitting's ratios are
+$\VerAmCaseTwoRatioTimeEightA$, $\VerAmCaseTwoRatioTimeEightB$ and $\VerAmCaseTwoRatioTimeEightC$ and its Richardson value
+lies $\VerAmCaseTwoRichTimeEight$ from the reference, while the exact discrete LCP (Brennan--Schwartz) at $\Nt=\Mx/2$
+errs in the other direction, with ratios $\VerAmCaseTwoRatioBSA$, $\VerAmCaseTwoRatioBSB$ and $\VerAmCaseTwoRatioBSC$.  The
+Richardson values of the $\Nt=\Mx/2$ ladders, $\VerAmCaseOneRich$ and $\VerAmCaseTwoRich$, lie $\VerAmCaseOneRichRef$ and
+$\VerAmCaseTwoRichRef$ from the reference.  On the $(200,100)$ grid Brennan--Schwartz and PSOR agree to
+$\VerAmBSPSOROne$ and $\VerAmBSPSORTwo$, the stopping tolerance, while the splitting differs from them by at most
+$\VerAmPSORDiffOne$ and $\VerAmPSORDiffTwo$, its own $O(\dtau)$ error.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_boundary.pdf}
+\caption{Exercise boundaries of American puts.  (a) $S^*(\tau)$ for the Kou put with the parameters of
+Table~\ref{tab:verif-cos} ($\lambda=0.1$) and for the Black--Scholes put with the same $\sigma=0.15$,
+$K=100$, $T=0.25$, on the $(6400,3200)$ grid; at $\tau=T$ the Kou boundary is $\VerKouBoundT$, which is why
+$S_0=90$ converges irregularly in Panel~B of Table~\ref{tab:verif-american}.  (b) The boundary in calendar
+time for the put of Table~\ref{tab:verif-sej-american} ($\sigma=0.25$, $r=0.04$, $T=9/252$) with and without
+the announcement at $\tE=4.5$ trading days, grid $(1600,800)$.  With the announcement the boundary today is
+$\VerSejBoundToday$ against $\VerSejBoundTodayNoEv$ without; as $t\uparrow\tE$ it falls to the grid floor $\VerSejGridFloor$ and the exercise
+region empties, the finite-grid form of Corollary~\ref{cor:boundary}; at $\tE^+$ it rejoins the no-event
+boundary at $\VerSejBoundAfter$.}
+\label{fig:boundary}
+\end{figure}
+
+\paragraph{With jumps (Panel B).}
+% core.T4.100.rows: ratios; richardson, error_estimate, richardson_minus_literature; core.T4.100.bs_richardson,
+% bs_richardson_minus_literature, it_minus_bs_richardson; core.T8.reference.100.value, minus_literature;
+% core.T4.110: ratios, richardson, error_estimate; literature source salmi2011 Table 1
+With the Toivanen parameters the at-the-money ladder has ratios $\VerKouAmRatioAtmA$, $\VerKouAmRatioAtmB$, $\VerKouAmRatioAtmC$, $\VerKouAmRatioAtmD$ and $\VerKouAmRatioAtmE$
+from $(200,100)$ to $(6400,3200)$; the Richardson limit $\VerKouAmRichAtm$ differs from the finest-grid value by
+$\VerKouAmEstAtm$ and from the published value $\VerKouAmLitAtm$ by $\VerKouAmRichLitAtm$.  That agreement is closer than
+the extrapolation can resolve.  Richardson extrapolation at order two removes neither the first-order splitting error,
+which leaves the splitting's Richardson value $\VerKouAmITBSRichAtm$ above that of the exact discrete LCP on the same
+grids, nor the time error of the exact projected Crank--Nicolson step, whose observed temporal order is
+$\VerTLBSKouOrdMin$ to $\VerTLDeepKouOrdMax$ (Section~\ref{sec:verif-time}) and which leaves the exact-LCP Richardson
+value $\VerKouAmBSRichLitAtm$ from the published
+one.  The two residuals have opposite signs and nearly cancel, so the agreement should be read as agreement within a
+few $10^{-6}$.  A time-converged exact-LCP reference, Brennan--Schwartz with $\Nt=\VerKouAmRefNt$ on $\Mx=\VerKouAmRefMA$
+and $\VerKouAmRefMB$ extrapolated in space, is $\VerKouAmRefAtm$, $\VerKouAmRefLitAtm$ from the published value.  At
+$S_0=110$ the ratios are $\VerKouAmRatioOneTenA$, $\VerKouAmRatioOneTenB$, $\VerKouAmRatioOneTenC$, $\VerKouAmRatioOneTenD$ and $\VerKouAmRatioOneTenE$, the first two reflecting the non-nested coarse grids,
+and the limit $\VerKouAmRichOneTen$ differs from the published value by $\VerKouAmRichLitOneTen$ with a finest-grid
+error estimate of $\VerKouAmEstOneTen$; the time-converged reference there is $\VerKouAmRefOneTen$
+($\VerKouAmRefLitOneTen$ from the published value).  The spot $S_0=90$ lies $\VerKouAmNinetyGap$ above the boundary
+$\VerKouBoundT$; on the two coarsest grids it sits inside the discrete exercise region, and from $(400,200)$ on the
+ratios are irregular because the distance between $S_0$ and the nearest node of the discrete boundary changes from grid
+to grid.  The Richardson value there, $\VerKouAmRichNinety$ against the published $\VerKouAmLitNinety$, differs from it
+by an amount of the same size as elsewhere, but the agreement rests on the finest grid rather than on the extrapolation
+(Appendix~\ref{app:verif-s90}).  The three published values are the reference prices that \citet{salmi2011} list in
+their Table~1 for this test case of \citet{toivanen2008} (see the note to Table~\ref{tab:verif-american}).
+Figure~\ref{fig:boundary}(a) shows the exercise boundary that the solution carries: the Kou boundary lies below the
+Black--Scholes boundary of the same $\sigma$ at every $\tau$.
+
+\paragraph{Three solvers (Panel C).}
+% core.T4.100.bs_rows[1..6]: max_grid_it_minus_bs, max_grid_factor, it_minus_bs; core.T4.it_vs_psor:
+% bs_psor_grid_diff, sweeps
+Projected SOR and the Brennan--Schwartz elimination solve the discrete complementarity problem exactly, up to the
+stopping tolerance, and so measure the error of the production splitting of \citet{ikonen2004}.  On the grids of the
+ladders from $(200,100)$ to $(6400,3200)$ the largest difference over the grid between the splitting and
+Brennan--Schwartz solutions falls from $\VerITBSA$ to $\VerITBSF$, by factors of $\VerITBSFactorA$, $\VerITBSFactorB$,
+$\VerITBSFactorC$, $\VerITBSFactorD$ and $\VerITBSFactorE$ when the step is halved: first order along this ladder, on
+which $\dtau$ is proportional to $\dx$, and smaller than the change between successive grids on every grid of the ladder;
+at $S_0=100$ the difference is $\VerITBSAtmA$ on the coarsest of these grids and $\VerITBSAtmF$ on the finest.
+Brennan--Schwartz and PSOR agree to $\VerBSPSORA$, $\VerBSPSORB$ and $\VerBSPSORC$ on the three coarsest grids, which
+confirms the interval structure of the contact set that the elimination assumes (Section~\ref{sec:lcp}).  PSOR with
+$\sorw=1.3$ needs $\VerPSORSweepsA$, $\VerPSORSweepsB$ and $\VerPSORSweepsC$ sweeps per time step on average with the warm
+start from the previous level, at most $\VerPSORSweepsMax$.
+
+\paragraph{American calls with a dividend yield.}
+% core.T9.cases: rows[*].err_am, .order, .eep_err, .call_minus_dual_put; eep_ref; scheduled.S7.spots:
+% cos_call_minus_dual, rows[*].am_call_minus_dual
+The American model of the empirical study prices calls with an ex-dividend date in their life, and the puts above do
+not touch the code that such calls use: the upper far field, the $e^{-q\tau}$ factors in the boundary data and the
+tails, and the exercise of calls.  Table~\ref{tab:verif-calls} (Appendix~\ref{app:verif-calls}) checks them in two ways.
+Without jumps, the American call with $q>0$ converges to the binomial reference at observed orders $\VerCallOrdMin$ to
+$\VerCallOrdMax$ in three cases, two of them at maturities of the empirical sample, with an error of at most
+$\VerCallErrMaxFine$ on the $(1600,800)$ grid, and its early-exercise premium ($\VerCallEEPMin$ to $\VerCallEEPMax$) is
+reproduced to $\VerCallEEPErrMaxFine$.  And through put--call symmetry, $C(S,K,r,q)=P(K,S,q,r)$, which holds with an
+announcement as well if the put carries the law of $-Z$ under the share measure: the cosine prices of the two problems
+agree to $\VerSymCosMax$, and for an asymmetric announcement law \VerSymTEDaysWords{} trading days ahead and $q=\VerSymQ$
+the finite-difference American call and the American put of the symmetric problem, each solved on its own grid, approach
+each other from $\VerSymAmMaxCoarse$ on the $(400,200)$ grid to $\VerSymAmMaxFine$ on the $(1600,800)$ grid.
+
+\subsection{The scheduled jump}\label{sec:verif-sej}
+
+\paragraph{The announcement step against the product characteristic function.}
+% scheduled.S1: E_absZ, sd_Z, kappa_E, kappa_lin; cumulants c2 = sigma2T + varZ; put.cos12 = cos14, mixture,
+% mixture_err; bs_no_event; event_premium; put.rows err / orders; call.rows; parity diff at (1600,800)
+The base case is the one of the empirical study in miniature: $\sigma=0.25$, $r=0.04$, $T=9/252$, no
+background jumps, and one compensated jump $Z\sim\DE(0.5,12,12)$ at $\tE=T/2$, so $\E\abs{Z}=\VerSejEAbsZ$,
+$\mathrm{sd}(Z)=\VerSejSdZ$ and $\kE=\VerSejKappa$ (the linear compensator would be $\VerSejKappaLin$, larger
+by $\VerSejKappaRelDiff$ percent, which is the distinction drawn in Section~\ref{sec:model}).  The variance of $\ln S_T$
+is $\VerSejVar$, of which the diffusion contributes $\VerSejVarDiff$ and the announcement $\VerSejVarZ$, or $\VerSejVarShare$
+percent.  The cosine expansion at $N=2^{12}$ and $2^{14}$
+returns the same put value $\VerSejCosPut$ to all digits shown, the mixture quadrature returns $\VerSejMixPut$ with an
+error estimate of $\VerSejMixErr$, and the two agree to $\VerSejCosMix$; the Black--Scholes put without the event is
+$\VerSejBSNoEv$, so the event premium is $\VerSejPremium$, the same for the call, as parity requires when the forward is
+unchanged.  Against this benchmark the two-leg solver converges at order two: the put error falls from
+$\VerSejPutErrA$ on $(200,100)$ to $\VerSejPutErrE$ on $(3200,1600)$ with observed order $\VerSejOrd$ at every level,
+the call error from $\VerSejCallErrA$ to $\VerSejCallErrE$ with orders $\VerSejCallOrdB$, $\VerSejCallOrdC$, $\VerSejCallOrdD$, $\VerSejCallOrdE$, and on the
+$(1600,800)$ grid $C-P$ exceeds $S_0-Ke^{-rT}$ by $\VerSejParity$ (Figure~\ref{fig:convergence}; Table~\ref{tab:verif-sej}
+in Appendix~\ref{app:verif-sej}).
+
+% scheduled.S1.orientation: uncompensated_800_400 violation = S0_kappa_lin; tE_independence spread
+The announcement operator \eqref{eq:pstep} passes its identities on its own, without time stepping
+(Appendix~\ref{app:verif-sej}): it returns one for the constant function to $\VerSejMassMax$ or better and $e^{x}$ for
+$e^{x}$ up to a second-order interpolation error.  Dropping the compensator breaks put--call parity by
+$\VerSejViolation$, which equals $S_0(\E[e^{Z}]-1)=\VerSejSkappa$, the failure that \eqref{eq:mart} forbids; moving
+$\tE/T$ from $0.10$ to $0.90$ changes the European put by at most $\VerSejTESpread$, Proposition~\ref{prop:cf}(v) on the
+grid; and with an asymmetric law, $\DE(0.3,20,10)$, the finite-difference smile follows the cosine smile of the correct
+law and not that of the mirrored law $-Z$ (Figure~\ref{fig:skew} in Appendix~\ref{app:verif-sej}).
+
+\VerFloatAnywhere{tables/verif_sej_american}
+
+\paragraph{The American put with the announcement.}
+% scheduled.S3.cases.base: EEP_atm, EEP_noevent (both FD American minus FD European on the same grid), by_S[0], by_S[4];
+% min_cont_minus_payoff; S_star_today, S_star_today_noevent; cases['r=0.10']
+Table~\ref{tab:verif-sej-american} is the American side of the base case on the $(1600,800)$ grid, and three things in
+it matter.  First, the announcement raises the early-exercise premium near the money and lowers it deep in the money:
+at the money it multiplies the premium by $\VerSejAmEEPRatioAtm$, at $S=105$ by about \VerSejAmEEPRatioWords, while at
+$S=85$ the premium without the event is the larger one.  The announcement optionality is worth most near the money, the
+forgone interest on the strike deep in it; raising $r$ to $0.10$ raises all premiums without changing the pattern.
+Second, the properties of Section~\ref{sec:pricing} hold on the grid (Panel B): the continuation value at the
+announcement never falls below the payoff, so the projection at the announcement instant is never active
+(Theorem~\ref{thm:noexercise}; smallest margin $\VerSejAmMinCont$), the exercise region just before the announcement is
+empty on the grid (Corollary~\ref{cor:boundary} in its finite-grid form), and the boundary rejoins the no-event boundary
+immediately after (Figure~\ref{fig:boundary}(b)).  Third, the boundary today, $\VerSejBoundToday$ against
+$\VerSejBoundTodayNoEv$ without the event, is the number to carry into the empirical study: with an announcement four and
+a half trading days away, a put with $\sigma=0.25$ is not exercised unless it is about \VerSejITMWords{} percent in the
+money.
+
+% scheduled.S4.placement: outside life eu_put, eu_put_ref; inside eu_put flat, am_put monotone, EEP;
+% scheduled.S3.ladder: diffs, ratios, richardson, it/psor/bs (400,200)
+Panel C moves the announcement date $\tE$ from \VerPlaceBeforeWords{} trading day before today to
+\VerPlaceLastWords{} trading days from today, which is \VerPlaceAfterWords{} trading days after the option expires at
+$T=9/252$.  Outside the option's life the European put is $\VerPlaceEuOut$ against the Black--Scholes value
+$\VerPlaceBSOut$ (the discretization error of this grid) and the premium over Black--Scholes is zero to five digits;
+inside the life the European put is $\VerPlaceEuIn$ at every placement from $\VerPlaceInFirstDays$ to $\VerPlaceInLastDays$ days,
+while the American put falls monotonically from $\VerPlaceAmFirst$ at $\tE=\VerPlaceInFirstDays$ days to $\VerPlaceAmLast$ at
+$\VerPlaceInLastDays$ days, the early-exercise premium going from $\VerPlaceEEPFirst$ to $\VerPlaceEEPLast$.  This is
+Proposition~\ref{prop:cf}(v) and Proposition~\ref{prop:monotone} on the grid: the announcement date enters the price
+only through the early-exercise premium, and an earlier announcement is worth more to the holder.  Panel D is the
+self-convergence of the American solver through the announcement step and the restart: the successive differences
+$\VerSejLadDiffB$, $\VerSejLadDiffC$, $\VerSejLadDiffD$ and $\VerSejLadDiffE$ have ratios $\VerSejLadRatioC$, $\VerSejLadRatioD$ and
+$\VerSejLadRatioE$, a joint order of about $\VerSejLadOrder$ in the tested range, slightly below the Kou ladders of
+Table~\ref{tab:verif-american}; on the $(400,200)$ grid the splitting error at the money is $\VerSejLadSplitErr$ against a
+discretization difference of $\VerSejLadDiffShort$ at that level.
+
+\paragraph{Background jumps with the announcement: the published benchmark.}
+% scheduled.S8 (leung2014, arXiv:1412.8414v2, Table 4): summary n_american, n_european, n_within, max_abs_dev,
+% n_within_fine, max_abs_dev_fine, max_abs_dev_cos, max_abs_eu_fd_minus_cos_fine, max_abs_day365, monotone_fd/ls
+Every test so far has either background jumps or an announcement.  Table~\ref{tab:verif-ls}
+(Appendix~\ref{app:verif-ls}) compares the solver with Table~4 of the arXiv version of \citet{leung2014}, the one
+published set of American prices for Kou dynamics with a double-exponential announcement jump: two parameter sets with
+jump intensities of $252$ and $200$ per year, nine strikes and three announcement dates, $\VerLSNAm$ American and
+$\VerLSNEu$ European puts printed to two decimals.  The product-characteristic-function cosine prices match all
+$\VerLSNEu$ published European values within the rounding (largest difference $\VerLSCosMax$), which confirms the mapping
+of the parameters and the shared compensator convention, and the finite-difference European price with both jump terms
+differs from the cosine price by at most $\VerLSEuFdCos$ on the $(3200,1600)$ grid.  Richardson extrapolation of the
+$(1600,800)$ and $(3200,1600)$ American values lies within half a unit of the last published digit in $\VerLSNWithin$ of
+the $\VerLSNAm$ cells (largest deviation $\VerLSMaxDev$), and the finer grid alone in $\VerLSNWithinFine$ (largest deviation
+$\VerLSMaxDevFine$).  The comparison has the resolution of the published digits and no more, since the source reports no
+error estimate for its transform method.  Both the published and the computed values fall as the announcement moves
+later, as Proposition~\ref{prop:monotone} requires.  The day count matters at this resolution: taking a day as $1/365$
+instead of $1/252$ of a year moves the computed values by up to $\VerLSDaySens$, and \VerLSDayFail{} of the $\VerLSDayN$
+cells whose announcement date depends on it would then fall outside the rounding, so the published values are matched
+with trading days and not with calendar days.
+
+\VerFloatAnywhere{tables/verif_sej_models}
+
+\paragraph{Same total variance, three models.}
+% scheduled.S5: var_a = var_b, lam_b, P0, P2plus, sigma_c; rows: K=100 put a/b/c (derived ratios), IV; K=90, K=110 IV;
+% smile_points 80, 120; am K=100, EEP
+Table~\ref{tab:verif-sej-models} compares three ways of putting the same variance, $\VerModVar$ of $\ln S_T$ over nine
+trading days, into an option price: (a) the scheduled jump of the base case; (b) Kou dynamics with the same jump law
+and $\lambda=28$ per year, so that one jump is expected in the option's life, with probability $\VerModPZero$ of none and
+$\VerModPTwoPlus$ of two or more; and (c) Black--Scholes with the volatility inflated to $\VerModSigmaC$, which is the
+Dubinsky--Johannes representation of Remark~\ref{rem:nesting}(iii) with a Gaussian in place of the double exponential.
+The finite-difference prices agree with the cosine prices to $\VerModFdCosA$ for (a) and $\VerModFdCosB$ for (b), so the
+comparison is between models and not between numerical methods; the terminal laws differ in shape, with excess kurtosis
+$\VerModKurtA$, $\VerModKurtB$ and $\VerModKurtC$ (Appendix~\ref{app:verif-models} and Figure~\ref{fig:models} give the
+densities, tails and smiles).  At the money the put is $\VerModPutA$ under the scheduled jump, $\VerModPutB$ under the
+Poisson model and $\VerModPutC$ under the Gaussian, ratios of $\VerModRatioB$ and $\VerModRatioC$, with implied volatilities
+$\VerModIVAtmA$, $\VerModIVAtmB$ and $\VerModIVAtmC$; the Poisson model prices the straddle about \VerModBelowWords{} percent below the
+scheduled jump and the Gaussian about \VerModAboveWords{} percent above it.  Prediction P7 of the pre-registered plan
+(Section~\ref{sec:results}; \texttt{output/preregistration.md}) was written from this table, and its at-the-money clause
+is what these numbers say.  Its clause about the wings needs the crossing points of the smiles to be read correctly.
+At ten percent out of the money the Poisson model is below the scheduled jump ($\VerModIVNinetyB$ against
+$\VerModIVNinetyA$ at $K=90$, $\VerModIVOneTenB$ against $\VerModIVOneTenA$ at $K=110$) and the Gaussian is above both
+($\VerModIVGauss$); at twenty percent out of the money the order reverses, the Poisson model at $\VerModSmileEightyBLong$ and
+$\VerModSmileOneTwentyBLong$ and the Gaussian at $\VerModSmileGaussLong$ against $\VerModSmileEightyALong$ and $\VerModSmileOneTwentyALong$ for
+the scheduled jump.  So the statement that both alternatives under-price ``the wings'' holds for the Poisson model at
+ten percent out of the money and for the Gaussian at twenty percent out, and fails in the other two cells; I return to
+this when P7 is evaluated.  The early-exercise premium at the money is $\VerModEEPA$ under the scheduled jump,
+$\VerModEEPB$ under the Poisson model and $\VerModEEPC$ under the Gaussian: in (a) the uncertainty is resolved at $\tE$ and
+the put is then a plain diffusion put, exercised when the announcement has moved it deep into the money, whereas in
+(b) another jump can arrive at any time and keeps the continuation value above the payoff, and in (c) the inflated
+diffusion plays the same role more weakly.  Models that agree on the variance thus disagree on the exercise decision
+by a factor of \VerModEEPRatioWords, so the premium cannot be borrowed from a model of equal variance, although at these
+parameters both premia are a fraction of a percent of the price; Section~\ref{sec:res-eep} compares the premium in the
+data with the half-spread of the quotes.
+
+\subsection{The time step and the early-exercise premium}\label{sec:verif-time}
+
+% core.T8.ladders (M = 3200), core.T8.deep, core.T8.split, core.T8.share_ladder_grid; scheduled.S6.ladders
+% (M = 1600), .deep, .share_ladder_grid, .joint (eu, it, bs, eep_it, eep_bs); core.T4.100.bs_rows ratios
+Table~\ref{tab:verif-temporal} (Appendix~\ref{app:verif-time}) refines time alone at fixed $\dx$: the Kou put on
+$\Mx=3200$ and the scheduled-jump base case on $\Mx=1600$, each with $\Nt$ from $25$ to $3200$ for the European solver,
+the splitting and the exact discrete LCP (Brennan--Schwartz), and deeper Brennan--Schwartz time ladders, to
+$\Nt=\VerTLDeepN$, from which time-converged exact-LCP references are built by extrapolation in space.  For the European
+put the ratios of successive time differences are $\VerTLEuKouMin$ to $\VerTLEuKouMax$: Crank--Nicolson with the
+Rannacher start is second order in time.  For the exact discrete LCP they are $\VerTLBSKouMin$ to $\VerTLBSKouMax$ for the
+Kou put at the money, an observed temporal order of $\VerTLBSKouOrdMin$ to $\VerTLBSKouOrdMax$ that rises to
+$\VerTLDeepKouOrdMin$ to $\VerTLDeepKouOrdMax$ at the finer steps of the deeper ladders (ratios $\VerTLDeepKouMin$ to
+$\VerTLDeepKouMax$), and $\VerTLBSSchedMin$ to $\VerTLBSSchedMax$ with the announcement, an order of
+$\VerTLBSSchedOrdMin$ to $\VerTLBSSchedOrdMax$: the projected Crank--Nicolson step loses order at the free boundary, by
+about as much as the plan of this paper anticipated (an order between $1.3$ and $1.5$).  The production splitting has
+irregular temporal ratios, $\VerTLITKouMin$ to $\VerTLITKouMax$ for the Kou
+put at the money, $\VerTLITKouOneTenMin$ to $\VerTLITKouOneTenMax$ at $S_0=110$ and $\VerTLITSchedMin$ to
+$\VerTLITSchedMax$ with the announcement, and a smaller temporal error than the exact LCP, because its first-order
+splitting error, of the opposite sign, offsets part of the time error of the projected step.
+
+What this means for the ladders depends on the problem.  For the Kou put at the money the temporal part of the error on
+the $(3200,1600)$ grid is $\VerShareKouIT$ percent with the splitting and $\VerShareKouBS$ percent with the exact LCP; on the
+$(800,400)$ grid refining time alone moves the splitting's error from $\VerSplitAmITBase$ to $\VerSplitAmITTime$, while
+refining space alone takes it to $\VerSplitAmITSpace$.  With the announcement the temporal part is larger: on the
+$(1600,800)$ grid it is $\VerShareSchedIT$ percent of the splitting's error, $\VerShareSchedBS$ percent of the exact LCP's
+and $\VerShareSchedEu$ percent of the European error.  The joint order of about two found in
+Sections~\ref{sec:verif-american} and~\ref{sec:verif-sej} is therefore a statement about the tested range, $\Nt=\Mx/2$
+with $\Mx$ up to $6400$, where the spatial error dominates.  Within it the joint ratios of the exact LCP fall slowly,
+from $\VerJointBSKouFirst$ to $\VerJointBSKouLast$ for the Kou put and from $\VerJointBSSchedFirst$ to
+$\VerJointBSSchedLast$ with the announcement, while those of the splitting do not ($\VerJointITKouFirst$ to
+$\VerJointITKouLast$ and $\VerJointITSchedFirst$ to $\VerJointITSchedLast$).
+
+The model Kou-SEJ-Q-Am of the empirical study adds to the cosine European price the premium
+$V^{\mathrm{am}}_{\mathrm{FD}}-V^{\mathrm{eu}}_{\mathrm{FD}}$ on one grid, so this difference is the only finite-difference
+quantity the study uses.  It converges more slowly than the American value: the spatial errors of the two values partly
+cancel in the difference, the temporal error of the American value does not.  On the scheduled-jump ladder the premium's
+ratios of successive differences are $\VerEEPRatioITA$, $\VerEEPRatioITB$ and $\VerEEPRatioITC$ with the splitting
+($\VerEEPRatioBSA$, $\VerEEPRatioBSB$ and $\VerEEPRatioBSC$ with the exact LCP), a joint order of $\VerEEPOrdMin$ to
+$\VerEEPOrdMax$, and on the $(1600,800)$ grid its error is $\VerShareSchedEEPIT$ percent temporal with the splitting and
+$\VerShareSchedEEPBS$ percent with the exact LCP.
+
+\subsection{Accuracy of the production configuration}\label{sec:verif-prod}
+
+% output/results_price_checks.json fd_grid_convergence: grid_in_settings, grids[-1], dev / rate_stress_5.5pct:
+% n_quotes, n_events, eep_400x200 max_abs_err, median_abs_err, max_rel_err_price, max_err_over_half_spread,
+% seconds_per_solve, eep_400x200_eu_vs_cos_max_abs, eep_800x400 / eep_1600x800 max_abs_err, eep_ref median;
+% rows (T, K, S); results_price_log.txt fd-check time; spec_freeze.json data-error correction amendment
+Kou-SEJ-Q-Am computes the premium on the $(\VerProdGridM,\VerProdGridN)$ grid, centered at $\ln K$ with $\ln K$ a node,
+and reads it at the pre-event spot by the cubic spline of Appendix~\ref{app:num-grid}, a configuration that no ladder
+above uses.  The pricing script checks this configuration on development quotes (\texttt{output/results\_price\_checks.json}):
+$\VerProdNQuotes$ puts of $\VerProdNEvents$ development events, with maturities of $\VerProdDTEMin$ to $\VerProdDTEMax$
+trading days and $K/S$ from $\VerProdKSMin$ to $\VerProdKSMax$, priced with their own Kou-SEJ-Q parameters and rates on the
+production grid and on grids up to $(\VerProdRefM,\VerProdRefN)$.  What it measures is self-convergence of the premium
+toward the finest grid, not an error against an exact value.  On the production grid the premium differs from the
+$(\VerProdRefM,\VerProdRefN)$ value by at most $\VerProdDevMax$ (median $\VerProdDevMedian$), that is, by at most
+$\VerProdDevRel$ of the American price and $\VerProdDevHalfSpread$ of the quote's half-spread, and the largest difference
+falls by factors of $\VerProdDevRatioA$ and $\VerProdDevRatioB$ on the next two grids.  The finite-difference European
+value on the same grid errs by up to $\VerProdDevEuCos$ against the cosine price, about ten times more; that error
+cancels in the difference, which is why the model uses the premium and not the American value itself.  The development
+rates were close to zero (median premium $\VerProdDevEEPMedian$), so the study repeats the comparison with the same
+quotes at a rate of $\VerProdStressRate$ percent, where the premium is larger (median $\VerProdStressEEPMedian$): the
+production grid is then off by at most $\VerProdStressMax$, $\VerProdStressHalfSpread$ of the half-spread.  One solve takes
+about $\VerProdSeconds$ seconds.  \VerProdProvenance{}  The study covers puts only, in the range just given; the calls
+with an ex-dividend date, on which the American model's gain of Section~\ref{sec:res-eep} rests, and the maturities and
+moneyness of the sample outside that range (Section~\ref{sec:data}) are covered only by the tests of
+Section~\ref{sec:verif-american} and Appendix~\ref{app:numerics}.
+
+\subsection{Further checks, and what the suite does not test}\label{sec:verif-gaps}
+
+Appendix~\ref{app:numerics} reports the checks that support the tables above without being benchmarks of their
+own.  In a sweep of the background volatility from $0.3$ to $1.5$ with background jumps on a single $(800,200)$ grid,
+the European put differs from the cosine value by $\VerHvFdCosA$ to $\VerHvFdCosD$ and the American put never falls
+below its payoff (Appendix~\ref{sec:verif-highvol}); on a coarsely resolved kernel with a large intensity the trapezoid
+weights price an option worth $\VerKernCosShort$ at $\VerKernTrapVA$ on the coarsest grid, while the hat weights converge
+at order two when space and time are refined together (Figure~\ref{fig:kernel}); a march with $\lambda\dtau$ up to four
+times the generic bound of Lemma~\ref{lem:cnab} stays stable, as the kernel-specific scan predicts; each wrong sign or
+time direction of the Crank--Nicolson step shows itself on the coarsest grid (Appendix~\ref{sec:verif-sign}); the
+Rannacher start removes the gamma oscillation of a plain Crank--Nicolson start at a large parabolic ratio; and delta,
+gamma and theta with the announcement are checked against their cosine references (Appendix~\ref{sec:verif-gamma}).
+
+What the suite does not test matters as much as the tables.
+\begin{enumerate}
+\item[(1)] \emph{The time step beyond the tested range.}  The
+fixed-$\dx$ ladders stop at $\Nt=3200$ ($\VerTLDeepN$ for the exact LCP); whether the joint ratios of the splitting begin
+to fall, as those of the exact LCP do, on grids finer than $(6400,3200)$ is not tested.
+\item[(2)] \emph{Dividends.}  A
+dividend yield is tested for American calls without jumps and, through put--call symmetry, with an announcement; it is
+not tested together with background jumps.
+\item[(3)] \emph{Solver paths.}  The empirical runs use the splitting; the mirrored
+Brennan--Schwartz sweep for calls is compared only with PSOR, in the test suite.
+\item[(4)] \emph{Background jumps with the
+announcement.}  The combination is tested for European options against the product characteristic function and for
+American puts against the published values of \citet{leung2014}, at the resolution of their two decimals.  On this point
+the empirical models stay inside the tested configurations, since they carry no background jumps.
+\item[(5)] \emph{Code
+paths.}  The FFT forms of the announcement and jump operators inside a full time march are not exercised.
+\item[(6)] \emph{Derivatives.}  Delta, gamma and theta are checked against the cosine reference for the Kou European put and
+for the European put with the announcement; for American options they are checked only by self-convergence.
+\item[(7)] \emph{Range.}  The announcement tests use one symmetric law for the American put, one asymmetric law for the calls,
+maturities of $T=9/252$ to $20/252$ for the base cases and three months for the published benchmark, and spots within
+fifteen percent of the strike (twenty for the published benchmark), the Kou tests spots within ten percent, and the
+stability scan stops at $\lambda\dtau=8$.  The American model Kou-SEJ-Q-Am prices puts and calls with an ex-dividend date
+in their life, with asymmetric announcement laws and at the maturities and moneyness of the sample (Section~\ref{sec:data});
+the tests above cover these configurations only as listed.
+\item[(8)] \emph{References.}  The binomial reference carries about
+$\VerAmRefUnc$ (its change from $20\,000$ to $40\,000$ steps), the published Kou values six decimals and the published
+values with the announcement two, and the Richardson limits assume an expansion that the $S_0=90$ ladder shows is not
+always present and that the American ladders satisfy in time only approximately.
+\item[(9)] \emph{Timing.}  The run times of
+Appendix~\ref{sec:verif-timing} are wall clock on one machine that was running other work.
+\end{enumerate}
+The pytest suite in
+\texttt{code/tests} carries the reference numbers of Tables~\ref{tab:verif-cos}, \ref{tab:verif-american} and
+\ref{tab:verif-sej-american} and of Tables~\ref{tab:verif-bs} and \ref{tab:verif-sej} in Appendix~\ref{app:numerics} as
+literals, so that the configurations that are tested stay tested (Appendix~\ref{app:num-reproduce}).
+\FloatBarrier

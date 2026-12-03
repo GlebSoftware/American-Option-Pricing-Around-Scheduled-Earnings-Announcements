@@ -1,0 +1,32 @@
+% Written by code/scripts/data_sample_tables.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Ticker changes linked into one firm history (38).  The earnings calendar and the option database key each announcement by the ticker in force at the time, so events match under their own symbol; the link only joins the firm's past announcements and its trailing return series.  A change is linked when the old holders kept their shares one for one and the surviving company is predominantly the old one; the link date is the day after the old ticker's last snapshot.  Mergers of near-equals and spin-offs are not linked.}
+\label{tab:data-renames}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lllllllll@{}}
+\toprule
+Old & New & Linked from & Old & New & Linked from & Old & New & Linked from \\
+\cmidrule(lr){1-3}\cmidrule(lr){4-6}\cmidrule(lr){7-9}
+BHGE & BKR & 2019-10-12 & WLTW & WTW & 2022-01-08 & RCII & UPBD & 2023-02-25 \\
+HCP & PEAK & 2019-11-02 & CRY & AORT & 2022-01-22 & PKI & RVTY & 2023-05-16 \\
+SYMC & NLOK & 2019-11-02 & VIAC & PARA & 2022-02-17 & FISV & FI & 2023-06-03 \\
+CTRP & TCOM & 2019-11-02 & HFC & DINO & 2022-03-15 & INT & WKC & 2023-06-15 \\
+JEC & J & 2019-12-07 & ADS & BFH & 2022-04-02 & RE & EG & 2023-07-08 \\
+WTR & WTRG & 2020-02-01 & SGMS & LNW & 2022-04-28 & ABC & COR & 2023-08-29 \\
+CTL & LUMN & 2020-09-17 & BLL & BALL & 2022-05-10 & CDAY & DAY & 2024-02-01 \\
+IRET & CSR & 2020-12-19 & FB & META & 2022-06-09 & PEAK & DOC & 2024-03-02 \\
+AAXN & AXON & 2021-01-26 & ANTM & ELV & 2022-06-28 & FLT & CPAY & 2024-03-23 \\
+WYND & TNL & 2021-02-13 & NLOK & GEN & 2022-11-08 & PNM & TXNM & 2024-07-30 \\
+ETH & ETD & 2021-08-14 & TBK & TFIN & 2022-12-01 & GPS & GAP & 2024-08-22 \\
+CREE & WOLF & 2021-10-02 & FBHS & FBIN & 2022-12-15 & NYCB & FLG & 2024-10-26 \\
+MLHR & MLKN & 2021-10-30 & BCOR & AVTA & 2023-01-26 &  & &  \\
+\midrule
+\multicolumn{9}{@{}p{0.97\linewidth}@{}}{\emph{Not linked} (20): LB$\to$BBWI (spin-off of Victoria's Secret on the renaming day); UTX$\to$RTX (spin-offs of Carrier and Otis plus merger with Raytheon); RTN$\to$RTX (merger); DISCA$\to$WBD (merger, Discovery holders 29\%); MYL$\to$VTRS (merger with Upjohn, Mylan holders 43\%); BCEI$\to$CIVI (merger of near-equals); BBT$\to$TFC (merger of near-equals); COG$\to$CTRA (merger of near-equals); IR$\to$TT (spin-off; the IR ticker passed to Gardner Denver); ARNC$\to$HWM (spin-off of the new Arconic); AAN$\to$PRG (spin-off of the new Aaron's); DISH$\to$SATS (merger); WRK$\to$SW (merger); VIAB$\to$VIAC (merger); INFO$\to$SPGI (merger); RBC$\to$RRX (merger, Regal holders 61\%); TOT$\to$TTE (new ticker not in the database); RDS.A$\to$SHEL (new ticker not in the database); SNE$\to$SONY (new ticker not in the database); SQ$\to$XYZ (neither ticker in the database).  \emph{Rejected} (1): ROLL$\to$RBC (ticker not in the options database).} \\
+\addlinespace
+\multicolumn{9}{@{}p{0.97\linewidth}@{}}{\emph{Reused tickers} (8): the rows of the symbol before the date belong to a different firm: COR before 2023-08-29; DOC before 2024-03-02; IR before 2020-03-02; ARNC before 2020-04-01; AAN before 2020-12-01; RBC before 2021-11-01; CHK before 2021-02-10; VAL before 2021-05-01.} \\
+\bottomrule
+\end{tabular}}
+\end{table}

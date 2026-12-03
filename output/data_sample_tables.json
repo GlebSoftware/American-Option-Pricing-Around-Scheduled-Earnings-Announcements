@@ -1,0 +1,1319 @@
+{
+  "generated_utc": "2026-10-15T22:49:18Z",
+  "macros": {
+    "DatWindowFirst": "22 January 2020",
+    "DatWindowLast": "22 April 2025",
+    "DatDevLast": "31 December 2021",
+    "DatHoldFirst": "1 January 2022",
+    "DatMaxLag": "3",
+    "DatDTEMin": "5",
+    "DatDTEMax": "45",
+    "DatWeeklyMaxDays": "7",
+    "DatHVWindow": "120",
+    "DatHVMaxGap": "10",
+    "DatEventPad": "1",
+    "DatMinPast": "4",
+    "DatProjStep": "91",
+    "DatClusterDays": "30",
+    "DatSpreadMax": "20",
+    "DatSpreadCore": "10",
+    "DatMidMin": "0.20",
+    "DatDeltaLo": "0.15",
+    "DatDeltaHi": "0.85",
+    "DatIVLo": "0.05",
+    "DatIVHi": "3",
+    "DatMinStrikes": "2",
+    "DatAbsentDays": "30",
+    "DatRetrieved": "13 October 2026",
+    "DatRetrievedRecent": "13 October 2026",
+    "DatOptRows": "79,614,858",
+    "DatOptSymbols": "2,183",
+    "DatOptDates": "927",
+    "DatOptFirst": "9 February 2019",
+    "DatOptLast": "22 April 2025",
+    "DatOptLastExp": "18 July 2025",
+    "DatOptZeroBidPct": "16.9",
+    "DatOptVendorMissingPct": "0.7",
+    "DatOptMedSpreadPct": "20.0",
+    "DatEffectiveDays": "895",
+    "DatSymbolsGeHundred": "2,047",
+    "DatRegWeeklyN": "48",
+    "DatRegWeeklyFirst": "9 February 2019",
+    "DatRegWeeklyLast": "28 December 2019",
+    "DatRegMWFN": "717",
+    "DatRegMWFFirst": "4 January 2020",
+    "DatRegMWFLast": "30 August 2024",
+    "DatRegDailyN": "162",
+    "DatRegDailyFirst": "2 September 2024",
+    "DatRegDailyLast": "22 April 2025",
+    "DatCoveredMWFPct": "59",
+    "DatCoveredDailyPct": "97",
+    "DatNonTradingLabels": "90",
+    "DatRedundant": "32",
+    "DatNonTradingKept": "58",
+    "DatSaturdayKept": "46",
+    "DatDupTwentyPairs": "25",
+    "DatDupFullPairs": "1",
+    "DatPartial": "10",
+    "DatStaleNegRows": "120,209",
+    "DatStaleNegDates": "10",
+    "DatZeroDteRows": "1,212,298",
+    "DatGapLast": "29 July 2024",
+    "DatGapNext": "12 August 2024",
+    "DatGapTdays": "10",
+    "DatExpMean": "2.35",
+    "DatExpShareThreePct": "35",
+    "DatNearDTE": "14--15",
+    "DatWeeklyInsidePct": "2.8",
+    "DatWeeklyLastDTE": "11",
+    "DatMonthlyInsidePct": "75.6",
+    "DatMonthlyLastDTE": "0",
+    "DatWeeklyCellPct": "16--17",
+    "DatParityRows": "1,248,308",
+    "DatParityMedPairs": "5",
+    "DatParityMedDispPct": "0.44",
+    "DatParityPNinetyDispPct": "3.0",
+    "DatParityOkPct": "68.5",
+    "DatPChkSymbols": "60",
+    "DatPChkN": "53,000",
+    "DatPChkMedPct": "0.05",
+    "DatPChkPNinetyFivePct": "0.43",
+    "DatPChkWithinPct": "99.4",
+    "DatPChkSplitLike": "0",
+    "DatPChkMaxMonthlyPct": "2.5",
+    "DatPChkWorstYear": "2025",
+    "DatPChkWorstYearPct": "95.2",
+    "DatPChkMaxMonth": "March 2025",
+    "DatPChkMaxMonthPct": "2.5",
+    "DatEtfNoEarnings": "38",
+    "DatRateMinPct": "0.00",
+    "DatRateMaxPct": "6.02",
+    "DatRateFfill": "11",
+    "DatRateFred": "20",
+    "DatVixMin": "11.54",
+    "DatVixMax": "82.69",
+    "DatDivRows": "29,429",
+    "DatDivSymbols": "1,497",
+    "DatSplitRows": "348",
+    "DatSplitSymbols": "256",
+    "DatSplitDupDropped": "28",
+    "DatTreasuryRows": "1,611",
+    "DatOhlcvRows": "97,862",
+    "DatOhlcvRequests": "1,632",
+    "DatCalRows": "95,112",
+    "DatCalSymbols": "6,875",
+    "DatCalFirst": "22 January 2020",
+    "DatCalLast": "30 June 2025",
+    "DatCalAMC": "40,439",
+    "DatCalBMO": "31,009",
+    "DatCalNull": "23,664",
+    "DatCalNullPct": "24.9",
+    "DatCalNullWindowPct": "7.7",
+    "DatCalRollRows": "3,030",
+    "DatCalRollNullPct": "98",
+    "DatOptSymbolsNoCal": "95",
+    "DatEtfFlagWithEarnings": "16",
+    "DatCalOptRows": "38,363",
+    "DatCalOptSymbols": "2,088",
+    "DatCalWeekend": "14",
+    "DatCalRowsWindow": "36,801",
+    "DatCalMultiRowEvents": "57",
+    "DatCalChosenNotLast": "0",
+    "DatEventsClean": "36,543",
+    "DatEventsCleanDev": "13,831",
+    "DatEventsCleanHold": "22,712",
+    "DatEventsSymbols": "2,085",
+    "DatEventsAMC": "20,626",
+    "DatEventsBMO": "15,917",
+    "DatWhenImputed": "2,590",
+    "DatWhenImputedPct": "7.1",
+    "DatWhenImputedSample": "917",
+    "DatWhenImputedKept": "215",
+    "DatFirmsClean": "2,060",
+    "DatENotTradingDay": "20",
+    "DatRenamesAccepted": "38",
+    "DatRenamesRejected": "1",
+    "DatRenamesExcluded": "20",
+    "DatReuseSplits": "8",
+    "DatMatched": "29,127",
+    "DatMatchedDev": "11,282",
+    "DatMatchedHold": "17,845",
+    "DatUnmatched": "7,416",
+    "DatUnmatchedBoth": "6,554",
+    "DatUnmatchedNoPre": "308",
+    "DatUnmatchedNoPost": "554",
+    "DatUnmatchedAbsent": "6,323",
+    "DatUnmatchedNear": "231",
+    "DatGapEvents": "1,032",
+    "DatGapUnmatched": "1,005",
+    "DatUnmatchedOthers": "1,093",
+    "DatGapOthers": "841",
+    "DatLagN": "21,604",
+    "DatLagPreZeroPct": "61.5",
+    "DatLagPostZeroPct": "50.2",
+    "DatLagPreLeOnePct": "98.7",
+    "DatLagPostLeOnePct": "98.1",
+    "DatDiffZeroPct": "13.5",
+    "DatDiffOnePct": "82.4",
+    "DatDiffMax": "6",
+    "DatSpotBoth": "27,274",
+    "DatParityAdj": "23,852",
+    "DatParityPlain": "15,479",
+    "DatParityAdjNotPlain": "8,373",
+    "DatParityPlainNotAdj": "0",
+    "DatHalfSpreadMed": "0.40",
+    "DatTolMedPct": "1.32",
+    "DatInSamplePlain": "13,381",
+    "DatInSampleAdj": "21,604",
+    "DatPlainFailLowPct": "58",
+    "DatPlainFailMidPct": "46",
+    "DatPlainFailHighPct": "15",
+    "DatPlainFailAll": "8,223",
+    "DatKeptFailPlain": "684",
+    "DatKeptFailPlainPct": "7",
+    "DatSpotPreOk": "25,990",
+    "DatSpotPostOk": "25,674",
+    "DatScreenFactor": "3",
+    "DatScreenSpots": "1,248,307",
+    "DatScreenSpotsTested": "1,243,993",
+    "DatScreenFail": "3",
+    "DatScreenBelowTwoPct": "99.98",
+    "DatScreenGapLo": "0.93",
+    "DatScreenGapHi": "1.33",
+    "DatScreenFactorLo": "2.53",
+    "DatScreenFactorHi": "3.80",
+    "DatScreenThresh": "1.10",
+    "DatScreenPctile": "0.27",
+    "DatScreenGapMax": "1.80",
+    "DatScreenHVSeries": "2",
+    "DatScreenSame": "2",
+    "DatScreenSameSym": "SPY",
+    "DatScreenRuns": "0",
+    "DatScreenGapLoSym": "GNW",
+    "DatScreenGapLoDate": "20 September 2021",
+    "DatScreenGapLoDispPct": "31",
+    "DatScreenEvents": "2",
+    "DatScreenEventsTol": "1",
+    "DatScreenRemoved": "1",
+    "DatScreenRemovedSym": "SR",
+    "DatScreenRemovedDate": "4 February 2021",
+    "DatScreenRemovedSpotPre": "61.85",
+    "DatScreenRemovedSpotPost": "388.06",
+    "DatScreenRemovedSpotNext": "64.40",
+    "DatScreenRemovedSame": "SPY",
+    "DatScreenRemovedMove": "1.836",
+    "DatScreenRemovedLater": "15",
+    "DatScreenRemovedLaterKept": "0",
+    "DatScreenRunMax": "5",
+    "DatScreenHVEvents": "2",
+    "DatScreenHVSym": "SSD",
+    "DatScreenHVOld": "326--349",
+    "DatScreenHVNew": "20--25",
+    "DatScreenHVKept": "0",
+    "DatHalfSpreadRelLowPct": "1.23",
+    "DatHalfSpreadRelHighPct": "0.41",
+    "DatParityPairsN": "3",
+    "DatParityMinPairs": "2",
+    "DatParityDispMaxPct": "1",
+    "DatTopSymbols": "20",
+    "DatInsideDays": "11",
+    "DatPastFourDevPct": "43",
+    "DatPastFourHoldPct": "94",
+    "DatPastMedDev": "3",
+    "DatPastMedHold": "12",
+    "DatDJNegKeptPct": "2.9",
+    "DatDJAvailKeptPct": "99.8",
+    "DatHVAvailKeptPct": "99.5",
+    "DatRateMedDevPct": "0.07",
+    "DatRateMedHoldPct": "4.67",
+    "DatVixMedDev": "21.2",
+    "DatVixMedHold": "18.8",
+    "DatHVMedDevPct": "36",
+    "DatHVMedHoldPct": "30",
+    "DatKeptDivEventPct": "28",
+    "DatHVAvail": "28,213",
+    "DatHVMedianPct": "33",
+    "DatHVMedianN": "54",
+    "DatHVProj": "2,000",
+    "DatHVBeforeCal": "2,768",
+    "DatHVSeriesRows": "1,037,728",
+    "DatDJAvailSample": "21,528",
+    "DatDJNegSample": "1,610",
+    "DatHistAvailSample": "15,018",
+    "DatHVAvailSample": "21,309",
+    "DatPrePartialSample": "121",
+    "DatPostPartialSample": "96",
+    "DatDivBetweenSample": "185",
+    "DatSplitBetweenSample": "0",
+    "DatSecondaryEvents": "1,837",
+    "DatKeptDivPct": "23",
+    "DatKeptTwoExp": "3,866",
+    "DatKeptMonthlyPct": "72",
+    "DatKeptLogmLo": "$-$0.19",
+    "DatKeptLogmHi": "0.21",
+    "DatKeptAMC": "5,095",
+    "DatKeptBMO": "4,901",
+    "DatEventsQuoteOk": "16,035",
+    "DatQuotesQuoteOk": "170,470",
+    "DatOwnSideQuotes": "161,685",
+    "DatOwnSideEvents": "12,663",
+    "DatSpreadSurvivePct": "49",
+    "DatVendorCalMedAbsDiff": "0.62",
+    "DatVendorCalMedDiff": "0.15",
+    "DatVendorAllCorr": "0.58",
+    "DatLBPutAskPct": "90",
+    "DatLBCallAskPct": "99",
+    "DatLBPutShortfall": "0.22",
+    "DatLBCallShortfall": "0.12",
+    "DatLBPutDivPct": "61",
+    "DatLBPutLogm": "0.21",
+    "DatLBCallLogm": "$-$0.30",
+    "DatLBPutVendorDeltaPct": "5",
+    "DatLBCallVendorDeltaPct": "1",
+    "DatAboveUB": "23",
+    "DatIVChangeMed": "$-$6.7",
+    "DatPostOnlyContracts": "138,928",
+    "DatKeptPriceOnePct": "29",
+    "DatKeptPriceTwoPct": "42",
+    "DatKeptPriceThreePct": "64",
+    "DatKeptSpreadOnePct": "90",
+    "DatKeptSpreadTwoPct": "49",
+    "DatKeptSpreadThreePct": "6",
+    "DatKeptVixOnePct": "50",
+    "DatKeptVixTwoPct": "46",
+    "DatKeptVixThreePct": "41",
+    "DatKeptMoveOnePct": "45",
+    "DatKeptMoveTwoPct": "49",
+    "DatKeptMoveThreePct": "47",
+    "DatCutPriceLo": "36.61",
+    "DatCutPriceHi": "89.14",
+    "DatCutSpreadLo": "17.2",
+    "DatCutSpreadHi": "31.8",
+    "DatCutVixLo": "17.97",
+    "DatCutVixHi": "24.52",
+    "DatCutMoveLo": "3.70",
+    "DatCutMoveHi": "6.51",
+    "DatSettleParity": "1,594",
+    "DatSettlePrev": "23",
+    "DatSettleUnval": "79",
+    "DatSettleNone": "141",
+    "DatSettleNoSnap": "103",
+    "DatSettleNoneTwentyTwo": "100",
+    "DatRecSeed": "40",
+    "DatRecUniverse": "31",
+    "DatRecIndex": "176",
+    "DatRecBoth": "165",
+    "DatRecNoSnap": "11",
+    "DatRecFirst": "1 May 2025",
+    "DatRecLast": "10 October 2026",
+    "DatRecUpcoming": "24",
+    "DatRecSnapshot": "12 October 2026",
+    "DatRecPChkMedPct": "0.12",
+    "DatRecPChkMaxPct": "3.8",
+    "DatChecksN": "25",
+    "DatChecksAgree": "25"
+  },
+  "raw": {
+    "DatWindowFirst": "22 January 2020",
+    "DatWindowLast": "22 April 2025",
+    "DatDevLast": "31 December 2021",
+    "DatHoldFirst": "1 January 2022",
+    "DatMaxLag": "3",
+    "DatDTEMin": "5",
+    "DatDTEMax": "45",
+    "DatWeeklyMaxDays": "7",
+    "DatHVWindow": "120",
+    "DatHVMaxGap": "10",
+    "DatEventPad": "1",
+    "DatMinPast": "4",
+    "DatProjStep": "91",
+    "DatClusterDays": "30",
+    "DatSpreadMax": "20",
+    "DatSpreadCore": "10",
+    "DatMidMin": "0.20",
+    "DatDeltaLo": "0.15",
+    "DatDeltaHi": "0.85",
+    "DatIVLo": "0.05",
+    "DatIVHi": "3",
+    "DatMinStrikes": "2",
+    "DatAbsentDays": "30",
+    "DatRetrieved": "13 October 2026",
+    "DatRetrievedRecent": "13 October 2026",
+    "DatOptRows": "79,614,858",
+    "DatOptSymbols": "2,183",
+    "DatOptDates": "927",
+    "DatOptFirst": "9 February 2019",
+    "DatOptLast": "22 April 2025",
+    "DatOptLastExp": "18 July 2025",
+    "DatOptZeroBidPct": "16.9",
+    "DatOptVendorMissingPct": "0.7",
+    "DatOptMedSpreadPct": "20.0",
+    "DatEffectiveDays": "895",
+    "DatSymbolsGeHundred": "2,047",
+    "DatRegWeeklyN": "48",
+    "DatRegWeeklyFirst": "9 February 2019",
+    "DatRegWeeklyLast": "28 December 2019",
+    "DatRegMWFN": "717",
+    "DatRegMWFFirst": "4 January 2020",
+    "DatRegMWFLast": "30 August 2024",
+    "DatRegDailyN": "162",
+    "DatRegDailyFirst": "2 September 2024",
+    "DatRegDailyLast": "22 April 2025",
+    "DatCoveredMWFPct": 0.5916453537936914,
+    "DatCoveredDailyPct": 0.9685534591194969,
+    "DatNonTradingLabels": "90",
+    "DatRedundant": "32",
+    "DatNonTradingKept": "58",
+    "DatSaturdayKept": "46",
+    "DatDupTwentyPairs": "25",
+    "DatDupFullPairs": "1",
+    "DatPartial": "10",
+    "DatStaleNegRows": "120,209",
+    "DatStaleNegDates": "10",
+    "DatZeroDteRows": "1,212,298",
+    "DatGapLast": "29 July 2024",
+    "DatGapNext": "12 August 2024",
+    "DatGapTdays": "10",
+    "DatExpMean": 2.3494555660132015,
+    "DatExpShareThreePct": 0.35060728306232897,
+    "DatNearDTE": "14--15",
+    "DatWeeklyInsidePct": "2.8",
+    "DatWeeklyLastDTE": "11",
+    "DatMonthlyInsidePct": "75.6",
+    "DatMonthlyLastDTE": "0",
+    "DatWeeklyCellPct": "16--17",
+    "DatParityRows": "1,248,308",
+    "DatParityMedPairs": "5",
+    "DatParityMedDispPct": "0.44",
+    "DatParityPNinetyDispPct": "3.0",
+    "DatParityOkPct": "68.5",
+    "DatPChkSymbols": "60",
+    "DatPChkN": "53,000",
+    "DatPChkMedPct": "0.05",
+    "DatPChkPNinetyFivePct": "0.43",
+    "DatPChkWithinPct": "99.4",
+    "DatPChkSplitLike": "0",
+    "DatPChkMaxMonthlyPct": "2.5",
+    "DatPChkWorstYear": "2025",
+    "DatPChkWorstYearPct": "95.2",
+    "DatPChkMaxMonth": "March 2025",
+    "DatPChkMaxMonthPct": "2.5",
+    "DatEtfNoEarnings": "38",
+    "DatRateMinPct": "0.00",
+    "DatRateMaxPct": "6.02",
+    "DatRateFfill": "11",
+    "DatRateFred": "20",
+    "DatVixMin": "11.54",
+    "DatVixMax": "82.69",
+    "DatDivRows": "29,429",
+    "DatDivSymbols": "1,497",
+    "DatSplitRows": "348",
+    "DatSplitSymbols": "256",
+    "DatSplitDupDropped": "28",
+    "DatTreasuryRows": "1,611",
+    "DatOhlcvRows": "97,862",
+    "DatOhlcvRequests": "1,632",
+    "DatCalRows": "95,112",
+    "DatCalSymbols": "6,875",
+    "DatCalFirst": "22 January 2020",
+    "DatCalLast": "30 June 2025",
+    "DatCalAMC": "40,439",
+    "DatCalBMO": "31,009",
+    "DatCalNull": "23,664",
+    "DatCalNullPct": "24.9",
+    "DatCalNullWindowPct": "7.7",
+    "DatCalRollRows": "3,030",
+    "DatCalRollNullPct": "98",
+    "DatOptSymbolsNoCal": "95",
+    "DatEtfFlagWithEarnings": "16",
+    "DatCalOptRows": "38,363",
+    "DatCalOptSymbols": "2,088",
+    "DatCalWeekend": "14",
+    "DatCalRowsWindow": "36,801",
+    "DatCalMultiRowEvents": "57",
+    "DatCalChosenNotLast": "0",
+    "DatEventsClean": "36,543",
+    "DatEventsCleanDev": "13,831",
+    "DatEventsCleanHold": "22,712",
+    "DatEventsSymbols": "2,085",
+    "DatEventsAMC": "20,626",
+    "DatEventsBMO": "15,917",
+    "DatWhenImputed": "2,590",
+    "DatWhenImputedPct": "7.1",
+    "DatWhenImputedSample": "917",
+    "DatWhenImputedKept": "215",
+    "DatFirmsClean": "2,060",
+    "DatENotTradingDay": "20",
+    "DatRenamesAccepted": "38",
+    "DatRenamesRejected": "1",
+    "DatRenamesExcluded": "20",
+    "DatReuseSplits": "8",
+    "DatMatched": "29,127",
+    "DatMatchedDev": "11,282",
+    "DatMatchedHold": "17,845",
+    "DatUnmatched": "7,416",
+    "DatUnmatchedBoth": "6,554",
+    "DatUnmatchedNoPre": "308",
+    "DatUnmatchedNoPost": "554",
+    "DatUnmatchedAbsent": "6,323",
+    "DatUnmatchedNear": "231",
+    "DatGapEvents": "1,032",
+    "DatGapUnmatched": "1,005",
+    "DatUnmatchedOthers": "1,093",
+    "DatGapOthers": "841",
+    "DatLagN": "21,604",
+    "DatLagPreZeroPct": "61.5",
+    "DatLagPostZeroPct": "50.2",
+    "DatLagPreLeOnePct": "98.7",
+    "DatLagPostLeOnePct": "98.1",
+    "DatDiffZeroPct": "13.5",
+    "DatDiffOnePct": "82.4",
+    "DatDiffMax": "6",
+    "DatSpotBoth": "27,274",
+    "DatParityAdj": "23,852",
+    "DatParityPlain": "15,479",
+    "DatParityAdjNotPlain": "8,373",
+    "DatParityPlainNotAdj": "0",
+    "DatHalfSpreadMed": "0.40",
+    "DatTolMedPct": "1.32",
+    "DatInSamplePlain": "13,381",
+    "DatInSampleAdj": "21,604",
+    "DatPlainFailLowPct": "58",
+    "DatPlainFailMidPct": "46",
+    "DatPlainFailHighPct": "15",
+    "DatPlainFailAll": "8,223",
+    "DatKeptFailPlain": "684",
+    "DatKeptFailPlainPct": "7",
+    "DatSpotPreOk": "25,990",
+    "DatSpotPostOk": "25,674",
+    "DatScreenFactor": "3",
+    "DatScreenSpots": "1,248,307",
+    "DatScreenSpotsTested": "1,243,993",
+    "DatScreenFail": "3",
+    "DatScreenBelowTwoPct": "99.98",
+    "DatScreenGapLo": "0.93",
+    "DatScreenGapHi": "1.33",
+    "DatScreenFactorLo": "2.53",
+    "DatScreenFactorHi": "3.80",
+    "DatScreenThresh": "1.10",
+    "DatScreenPctile": "0.27",
+    "DatScreenGapMax": "1.80",
+    "DatScreenHVSeries": "2",
+    "DatScreenSame": "2",
+    "DatScreenSameSym": "SPY",
+    "DatScreenRuns": "0",
+    "DatScreenGapLoSym": "GNW",
+    "DatScreenGapLoDate": "20 September 2021",
+    "DatScreenGapLoDispPct": "31",
+    "DatScreenEvents": "2",
+    "DatScreenEventsTol": "1",
+    "DatScreenRemoved": "1",
+    "DatScreenRemovedSym": "SR",
+    "DatScreenRemovedDate": "4 February 2021",
+    "DatScreenRemovedSpotPre": "61.85",
+    "DatScreenRemovedSpotPost": "388.06",
+    "DatScreenRemovedSpotNext": "64.40",
+    "DatScreenRemovedSame": "SPY",
+    "DatScreenRemovedMove": "1.836",
+    "DatScreenRemovedLater": "15",
+    "DatScreenRemovedLaterKept": "0",
+    "DatScreenRunMax": "5",
+    "DatScreenHVEvents": "2",
+    "DatScreenHVSym": "SSD",
+    "DatScreenHVOld": "326--349",
+    "DatScreenHVNew": "20--25",
+    "DatScreenHVKept": "0",
+    "screen_statements": {
+      "06/07/D: exactly one announcement with a failing spot had passed the tolerance rule (the one named; Section 6 says the screen removed one move)": true,
+      "D: the other announcements with a failing spot had already failed the tolerance rule (one of them)": true,
+      "D: none of the quotes of the removed announcement was kept": true,
+      "D: the screen lowered sigma_HV of every announcement whose sigma_HV it changed": true,
+      "D: no reverting run of two to SCREEN_RUN_MAX snapshots": true,
+      "D: the spot that passes with the largest statistic is computed from two pairs": true
+    },
+    "DatHalfSpreadRelLowPct": "1.23",
+    "DatHalfSpreadRelHighPct": "0.41",
+    "DatParityPairsN": "3",
+    "DatParityMinPairs": "2",
+    "DatParityDispMaxPct": "1",
+    "DatTopSymbols": "20",
+    "DatInsideDays": "11",
+    "DatPastFourDevPct": "43",
+    "DatPastFourHoldPct": "94",
+    "DatPastMedDev": "3",
+    "DatPastMedHold": "12",
+    "DatDJNegKeptPct": "2.9",
+    "DatDJAvailKeptPct": "99.8",
+    "DatHVAvailKeptPct": "99.5",
+    "DatRateMedDevPct": "0.07",
+    "DatRateMedHoldPct": "4.67",
+    "DatVixMedDev": "21.2",
+    "DatVixMedHold": "18.8",
+    "DatHVMedDevPct": "36",
+    "DatHVMedHoldPct": "30",
+    "DatKeptDivEventPct": "28",
+    "DatHVAvail": "28,213",
+    "DatHVMedianPct": "33",
+    "DatHVMedianN": "54",
+    "DatHVProj": "2,000",
+    "DatHVBeforeCal": "2,768",
+    "DatHVSeriesRows": "1,037,728",
+    "DatDJAvailSample": "21,528",
+    "DatDJNegSample": "1,610",
+    "DatHistAvailSample": "15,018",
+    "DatHVAvailSample": "21,309",
+    "DatPrePartialSample": "121",
+    "DatPostPartialSample": "96",
+    "DatDivBetweenSample": "185",
+    "DatSplitBetweenSample": "0",
+    "DatSecondaryEvents": "1,837",
+    "DatKeptDivPct": "23",
+    "DatKeptTwoExp": "3,866",
+    "DatKeptMonthlyPct": "72",
+    "DatKeptLogmLo": "$-$0.19",
+    "DatKeptLogmHi": "0.21",
+    "DatKeptAMC": "5,095",
+    "DatKeptBMO": "4,901",
+    "DatEventsQuoteOk": "16,035",
+    "DatQuotesQuoteOk": "170,470",
+    "DatOwnSideQuotes": "161,685",
+    "DatOwnSideEvents": "12,663",
+    "DatSpreadSurvivePct": "49",
+    "DatVendorCalMedAbsDiff": "0.62",
+    "DatVendorCalMedDiff": "0.15",
+    "DatVendorAllCorr": "0.58",
+    "DatLBPutAskPct": "90",
+    "DatLBCallAskPct": "99",
+    "DatLBPutShortfall": "0.22",
+    "DatLBCallShortfall": "0.12",
+    "DatLBPutDivPct": "61",
+    "DatLBPutLogm": "0.21",
+    "DatLBCallLogm": "$-$0.30",
+    "DatLBPutVendorDeltaPct": "5",
+    "DatLBCallVendorDeltaPct": "1",
+    "DatAboveUB": "23",
+    "DatIVChangeMed": "$-$6.7",
+    "DatPostOnlyContracts": "138,928",
+    "DatKeptPriceOnePct": "29",
+    "DatKeptPriceTwoPct": "42",
+    "DatKeptPriceThreePct": "64",
+    "DatKeptSpreadOnePct": "90",
+    "DatKeptSpreadTwoPct": "49",
+    "DatKeptSpreadThreePct": "6",
+    "DatKeptVixOnePct": "50",
+    "DatKeptVixTwoPct": "46",
+    "DatKeptVixThreePct": "41",
+    "DatKeptMoveOnePct": "45",
+    "DatKeptMoveTwoPct": "49",
+    "DatKeptMoveThreePct": "47",
+    "DatCutPriceLo": "36.61",
+    "DatCutPriceHi": "89.14",
+    "DatCutSpreadLo": "17.2",
+    "DatCutSpreadHi": "31.8",
+    "DatCutVixLo": "17.97",
+    "DatCutVixHi": "24.52",
+    "DatCutMoveLo": "3.70",
+    "DatCutMoveHi": "6.51",
+    "DatSettleParity": "1,594",
+    "DatSettlePrev": "23",
+    "DatSettleUnval": "79",
+    "DatSettleNone": "141",
+    "DatSettleNoSnap": "103",
+    "DatSettleNoneTwentyTwo": "100",
+    "DatRecSeed": "40",
+    "DatRecUniverse": "31",
+    "DatRecIndex": "176",
+    "DatRecBoth": "165",
+    "DatRecNoSnap": "11",
+    "DatRecFirst": "1 May 2025",
+    "DatRecLast": "10 October 2026",
+    "DatRecUpcoming": "24",
+    "DatRecSnapshot": "12 October 2026",
+    "DatRecPChkMedPct": "0.12",
+    "DatRecPChkMaxPct": "3.8",
+    "DatChecksN": "25",
+    "DatChecksAgree": "25"
+  },
+  "tables": {
+    "snapshots": {
+      "non_trading": 90,
+      "redundant": 32,
+      "kept_non_trading": 58,
+      "kept_saturdays": 46,
+      "partial": 10,
+      "dup20": 25,
+      "redundant_and_dup20": 25
+    },
+    "events": {
+      "panel_a": [
+        [
+          "Calendar rows, all symbols",
+          "",
+          "",
+          "95,112"
+        ],
+        [
+          "\\quad of symbols in the options database",
+          "",
+          "",
+          "38,363"
+        ],
+        [
+          "\\quad dated on a weekend (dropped)",
+          "",
+          "",
+          "14"
+        ],
+        [
+          "\\quad in the window, before merging rolled dates",
+          "",
+          "",
+          "36,801"
+        ],
+        [
+          "Announcements in the window",
+          "13,831",
+          "22,712",
+          "36,543"
+        ],
+        [
+          "\\quad merged from more than one calendar row",
+          "24",
+          "33",
+          "57"
+        ],
+        [
+          "\\quad after market close",
+          "7,839",
+          "12,787",
+          "20,626"
+        ],
+        [
+          "\\quad before market open",
+          "5,992",
+          "9,925",
+          "15,917"
+        ],
+        [
+          "\\quad timing missing, treated as after close",
+          "995",
+          "1,595",
+          "2,590"
+        ],
+        [
+          "\\quad date not a trading day",
+          "14",
+          "41",
+          "55"
+        ]
+      ],
+      "panel_b": [
+        [
+          "Matched to $d_{\\mathrm{pre}}$ and $d_{\\mathrm{post}}$",
+          "11,282",
+          "17,845",
+          "29,127"
+        ],
+        [
+          "Unmatched: no snapshot within the lag on either side",
+          "2,517",
+          "4,037",
+          "6,554"
+        ],
+        [
+          "\\quad symbol not quoted within 30 calendar days",
+          "2,476",
+          "3,847",
+          "6,323"
+        ],
+        [
+          "Unmatched: no pre-event snapshot only",
+          "14",
+          "294",
+          "308"
+        ],
+        [
+          "Unmatched: no post-event snapshot only",
+          "18",
+          "536",
+          "554"
+        ],
+        [
+          "Announcements 2024-07-26 to 2024-08-12 (snapshot gap)",
+          "0",
+          "1,032",
+          "1,032"
+        ],
+        [
+          "\\quad of which unmatched",
+          "0",
+          "1,005",
+          "1,005"
+        ]
+      ],
+      "panel_c": {
+        "lag_pre": {
+          "0": 13292,
+          "1": 8034,
+          "2": 202,
+          "3": 76
+        },
+        "lag_post": {
+          "0": 10851,
+          "1": 10350,
+          "2": 329,
+          "3": 74
+        },
+        "diffusion_days": {
+          "0": 2919,
+          "1": 17806,
+          "2": 560,
+          "3": 311,
+          "4": 4,
+          "5": 3,
+          "6": 1
+        }
+      }
+    },
+    "renames": {
+      "accepted": 38,
+      "excluded": 20,
+      "rejected": 1,
+      "reuse": 8
+    },
+    "parity_rule": {
+      "by_tercile": [
+        {
+          "t": "1",
+          "S_lo": 0.5499137035952308,
+          "S_hi": 36.612335616798646,
+          "n": 6480,
+          "fail": 3736,
+          "hs_med": 0.21875,
+          "hs_rel_med": 0.012343615465815127,
+          "disp_med": 0.007930309798237362,
+          "n_kept": 1892,
+          "fail_kept": 271
+        },
+        {
+          "t": "2",
+          "S_lo": 36.61450882508848,
+          "S_hi": 89.14476043546769,
+          "n": 7245,
+          "fail": 3314,
+          "hs_med": 0.44583333333333336,
+          "hs_rel_med": 0.007610751635673502,
+          "disp_med": 0.00556885225688589,
+          "n_kept": 3052,
+          "fail_kept": 271
+        },
+        {
+          "t": "3",
+          "S_lo": 89.14825344260169,
+          "S_hi": 5020.813292724741,
+          "n": 7879,
+          "fail": 1173,
+          "hs_med": 0.7916666666666666,
+          "hs_rel_med": 0.00406605368235077,
+          "disp_med": 0.002616264877192078,
+          "n_kept": 5052,
+          "fail_kept": 142
+        }
+      ],
+      "all": {
+        "n": 21604,
+        "fail": 8223,
+        "hs_med": 0.4624999999999999,
+        "hs_rel_med": 0.006594169688736065,
+        "disp_med": 0.004371520732658641,
+        "n_kept": 9996,
+        "fail_kept": 684
+      },
+      "event_level": {
+        "matched_events": 29127,
+        "with_spot_both": 27274,
+        "ok_adjusted_rule": 23852,
+        "ok_plain_1pct_rule": 15479,
+        "ok_adjusted_not_plain": 8373,
+        "ok_plain_not_adjusted": 0,
+        "median_half_spread_atm_pre": 0.40416666666666673,
+        "median_tol_over_S_pre": 0.013174039987953684
+      }
+    },
+    "filters": {
+      "fail_single": {
+        "f_bid": {
+          "dev": 43262,
+          "holdout": 62675,
+          "all": 105937
+        },
+        "f_ask": {
+          "dev": 56,
+          "holdout": 593,
+          "all": 649
+        },
+        "f_spread": {
+          "dev": 176713,
+          "holdout": 280407,
+          "all": 457120
+        },
+        "f_mid": {
+          "dev": 21729,
+          "holdout": 35865,
+          "all": 57594
+        },
+        "f_ivcomp": {
+          "dev": 18116,
+          "holdout": 25919,
+          "all": 44035
+        },
+        "f_ivrange": {
+          "dev": 19909,
+          "holdout": 26036,
+          "all": 45945
+        },
+        "f_delta": {
+          "dev": 150823,
+          "holdout": 257258,
+          "all": 408081
+        },
+        "f_strikes": {
+          "dev": 129258,
+          "holdout": 198108,
+          "all": 327366
+        }
+      },
+      "memo": {
+        "core": {
+          "quotes": {
+            "dev": 25139,
+            "holdout": 53595,
+            "all": 78734
+          },
+          "events": {
+            "dev": 3393,
+            "holdout": 5615,
+            "all": 9008
+          }
+        },
+        "linked": {
+          "quotes": {
+            "dev": 42817,
+            "holdout": 77464,
+            "all": 120281
+          },
+          "events": {
+            "dev": 3822,
+            "holdout": 6091,
+            "all": 9913
+          }
+        },
+        "post_ok": {
+          "quotes": {
+            "dev": 22234,
+            "holdout": 39274,
+            "all": 61508
+          },
+          "events": {
+            "dev": 3451,
+            "holdout": 5470,
+            "all": 8921
+          }
+        },
+        "own_side": {
+          "quotes": {
+            "dev": 59085,
+            "holdout": 102600,
+            "all": 161685
+          },
+          "events": {
+            "dev": 5008,
+            "holdout": 7655,
+            "all": 12663
+          }
+        },
+        "below_lb_put": {
+          "quotes": {
+            "dev": 7022,
+            "holdout": 7851,
+            "all": 14873
+          }
+        },
+        "below_lb_call": {
+          "quotes": {
+            "dev": 4449,
+            "holdout": 7232,
+            "all": 11681
+          }
+        },
+        "below_lb_put_any": {
+          "quotes": {
+            "dev": 11269,
+            "holdout": 14571,
+            "all": 25840
+          }
+        },
+        "below_lb_call_any": {
+          "quotes": {
+            "dev": 6770,
+            "holdout": 11117,
+            "all": 17887
+          }
+        },
+        "above_ub_any": {
+          "quotes": {
+            "dev": 23,
+            "holdout": 0,
+            "all": 23
+          }
+        }
+      },
+      "weekly": {
+        "event_exp": {
+          "dev": 437,
+          "holdout": 1400,
+          "all": 1837
+        },
+        "pulled": {
+          "quotes": {
+            "dev": 8170,
+            "holdout": 30318,
+            "all": 38488
+          },
+          "events": {
+            "dev": 437,
+            "holdout": 1400,
+            "all": 1837
+          }
+        },
+        "kept": {
+          "quotes": {
+            "dev": 390,
+            "holdout": 1887,
+            "all": 2277
+          },
+          "events": {
+            "dev": 63,
+            "holdout": 275,
+            "all": 338
+          }
+        },
+        "kept_settled": {
+          "quotes": {
+            "dev": 379,
+            "holdout": 1768,
+            "all": 2147
+          },
+          "events": {
+            "dev": 61,
+            "holdout": 256,
+            "all": 317
+          }
+        },
+        "kept_core": {
+          "quotes": {
+            "dev": 145,
+            "holdout": 826,
+            "all": 971
+          }
+        }
+      },
+      "settlement": {
+        "parity_expiration_day": 1594,
+        "none": 141,
+        "parity_expiration_day_unvalidated": 79,
+        "parity_previous_trading_day": 23
+      }
+    },
+    "terciles": {
+      "tercile_price": {
+        "cuts": {
+          "q1": 36.612335616798646,
+          "q2": 89.14476043546769,
+          "n_dev": 8407
+        },
+        "kept_share": [
+          0.2919753086419753,
+          0.421256038647343,
+          0.6411981215890341
+        ],
+        "events_primary": [
+          6480,
+          7245,
+          7879
+        ]
+      },
+      "tercile_past_move": {
+        "cuts": {
+          "q1": 0.037019051177516596,
+          "q2": 0.06514022334525633,
+          "n_dev": 6930
+        },
+        "kept_share": [
+          0.4452773613193403,
+          0.48907690364945067,
+          0.4655376799322608
+        ],
+        "events_primary": [
+          6003,
+          7919,
+          5905
+        ]
+      },
+      "tercile_vix": {
+        "cuts": {
+          "q1": 17.97,
+          "q2": 24.52,
+          "n_dev": 8407
+        },
+        "kept_share": [
+          0.4968454258675079,
+          0.464576802507837,
+          0.4076480415815853
+        ],
+        "events_primary": [
+          8242,
+          7975,
+          5387
+        ]
+      },
+      "tercile_spread": {
+        "cuts": {
+          "q1": 0.171990171990172,
+          "q2": 0.318181818181818,
+          "n_dev": 8407
+        },
+        "kept_share": [
+          0.8988028953229399,
+          0.48907670228033806,
+          0.05792121732727942
+        ],
+        "events_primary": [
+          7184,
+          6271,
+          8149
+        ]
+      }
+    },
+    "inputs": {
+      "Events": [
+        "3,861",
+        "6,135",
+        "9,996"
+      ],
+      "Firms": [
+        "1,003",
+        "1,052",
+        "1,281"
+      ],
+      "After market close (\\%)": [
+        "51.8",
+        "50.5",
+        "51.0"
+      ],
+      "Timing missing, treated as after close (\\%)": [
+        "3.0",
+        "1.6",
+        "2.2"
+      ],
+      "$d_{\\mathrm{pre}}=T_{\\mathrm{pre}}$ (\\%)": [
+        "57.1",
+        "64.0",
+        "61.3"
+      ],
+      "$d_{\\mathrm{post}}=T_{\\mathrm{post}}$ (\\%)": [
+        "45.1",
+        "54.5",
+        "50.9"
+      ],
+      "Median spot $S_{\\mathrm{pre}}$ (USD)": [
+        "83.07",
+        "96.25",
+        "90.45"
+      ],
+      "Median 1-month rate at $d_{\\mathrm{pre}}$ (\\%)": [
+        "0.07",
+        "4.67",
+        "2.20"
+      ],
+      "Median VIX at $d_{\\mathrm{pre}}$": [
+        "21.17",
+        "18.84",
+        "19.15"
+      ],
+      "Ex-dividend date in a kept option's life (\\%)": [
+        "25.0",
+        "29.3",
+        "27.6"
+      ],
+      "$\\sigma_{\\mathrm{HV}}$ available (\\%)": [
+        "99.4",
+        "99.5",
+        "99.5"
+      ],
+      "\\quad median $\\sigma_{\\mathrm{HV}}$ (\\%)": [
+        "36.3",
+        "30.4",
+        "32.1"
+      ],
+      "\\quad median returns in the window": [
+        "60",
+        "64",
+        "63"
+      ],
+      "\\quad median returns excluded around past announcements": [
+        "4",
+        "5",
+        "4"
+      ],
+      "Two-expiry decomposition available (\\%)": [
+        "99.6",
+        "100.0",
+        "99.8"
+      ],
+      "\\quad negative implied announcement variance (\\% of available)": [
+        "5.0",
+        "1.6",
+        "2.9"
+      ],
+      "At least 4 past announcements (\\%)": [
+        "42.6",
+        "94.1",
+        "74.2"
+      ],
+      "\\quad median number of past announcements": [
+        "3",
+        "12",
+        "8"
+      ]
+    }
+  },
+  "checks": {
+    "cleaned_events": {
+      "recomputed": 36543.0,
+      "reported": 36543.0,
+      "ok": true
+    },
+    "matched_events": {
+      "recomputed": 29127.0,
+      "reported": 29127.0,
+      "ok": true
+    },
+    "parity_ok_events": {
+      "recomputed": 23852.0,
+      "reported": 23852.0,
+      "ok": true
+    },
+    "spot_screen_ok_events": {
+      "recomputed": 23851.0,
+      "reported": 23851.0,
+      "ok": true
+    },
+    "in_sample_events": {
+      "recomputed": 21604.0,
+      "reported": 21604.0,
+      "ok": true
+    },
+    "spot_screen_failing_spots": {
+      "recomputed": 3.0,
+      "reported": 3.0,
+      "ok": true
+    },
+    "spot_screen_failing_spots_same_set": {
+      "recomputed": 1.0,
+      "reported": 1.0,
+      "ok": true
+    },
+    "spot_screen_failing_events": {
+      "recomputed": 2.0,
+      "reported": 2.0,
+      "ok": true
+    },
+    "kept_quotes": {
+      "recomputed": 151969.0,
+      "reported": 151969.0,
+      "ok": true
+    },
+    "kept_events": {
+      "recomputed": 9996.0,
+      "reported": 9996.0,
+      "ok": true
+    },
+    "kept_firms": {
+      "recomputed": 1281.0,
+      "reported": 1281.0,
+      "ok": true
+    },
+    "kept_quotes_dev": {
+      "recomputed": 54840.0,
+      "reported": 54840.0,
+      "ok": true
+    },
+    "kept_quotes_sum_of_years": {
+      "recomputed": 151969.0,
+      "reported": 151969.0,
+      "ok": true
+    },
+    "unmatched_absent_symbols": {
+      "recomputed": 6323.0,
+      "reported": 6323.0,
+      "ok": true
+    },
+    "cut_tercile_price_q1": {
+      "recomputed": 36.612335616798646,
+      "reported": 36.612335616798646,
+      "ok": true
+    },
+    "cut_tercile_price_q2": {
+      "recomputed": 89.14476043546769,
+      "reported": 89.14476043546769,
+      "ok": true
+    },
+    "cut_tercile_vix_q1": {
+      "recomputed": 17.97,
+      "reported": 17.97,
+      "ok": true
+    },
+    "cut_tercile_vix_q2": {
+      "recomputed": 24.52,
+      "reported": 24.52,
+      "ok": true
+    },
+    "cut_tercile_spread_q1": {
+      "recomputed": 0.171990171990172,
+      "reported": 0.171990171990172,
+      "ok": true
+    },
+    "cut_tercile_spread_q2": {
+      "recomputed": 0.318181818181818,
+      "reported": 0.318181818181818,
+      "ok": true
+    },
+    "cut_tercile_past_move_q1": {
+      "recomputed": 0.037019051177516596,
+      "reported": 0.037019051177516596,
+      "ok": true
+    },
+    "cut_tercile_past_move_q2": {
+      "recomputed": 0.06514022334525633,
+      "reported": 0.06514022334525633,
+      "ok": true
+    },
+    "plain_fail_tercile_1": {
+      "recomputed": 3736.0,
+      "reported": 3736.0,
+      "ok": true
+    },
+    "plain_fail_tercile_2": {
+      "recomputed": 3314.0,
+      "reported": 3314.0,
+      "ok": true
+    },
+    "plain_fail_tercile_3": {
+      "recomputed": 1173.0,
+      "reported": 1173.0,
+      "ok": true
+    }
+  },
+  "runtime_s": 7.3
+}

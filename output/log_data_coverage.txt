@@ -1,0 +1,20 @@
+(a) snapshots: 927 dates, 90 non-trading-day labels, 32 redundant, 25 dup20, 1 full duplicates, 10 partial; 14s
+    12/75 months aggregated (6s)
+    24/75 months aggregated (26s)
+    36/75 months aggregated (54s)
+    48/75 months aggregated (84s)
+    60/75 months aggregated (120s)
+    72/75 months aggregated (166s)
+    75/75 months aggregated (180s)
+(b) coverage: 3257917 (date, symbol, expiration) rows; 189s
+(c) expirations: 195611 (symbol, expiration) rows; 1s
+    quote statistics 2019 done (6s)
+    quote statistics 2020 done (16s)
+    quote statistics 2021 done (28s)
+    quote statistics 2022 done (39s)
+    quote statistics 2023 done (49s)
+    quote statistics 2024 done (64s)
+    quote statistics 2025 done (69s)
+statistics written (78s)
+data_coverage.py done in 283s
+exit 0

@@ -1,0 +1,40 @@
+% Written by code/scripts/estimate_firms.py -- do not edit by hand
+\begin{table}[tbp]
+\centering
+\caption{The 20 firms with the most announcements in the primary sample: announcement moves and double-exponential laws.}
+\label{tab:est-firms}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrrrrrrrrrr}
+\toprule
+ &  &  & \multicolumn{2}{c}{$\sigma_J$ (\%)} & \multicolumn{3}{c}{\shortstack{pricing\\estimator}} & \multicolumn{3}{c}{\shortstack{MLE with\\diffusion}} &  &  \\
+\cmidrule(lr){4-5}\cmidrule(lr){6-8}\cmidrule(lr){9-11}
+Firm & $n$ & $\overline{|x|}$ (\%) & RMS & corr. & $\hat p_E$ & $\hat\eta_{1,E}$ & $\hat\eta_{2,E}$ & $\hat p_E$ & $\hat\eta_{1,E}$ & $\hat\eta_{2,E}$ & $\sigma_J^{Q}$ (\%) & ratio \\
+\midrule
+TRV & 22 & 3.8 & 4.8 & 4.6 & 0.68 & 31.8 & 27.8 & 0.71 & 29.0 & 23.7 & 4.0 & 0.92 \\
+FITB & 22 & 2.4 & 3.1 & 1.4 & 0.36 & 86.5 & 115.3 & 0.44 & 68.5 & 51.0 & 4.0 & 10.79 \\
+VMI & 22 & 7.1 & 8.8 & 8.6 & 0.68 & 17.4 & 14.2 & 0.68 & 15.9 & 13.1 & 6.2 & 0.60 \\
+MEDP & 22 & 9.4 & 11.9 & 11.7 & 0.41 & 9.9 & 15.0 & 0.41 & 8.8 & 13.4 & 13.3 & 1.33 \\
+AON & 21 & 4.0 & 4.9 & 4.6 & 0.52 & 29.3 & 31.9 & 0.51 & 24.9 & 28.2 & 3.6 & 0.80 \\
+CB & 21 & 2.5 & 3.4 & 3.0 & 0.52 & 42.5 & 52.9 & 0.58 & 41.4 & 48.8 & 3.2 & 1.32 \\
+PLD & 21 & 2.6 & 3.5 & 2.9 & 0.48 & 47.3 & 49.3 & 0.36 & 35.1 & 53.3 & 2.7 & 0.77 \\
+CBRE & 21 & 4.5 & 5.9 & 5.4 & 0.76 & 22.2 & 30.0 & 0.72 & 21.6 & 39.6 & 5.4 & 1.05 \\
+TFC & 21 & 3.3 & 4.1 & 3.5 & 0.33 & 41.0 & 38.9 & 0.44 & 40.8 & 30.8 & 3.0 & 4.89 \\
+HON & 21 & 3.9 & 4.4 & 4.1 & 0.24 & 25.9 & 37.0 & 0.24 & 23.4 & 31.5 & 4.3 & 1.24 \\
+ORLY & 21 & 4.6 & 5.5 & 5.3 & 0.52 & 29.9 & 24.3 & 0.51 & 28.0 & 21.5 & 5.5 & 1.40 \\
+EFX & 21 & 5.5 & 7.2 & 7.0 & 0.33 & 17.2 & 22.0 & 0.27 & 13.0 & 22.2 & 6.7 & 1.21 \\
+CMC & 21 & 4.5 & 5.7 & 5.3 & 0.57 & 24.1 & 30.7 & 0.64 & 25.1 & 25.2 & 6.2 & 1.97 \\
+IQV & 21 & 4.8 & 5.9 & 5.6 & 0.62 & 20.3 & 38.8 & 0.61 & 18.8 & 41.3 & 5.6 & 1.02 \\
+BKR & 21 & 3.9 & 4.5 & 3.7 & 0.57 & 35.1 & 43.0 & 0.57 & 31.2 & 44.5 & 4.7 & 2.90 \\
+DECK & 21 & 7.8 & 9.5 & 9.1 & 0.71 & 14.4 & 15.7 & 0.76 & 13.8 & 12.3 & 9.5 & 1.17 \\
+DG & 21 & 7.5 & 11.8 & 11.7 & 0.29 & 13.7 & 10.6 & 0.27 & 16.4 & 13.0 & 8.1 & 0.60 \\
+CINF & 21 & 5.7 & 7.0 & 6.8 & 0.62 & 31.0 & 15.1 & 0.62 & 27.1 & 12.5 & 5.0 & 0.59 \\
+ODFL & 21 & 5.1 & 6.6 & 6.2 & 0.52 & 20.7 & 25.8 & 0.57 & 20.4 & 20.5 & 5.4 & 0.73 \\
+MOH & 21 & 5.7 & 7.2 & 6.9 & 0.48 & 15.0 & 35.1 & 0.54 & 14.3 & 28.2 & 6.5 & 1.37 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}\footnotesize
+$x$ is the realized announcement log move between the pre- and post-event snapshots (parity-implied spots, split and dividend adjusted); $z^2=x^2-\sigma_{\mathrm{HV}}^2\,d/252$ removes the diffusion of the $d$ non-announcement trading days between the snapshots, with $\sigma_{\mathrm{HV}}$ the trailing background volatility.  Firms ranked by the number of announcements in the primary sample 2020--2025, ties broken by the tighter median pre-event relative spread; latest ticker shown.  RMS: root mean square of $x$; corr.: $(\overline{z^2})^{1/2}$.  A missing $\sigma_{\mathrm{HV}}$ (1 of the 424 moves in the table) takes the median $\sigma_{\mathrm{HV}}$ of the firm's other events (descriptive full-sample fits).  The pricing estimator takes the sign split of the raw moves ($\hat p_E$, mean up and mean down move) and rescales both rates so that the variance of the law equals $\overline{z^2}$, with $\etaE{1}\ge1.5$; the MLE maximizes the exact likelihood of $Z+\mathcal N(0,\sigma_{\mathrm{HV}}^2d/252)$, $Z\sim\DE(\pE,\etaE{1},\etaE{2})$.  $\sigma_J^{Q}$: median two-expiry implied announcement standard deviation at the pre-event snapshot; ratio: the firm's $\overline{\sigma_J^{2,Q}}/\overline{z^2}$ (Table~\ref{tab:est-premium}).  Written by \texttt{code/scripts/estimate\_firms.py}; numbers in \texttt{output/estimation\_firms.json}.
+\end{minipage}
+\end{table}

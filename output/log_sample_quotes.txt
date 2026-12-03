@@ -1,0 +1,17 @@
+loading inputs
+  snapshot labels verified: {'pre': {'events': 29127, 'label_not_a_snapshot': 0, 'effective_date_mismatch': 0, 'redundant_snapshot': 0, 'label_differs_from_effective_date': 106, 'partial_snapshot': 152}, 'post': {'events': 29127, 'label_not_a_snapshot': 0, 'effective_date_mismatch': 0, 'redundant_snapshot': 0, 'label_differs_from_effective_date': 145, 'partial_snapshot': 152}}
+pulling quotes: {'post': 30545, 'pre': 30545, 'wk': 1837} keys
+  rows by leg: {'post': 789284, 'pre': 792286, 'wk': 38488} (0.0 min)
+quote-level quantities and filters (pre-event, primary)
+  792286 pre-event quotes, kept 151969 (0.8 min)
+post-event quotes and the link
+weekly (secondary) quotes and settlement
+funnel, tables, figure
+  vendor vol vs own IV (kept): corr 0.9788, median |diff| 0.0148; calendar-time own IV: median |diff| 0.0062
+  wrote sample_quotes.parquet (792286 rows) and sample_weekly.parquet (38488 rows)
+checks: re-derivation of random events from raw rows
+  re-derivation event 17156 MOH 2021-10-27: rows 36 / raw 36, kept 4 / 4, max |dIV| 2.441380431150719e-13, passed True
+  re-derivation event 19402 OLLI 2024-06-05: rows 36 / raw 36, kept 11 / 11, max |dIV| 1.6109336087311021e-13, passed True
+  re-derivation event 22822 SAIA 2022-02-02: rows 36 / raw 36, kept 9 / 9, max |dIV| 2.0294876890147862e-13, passed True
+  uniqueness: {'sample_quotes_duplicated_contracts': 0, 'sample_weekly_duplicated_contracts': 0, 'events_in_quotes_not_in_sample': 0, 'events_in_weekly_not_in_secondary': 0, 'firm_E_pairs_duplicated_in_quotes': 0, 'event_ids_with_two_symbols': 0}
+done in 109.3s

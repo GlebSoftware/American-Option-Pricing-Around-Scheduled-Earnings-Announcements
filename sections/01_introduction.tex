@@ -1,0 +1,236 @@
+% 01_introduction.tex -- introduction and literature positioning.  Every number of this study is a macro written
+% by a script: \Res... (tables/results_macros.tex), \Dat... (tables/data_macros.tex), \Est... (tables/est_macros.tex),
+% \Ver... (tables/verif_macros.tex), \Rec... (tables/recent_macros.tex) and \Fr... (tables/front_macros.tex, written
+% by code/scripts/frontmatter_macros.py, which also checks the statements of the findings paragraph that are made
+% in words).  Literature statements were checked against the cited papers' abstracts or full texts on 2026-10-13;
+% those on Section 6 of leung2014 (full text, arXiv:1412.8414v2) and on alexiou2025, fang2009, toivanen2010,
+% leentvaar2006 and haug2003 (publisher abstracts and metadata) on 2026-10-15.  Statements that could be checked only
+% against secondary sources are hedged.
+\section{Introduction}\label{sec:intro}
+
+Four times a year a listed firm reports its earnings on a date that it announces weeks in advance.  For an
+option that expires a few days or weeks after that date, the return on the announcement is a large part of
+the variance the option has to price.  \citet{patell1979} follow Black--Scholes implied variances through annual earnings disclosures and
+find systematic shifts around the release; \citet{patell1981} extend the evidence to quarterly announcements,
+where implied volatility rises into the announcement and falls sharply after it, and \citet{whaleycheung1982}
+test whether option prices anticipate quarterly announcements efficiently.  \citet{ederingtonlee1996}
+document the same pattern for scheduled macroeconomic releases in Treasury bond, Eurodollar and Deutsche mark
+options, and \citet{donders2000} find it in individual stock options around earnings announcements, together
+with higher trading volume and a build-up of open interest before the event.  The announcement return itself
+behaves like a jump: the jumps that the nonparametric test of \citet{leemykland2008} detects in individual
+United States stocks coincide with scheduled earnings announcements and firm-specific news.
+
+The example that opens \citet{dubinsky2006} shows the magnitudes.  Before Intel's July 1997 announcement
+the at-the-money July call traded at a Black--Scholes implied volatility of 71 percent while the August call
+traded at 45 percent; the day after the announcement the July call's implied volatility was 43 percent.  In
+a diffusion with constant volatility, variance accrues in proportion to calendar time, so the two maturities
+would have to share one implied volatility; a deterministic time-varying volatility can match both only by
+concentrating the variance in the event window, which is the announcement jump in disguise and still makes
+the announcement return Gaussian.  The announcement adds a lump of variance at a known time, so total variance
+to expiry is the diffusive variance plus a term that does not shrink with the time to expiry
+\citep{dubinsky2006}.  A Black--Scholes price with
+an inflated volatility can match one quote but not the pre-event smile, whose wings reflect the fat tails and
+asymmetry of the announcement return, and it misstates the time decay of every position.  A Poisson jump-diffusion \citep{merton1976,kou2002} has the right tail shape but the wrong timing:
+it spreads the event over the option's life, assigns positive probability to no move and to several moves, and
+ties the jump variance to the time to expiry.  Section~\ref{sec:verification} compares the three
+specifications at equal total variance.
+
+A second strand of the literature measures how the market prices announcement risk, and it forces a
+distinction that I keep throughout.  \citet{dubinsky2006} estimate the risk-neutral announcement volatility
+from the term structure of implied volatility before the announcement and from its change across it, and
+find that it exceeds the volatility of realized announcement returns, which they read as a volatility risk
+premium.  \citet{dubinsky2019} develop this into reduced-form models and estimators that
+separate announcement uncertainty from day-to-day volatility, and find that the anticipated uncertainty is
+large, varies over time and forecasts future return volatility.  \citet{barth2014} find that the premiums in
+option prices around announcements are associated with the non-diversifiable component of announcement
+volatility risk and are concentrated among bellwether firms.  \citet{kelly2016} show that options whose lives
+span scheduled political events are more expensive than neighboring options, with a steeper smirk and a
+larger variance risk premium.  \citet{gao2018} find that single-stock straddles lose money on average but that
+at-the-money straddles bought three days before an earnings announcement and held to the announcement date
+return 3.34 percent on average, which they read as investors underestimating announcement uncertainty.
+\citet{alexiou2025} find that short-dated implied volatility curves often turn concave before earnings
+announcements, which points to a bimodal risk-neutral law of the announcement return, and that firms with concave
+curves have larger announcement moves.  The lesson for a
+pricing study is that the difference between the option-implied and the historical announcement variance is a
+difference between two laws: a risk premium in the reading of \citet{dubinsky2006} and \citet{barth2014},
+underestimated uncertainty in the reading of \citet{gao2018}.  In either reading it is not an error of the pricing
+model, up to estimation error.  A model whose announcement law is estimated
+from past returns and priced against market quotes therefore measures premium plus model error; a model whose
+announcement variance is calibrated to the same chain can be judged only on the strikes and maturities it was
+not fitted to.  I report both and say which object each comparison measures.
+
+\paragraph{Models.}
+\citet{merton1976} prices options when returns mix a diffusion with a compound Poisson jump component whose
+sizes are lognormal, and \citet{kou2002} replaces the lognormal by the double exponential, which matches the
+leptokurtosis of returns and the volatility smile while keeping closed-form prices for vanilla and several
+path-dependent options; \citet{kouwang2004} extend the tractability to first-passage, barrier, lookback and
+perpetual American problems and give an analytic approximation for finite-horizon American options in the manner
+of Barone-Adesi and Whaley \citep[see also][]{conttankov2004}.  Two features of the double exponential matter here.
+Its memoryless tails give the integral operator closed-form weights and an evaluation whose cost is linear in the
+grid size \citep{toivanen2008}, and its shape, a sign and an exponentially distributed size on each side, describes
+an announcement return whose direction and magnitude are both uncertain, with fatter tails than a Gaussian of the
+same variance.  Its density peaks at a zero move, however, while the concave pre-announcement curves of
+\citet{alexiou2025} suggest a law with two modes.
+Jumps at deterministic times have a history in the yield-curve literature: \citet{piazzesi2001,piazzesi2005}
+model the Federal Reserve's target as a jump process whose intensity depends on the calendar of Federal Open
+Market Committee meetings, and \citet{beber2006} compare option-implied state-price densities of Treasury
+bond prices shortly before and after scheduled macroeconomic announcements.  For equities,
+\citet{dubinsky2006} build a no-arbitrage model with a jump of random size at the known announcement time,
+note that absence of arbitrage requires the expected price jump at a deterministic time to be zero, and
+report that adding the announcement jump to a stochastic-volatility model roughly halves its pricing errors
+around earnings dates.  The specification closest to mine is \citet{leung2014}, who combine Kou dynamics
+with a double-exponential (or Gaussian) jump on the announcement date, derive pricing formulas and
+implied-volatility asymptotics, calibrate to the pre-event surface and compare the risk-neutral jump law with its
+historical counterpart.  For the American put before the announcement they set up two linear complementarity
+problems linked at the announcement by the jump integral, solve them backward in time by the Fourier space time
+stepping of \citet{jackson2008}, show numerically that the exercise boundary falls steeply as the announcement approaches, note
+by Jensen's inequality that an imminent announcement leaves no exercise region, and give a
+Barone-Adesi--Whaley-type approximation \citep[Section~6]{leung2014}.  I adopt their specification under the name
+Kou jump-diffusion with a scheduled earnings jump (Kou-SEJ), with the jump compensated so that it is
+mean-preserving for the stock price, and their two-stage formulation of the American problem.
+
+\paragraph{Numerical methods.}
+Pricing under Kou-SEJ means solving a partial integro-differential equation (PIDE) with a jump condition at
+the announcement, and, for American options, a linear complementarity problem (LCP).  The finite-difference
+treatment of the jump-diffusion PIDE is mature.  \citet{andersenandreasen2000} pair an alternating-direction
+implicit scheme with FFT evaluation of the integral; \citet{dhalluin2005} prove stability and convergence of
+an implicit scheme with a fixed-point iteration for the integral, computed as a correlation by FFT with
+wrap-around control; \citet{almendral2005} use the second-order backward differentiation formula with an
+iterative splitting of the system matrix; \citet{cont2005} analyze an explicit-implicit scheme, its
+localization error and kernels of infinite activity; \citet{briani2007} apply implicit-explicit
+Runge--Kutta methods; \citet{feng2008} extrapolate the IMEX Euler scheme to high order; \citet{kwonlee2011a}
+prove stability and second-order convergence of a three-time-level scheme with tridiagonal systems; and
+\citet{toivanen2008} gives the algorithm of optimal cost for the Kou integral that I use, together with
+European and American reference prices.  The implicit-explicit multistep construction itself, with the
+differential operator implicit by Crank--Nicolson and the integral explicit by second-order
+Adams--Bashforth (IMEX-CNAB), goes back to \citet{ascher1995}; \citet{frank1997} analyze the linear
+stability of its popular second-order members, and \citet{salmi2014} study IMEX-midpoint, IMEX-CNAB and
+IMEX-BDF2 families for the jump-diffusion PIDE by Fourier analysis and, under their assumptions and time-step
+restrictions, find the IMEX-CNAB and IMEX-BDF2 families absolutely stable for every value of the split parameter and
+the IMEX-midpoint family only when the term $-\lambda u$ is wholly implicit.  For the early-exercise constraint, \citet{jaillet1990} give the variational-inequality
+formulation and justify the algorithm of \citet{brennanschwartz1977}; \citet{cryer1971} solves the discrete
+LCP by projected over-relaxation; \citet{forsyth2002} show that a penalty method attains quadratic convergence
+only with a time-step selector, and \citet{dhalluin2004} extend it to jump diffusions; \citet{ikonen2004}
+introduce the operator-splitting treatment of the constraint; and \citet{kwonlee2011b}, \citet{salmi2011}
+and \citet{salmi2012} develop, compare and survey these solvers for finite-activity jump diffusions.  Because the payoff is not smooth, Crank--Nicolson needs the damped start of
+\citet{rannacher1984}, whose effect on prices and derivatives \citet{giles2006} analyze; \citet{pooley2003}
+show that payoff smoothing, grid shifting and projection help only together with a suitable time-stepping
+scheme.  Lattices for jump diffusions exist \citep{amin1993,hilliardschwartz2005}, as do transform methods:
+the Fourier-cosine expansion of \citet{fang2008}, my European benchmark, and its extension to early exercise
+\citep{fang2009}, and the Fourier space time-stepping of \citet{jackson2008}, which also prices Bermudan and
+American options; \citet{toivanen2010} gives a high-order front-tracking finite-difference method for American
+options under jump-diffusion models, with Kou dynamics among its examples.  A condition at a known date inside a finite-difference march is standard for
+discrete dividends: the option value is carried across the ex-dividend date by the deterministic shift
+$S\to S-D$, interpolated on the grid, and the exercise check follows \citep{leentvaar2006}; see also
+\citet{haug2003} on the discrete-dividend problem.  The announcement replaces that shift by a jump of random size,
+an integral operator applied once, and \citet{leung2014} already carry the American problem across it in Fourier
+time stepping.  In a finite-difference multistep scheme the jump does more: it invalidates the Adams--Bashforth
+history and the smoothing of the Rannacher start, which must be restarted after it, and the projection has to act
+on the post-jump value.  That step and its verification are the numerical content of this paper.
+
+\paragraph{Estimation.}
+The parameters of the Kou model are estimated from daily returns by maximum likelihood in
+\citet{ramezani2007}, who fit index and individual-stock data and compare the fit with lognormal
+jump-diffusion and geometric Brownian motion by an information criterion.  Jump-diffusion likelihoods are
+treacherous: the likelihood of a mixture of normals is unbounded as the variance of one component tends to zero,
+and \citet{honore1998} documents this unboundedness for the likelihood of a jump-diffusion, whose unconstrained
+maximization is therefore unreliable.  \citet{aitsahalia2004} shows that Brownian noise can be disentangled from
+jumps as the sampling interval shrinks, \citet{mancini2009} separates them by a threshold rule, and
+\citet{leemykland2008} test for jumps at intraday frequency.  None of this resolves the
+identification problem that matters here.  From a few years of daily returns the intensity, the sign
+probability and the two tail parameters of a Poisson jump component trade off against the diffusion
+coefficient, and a threshold fixed at a multiple of the sample standard deviation flags a fixed fraction of
+observations under any continuous law and so does not identify an intensity.  The scheduled jump is
+different: its timing is known, so the announcement returns themselves, one per quarter, are a sample from
+its law.  The sample is small: among the holdout events with at least \DatMinPast{} prior announcements of the
+same firm, the median event had \FrNpastMedHold, and no event had more than \FrNpastMaxAll.  I estimate the law
+from each firm's own past announcement returns, measure by Monte Carlo what such histories can reveal, compare the
+law with the one implied by the pre-event option chain through the two-maturity decomposition of
+\citet{dubinsky2006}, and estimate the background diffusion from returns outside the announcement windows.
+
+\paragraph{Findings.}
+Black--Scholes with a background volatility estimated outside past announcement windows (BS-HV) was far too cheap
+before announcements, with mean errors of \ResBiasBSHVDev{} and \ResBiasBSHVHold{} implied-volatility points in the
+development and holdout samples (on the common sample of the nine models, whose development part holds the
+announcements of \ResYearsSpanDev{} only).  Adding the firm's historical announcement variance, which uses no option price,
+cut BS-HV's root-mean-square error in the holdout, under the pre-registered metric, by \ResRedvegaDJhistHold\% in
+DJ-hist, a Gaussian announcement law with the firm's mean squared past move as its variance, and by
+\ResRedvegaKouPHold\% in Kou-SEJ-P, a double-exponential law whose variance is that second moment net of the
+diffusion in the announcement window; the two differ in the variance as well as in the shape of the law.  The
+option-implied
+announcement variance cut it by \ResRedvegaKouQHold\% in Kou-SEJ-Q, the Kou-SEJ model calibrated to the
+at-the-money quotes of the two nearest expirations that contain the announcement, but most of that advantage is the
+at-the-money level of the event's own chain, to which these models are fitted: the market's at-the-money
+volatility, held flat across strikes, did at least as well.  Away from the at-the-money strike of the two
+calibration expirations, which hold almost all quotes, the double-exponential shape did worse than a Gaussian
+announcement law with the same level.  On the few quotes of other expirations (\ResNquotesOosHold{} holdout quotes
+in \ResNeventsOosHold{} events) it was slightly better, though not significantly, and on the later announcements of
+Section~\ref{sec:recent}, evaluated on an expiration that neither calibrated model uses, slightly worse.  The market smile was
+skewed toward low strikes.  The Kou-SEJ-Q smile, whose shape comes from the asymmetry and tail ratio of the firm's
+few past moves, lay above the flat Gaussian level on both sides and most of all at high strikes.  The
+option-implied announcement variance exceeded the realized one by factors of \ResPremDev{} in the development
+sample and \ResPremHold{} in the holdout, a difference between the risk-neutral and the realized law that I keep
+apart from pricing error throughout; with maturities counted in trading days the holdout ratio was
+\EstPremTrHold, within clock and term-structure uncertainty of one (Section~\ref{sec:est-premium}).  The American price helped for calls with an ex-dividend date in their life and not for puts.  Of the \FrNpredWords{} pre-registered
+predictions, \FrPredHoldBoth{} held in both samples, \FrPredHoldOnly{} in the holdout only, and \FrPredFailBoth{}
+failed in both; Section~\ref{sec:res-predictions} reports every component and Section~\ref{sec:discussion} what
+the failures teach.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item A finite-difference realization of the two-stage American problem of \citet{leung2014}
+        (Section~\ref{sec:method}).  It uses the IMEX-CNAB scheme of \citet{salmi2014}, with the whole differential
+        operator implicit and only the integral explicit, the evaluation of the Kou integral of
+        \citet{toivanen2008}, whose cost is linear in the number of grid points, and the LCP solvers of
+        Section~\ref{sec:lcp}; it applies the announcement once as a discrete operator with exact quadrature weights
+        for the shifted announcement density and closed-form tails, restarts the Adams--Bashforth history and the
+        Rannacher start after it, and applies the exercise decision to the post-jump value.  A proof, for every
+        convex payoff that is not affine and every announcement law of full support, of the no-exercise property at the instant before a compensated announcement that
+        \citet{leung2014} note for the put by Jensen's inequality, of the nonnegativity of the announcement
+        optionality, and of the collapse of the put's exercise boundary as the announcement approaches, whose steep
+        fall they show numerically (Section~\ref{sec:exercise}).  A verification against Fourier-cosine prices, an
+        exact benchmark for the scheduled jump built from the product of the Kou and announcement characteristic
+        functions, the American put values that \citet{salmi2011} list for the test case of \citet{toivanen2008},
+        and the published American prices with an announcement of \citet{leung2014}, with the orders as observed, the
+        temporal order of the American scheme measured on its own, and a list of what the suite does not test
+        (Section~\ref{sec:verification}).
+  \item The estimators of both announcement laws, examined at the sample sizes of the data
+        (Section~\ref{sec:estimation}).  A firm's historical announcement variance is unbiased, but at $n=12$, the
+        Monte Carlo history length nearest the holdout median of \FrNpastMedHold{} prior announcements, its standard
+        deviation is \EstDeSigJSdTwelve{} times its true value; its double-exponential shape is not identified firm by
+        firm; and a background Poisson
+        intensity is not identified from a trailing window of returns, so the models keep their jump content in the
+        announcement, whose timing is known.  The
+        option-implied announcement variance of the two-expiry decomposition \citep{dubinsky2006} is noisy event
+        by event and unbiased on average, and its ratio to the realized variance measures the earnings variance
+        premium of the sample.
+  \item A pre-registered event-level pricing-error study (a plan file of the replication package, not deposited
+        with an external registry; Section~\ref{sec:results}) of \ResNeventsPricedAll{} announcements by
+        \FrFirmsKept{} firms between \DatWindowFirst{} and \DatWindowLast{} (Sections~\ref{sec:data}
+        and~\ref{sec:results}): nine models priced with the information of the last close before each
+        announcement, a development sample through 2021 on which the specification was frozen, a holdout from 2022
+        priced afterwards with the frozen code and priced again with it after a recorded data correction
+        (deviation~(viii) of Section~\ref{sec:res-design}), every pre-registered test reported with its verdict, and
+        every deviation from the plan labeled.  A post-freeze analysis, labeled as such, recalibrates the American model to the American
+        quotes (Appendix~\ref{app:res-amcal}).
+  \item An out-of-calibration check on \RecEvents{} announcements by \RecFirms{} large firms between
+        \DatRecFirst{} and \DatRecLast, after the frozen database ends, evaluated on an expiration that neither
+        calibrated model uses (Section~\ref{sec:recent}), on a sample priced before the freeze that supplied the
+        primary Kou-SEJ-Q specification, and model prices for all \DatRecUpcoming{} announcements scheduled after the snapshot of \DatRecSnapshot, recorded with a hash before the events for
+        evaluation in a later version (Appendix~\ref{app:exante}).
+\end{itemize}
+
+The rest of the paper is organized as follows.  Section~\ref{sec:model} sets out the model, its constraints,
+the compensators and the European price used for verification.  Section~\ref{sec:pricing} states the pricing
+problem (PIDE, jump condition, LCP and far-field conditions) and the results on exercise around the
+announcement.  Section~\ref{sec:method} describes the discretization, the IMEX-CNAB time stepping with the
+announcement step, and the LCP solvers, and Section~\ref{sec:verification} reports the verification, including the
+equal-variance comparison of the scheduled, Poisson and Gaussian specifications.  Section~\ref{sec:estimation}
+studies the estimators of the announcement laws and of the background and measures the earnings variance premium.
+Section~\ref{sec:data} describes the option database, the event sample and the filters.
+Section~\ref{sec:results} reports the pre-registered study and, in Section~\ref{sec:recent}, the recent
+announcements.  Section~\ref{sec:discussion} discusses the results and their limitations, and
+Section~\ref{sec:conclusion} concludes.  Appendices~\ref{app:proofs} to~\ref{app:data} hold the proofs, the
+implementation details, the derivations and Monte Carlo designs of the estimation, and the data details;
+Appendix~\ref{app:exante} records the ex-ante model prices, and Appendix~\ref{app:results} holds the secondary
+tables of the empirical study, the post-freeze American calibration and the recent results by firm.

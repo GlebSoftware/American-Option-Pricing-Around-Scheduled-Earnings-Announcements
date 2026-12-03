@@ -1,0 +1,28 @@
+% Written by code/scripts/results_analysis.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{The 90\% Model Confidence Set (10\% level) \citep{hansen2011}. Loss: event average of the per-event mean squared IV error (vol.\ points$^2$). $T_{\max}$ statistic, elimination of the model with the largest standardized excess loss, MCS $p$-values as running maxima, 1,000 moving-block bootstrap draws of four consecutive announcement weeks. In: the model belongs to the 90\% MCS; In$_{v}$: the same with the pre-registered vega-scaled loss (squared price error over the BS vega at the quote's own IV). Common sample and conventions as in Table~\ref{tab:res-errors}.}
+\label{tab:res-mcs}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrccrrccrrcc}
+\toprule
+ & \multicolumn{4}{c}{Development 2021} & \multicolumn{4}{c}{Holdout 2022--2025} & \multicolumn{4}{c}{All 2021--2025} \\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}\cmidrule(lr){10-13}
+Model & Loss & $p_{\mathrm{MCS}}$ & In & In$_{v}$ & Loss & $p_{\mathrm{MCS}}$ & In & In$_{v}$ & Loss & $p_{\mathrm{MCS}}$ & In & In$_{v}$ \\
+\midrule
+BS-HV & 273.6 & 0.003 &  &  & 482.3 & 0.000 &  &  & 440.3 & 0.000 &  &  \\
+CRR-HV & 246.5 & 0.007 &  &  & 434.3 & 0.000 &  &  & 396.5 & 0.000 &  &  \\
+BS-IVlong & 81.1 & 0.016 &  &  & 124.0 & 0.033 &  &  & 115.4 & 0.012 &  &  \\
+Mkt-ATM & 37.3 & 0.382 & \checkmark & \checkmark & 42.6 & 0.412 & \checkmark & \checkmark & 41.6 & 0.623 & \checkmark & \checkmark \\
+DJ-hist & 171.5 & 0.016 &  &  & 252.2 & 0.033 &  &  & 235.9 & 0.012 &  &  \\
+DJ-implied & 37.3 & 1.000 & \checkmark & \checkmark & 42.7 & 0.293 & \checkmark &  & 41.6 & 0.483 & \checkmark &  \\
+Kou-SEJ-P & 166.7 & 0.012 &  &  & 264.7 & 0.023 &  &  & 245.0 & 0.008 &  &  \\
+Kou-SEJ-Q & 38.0 & 0.382 & \checkmark &  & 42.1 & 1.000 & \checkmark &  & 41.3 & 1.000 & \checkmark &  \\
+Kou-SEJ-Q-prereg & 39.9 & 0.273 & \checkmark &  & 53.9 & 0.033 &  &  & 51.1 & 0.012 &  &  \\
+\midrule
+Events / weeks & \multicolumn{4}{c}{1,386 / 48} & \multicolumn{4}{c}{5,507 / 167} & \multicolumn{4}{c}{6,893 / 215} \\
+\bottomrule
+\end{tabular}}
+\end{table}

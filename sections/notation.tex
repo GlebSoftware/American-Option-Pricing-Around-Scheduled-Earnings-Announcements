@@ -1,0 +1,47 @@
+% notation.tex -- one symbol, one meaning.  Every section file uses these macros; never type the raw symbol.
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}                 % imaginary unit; i stays a grid index
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Nat}{\mathbb{N}}
+\newcommand{\ind}[1]{\mathbf{1}_{\{#1\}}}
+\newcommand{\Lop}{\mathcal{L}}               % full generator (differential + integral)
+\newcommand{\Dop}{\mathcal{D}}               % differential (implicit) part
+\newcommand{\Jop}{\mathcal{J}}               % integral (explicit) part
+\newcommand{\Eop}{\mathcal{P}_E}             % announcement (jump-condition) operator
+\newcommand{\payoff}{\varphi}                % payoff function
+\newcommand{\cf}{\phi}                       % characteristic function
+\newcommand{\loglik}{\ell}                   % log-likelihood
+\newcommand{\ret}{\varrho}                   % log return (r is the interest rate)
+\newcommand{\res}{\varsigma}                 % PSOR residual
+\newcommand{\stopt}{\vartheta}               % stopping time (tau is the time to maturity)
+\newcommand{\sorw}{\omega_{\mathrm{SOR}}}    % SOR relaxation parameter (omega alone is a Fourier frequency)
+\newcommand{\Vn}[1]{\mathbf{V}^{#1}}         % grid vector at time level #1
+\newcommand{\dtau}{\Delta\tau}
+\newcommand{\dx}{\Delta x}
+\newcommand{\Mx}{M}                          % number of spatial intervals
+\newcommand{\Nt}{N}                          % number of time steps
+\newcommand{\tE}{t_E}                        % announcement time
+\newcommand{\tauE}{\tau_E}                   % T - t_E
+\newcommand{\kE}{\kappa_E}                   % announcement compensator ln E[e^Z]
+\newcommand{\pE}{p_E}
+\newcommand{\etaE}[1]{\eta_{#1,E}}
+\newcommand{\DE}{\mathrm{DE}}
+\newcommand{\BS}{\mathrm{BS}}
+\newcommand{\CRR}{\mathrm{CRR}}
+\newcommand{\COS}{\mathrm{COS}}
+\DeclareMathOperator{\FFT}{FFT}
+\DeclareMathOperator{\IFFT}{IFFT}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\DeclareMathOperator{\RMSE}{RMSE}
+\DeclareMathOperator{\MAE}{MAE}
+\DeclareMathOperator{\MAPE}{MAPE}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\pos}[1]{\left(#1\right)^{+}}

@@ -1,0 +1,29 @@
+% Written by code/scripts/results_analysis.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Post-event pricing errors: event-average RMSE in implied-volatility points at $d_{\mathrm{post}}$ of the contracts quoted at $d_{\mathrm{pre}}$ (quotes passing the filters at $d_{\mathrm{post}}$), each model priced with its background diffusion only, and the reduction relative to BS-HV with 90\% event-bootstrap interval; Red.\ vega: the reduction with the pre-registered vega-scaled error (price error over the BS vega at the post-event quote's own IV), the statistic of P1. DJ-hist and Kou-SEJ-P share the BS-HV background, so their post-event prices equal BS-HV's. Mkt-ATM at $d_{\mathrm{post}}$ uses the post-event ATM IV (information of $d_{\mathrm{post}}$): it is a reference, not a forecast. The development post-event sample, like the common sample, has no 2020 event.}
+\label{tab:res-post}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrlrrlrrlr}
+\toprule
+ & \multicolumn{3}{c}{Development 2021} & \multicolumn{3}{c}{Holdout 2022--2025} & \multicolumn{3}{c}{All 2021--2025} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Model & RMSE & Red.\ vs BS-HV (\%) & Red.\ vega (\%) & RMSE & Red.\ vs BS-HV (\%) & Red.\ vega (\%) & RMSE & Red.\ vs BS-HV (\%) & Red.\ vega (\%) \\
+\midrule
+Events & 932 &  &  & 3,986 &  &  & 4,918 &  &  \\
+Quotes & 6,888 &  &  & 32,325 &  &  & 39,213 &  &  \\
+\midrule
+BS-HV & 7.14 & -- & -- & 7.77 & -- & -- & 7.65 & -- & -- \\
+CRR-HV & 6.66 & 6.8 [5.3, 8.3] & 4.3 & 6.96 & 10.4 [9.5, 11.4] & 5.7 & 6.90 & 9.8 [9.0, 10.7] & 5.4 \\
+BS-IVlong & 6.29 & 12.0 [6.8, 17.0] & 6.4 & 7.78 & $-$0.2 [$-$5.2, 4.6] & $-$7.5 & 7.50 & 2.0 [$-$2.2, 6.2] & $-$5.0 \\
+Mkt-ATM & 3.18 & 55.5 [52.5, 58.4] & 57.2 & 3.95 & 49.2 [46.6, 51.8] & 51.8 & 3.80 & 50.3 [48.1, 52.5] & 52.8 \\
+DJ-hist & 7.14 & 0.0 [0.0, 0.0] & 0.0 & 7.77 & 0.0 [0.0, 0.0] & 0.0 & 7.65 & 0.0 [0.0, 0.0] & 0.0 \\
+DJ-implied & 4.80 & 32.9 [29.2, 36.5] & 34.1 & 6.02 & 22.4 [18.6, 26.1] & 25.3 & 5.79 & 24.3 [21.0, 27.5] & 26.9 \\
+Kou-SEJ-P & 7.14 & 0.0 [0.0, 0.0] & 0.0 & 7.77 & 0.0 [0.0, 0.0] & 0.0 & 7.65 & 0.0 [0.0, 0.0] & 0.0 \\
+Kou-SEJ-Q & 5.07 & 29.0 [25.2, 32.7] & 30.6 & 6.42 & 17.3 [13.3, 21.2] & 20.6 & 6.17 & 19.4 [15.9, 22.8] & 22.4 \\
+Kou-SEJ-Q-prereg & 4.80 & 32.9 [29.2, 36.5] & 34.1 & 6.02 & 22.4 [18.6, 26.1] & 25.3 & 5.79 & 24.3 [21.0, 27.5] & 26.9 \\
+\bottomrule
+\end{tabular}}
+\end{table}

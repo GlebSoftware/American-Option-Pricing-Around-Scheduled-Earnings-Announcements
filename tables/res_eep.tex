@@ -1,0 +1,42 @@
+% Written by code/scripts/results_analysis.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Early exercise. Panel A: distribution of the early-exercise premium of the American Kou-SEJ-Q (finite differences, stratified 10\% subsample of events) and of CRR-HV (binomial control variate, all quotes), for puts by $|\Delta|$ bin and for calls whose life holds an ex-dividend date; median (\%) is relative to the European price; $>$HS: share of quotes whose premium exceeds the half-spread $(\mathrm{ask}-\mathrm{bid})/2$ of the quote, and Med./HS the median ratio of the premium to the half-spread (post-freeze additions, descriptive). Panel B: event-average RMSE in implied-volatility points under the European and the American model (second and third column of each block) and the reduction from using the American price, with 90\% event-bootstrap intervals; Kou-SEJ-Q-Am on the subsample with its own price, CRR-HV on the common sample. Market IVs are European inversions of American quotes; Kou-SEJ-Q is calibrated to such IVs at the money.}
+\label{tab:res-eep}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{llrrrrrrrrrrrr}
+\toprule
+ &  & \multicolumn{6}{c}{Development 2021} & \multicolumn{6}{c}{Holdout 2022--2025} \\
+\cmidrule(lr){3-8}\cmidrule(lr){9-14}
+Method & Quotes & $n$ & Median (\$) & P90 (\$) & Median (\%) & $>$HS (\%) & Med./HS & $n$ & Median (\$) & P90 (\$) & Median (\%) & $>$HS (\%) & Med./HS \\
+\midrule
+\multicolumn{14}{l}{\emph{A. Early-exercise premium (American minus European price)}} \\
+FD Kou-SEJ-Q & puts & 1,012 & 0.000 & 0.001 & 0.00 & 0.0 & 0.00 & 4,664 & 0.026 & 0.342 & 0.71 & 2.7 & 0.14 \\
+ & puts, $|\Delta|$ 0.15--0.35 & 178 & 0.000 & 0.000 & 0.00 & 0.0 & 0.00 & 1,044 & 0.008 & 0.054 & 0.56 & 0.7 & 0.08 \\
+ & puts, $|\Delta|$ 0.35--0.65 & 426 & 0.000 & 0.001 & 0.00 & 0.0 & 0.00 & 1,956 & 0.027 & 0.214 & 0.68 & 2.8 & 0.14 \\
+ & puts, $|\Delta|$ 0.65--0.85 & 408 & 0.000 & 0.002 & 0.00 & 0.0 & 0.00 & 1,664 & 0.074 & 0.696 & 0.87 & 3.7 & 0.18 \\
+ & calls with a dividend & 149 & 0.049 & 0.383 & 1.11 & 8.1 & 0.17 & 1,278 & 0.027 & 0.304 & 0.70 & 12.4 & 0.14 \\
+CRR-HV & puts & 9,751 & 0.000 & 0.001 & 0.00 & 0.0 & 0.00 & 44,106 & 0.013 & 0.260 & 0.46 & 1.1 & 0.07 \\
+ & puts, $|\Delta|$ 0.15--0.35 & 1,803 & 0.000 & 0.000 & 0.00 & 0.0 & 0.00 & 9,794 & 0.002 & 0.016 & 0.30 & 0.0 & 0.02 \\
+ & puts, $|\Delta|$ 0.35--0.65 & 4,058 & 0.000 & 0.000 & 0.00 & 0.0 & 0.00 & 18,093 & 0.014 & 0.112 & 0.44 & 0.4 & 0.07 \\
+ & puts, $|\Delta|$ 0.65--0.85 & 3,890 & 0.000 & 0.002 & 0.00 & 0.0 & 0.00 & 16,219 & 0.067 & 0.601 & 0.72 & 2.6 & 0.15 \\
+ & calls with a dividend & 2,122 & 0.049 & 0.492 & 1.15 & 12.7 & 0.18 & 11,747 & 0.011 & 0.295 & 0.41 & 8.4 & 0.06 \\
+\midrule
+\multicolumn{14}{l}{\emph{B. Errors of the European and the American model: events, RMSE in IV points (event average) European, American, and the reduction (\%) with 90\% interval}} \\
+Kou-SEJ-Q-Am vs Kou-SEJ-Q & all quotes & 142 & 3.84 & 3.52 & \multicolumn{3}{r}{8.4 [4.1, 12.9]} & 545 & 4.77 & 4.22 & \multicolumn{3}{r}{11.7 [8.3, 15.1]} \\
+ & calls with a dividend &  & 6.64 & 4.19 & \multicolumn{3}{r}{36.9 [28.0, 44.4]} &  & 8.34 & 5.76 & \multicolumn{3}{r}{30.9 [25.8, 35.5]} \\
+ & all puts &  & 3.11 & 3.10 & \multicolumn{3}{r}{0.0 [0.0, 0.1]} &  & 3.56 & 3.65 & \multicolumn{3}{r}{$-$2.5 [$-$4.8, 0.1]} \\
+ & puts, $|\Delta|$ 0.15--0.35 &  & 2.13 & 2.13 & \multicolumn{3}{r}{0.0 [0.0, 0.0]} &  & 2.86 & 2.79 & \multicolumn{3}{r}{2.5 [2.0, 3.1]} \\
+ & puts, $|\Delta|$ 0.35--0.65 &  & 1.39 & 1.39 & \multicolumn{3}{r}{0.0 [0.0, 0.0]} &  & 1.74 & 1.91 & \multicolumn{3}{r}{$-$9.7 [$-$11.7, $-$8.0]} \\
+ & puts, $|\Delta|$ 0.65--0.85 &  & 3.98 & 3.98 & \multicolumn{3}{r}{0.0 [0.0, 0.1]} &  & 4.91 & 5.10 & \multicolumn{3}{r}{$-$3.8 [$-$6.9, $-$0.6]} \\
+CRR-HV vs BS-HV & all quotes & 1,386 & 12.84 & 12.16 & \multicolumn{3}{r}{5.3 [4.3, 6.4]} & 5,507 & 15.59 & 14.45 & \multicolumn{3}{r}{7.3 [7.0, 7.7]} \\
+ & calls with a dividend &  & 15.38 & 11.37 & \multicolumn{3}{r}{26.1 [23.0, 29.2]} &  & 16.47 & 13.43 & \multicolumn{3}{r}{18.4 [17.3, 19.5]} \\
+ & all puts &  & 11.27 & 11.25 & \multicolumn{3}{r}{0.2 [0.1, 0.3]} &  & 13.94 & 12.97 & \multicolumn{3}{r}{7.0 [6.7, 7.3]} \\
+ & puts, $|\Delta|$ 0.15--0.35 &  & 11.80 & 11.80 & \multicolumn{3}{r}{0.0 [0.0, 0.0]} &  & 15.36 & 15.32 & \multicolumn{3}{r}{0.2 [0.2, 0.3]} \\
+ & puts, $|\Delta|$ 0.35--0.65 &  & 10.27 & 10.26 & \multicolumn{3}{r}{0.0 [0.0, 0.0]} &  & 12.96 & 12.78 & \multicolumn{3}{r}{1.4 [1.3, 1.4]} \\
+ & puts, $|\Delta|$ 0.65--0.85 &  & 11.34 & 11.30 & \multicolumn{3}{r}{0.3 [0.2, 0.5]} &  & 13.87 & 11.58 & \multicolumn{3}{r}{16.5 [15.9, 17.1]} \\
+\bottomrule
+\end{tabular}}
+\end{table}

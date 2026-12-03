@@ -1,0 +1,149 @@
+% 02_model.tex -- Section 2: the model.  Derivations are in Appendix A (sections/A_proofs.tex).
+% Macros come from sections/notation.tex.  No number in this file is a numerical result.
+\section{Model}\label{sec:model}
+
+This section defines Kou-SEJ, derives its compensators and gives the European price that
+Section~\ref{sec:verification} uses to verify the solver.  Throughout, $(\Omega,\mathcal F,(\mathcal F_t)_{t\ge0},\Q)$
+is a filtered probability space carrying the pricing measure $\Q$, and $(\mathcal F_t)$ is the filtration generated
+by the Brownian motion $W$, the compound Poisson process $\sum_{k\le N_t}Y_k$ and the process $Z\ind{t\ge\tE}$
+introduced below, augmented by the $\Q$-null sets.  The risk-free rate $r\ge0$ and the dividend yield $q\ge0$ are
+constants, the volatility $\sigma$ is positive, every rate is per year, and time is measured in trading years.  The
+option matures at $T>0$; the firm announces at a date $\tE$ that is known at time $0$.  The announcement is in the
+option's life when $0<\tE<T$.  An announcement at $\tE\le0$ has already happened, and an option that expires at
+$\tE=T$ is treated as expiring just before the announcement; in both cases the model is that of \citet{kou2002}
+(Remark~\ref{rem:nesting}).  Paths are right-continuous with left limits, and $S_{t^-}$ denotes the left limit of the
+price at $t$.
+
+\subsection{Kou dynamics away from the announcement}
+
+Away from $\tE$ the ex-dividend price follows the double-exponential jump-diffusion of \citet{kou2002},
+\begin{equation}\label{eq:kou}
+\frac{\dd S_t}{S_{t^-}}=(r-q-\lambda\kappa)\,\dd t+\sigma\,\dd W_t
++\dd\Big(\sum_{k=1}^{N_t}\big(e^{Y_k}-1\big)\Big),\qquad t\neq\tE ,
+\end{equation}
+where $W$ is a standard $\Q$-Brownian motion, $(N_t)_{t\ge0}$ is a Poisson process with intensity $\lambda\ge0$
+per year, and the log jump sizes $Y_1,Y_2,\dots$ are independent with the double-exponential density
+\begin{equation}\label{eq:fY}
+f_Y(y)=p\,\eta_1 e^{-\eta_1 y}\,\ind{y\ge0}+(1-p)\,\eta_2 e^{\eta_2 y}\,\ind{y<0},
+\qquad p\in[0,1],\quad \eta_1>1,\quad \eta_2>0 .
+\end{equation}
+$W$, $(N_t)$ and $(Y_k)$ are mutually independent.  The constraint $\eta_2>0$ makes \eqref{eq:fY} a density;
+the constraint $\eta_1>1$ makes $\E[e^{Y}]$ finite when $p>0$, which is needed for $S$ to have a finite mean
+(for $p=0$ the up-jump rate plays no role).  The compensator is
+\begin{equation}\label{eq:kappa}
+\kappa=\E\big[e^{Y}\big]-1=\frac{p\,\eta_1}{\eta_1-1}+\frac{(1-p)\,\eta_2}{\eta_2+1}-1
+=\frac{p}{\eta_1-1}-\frac{1-p}{\eta_2+1}
+\end{equation}
+(Appendix~\ref{app:kappa}).  With this $\kappa$ the compensated jump part of \eqref{eq:kou} is a martingale,
+so $e^{-(r-q)t}S_t$ is a $\Q$-martingale between announcements.  For $\lambda=0$ the dynamics are those of
+\citet{bsm1973}.
+
+\subsection{The scheduled announcement jump}
+
+Earnings are released at a date that is known in advance.  The natural way to put this into the model is one
+jump at a deterministic time, not a higher Poisson intensity around the event.  At $\tE$ the price moves once,
+\begin{equation}\label{eq:ejump-dyn}
+S_{\tE}=S_{\tE^-}\exp\big(Z-\kE\big),\qquad
+Z\sim\DE(\pE,\etaE{1},\etaE{2}),\qquad \etaE{1}>1,\ \etaE{2}>0,\ \pE\in[0,1],
+\end{equation}
+where $Z$ is independent of $(W,(N_t),(Y_k))$, and hence of $\mathcal F_{\tE^-}$, and has the density $f_E$
+of the form \eqref{eq:fY} with parameters $(\pE,\etaE{1},\etaE{2})$, and where
+\begin{equation}\label{eq:kE}
+\kE=\ln\E\big[e^{Z}\big]=\ln\Big(1+\frac{\pE}{\etaE{1}-1}-\frac{1-\pE}{\etaE{2}+1}\Big)
+\end{equation}
+is the \emph{log} compensator of the announcement.  No calendar time elapses across the announcement, so the
+martingale property of the discounted price cannot be restored by a drift term as in \eqref{eq:kou}; it has
+to be imposed on the jump itself:
+\begin{equation}\label{eq:mart}
+\E\big[S_{\tE}\,\big|\,\mathcal F_{\tE^-}\big]=S_{\tE^-}\,\E\big[e^{Z-\kE}\big]=S_{\tE^-} .
+\end{equation}
+Equation \eqref{eq:mart} is the whole content of the compensator: the announcement redistributes
+probability mass without adding drift.  Without it the forward price is wrong by the factor
+$\E[e^{Z}]=e^{\kE}$ and put--call parity fails by $S_0e^{-qT}(e^{\kE}-1)$; Section~\ref{sec:verification} shows
+this failure numerically.  The compensator $\kE$ has the same algebraic form as Kou's $\kappa$ but enters
+through a logarithm: the announcement multiplies the price by $e^{Z}$ exactly once, whereas Poisson jumps
+are compensated in expectation per unit time.  By Jensen's inequality $\E[Z]<\kE$ for every nondegenerate law of
+$Z$, so under $\Q$ the expected log return of the announcement, $\E[Z]-\kE$, is negative; under the physical
+measure the announcement return may carry a premium, a point taken up in Section~\ref{sec:estimation}.
+
+\begin{definition}[Kou jump-diffusion with a scheduled earnings jump]\label{def:kousej}
+The \emph{Kou-SEJ} model is the price process defined by \eqref{eq:kou}--\eqref{eq:kE}, with background
+parameters $\Theta=(\sigma,\lambda,p,\eta_1,\eta_2)$ and announcement parameters
+$\Theta_E=(\tE,\pE,\etaE{1},\etaE{2})$.
+\end{definition}
+
+The specification is not mine.  A jump of random size at a deterministic announcement date was introduced for
+equity options by \citet{dubinsky2006} (see also \citealp{dubinsky2019}), who placed a Gaussian jump on
+Black--Scholes dynamics and derived the term-structure estimator of the announcement variance that
+Section~\ref{sec:estimation} uses.  \citet{leung2014} combined Kou dynamics with a double-exponential (or
+Gaussian) announcement jump, derived closed-form European prices and pre-announcement implied-volatility
+asymptotics, and wrote the American put before the announcement as two linear complementarity problems linked by
+the jump integral, which they solved by Fourier space time stepping.
+Definition~\ref{def:kousej} is their model, which has no dividend yield, written with $q\ge0$ and in the
+notation of \citet{kou2002}: their Kou rates $(\lambda_1,\lambda_2)$ are $(\eta_1,\eta_2)$ here, their intensity
+$\kappa$ is $\lambda$, their compensator $m$ is $\kappa$, and their announcement law $\DE(u,\eta_1,\eta_2)$ is
+$\DE(\pE,\etaE{1},\etaE{2})$.
+
+\begin{remark}[Nested models]\label{rem:nesting}
+(i) If $\tE\notin(0,T)$ the announcement never enters the option's life and the model is that of
+\citet{kou2002}.  (ii) If in addition $\lambda=0$ it is \citet{bsm1973}.  (iii) If $\lambda=0$ and the law
+of $Z$ is Gaussian, with $\kE=\ln\E[e^{Z}]$ computed from that law, the model is the event-jump
+specification of \citet{dubinsky2006}; only the shape of $f_E$ changes, and every statement of
+Sections~\ref{sec:pricing} and \ref{sec:method} that does not use the exponential tails of $f_E$ holds
+verbatim.  In particular the Gaussian law has full support, the condition under which
+Theorem~\ref{thm:noexercise} is strict.  (iv) A Poisson model of the same event, Kou dynamics with the intensity raised so that the
+expected number of jumps over the option's life is one, has the same expected count but a different
+terminal law: the count is random, so it spends mass on ``no move'' and on ``two or more moves''.
+Section~\ref{sec:verification} compares the two specifications at equal total variance
+(Table~\ref{tab:verif-sej-models}).
+\end{remark}
+
+\subsection{Terminal distribution and European prices}
+
+Let $\ret_T=\ln(S_T/S_0)$ and write
+\begin{equation}\label{eq:mu}
+\mu=r-q-\lambda\kappa-\tfrac12\sigma^2
+\end{equation}
+for the drift of the log price between jumps.  The characteristic functions of $Y$ and $Z$ are
+\begin{equation}\label{eq:cfY}
+\cf_Y(\upsilon)=\frac{p\,\eta_1}{\eta_1-\ii\upsilon}+\frac{(1-p)\,\eta_2}{\eta_2+\ii\upsilon},\qquad
+\cf_Z(\upsilon)=\frac{\pE\,\etaE{1}}{\etaE{1}-\ii\upsilon}+\frac{(1-\pE)\,\etaE{2}}{\etaE{2}+\ii\upsilon},
+\qquad\upsilon\in\R .
+\end{equation}
+
+\begin{proposition}[Terminal law and European prices]\label{prop:cf}
+Assume $\tE\in(0,T)$.
+\begin{enumerate}
+\item[(i)] The characteristic function of $\ret_T$ is the product
+\begin{equation}\label{eq:cf}
+\cf_{\ret_T}(\upsilon)=\exp\Big\{T\Big[\ii\upsilon\mu-\tfrac12\sigma^2\upsilon^2
++\lambda\big(\cf_Y(\upsilon)-1\big)\Big]\Big\}\cdot e^{-\ii\upsilon\kE}\,\cf_Z(\upsilon),
+\end{equation}
+and $\cf_{\ret_T}(-\ii)=e^{(r-q)T}$.  For $\tE\notin(0,T)$ the second factor is absent.
+\item[(ii)] The cumulants of $\ret_T$ are the sums of the Kou cumulants and the cumulants of $Z-\kE$,
+\begin{equation}\label{eq:cumulants}
+\begin{aligned}
+c_1&=T\Big(\mu+\lambda\Big(\frac{p}{\eta_1}-\frac{1-p}{\eta_2}\Big)\Big)+m_1-\kE,\qquad
+c_2=T\Big(\sigma^2+2\lambda\Big(\frac{p}{\eta_1^2}+\frac{1-p}{\eta_2^2}\Big)\Big)+m_2-m_1^2,\\
+c_4&=24\lambda T\Big(\frac{p}{\eta_1^4}+\frac{1-p}{\eta_2^4}\Big)+m_4-4m_3m_1-3m_2^2+12m_2m_1^2-6m_1^4,
+\end{aligned}
+\end{equation}
+where $m_n=\E[Z^n]=n!\,\big(\pE\,\etaE{1}^{-n}+(1-\pE)(-1)^n\,\etaE{2}^{-n}\big)$.
+\item[(iii)] (Mixture representation.)  If $\lambda=0$, the time-$0$ price of a European claim with payoff
+$\payoff(S_T)$ is the $f_E$-mixture of Black--Scholes prices,
+\begin{equation}\label{eq:mixture}
+V^{\mathrm{Eur}}(S_0,0)=\int_{\R}V^{\BS}\big(S_0e^{z-\kE},0\big)\,f_E(z)\,\dd z ,
+\end{equation}
+where $V^{\BS}(s,0)$ is the Black--Scholes price of the same claim with spot $s$, volatility $\sigma$ and
+maturity $T$.  For $\lambda>0$ the same holds with the Kou European price in place of $V^{\BS}$.
+\item[(iv)] (Put--call parity.)  $C^{\mathrm{Eur}}(S_0,0)-P^{\mathrm{Eur}}(S_0,0)=S_0e^{-qT}-Ke^{-rT}$.
+\item[(v)] The law of $S_T$, and hence the price of every European claim on $S_T$, does not depend on where
+$\tE$ lies in $(0,T)$.
+\end{enumerate}
+\end{proposition}
+
+The proof is in Appendix~\ref{app:cf}.  Part (i) feeds the cosine-expansion method of \citet{fang2008},
+whose truncation range is set from the cumulants in (ii); part (iii) gives an independent quadrature
+benchmark; together they verify the European side of the solver (Section~\ref{sec:verification}).
+Part (v) fails for American options: the holder of an American option cares about \emph{when} the uncertainty
+is resolved, and Section~\ref{sec:pricing} shows how.

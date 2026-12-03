@@ -1,0 +1,30 @@
+% 00_abstract.tex -- the abstract.  Every number is a macro written by a script: \Ver... (tables/verif_macros.tex,
+% code/scripts/verif_macros.py), \Res... (tables/results_macros.tex, code/scripts/results_analysis.py), \Rec...
+% (tables/recent_macros.tex), \Est... (tables/est_macros.tex, code/scripts/estimate_firms.py) and \Fr...
+% (tables/front_macros.tex, code/scripts/frontmatter_macros.py, which also checks every statement below that is made
+% in words).  The scope sentence counts the priced announcements; the comparisons that follow are on the common
+% sample, whose development part holds 2021 announcements only.  Keep the rendered abstract within the 1,920
+% characters of the arXiv abstract field.
+\begin{abstract}
+A scheduled earnings announcement concentrates much of a short-dated option's variance at one known instant.  I
+price American equity options under a Kou jump-diffusion with a compensated double-exponential jump on the
+announcement date (Kou-SEJ), solved by an IMEX-CNAB finite-difference scheme that treats the announcement as a jump
+condition and restarts after it.  With space and time refined together, the scheme converged at observed order two
+against Fourier-cosine prices and matched published American put values to within $\VerKouAmFineLitMax$.  In a study
+of \ResNeventsPricedAll{} announcements by \FrFirmsKept{} firms in 2020--2025, pre-registered in a plan file (no
+external registry), with a development sample through 2021 and a holdout priced only after a recorded
+specification freeze, I compare nine models on the \ResNeventsAll{} announcements on which
+all are defined (development: \ResYearsSpanDev{} only).  Black--Scholes with historical volatility missed
+pre-event mids by \ResRMSEvegaBSHVDev{} (development) and \ResRMSEvegaBSHVHold{} (holdout) volatility points,
+root-mean-square and vega-scaled as pre-registered.  With option-implied announcement variance, Kou-SEJ removed
+\ResMCKouQHold{} \ResMCKouQHoldCI{} of the benchmark's holdout dollar error, against \ResMCKouPHold{}
+\ResMCKouPHoldCI{} with the law fitted to past announcements, but the flat at-the-money market volatility removed at
+least as much (\ResMCMktATMHold).  Away from the money a double-exponential law with the asymmetry of the firm's past
+moves fitted worse than a Gaussian jump, and \FrNFailBothWords{} of the \FrNpredWords{}
+pre-registered predictions failed in both samples.  Implied announcement variance exceeded realized variance
+(ratios \ResPremDev{} \ResPremDevCI{} and \ResPremHold{} \ResPremHoldCI), a difference between two laws, not
+mispricing; with maturities in trading days the holdout ratio was \EstPremTrHold{} [\EstPremTrWkHoldLo,
+\EstPremTrWkHoldHi], announcement weeks resampled.  On \RecEvents{} later announcements by \RecFirms{} large
+firms, priced before the freeze and evaluated on an expiration outside the calibration, that shape again did not
+help.
+\end{abstract}

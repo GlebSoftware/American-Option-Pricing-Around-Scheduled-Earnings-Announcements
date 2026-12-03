@@ -1,0 +1,47 @@
+% Written by code/scripts/data_sample_tables.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{From the earnings calendar to matched announcements.  Panel~A cleans the calendar (rows of one symbol less than 30 days apart are one announcement; the last date is kept, preferring a row with a non-missing timing flag).  Panel~B matches the pre-event snapshot $d_{\mathrm{pre}}$ (latest snapshot on or before $T_{\mathrm{pre}}$) and the post-event snapshot $d_{\mathrm{post}}$ (earliest on or after $T_{\mathrm{post}}$), where $T_{\mathrm{pre}}$ and $T_{\mathrm{post}}$ are the last close before and the first close after the announcement.  Panel~C gives the distribution of the lags and of the number of ordinary trading-day returns between $d_{\mathrm{pre}}$ and $d_{\mathrm{post}}$ besides the announcement return.  Development: announcements in 2020--2021; holdout: 2022 to 22 April 2025.}
+\label{tab:data-events}
+\small
+\setlength{\tabcolsep}{5pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Dev. & Holdout & All \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{A. Earnings calendar}} \\
+Calendar rows, all symbols &  &  & 95,112 \\
+\quad of symbols in the options database &  &  & 38,363 \\
+\quad dated on a weekend (dropped) &  &  & 14 \\
+\quad in the window, before merging rolled dates &  &  & 36,801 \\
+Announcements in the window & 13,831 & 22,712 & 36,543 \\
+\quad merged from more than one calendar row & 24 & 33 & 57 \\
+\quad after market close & 7,839 & 12,787 & 20,626 \\
+\quad before market open & 5,992 & 9,925 & 15,917 \\
+\quad timing missing, treated as after close & 995 & 1,595 & 2,590 \\
+\quad date not a trading day & 14 & 41 & 55 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{B. Snapshot matching (lag at most 3 trading days)}} \\
+Matched to $d_{\mathrm{pre}}$ and $d_{\mathrm{post}}$ & 11,282 & 17,845 & 29,127 \\
+Unmatched: no snapshot within the lag on either side & 2,517 & 4,037 & 6,554 \\
+\quad symbol not quoted within 30 calendar days & 2,476 & 3,847 & 6,323 \\
+Unmatched: no pre-event snapshot only & 14 & 294 & 308 \\
+Unmatched: no post-event snapshot only & 18 & 536 & 554 \\
+Announcements 2024-07-26 to 2024-08-12 (snapshot gap) & 0 & 1,032 & 1,032 \\
+\quad of which unmatched & 0 & 1,005 & 1,005 \\
+\bottomrule
+\end{tabular}}
+\par\medskip
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+\multicolumn{8}{@{}l}{\emph{C. Events with a primary expiration (21,604), by lag in trading days}} \\
+Lag & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+$d_{\mathrm{pre}}$ before $T_{\mathrm{pre}}$ & 13,292 & 8,034 & 202 & 76 &  &  &  \\
+$d_{\mathrm{post}}$ after $T_{\mathrm{post}}$ & 10,851 & 10,350 & 329 & 74 &  &  &  \\
+Ordinary trading days between the snapshots & 2,919 & 17,806 & 560 & 311 & 4 & 3 & 1 \\
+\bottomrule
+\end{tabular}}
+\end{table}

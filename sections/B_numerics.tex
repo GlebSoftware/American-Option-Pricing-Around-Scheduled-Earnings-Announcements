@@ -1,0 +1,719 @@
+% B_numerics.tex -- Appendix B: implementation details of the solver as written in code/kousej/fd.py,
+% cos.py, bench.py and model.py, and how to reproduce the verification.  Numbers come from
+% output/verification.json / output/verification_log.txt / output/verification_env.json and the solver's time
+% legs (keys in comments; quoted through the \Ver...
+% macros of tables/verif_macros.tex, written by code/scripts/verif_macros.py) or are code constants (named).
+% The verification checks that support Section 5 without being benchmarks of their own are reported here with
+% their tables (tables/verif_temporal.tex, verif_calls.tex, verif_highvol.tex, verif_sign.tex, verif_ls.tex,
+% verif_timing.tex) and figures (fig_kernel.pdf, fig_gamma.pdf, fig_skew.pdf); \VerFloatAnywhere is defined in
+% 05_verification.tex and repeated here so that this file also compiles on its own.
+\providecommand{\VerFloatAnywhere}[1]{%
+  \begingroup
+  \let\VerOrigTable\table
+  \let\VerOrigEndTable\endtable
+  \renewenvironment{table}[1][]{\VerOrigTable[tbp]}{\VerOrigEndTable}%
+  \input{#1}%
+  \endgroup}
+\section{Implementation details and further verification}\label{app:numerics}
+
+This appendix records the solver as it is implemented in the package \texttt{kousej}
+(\texttt{code/kousej/fd.py}, \texttt{cos.py}, \texttt{bench.py}, \texttt{model.py}), so that the formulas
+of Section~\ref{sec:method} can be matched line by line with the code, and it states the defaults that
+every run of the paper uses.  Where the code departs from the wording of Section~\ref{sec:method} I say so.
+Appendices~\ref{sec:verif-bs} to~\ref{sec:verif-timing} then report the Black--Scholes limit and the verification
+checks that support Section~\ref{sec:verification} without being benchmarks of their own, with their tables and
+figures.
+
+\subsection{Grid}\label{app:num-grid}
+
+The grid is $x_i=x_c+(i-\Mx/2)\dx$, $i=0,\dots,\Mx$, with $\Mx$ even and at least four.  The center
+$x_c$ defaults to $\ln K$; the verification ladders at $S_0\ne K$ pass $x_c=\ln S_0$ instead
+(Tables~\ref{tab:verif-cos} and \ref{tab:verif-american}, Panel~B), and in every other verification run
+$S_0=K$, so that both are the center node.  The half-width is
+\begin{equation}\label{eq:Lrule}
+L=6\,\sigma\sqrt T+\frac{4}{\min(\eta_1,\eta_2)}\,\ind{\lambda>0}
++\frac{c_E}{\min(\etaE{1},\etaE{2})}\,\ind{0<\tE<T},\qquad c_E=6\ \text{by default},
+\end{equation}
+unless a value is passed explicitly, and the step starts as $\dx=2L/\Mx$.  If $x_c\ne\ln K$, the step is
+then snapped so that $\ln K$ is a node: with $d=\abs{\ln K-x_c}$ and $m=\max\{1,\mathrm{round}(d/\dx)\}$,
+$\dx\leftarrow d/m$ and $L\leftarrow\Mx\dx/2$, after which the node nearest to $\ln K$ is set to $\ln K$
+exactly.  This is why the half-width varies along the $S_0=110$ ladder of Table~\ref{tab:verif-cos} and
+why the coarse grids there are not nested.  The announcement reach $c_E$ is the parameter varied in the
+\texttt{jump\_reach} check of Table~\ref{tab:verif-sej}, and the domain checks there and in
+Table~\ref{tab:verif-cos} double $L$ at fixed $\dx$.  Prices at a spot that is a node are read off the node;
+at any other spot they are a cubic spline in $x$ through the grid values (\texttt{FDResult.price}), which is
+how the $S=85,\dots,105$ rows of Table~\ref{tab:verif-sej-american} are obtained on a grid centered at
+$\ln K$.  Delta and gamma are central differences in $x$ at the interior nodes,
+$\Delta=u_x/S$ and $\Gamma=(u_{xx}-u_x)/S^2$, and the COS reference of Figure~\ref{fig:gamma} is
+differentiated with the same stencil on the same nodes.
+
+\subsection{Weights as implemented}\label{app:num-weights}
+
+The weights of Lemma~\ref{lem:weights} are computed from the signed partial moments of the kernel,
+$\Phi_0(y)=\int_0^yf(s)\,\dd s$ and $\Phi_1(y)=\int_0^ys\,f(s)\,\dd s$, which are elementary for the
+double-exponential density and are coded once for $f_Y$ and once for $f_E$.  For a kernel shifted by $s$
+(the announcement uses $f_E(\cdot+\kE)$, so $s=\kE$; the Kou kernel has $s=0$) and a lag $y=k\dx$, the
+code forms
+\begin{equation}\label{eq:weights-code}
+\begin{aligned}
+G_0(a,b)&=\Phi_0(b+s)-\Phi_0(a+s),\qquad G_1(a,b)=\Phi_1(b+s)-\Phi_1(a+s)-s\,G_0(a,b),\\
+w^{-}_k&=\frac{G_1(y-\dx,y)-(y-\dx)\,G_0(y-\dx,y)}{\dx},\\
+w^{+}_k&=\frac{(y+\dx)\,G_0(y,y+\dx)-G_1(y,y+\dx)}{\dx},\qquad w_k=w^{-}_k+w^{+}_k,
+\end{aligned}
+\end{equation}
+which is \eqref{eq:halfhat} with the shift carried inside the primitives, so that the shift is exact and
+not snapped to the grid.  The full weights $w_k$ for $k=-\Mx,\dots,\Mx$ fill the $(\Mx+1)^2$ matrix
+$\tilde w_{ij}=w_{j-i}$ of \eqref{eq:corr}; the column $j=0$ is replaced by the right half weights
+$w^{+}_{-i}$ and the column $j=\Mx$ by the left half weights $w^{-}_{\Mx-i}$.  The trapezoid alternative
+used as a foil in Section~\ref{sec:verification} takes $w_k=\dx f(k\dx)$, $w_0=\tfrac12\dx\,(f(0^+)+f(0^-))$
+and half of each weight at the two edge columns; its mass error is recorded as the maximum over all rows of
+the operator, including the two Dirichlet rows, which is what Appendix~\ref{app:verif-checks} explains.
+
+\subsection{Tails}\label{app:num-tails}
+
+Outside the grid the solution is replaced by $\mathsf A(\tau)-\mathsf B(\tau)e^{x}$ for the put and by
+$\mathsf B(\tau)e^{x}-\mathsf A(\tau)$ for the call, and the integral of the kernel against this form over
+the missing half-line is evaluated in closed form at every time level, exactly as in \eqref{eq:tails}.  With
+$a_i=x_0-x_i\le0$ and $b_i=x_{\Mx}-x_i\ge0$ the Kou tails are
+$\lambda(1-p)e^{\eta_2a_i}\big(\mathsf A-\mathsf B\tfrac{\eta_2}{\eta_2+1}e^{x_0}\big)$ for the put and
+$\lambda p\,e^{-\eta_1b_i}\big(\mathsf B\tfrac{\eta_1}{\eta_1-1}e^{x_{\Mx}}-\mathsf A\big)$ for the call, with
+$(\mathsf A,\mathsf B)=(Ke^{-r\tau},e^{-q\tau})$ for a European option and, for an American option,
+$(K,1)$ whenever the payoff exceeds the European far field at the edge node.  The announcement tails use the
+distribution function $F_E$ and the partial exponential moment $\int_{-\infty}^{c}e^{s}f_E(s)\,\dd s$ of the
+law of $Z$, both closed-form, evaluated at $a_i+\kE$ and $b_i+\kE$ and multiplied by $e^{-\kE}$ where
+$e^{x}$ appears.  Three identities check the tails together with the weights and are reported in
+Section~\ref{sec:verification}: $J\mathbf 1+\mathrm{tails}=\lambda$, $Je^{x}+\mathrm{tails}=\lambda(1+\kappa)e^{x}$
+up to interpolation error, and $\Eop^{h}e^{x}+\mathrm{tails}=e^{x}$ up to interpolation error.
+
+\subsection{Three evaluations of the jump operator}\label{app:num-jump}
+
+\paragraph{The recursion and the FFT form.}  By \eqref{eq:geom}, with $\hat{\mathbf V}$ equal to $\mathbf V$ except
+that $\hat V_0$ and $\hat V_{\Mx}$ are scaled by the constant ratios $w^{+}_{-1}/w_{-1}$ and $w^{-}_{1}/w_{1}$ that
+convert full hats into half hats, the discrete jump operator \eqref{eq:corr} is
+\begin{equation}\label{eq:recursion}
+\begin{aligned}
+U_i&=\rho_1\big(\hat V_{i+1}+U_{i+1}\big),\ \ U_{\Mx}=0;\qquad
+L_i=\rho_2\big(\hat V_{i-1}+L_{i-1}\big),\ \ L_0=0;\\
+(J\mathbf V)_i&=\lambda\big(w_0V_i+A_1U_i+A_2L_i\big)+\lambda\,\mathrm{tail}_i(\tau)
+\end{aligned}
+\end{equation}
+for $0<i<\Mx$, with the diagonal weight at the two edge rows replaced by its inside half.  Each recursion is a
+first-order linear filter and costs $O(\Mx)$ operations.  Alternatively, let $w^{\mathrm r}_m=w_{\Mx-m}$,
+$m=0,\dots,2\Mx$, be the reversed kernel.  Then the sum $\sum_jw_{j-i}V_j$ equals $(\mathbf V*\mathbf w^{\mathrm r})_{i+\Mx}$,
+a linear convolution, and
+\begin{equation}\label{eq:fft}
+\begin{aligned}
+(J\mathbf V)_i&=\lambda\Big[\IFFT\Big(\FFT\big(\mathbf V_{\mathrm{pad}}\big)\odot\FFT\big(\mathbf w^{\mathrm r}_{\mathrm{pad}}\big)\Big)\Big]_{i+\Mx}\\
+&\quad+\lambda\big(w^{+}_{-i}-w_{-i}\big)V_0+\lambda\big(w^{-}_{\Mx-i}-w_{\Mx-i}\big)V_{\Mx}+\lambda\,\mathrm{tail}_i(\tau),
+\end{aligned}
+\end{equation}
+where both vectors are zero-padded to a common length of at least $3\Mx+1$, so that the circular convolution
+coincides with the linear one on the $\Mx+1$ entries that are read out.  The reversal of the kernel (equivalently,
+conjugating its transform) implements the correlation.
+
+\paragraph{As implemented.}  The on-grid part $\sum_j\tilde w_{ij}V_j$ is evaluated in one of three ways, selected by
+\texttt{jump\_method}.  \emph{Dense}: the matrix product, $O(\Mx^2)$ per step and $(\Mx+1)^2$ doubles of
+memory ($\VerTimeDenseMB$ megabytes at $\Mx=6400$).  \emph{FFT}: the kernel $w_{-\Mx},\dots,w_{\Mx}$ is reversed and
+both vectors are zero-padded to $n=2^{\lceil\log_2(3\Mx+1)\rceil}$ points; the real FFT of the padded
+reversed kernel is stored at set-up, each step costs one forward and one inverse real FFT of length $n$,
+entries $\Mx,\dots,2\Mx$ of the circular convolution are read out, and the two edge columns are corrected by
+adding $(w^{+}_{-i}-w_{-i})V_0+(w^{-}_{\Mx-i}-w_{\Mx-i})V_{\Mx}$.  \emph{Recursion}: with
+$\rho_1=e^{-\eta_1\dx}$, $\rho_2=e^{-\eta_2\dx}$ and the amplitudes $A_1=w_1/\rho_1$ and $A_2=w_{-1}/\rho_2$ (those of
+\eqref{eq:geom} for the hat weights), the sums over $j>i$ and $j<i$ are two first-order linear filters, $U_i=\rho_1(\hat V_{i+1}+U_{i+1})$ and
+$L_i=\rho_2(\hat V_{i-1}+L_{i-1})$ (\texttt{scipy.signal.lfilter}), where $\hat V$ equals $V$ except that
+the edge entries are scaled by $w^{+}_{-1}/w_{-1}$ and $w^{-}_{1}/w_{1}$, and the result is
+$\lambda(A_1U_i+A_2L_i+w_0V_i)$ with the diagonal weight replaced by its inside half in the two edge rows.
+This is \eqref{eq:recursion}, and it is exact for both quadratures because the weight at lag $k$ is a pure
+geometric sequence on each side of zero.  The three forms agree to $\VerDenseFFT$ (dense against FFT)
+and $\VerDenseRec$ (dense against recursion) on a random vector (Table~\ref{tab:verif-cos}); the
+verification ladders use the dense form below $\Mx=3200$ and the recursion from there on, and the timings of
+Table~\ref{tab:verif-timing} show where each is cheapest.  The announcement operator is implemented in the
+dense and FFT forms only; the recursion of Section~\ref{sec:astep} is not coded for it, since it is applied
+once per solve.  Its grid step is taken as $x_1-x_0$ rather than the stored $\dx$, a rounding-level
+difference.
+
+\subsection{Time stepping and the two legs}\label{app:num-time}
+
+With an announcement in the life of the option the march is split into the legs $[0,\tauE]$ and
+$[\tauE,T]$ with $N_A=\max\{n_h/2,\mathrm{round}(\Nt\tauE/T)\}$ and
+$N_B=\max\{n_h/2,\mathrm{round}(\Nt(T-\tauE)/T)\}$ steps, $n_h=4$ being the number of Rannacher half steps,
+so that each leg has at least two full steps and $N_A+N_B$ equals $\Nt$ up to the rounding
+($\VerLegNt=\VerLegHalfA+\VerLegHalfB$ at $\tE=T/2$; $\VerLegEarlyA+\VerLegEarlyB$ at $\tE=\VerPlaceInFirstDays$ days in
+Panel~C of Table~\ref{tab:verif-sej-american}).  Each leg has
+its own $\dtau$ and its own tridiagonal matrix $A=I-\tfrac{\dtau}{2}D$, stored in banded form and solved by
+\texttt{scipy.linalg.solve\_banded}.  The Rannacher start of each leg consists of $n_h=4$ IMEX-Euler half
+steps, $A\Vn{k+1/2}=\Vn{k}+\tfrac{\dtau}{2}J\Vn{k}$ with the same matrix $A$ as the Crank--Nicolson step,
+which is the point of taking half steps; they produce $\Vn{1}$, $\Vn{2}$ and the history $J\Vn{1}$, and the
+CNAB recursion \eqref{eq:cnab} runs from there with $J$ evaluated once per step and reused.  The scalar
+stability scan of Lemma~\ref{lem:cnab} (\texttt{cnab\_stability\_scan}) takes $a$ on $\{0\}\cup[10^{-3},10^4]$
+and $\theta$ on $719$ points of the unit circle; the kernel-specific scan
+(\texttt{cnab\_stability\_scan\_kernel}) uses the discrete symbols $a(\xi)=\sigma^2(1-\cos\xi\dx)/\dx^2+(r+\lambda)
+-\ii\mu\sin(\xi\dx)/\dx$ and $\theta(\xi)=\sum_kw_ke^{\ii k\xi\dx}$ on $399$ frequencies in
+$(0,\pi/\dx]$.
+
+\subsection{The three LCP solvers}\label{app:num-lcp}
+
+\emph{Operator splitting} (\texttt{'it'}, the default): the right-hand side receives $\dtau\bm\mu^{n}$ in the
+interior rows, the tridiagonal system is solved, $\Vn{n+1}=\max(\tilde{\mathbf V}-\dtau\bm\mu^{n},\bm\payoff)$,
+the Dirichlet rows are reset, and
+$\bm\mu^{n+1}=\max\big(\bm\mu^{n}+(\Vn{n+1}-\tilde{\mathbf V})/\dtau,\,0\big)$ with zero in the Dirichlet
+rows; the maximum with zero is a guard, since the update is nonnegative by construction.  In the Rannacher
+half steps $\dtau/2$ takes the place of $\dtau$.  \emph{Brennan--Schwartz} (\texttt{'bs'}): the eliminated
+diagonal $b'_i$ depends only on the three constant bands of $A$ and is computed once per leg; for a put the
+super-diagonal is eliminated downward from $i=\Mx-1$ and the back-substitution runs upward from $i=1$ with
+$V_i=\max\{(r'_i-aV_{i-1})/b'_i,\payoff_i\}$; for a call both sweeps are mirrored.  \emph{Projected SOR}
+(\texttt{'psor'}): relaxation $\sorw=1.3$, warm start from $\max(\Vn{n},\bm\payoff)$ with the Dirichlet rows
+set, sweeps in increasing $i$, and the stopping test $\max_i\abs{V^{(k+1)}_i-V^{(k)}_i}<10^{-10}$ in the
+absolute max norm, with at most $20\,000$ sweeps.  Section~\ref{sec:lcp} writes the test in the relative
+form $\varepsilon\max\{1,\norm{\mathbf V}_\infty\}$; the code uses the absolute form, which for prices below
+$100$ is the stricter of the two, and the sweep counts of Tables~\ref{tab:verif-american} and
+\ref{tab:verif-highvol} refer to it.  The PSOR and Brennan--Schwartz sweeps are pure-Python loops, which is
+why PSOR is slow in Table~\ref{tab:verif-timing} and why Brennan--Schwartz, with one sweep, is not.
+Projected SOR is the cross-check and is never used in production.
+
+\subsection{The announcement step and the restart}\label{app:num-astep}
+
+At the end of the first leg, $\tau=\tauE$, the solver stores $\mathbf V_{\mathrm{pre}}=\mathbf V$ (the value
+immediately after the announcement in calendar time), computes
+$\mathbf V_{\mathrm{cont}}=\Eop^{h}\mathbf V+\mathrm{tails}^{E}(\tauE)$ with the dense matrix of
+\eqref{eq:pstep}, sets $\mathbf V\leftarrow\max(\mathbf V_{\mathrm{cont}},\bm\payoff)$ for an American option
+and $\mathbf V\leftarrow\mathbf V_{\mathrm{cont}}$ otherwise, resets the multiplier $\bm\mu$ to zero, records
+the exercise boundary once more at $\tauE$ (the record from the end of leg A is the boundary at $\tE^+$, the
+record after the projection is the boundary at $\tE^-$), and starts leg B with its own Rannacher half steps
+and an empty Adams--Bashforth history.  The three vectors $\mathbf V_{\mathrm{pre}}$,
+$\mathbf V_{\mathrm{cont}}$ and $\mathbf V_{\mathrm{post}}$ are returned in \texttt{FDResult.info}, and
+$\min_i\big((\mathbf V_{\mathrm{cont}})_i-\payoff_i\big)$ and $(\mathbf V_{\mathrm{cont}}-\mathbf V_{\mathrm{pre}})_{\Mx/2}$
+are the two numbers of Panel~B in Table~\ref{tab:verif-sej-american}.  The exercise boundary after every
+full step is the largest node with $V_i\le\payoff_i+10^{-10}$ and $S_i<K$ for a put (the smallest node with
+$S_i>K$ for a call), and is recorded as not-a-number when no such node exists, which is how the empty region
+just before the announcement appears in Figure~\ref{fig:boundary}(b).  The announcement is applied only if
+$0<\tE<T$; otherwise the solver runs a single leg and the model is Kou's.  Passing
+\texttt{compensated=False} drops $\kE$ from the shifted density and from the tails and is used only for the
+parity-violation diagnostic of Table~\ref{tab:verif-sej}.
+
+\subsection{Orders, Richardson extrapolation and the benchmarks}\label{app:num-richardson}
+
+Observed orders along a ladder are $\log(e_k/e_{k+1})/\log(\dx_k/\dx_{k+1})$; because $\Nt=\Mx/2$ on every
+ladder, this is a joint order in $\dx$ and $\dtau$.  Richardson extrapolation is $(4v_{\mathrm{fine}}-
+v_{\mathrm{coarse}})/3$ from the two finest grids, and the ``error estimate'' attached to it in
+Table~\ref{tab:verif-american} is $\abs{v_{\mathrm{fine}}-v_{\mathrm{Richardson}}}$.  The cosine benchmark
+\citep{fang2008} truncates the log-return density to $[c_1-L_c\sqrt{c_2+\sqrt{c_4}},\,c_1+L_c\sqrt{c_2+\sqrt{c_4}}]$
+from the cumulants \eqref{eq:cumulants}, uses $N=2^{12}$ terms and $L_c=10$ by default, expands the put payoff and
+prices calls by parity.  The reference values use $N=2^{14}$ with $L_c=\VerCosRefLc$ for the Kou test case of
+Table~\ref{tab:verif-cos}, whose rare large jumps a narrower interval cuts off (at $L_c=12$ the value is off by up to
+$\VerCosLcTwelveErrMax$), and $L_c=12$ for the scheduled-jump references, which change by less than $\VerSejCosCheckMax$
+when $N$ is raised to $2^{16}$ and $L_c$ to $30$.  The mixture benchmark
+of Proposition~\ref{prop:cf}(iii) integrates $V^{\BS}(S_0e^{z-\kE})f_E(z)$ by adaptive quadrature
+(\texttt{scipy.integrate.quad}) separately on $[-z_{\max},0]$ and $[0,z_{\max}]$ with
+$z_{\max}=50/\min(\etaE{1},\etaE{2})$, absolute tolerance $10^{-13}$ and relative tolerance $10^{-12}$; the
+error estimate it returns is the one quoted in Table~\ref{tab:verif-sej}.  The binomial benchmark of
+Tables~\ref{tab:verif-american} and~\ref{tab:verif-calls} is the binomial Black--Scholes method with Richardson
+extrapolation (BBSR) of \citet{broadiedetemple1996}, coded in the verification script: the Cox--Ross--Rubinstein tree of
+$n$ steps whose continuation value at the last step before expiry is the Black--Scholes European value over one step,
+evaluated at $n=10\,000$, $20\,000$ and $40\,000$ with backward induction vectorized over the nodes, and extrapolated as
+$2V_n-V_{n/2}$; the value at $40\,000$ steps is the reference.  For the puts at $S_0=K$, where the spot is a node of
+every even-step tree, the Richardson value $2\,\CRR_{40000}-\CRR_{20000}$ of the plain tree is a second, independent
+estimate.  Terminal densities in Figure~\ref{fig:models} are obtained by numerical inversion of the
+characteristic function on $[-1,1]$ at $2001$ points.
+
+\subsection{The differential operator: the Black--Scholes limit}\label{sec:verif-bs}
+
+\VerFloatAnywhere{tables/verif_bs}
+
+% core.T1.put.rows[*].err / .order; core.T1.call.rows; core.T1.*.richardson, .exact
+Table~\ref{tab:verif-bs} prices the at-the-money European put and call with $\sigma=0.3$, $r=0.05$ and
+$T=0.5$ on four grids from $(\Mx,\Nt)=(100,50)$ to $(800,400)$.  The put error falls from
+$\VerBSPutErrCoarse$ to $\VerBSPutErrFine$ and the call error from $\VerBSCallErrCoarse$ to
+$\VerBSCallErrFine$; the observed order is $\VerBSOrd$ at every level for both (the unrounded put values are
+$\VerBSPutOrdA$, $\VerBSPutOrdB$ and $\VerBSPutOrdC$).  Richardson extrapolation of the two finest grids gives $\VerBSPutRich$ against
+the closed form $\VerBSPutExact$ and $\VerBSCallRich$ against $\VerBSCallExact$, a residual of $\VerBSRichResid$ in both
+cases, which is what a pure second-order error leaves behind.  This is the operator $D$, the matrix $A$ of
+\eqref{eq:A} and the far-field data working as intended; nothing here involves jumps.
+
+\subsection{Operator identities and the ends of the Kou ladders}\label{app:verif-checks}
+
+\paragraph{The cosine benchmark.}
+% core.T2.martingale_check = 0.0; core.T2.cos0_minus_bs = 0, -3.1e-15, -2.6e-15;
+% core.T2.cos_call_direct_minus_parity = -9.4e-4 .. -1.7e-3
+For the Kou test case of Table~\ref{tab:verif-cos} the characteristic function satisfies the martingale identity
+$\cf_{\ret_T}(-\ii)=e^{rT}$ to rounding, and with $\lambda$ set to zero the cosine expansion returns the
+Black--Scholes put to $\VerCosZeroLamMax$ at the three spots.  The direct cosine expansion of the call payoff at the
+default setting differs from the parity value by $\VerCosCallDirectNinety$ to $\VerCosCallDirectOneTen$, a known weakness
+of the expansion for the unbounded call payoff, and is not used anywhere.
+
+\paragraph{The ends of the ladders.}
+% core.T2.ladder.{100,110,90}.rows[*].err / .order / .L
+At $S_0=110$ the orders of Table~\ref{tab:verif-cos} are $\VerKouOrdOneTenB$, $\VerKouOrdOneTenC$, $\VerKouOrdOneTenD$,
+$\VerKouOrdOneTenE$, $\VerKouOrdOneTenF$ and $\VerKouOrdOneTenG$, and at $S_0=90$ they are $\VerKouOrdNinetyB$, $\VerKouOrdNinetyC$,
+$\VerKouOrdNinetyD$, $\VerKouOrdNinetyE$, $\VerKouOrdNinetyF$ and $\VerKouOrdNinetyG$.  The start of these ladders is
+distorted: the grid is centered at $\ln S_0$ and the step is snapped so that $\ln K$ is a node,
+which changes the half-width from level to level ($L$ runs from $\VerKouLOneTenMin$ to $\VerKouLOneTenMax$ along the
+$S_0=110$ ladder; Appendix~\ref{app:num-grid}), so the coarse grids are not nested and the first order mixes the
+discretization error with the change of domain.  From the second refinement on the orders are close to two at both
+spots, down to the finest grids, where the errors are $\VerKouErrNinetyG$ at $S_0=90$ and $\VerKouErrOneTenG$ at
+$S_0=110$; the reference is settled far below these errors (Section~\ref{sec:verif-cos}).
+
+\paragraph{Operator self-checks.}
+% core.T2.operator_checks.hat/trap: mass_error 3.39e-15 / 2.15e-4; dense_fft 1.2e-17; dense_recursion 8.7e-14;
+% orientation 1.007582 vs 1.007576, reflected 1.230388; core.T2.trap_ladder_100 errs 8.39e-2 .. 1.25e-3
+% (derived: trap err / hat err - 1 = 0.0032, 0.0033, 0.0033, 0.0033 on the four grids)
+Lemma~\ref{lem:weights}(i) says that the hat weights conserve mass exactly.  On the $(400,200)$ grid the
+maximum over rows of $\abs{(J\mathbf 1)_i+\mathrm{tail}_i-\lambda}$ is $\VerMassHat$ with hat weights
+and $\VerMassTrap$ with trapezoid weights.  The trapezoid figure needs a comment.  The maximum is
+attained in the two boundary rows, where the trapezoid rule puts the half weight
+$\tfrac14\dx\,(f_Y(0^+)+f_Y(0^-))$ on the node at lag zero although only one side of the kink of $f_Y$ lies
+inside the grid, an $O(\dx)$ error; the interior rows obey the $(\eta\dx)^2/12$ law of
+Lemma~\ref{lem:weights}(iii), which is smaller here.  The boundary rows are overwritten by the Dirichlet
+data, so this does not reach the prices: on the first four grids at $S_0=100$ the trapezoid errors are
+$\VerTrapErrA$, $\VerTrapErrB$, $\VerTrapErrC$ and $\VerTrapErrD$ against
+$\VerKouErrAtmA$, $\VerKouErrAtmB$, $\VerKouErrAtmC$ and $\VerKouErrAtmD$ with hat weights.  On these grids $\eta_2\dx$ falls
+from $\VerTrapEtaDxMax$ to $\VerTrapEtaDxMin$ and $\lambda=0.1$; the trapezoid error exceeds the hat-weight error by a
+small and almost constant fraction at every level, and both fall at order two, so at this intensity and resolution
+the choice of quadrature does not show in the price.  The regime in which it does, a large intensity on a coarsely
+resolved kernel, is the subject of Appendix~\ref{sec:verif-highvol}.  The dense matrix, the FFT \eqref{eq:fft} and
+the recursion \eqref{eq:recursion} applied to the same random vector agree to $\VerDenseFFT$ and $\VerDenseRec$
+respectively.  The orientation check of Section~\ref{sec:jump} gives
+$(Je^{x})_{\Mx/2}/(\lambda e^{x_{\Mx/2}})=\VerOrientHat$ against $1+\kappa=\VerOrientExact$, the gap being the
+interpolation error of $e^{x}$ on the grid; a reflected kernel would give $\VerOrientRefl$, so an orientation
+error could not be missed.
+
+\paragraph{Stability.}
+% core.T2.stability_generic.max_root: 0.999986, 0.999993, 0.999999, 1.0100, 1.0975, 1.4404
+% core.T2.stability_kernel.max_root: 0.9986, 0.9993, 0.9997, 0.9998, 0.9999
+The amplification polynomial \eqref{eq:amp}, scanned over $a\ge0$ and over the unit circle $\abs\theta=1$ with the
+point $\theta=1$ left out (at $a=0$ it is the neutral mode of Lemma~\ref{lem:cnab}, whose root is exactly one), has
+largest root modulus $\VerStabGenA$, $\VerStabGenB$ and $\VerStabGenC$ at $\lambda\dtau=0.5$, $0.9$ and $0.99$, and
+$\VerStabGenD$, $\VerStabGenE$ and $\VerStabGenF$ at $\lambda\dtau=1.01$, $1.1$ and $1.5$, which is Lemma~\ref{lem:cnab}
+in numbers on the circle; the interior of the disc is covered by the proof of the lemma, not by the scan.  With the
+discrete symbols of $D$ and $J$ actually used on the $(400,200)$
+grid, including the imaginary part that the drift adds, the largest modulus is $\VerStabKerA$, $\VerStabKerB$,
+$\VerStabKerC$, $\VerStabKerD$ and $\VerStabKerE$ at $\lambda\dtau=0.5$, $1$, $2$, $4$ and $8$.  For these parameters
+and this grid the explicit treatment is therefore stable far beyond the generic bound, a property of the pair
+$(a(\xi),\theta(\xi))$, namely $\abs{\theta(\xi)}<1$ off $\xi=0$ together with the diffusion damping, and not of the
+sign of $\operatorname{Re}\theta$; the scan says nothing about other parameters or grids.
+
+\subsection{The American ladders: the binomial reference and the \texorpdfstring{$S_0=90$}{S0 = 90} ladder}\label{app:verif-s90}
+
+% core.T3.case*.binomial (bbsr, crr_rich, bbsr_change, ref_minus_crr_rich); rows[*].err
+The binomial reference of Panel~A of Table~\ref{tab:verif-american} (Appendix~\ref{app:num-richardson}) is converged well
+below the finite-difference errors it measures: the BBSR values at $20\,000$ and $40\,000$ steps differ by at most
+$\VerAmRefUnc$, and the Richardson value of the even-step tree agrees with the reference to $\VerAmRefCRRDiffMax$, while the
+finest finite-difference errors are $\VerAmCaseOneErrE$ (case 1) and $\VerAmCaseTwoErrE$ (case 2).
+
+% core.T4.90.rows: V 10.0, 10.0, 10.00273248, 10.00488567, 10.00496520, 10.00505782, 10.00506787, 10.00507090;
+% ratios 1.27, 27.08, 0.86, 9.22, 3.31; richardson 10.005072, error_estimate 1.0e-6, +9.16e-7;
+% core.T4.boundary_1600_800 (holds the (6400,3200) grid): S_star_T 89.517, dx 0.00055; 90-89.517 = +0.48
+The spot $S_0=90$ of Table~\ref{tab:verif-american}, Panel~B, lies $\VerKouAmNinetyGap$, or $\VerKouAmNinetyGapPct$ percent,
+above the boundary $\VerKouBoundT$, and the ladder behaves accordingly.  On the two coarsest grids
+($\dx=\VerKouAmNinetyDxA$ and $\VerKouAmNinetyDxB$, that is, $\VerKouAmNinetyDSA$ and $\VerKouAmNinetyDSB$ currency units at $S=90$) the node
+$S_0=90$ sits inside the discrete exercise region and the value is the payoff $\VerKouAmNinetyPayoff$ exactly; from
+$(400,200)$ on the value rises through $\VerKouAmNinetyVC$, $\VerKouAmNinetyVD$, $\VerKouAmNinetyVE$, $\VerKouAmNinetyVF$, $\VerKouAmNinetyVG$ to
+$\VerKouAmNinetyVH$ on the $(12800,6400)$ grid with ratios $\VerKouAmRatioNinetyA$, $\VerKouAmRatioNinetyB$, $\VerKouAmRatioNinetyC$,
+$\VerKouAmRatioNinetyD$ and $\VerKouAmRatioNinetyE$.  The ratios are not those of a smooth error expansion because the distance
+between $S_0$ and the nearest node of the discrete boundary changes from grid to grid, and Richardson extrapolation,
+which assumes such an expansion, is not justified here; I report it anyway, $\VerKouAmRichNinety$ against the published
+$\VerKouAmLitNinety$ (difference $\VerKouAmRichLitNinety$), with the finest-grid estimate $\VerKouAmEstNinety$ attached, so that
+the reader can see that the agreement at this spot is of the same size as elsewhere but rests on the finest grid
+rather than on the extrapolation.  Near the boundary the convergence is governed by the kink of the solution's
+second derivative, and any one-point measure of it is irregular.
+
+\subsection{The time step}\label{app:verif-time}
+
+\VerFloatAnywhere{tables/verif_temporal}
+
+% core.T8: ladders (M = 3200; eu, it, bs at S0 = 90, 100, 110), deep (BS at M = 3200 and 6400 to N = 25600),
+% reference, split, share_ladder_grid; scheduled.S6: ladders (M = 1600), deep, reference, share_ladder_grid, joint
+Table~\ref{tab:verif-temporal} holds the measurements behind Section~\ref{sec:verif-time}.  Panels A and B refine time
+alone at fixed $\dx$, so the ratio of successive differences in $\Nt$ isolates the temporal order: four for the
+European solver at every level, $\VerTLBSKouMin$ to $\VerTLBSKouMax$ for the exact discrete LCP at $S_0=100$ and
+$\VerTLBSKouOneTenMin$ to $\VerTLBSKouOneTenMax$ at $S_0=110$, and irregular values for the splitting, whose
+first-order splitting error and the time error of the projected step have opposite signs and change their balance from
+level to level.  At $S_0=90$, next to the exercise boundary, the American ratios are irregular for both LCP solvers, as
+the joint ladder of Appendix~\ref{app:verif-s90} is.  The deeper Brennan--Schwartz ladders continue with ratios of
+$\VerTLDeepKouMin$ to $\VerTLDeepKouMax$ at $S_0=100$, so the time-converged reference, the spatial Richardson value of
+the $\Nt=\VerTLDeepN$ solutions on $\Mx=\VerKouAmRefMA$ and $\VerKouAmRefMB$, carries a temporal residual that extending
+each time ladder by its last ratio changes by only $\VerKouAmRefTailAtm$.  Panel C gives the joint ladders of the
+scheduled-jump case for the European put, the American put by both LCP solvers and the early-exercise premium, with
+observed orders against the references, and Panel D the split of the error into its temporal and spatial parts.
+
+\subsection{American calls with a dividend yield}\label{app:verif-calls}
+
+\VerFloatAnywhere{tables/verif_calls}
+
+% core.T9.cases (binomial, eep_ref, rows); scheduled.S7 (case, dual, spots)
+Table~\ref{tab:verif-calls} checks the code paths of the American call: the upper far field
+$\max\{S_{\Mx}e^{-q\tau}-Ke^{-r\tau},S_{\Mx}-K\}$, the factors $e^{-q\tau}$ in the boundary data and in the tails, the
+call's exercise in the splitting, and, with an announcement, the call's announcement tails.  Panel A uses no jumps, so
+the binomial reference applies; the BBSR values there change by at most $\VerCallRefUnc$ from $20\,000$ to $40\,000$
+steps.  Panel B uses the symmetry $C(S,K,r,q;Z)=P(K,S,q,r;Z^*)$, where $Z^*$ is the law of $-Z$ under the measure with
+density $e^{Z}/\E[e^{Z}]$: for $Z\sim\DE(\pE,\etaE{1},\etaE{2})$ it is $\DE(p^*,\etaE{2}+1,\etaE{1}-1)$ with
+$p^*=(1-\pE)\etaE{2}/((\etaE{2}+1)\E[e^{Z}])$, and the compensated jump of the symmetric problem, $-Z+\kE$, is the
+compensated jump of $Z^*$.  The cosine prices of the call and of the symmetric put agree to $\VerSymCosMax$, which checks
+the identity, and the finite-difference values, computed on two different grids, approach each other as the grids are
+refined.
+
+\subsection{Volatility sweep, kernel resolution and stability}\label{sec:verif-highvol}
+
+\VerFloatAnywhere{tables/verif_highvol}
+
+% core.T5.sigma_rows: fd_minus_cos -1.64e-4, -2.22e-4, -3.11e-4, -4.28e-4; sig2dtdx2 8.81, 13.27, 16.06, 17.79;
+% lam_dt 5.36e-5; eta2_dx 0.027..0.095; L 0.540..1.901; mass_hat <= 1.6e-14, mass_trap 2.1e-4..8.5e-4;
+% it_psor_grid_diff 2.56e-4, 3.49e-4, 2.73e-4, 3.74e-4; psor_mean/max 13.1/19 .. 18.1/22;
+% mono_eu -7.79e-8 .. -2.75e-11; max_bound_minus_eu 0, 8.46e-8, 0, 8.5e-14; max_payoff_minus_am 0
+Table~\ref{tab:verif-highvol} moves the background parameters toward the regime of the empirical study:
+$T=9/252$, $\lambda=0.3$, $p=0.4$, $\eta_1=25$, $\eta_2=20$ (mean jump sizes of $4$ and $5$ percent), and
+$\sigma$ from $0.3$ to $1.5$, on a single $(800,200)$ grid so that $\sigma^2\dtau/\dx^2$ grows from $\VerHvParabMin$
+to $\VerHvParabMax$ and $\dx$ from $\VerHvDxMin$ to $\VerHvDxMax$ as the half-width grows with $\sigma$.  On this one grid
+the European put differs from the COS value by $\VerHvFdCosA$, $\VerHvFdCosB$, $\VerHvFdCosC$ and $\VerHvFdCosD$, so the
+error is at most $\VerHvFdCosAbsMax$ up to $\sigma=1.5$; since $\dx$ and the parabolic ratio rise together, the sweep
+does not say which of them drives the error, and it is not a convergence test.  The hat-weight mass error stays below $\VerHvMassHatMax$ while the trapezoid value grows from
+$\VerHvMassTrapMin$ to $\VerHvMassTrapMax$ with $\eta_2\dx$.  The put is nonincreasing in $S$ on every grid,
+the largest increase between neighbors being $\VerHvMono$ (a negative number, that is, no increase)
+for the European and American values at $\sigma=0.3$ and smaller at higher $\sigma$; the American value never
+falls below the payoff; and the European value falls below its lower bound $Ke^{-rT}-S$ by at most
+$\VerHvBoundMax$, at $\sigma=\VerHvBoundMaxSigma$.  On the coarse $(200,50)$ grid the splitting and PSOR solutions differ
+by $\VerHvITPSORMin$ to $\VerHvITPSORMax$ over the grid, the splitting error of that grid (Section~\ref{sec:lcp}), with $\VerHvSweepsMin$ to $\VerHvSweepsMax$ sweeps per step, the count
+rising with $\sigma$.  Nothing in the sweep degrades at $\sigma=1.5$.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_kernel.pdf}
+\caption{Hat weights against trapezoid weights in the kernel-resolution demonstration of
+Table~\ref{tab:verif-highvol} ($\lambda=40$, $p=24/45$, $\eta_1=25$, $\eta_2=20$, $\sigma=0.1$, $T=1$,
+$L=3$, $\Nt=200$).  (a) Relative mass error $\abs{\sum_kw_k-1}$ of the discrete jump operator, maximum over
+rows, against $\eta_2\dx$: the hat weights conserve mass to $\VerKernMassHatBound$ at every resolution; the trapezoid
+weights do not, and the dotted line is the interior law $(\eta_2\dx)^2/12$ of Lemma~\ref{lem:weights}(iii)
+(at small $\eta_2\dx$ the trapezoid curve lies above it because the maximum is attained in the two boundary
+rows, Appendix~\ref{app:verif-checks}).  (b) Price error against the COS value $\VerKernCos$ at $S=K$: the
+spurious growth rate $\lambda\varepsilon$ of the trapezoid weights produces $\VerKernTrapVA$ at $\Mx=100$ and $\VerKernTrapVB$
+at $\Mx=200$ for an option worth $\VerKernCosShort$.  With hat weights and $\Nt=200$ fixed, as for the trapezoid, the
+error falls from $\VerKernHatErrA$ to $\VerKernHatErrE$ but not at a constant rate, since the fixed time step leaves a
+temporal error that the finer grids expose; with $\Nt=\Mx/2$ it falls from $\VerKernHatJointErrA$ to
+$\VerKernHatJointErrE$ at observed orders $\VerKernHatJointOrdMin$ to $\VerKernHatJointOrdMax$.}
+\label{fig:kernel}
+\end{figure}
+
+% core.T5.kernel_demo: eta_dx 1.2..0.075; mass_rel_trap 0.151, 0.044, 0.018, 0.0084, 0.0040; mass_rel_hat <= 8.7e-15;
+% V_trap 6114.1, 65.19, 20.08, 14.92, 13.85; V_hat 14.094, 13.663, 13.547, 13.517, 13.5095; cos 13.509972;
+% err_hat 0.584, 0.153, 0.0366, 0.0070, 4.4e-4; maxV_trap 33238 at M=100 vs maxV_hat 90.14
+The kernel-resolution demonstration in the note to the table and in Figure~\ref{fig:kernel} is where the
+two quadratures part company.  With $\lambda=40$, $T=1$ and $L=3$ on $\Mx=100$ to $1600$ intervals,
+$\eta_2\dx$ runs from $\VerKernEtaDxMax$ to $\VerKernEtaDxMin$, so the kernel is unresolved on the coarse grids.  The hat weights
+conserve mass to $\VerKernMassHatMax$ at every $\Mx$.  With $\Nt=200$ fixed, the setting of the comparison with the
+trapezoid, their price error falls from $\VerKernHatErrA$ to $\VerKernHatErrE$ toward the COS value $\VerKernCos$, by
+factors of $\VerKernHatFixedRatioA$, $\VerKernHatFixedRatioB$, $\VerKernHatFixedRatioC$ and $\VerKernHatFixedRatioD$, which
+is not order two: the fixed step leaves a temporal error of the opposite sign, which cancels a growing part of the
+spatial error and on the finest grid outweighs it.  With $\Nt=\Mx/2$ the hat-weight error falls from $\VerKernHatJointErrA$ to $\VerKernHatJointErrE$ at
+observed orders $\VerKernHatJointOrdMin$ to $\VerKernHatJointOrdMax$.  The trapezoid weights carry a relative
+mass excess of $\VerKernTrapMassA$, $\VerKernTrapMassB$, $\VerKernTrapMassC$, $\VerKernTrapMassD$ and $\VerKernTrapMassE$, which enters the scheme as a growth rate
+$\lambda\varepsilon$ of $\VerKernGrowth$ per year on the coarsest grid: the price there is $\VerKernTrapVA$, the maximum of the
+grid function $\VerKernTrapMaxV$, and even at $\Mx=1600$ the value $\VerKernTrapVE$ is off by $\VerKernTrapErrE$.  The point of
+Lemma~\ref{lem:weights}(i) is that the hat weights remove this failure mode without any condition on
+$\eta\dx$; what remains is the ordinary second-order interpolation error.
+
+% core.T5.stability_demo: cos 43.746436; peclet 0.135; rows lam_dt 0.4, 0.8, 1.333, 2.0, 4.0; max_root
+% 0.9999, 0.9998, 0.9996, 0.9995, 0.9989; V 43.7524, 43.7512, 43.7483, 43.7426, 43.7106; nan 0
+The stability demonstration takes $\lambda=400$ on an $\Mx=200$ grid with $L=3$, without the Rannacher
+start, and reduces $\Nt$ from $1000$ to $100$ so that $\lambda\dtau$ rises from $0.4$ to $4$, four times the
+generic bound of Lemma~\ref{lem:cnab}.  The kernel-specific scan predicts largest moduli $\VerStabDemoRootA$,
+$\VerStabDemoRootB$, $\VerStabDemoRootC$, $\VerStabDemoRootD$ and $\VerStabDemoRootE$, and the solver agrees: no entry overflows, the maximum of the grid
+function stays at $\VerStabDemoMaxV$, and the price moves smoothly from $\VerStabDemoVA$ to $\VerStabDemoVE$ against the COS value
+$\VerStabDemoCos$ as the time step coarsens.  The cell P\'eclet number of this run is $\VerStabDemoPeclet$, well inside the
+M-matrix condition \eqref{eq:peclet}.
+
+\subsection{Sign and time direction}\label{sec:verif-sign}
+
+\begin{remark}[Pitfalls]\label{rem:pitfalls}
+Each of the following produces a scheme that runs and returns plausible-looking numbers, and each was
+present in an earlier implementation of this problem; the verification suite of Section~\ref{sec:verification}
+was designed to catch them.
+(1) \emph{Time direction.}  With $\tau=T-t$ the implicit matrix is $I-\tfrac{\dtau}{2}D$ and the inequality in
+\eqref{eq:lcp} is $\partial_\tau u-\Lop u\ge0$; $I+\tfrac{\dtau}{2}D$ marches the backward equation forward,
+amplifies the stiff modes and is not an M-matrix, and the reversed inequality empties the exercise region.
+(2) \emph{Splitting.}  The drift and $-(r+\lambda)u$ belong to the implicit part; treating $-(r+\lambda)u$
+explicitly applies Adams--Bashforth to $v'=-(r+\lambda)v$, whose stability interval is bounded, and nothing is
+gained since the implicit matrix is tridiagonal either way.
+(3) \emph{Log transform.}  The drift coefficient contains $-\tfrac12\sigma^2$; dropping it biases the price by
+an amount that grows with $\sigma^2T$.
+(4) \emph{FFT evaluation.}  Sampled kernel values need the factor $\dx$ (integrated weights do not); the kernel
+must be reversed; the transforms must be zero-padded to at least $3\Mx+1$ points, or in-the-money values wrap
+around onto the out-of-the-money end; and the solution outside the grid is the far-field form, not zero.
+(5) \emph{Lower boundary.}  On a log grid the lower edge is at a positive price, so the put is worth
+$K-e^{x_0}$ (American) or $Ke^{-r\tau}-e^{x_0-q\tau}$ (European) there, not $K$.
+(6) \emph{PSOR test.}  Stop on the change of the iterate in a relative max norm, as in \eqref{eq:psor}, not on
+the projection amount.
+(7) \emph{Units.}  $\lambda$, $r$, $q$ per year and $T$ in years; report $\lambda T$ with every parameter set.
+(8) \emph{Start-up.}  Crank--Nicolson without \eqref{eq:rannacher} keeps the oscillation excited by the kink:
+the temporal order fluctuates and the gamma oscillates near the strike (Figure~\ref{fig:gamma}).
+\end{remark}
+
+\VerFloatAnywhere{tables/verif_sign}
+
+% core.T6.variants: correct eu 7.15128, am_it 7.37781, am_psor 7.37675, psor 14.2/20, lhs_diag 1.6947;
+% rhs_wrong_sign eu -7.18e-17, am_it 2.24e-18, am_psor 4.85e-16, psor 1.0/1; time_reversed eu -2.96e113,
+% eu_maxabs 3.05e113, am_it 0, am_it_maxdev 5.47e85, psor 30.9/33, lhs_diag 0.3053; bs_put 7.165868
+Table~\ref{tab:verif-sign} is a diagnostic rather than a test.  It records what the scheme produces when the
+Crank--Nicolson step is written in the wrong direction, on the coarsest grid of Table~\ref{tab:verif-bs}
+and without the Rannacher start, so that a reader who adapts the code can recognize the symptoms.  The
+correct step gives $\VerSignEu$ for the European put (the closed form is $\VerSignBSPut$ and the grid is coarse),
+$\VerSignAmIT$ for the American put by splitting and $\VerSignAmPSOR$ by PSOR, the difference being the splitting error
+of this coarse grid, with $\VerSignSweeps$ sweeps per step on average.
+With the sign of the right-hand side reversed, $(I-\tfrac{\dtau}{2}D)$ on both sides, the differential
+terms cancel: the European value at the money collapses to $\VerSignWrongEu$, and the American solvers
+return the payoff, PSOR stopping after a single sweep because the iterate does not move.  With the time
+direction reversed, $(I+\tfrac{\dtau}{2}D)$ on the left, the diagonal of the implicit matrix is $\VerSignRevDiag$
+instead of $\VerSignDiag$, the matrix is no longer an M-matrix, and the march amplifies the stiff modes: after
+fifty steps the European value at the money is $\VerSignRevEu$, the largest entry of the grid function
+is $\VerSignRevMax$, and the projected solvers return \VerSignRevAmAtmWords{} at the money with entries up to
+$\VerSignRevAmMax$ elsewhere, PSOR taking $\VerSignRevSweeps$ sweeps per step.  Each of these mistakes announces itself
+on the coarsest grid in a fraction of a second once the three numbers in the table are looked at; the point
+of recording them is that the pitfalls of Remark~\ref{rem:pitfalls} do not announce themselves in a code that
+does not compute such diagnostics.
+
+\subsection{The start-up and the gamma}\label{sec:verif-gamma}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_gamma.pdf}
+\caption{Gamma of the Kou European put (parameters of Table~\ref{tab:verif-cos}) from second differences
+on the grid, Crank--Nicolson with a plain start and with four Rannacher half steps, against the COS price
+differentiated with the same stencil.  Left: $(\Mx,\Nt)=(400,200)$, $\sigma^2\dtau/\dx^2=\VerGamParabFine$; the three
+curves coincide (largest gamma error $\VerGamErrFine$ with or without the start-up).  Right:
+$(800,25)$, $\sigma^2\dtau/\dx^2=\VerGamParabCoarse$; the plain start leaves an oscillation at the strike (gamma error
+$\VerGamErrPlain$, gamma at $K$ of $\VerGamKPlain$ against $\VerGamKRef$), which the Rannacher start removes
+(error $\VerGamErrRann$, gamma at $K$ of $\VerGamKRann$).}
+\label{fig:gamma}
+\end{figure}
+
+% core.T7.400_200: max_gamma_err 1.51e-4 (both), max_delta_err 6.28e-4/6.30e-4, gamma_K 0.051237 vs ref 0.051089,
+% gamma_osc 7.32e-4 vs ref 7.23e-4; core.T7.800_25: rannacher 0: max_gamma_err 7.35e-3, gamma_osc 2.71e-2 vs
+% ref 1.82e-4, gamma_K 0.043777 vs 0.051132, max_delta_err 3.37e-4; rannacher 4: 5.73e-5, 1.83e-4, 0.051187, 2.55e-4
+Figure~\ref{fig:gamma} reports what the Rannacher start buys.  On the $(400,200)$ grid, where
+$\sigma^2\dtau/\dx^2=\VerGamParabFine$, the gamma from second differences agrees with the COS reference differentiated
+with the same stencil to $\VerGamErrFine$ whether or not the start-up is used, the second difference of
+the gamma along the grid is $\VerGamOscFine$ in both and $\VerGamOscRefFine$ in the reference, and the
+gamma at the strike is $\VerGamKFine$ against $\VerGamKRefFine$.  On the $(800,25)$ grid, where
+$\sigma^2\dtau/\dx^2=\VerGamParabCoarse$, the plain Crank--Nicolson start leaves the oscillation that
+\citet{giles2006} describe: the gamma error is $\VerGamErrPlain$, the second difference along the grid
+$\VerGamOscPlain$ against $\VerGamOscRef$ in the reference, and the gamma at the strike $\VerGamKPlain$
+against $\VerGamKRef$.  Four implicit-Euler half steps bring these to $\VerGamErrRann$, $\VerGamOscRann$
+and $\VerGamKRann$.  The delta is hardly affected ($\VerGamDeltaPlain$ against $\VerGamDeltaRann$ on the coarse
+time grid), and the price is not (Section~\ref{sec:verif-cos}): the start-up is a matter of the
+derivatives, and it is kept on in every run of the paper, in both legs when there is an announcement.
+
+% scheduled.S9.european.{800_400,800_25}.{0,4}: max_delta_err, max_gamma_err, max_theta_err, sig2dtdx2;
+% scheduled.S9.american[*]: delta, gamma, theta and their successive differences
+\paragraph{With the announcement.}  The solver starts the second leg with an empty Adams--Bashforth history whatever
+the number of half steps, because the history from before the jump condition is invalid after it.  The half steps
+themselves are hardly needed there to smooth the gamma: the value after the announcement step is a convolution with
+the jump density, which largely removes the oscillation that a plain start leaves.  On the $(800,25)$ grid without any
+half steps the second difference of the gamma along the grid is $\VerSejGreekOscCoarseZero$ against
+$\VerSejGreekOscCoarseRef$ in the reference, where without an announcement a plain start leaves
+\VerGamOscPlainFactor{} times the reference value (Figure~\ref{fig:gamma}).  The errors agree.  For the European put
+of the base case, against the COS reference differentiated with the same stencil on the same nodes, the largest delta,
+gamma and theta errors for $90<S<110$ on the $(800,400)$ grid are $\VerSejGreekDeltaFineFour$, $\VerSejGreekGammaFineFour$
+and $\VerSejGreekThetaFineFour$ with four half steps at the start of each leg and $\VerSejGreekDeltaFineZero$,
+$\VerSejGreekGammaFineZero$ and $\VerSejGreekThetaFineZero$ with none.  On the $(800,25)$ grid, where
+$\sigma^2\dtau/\dx^2=\VerSejGreekParabCoarse$, no half steps give $\VerSejGreekDeltaCoarseZero$, $\VerSejGreekGammaCoarseZero$
+and $\VerSejGreekThetaCoarseZero$, and four give larger errors, $\VerSejGreekDeltaCoarseFour$, $\VerSejGreekGammaCoarseFour$ and
+$\VerSejGreekThetaCoarseFour$, the first-order error of the implicit-Euler half steps at a coarse time step.  The theta is
+the backward difference $-(\Vn{N}-\Vn{N-1})/\dtau$ over the last step, compared with the same difference of the COS
+prices (about $\VerSejGreekThetaK$ per year at the money).  For the American put at $S=K$, checked by self-convergence,
+the delta, gamma and theta move from $\VerSejAmDeltaFirst$, $\VerSejAmGammaFirst$ and $\VerSejAmThetaFirst$ on the
+$(400,200)$ grid to $\VerSejAmDeltaLast$, $\VerSejAmGammaLast$ and $\VerSejAmThetaLast$ on the $(3200,1600)$ grid, the last
+changes being $\VerSejAmDeltaDiffLast$, $\VerSejAmGammaDiffLast$ and $\VerSejAmThetaDiffLast$.
+
+\subsection{The scheduled jump: the European benchmark, operator identities and skew orientation}\label{app:verif-sej}
+
+Table~\ref{tab:verif-sej} gives the European ladders of the base case of Section~\ref{sec:verif-sej} against the
+product-characteristic-function benchmark, put--call parity on the grid, and the parity violation of the
+uncompensated variant.
+
+\VerFloatAnywhere{tables/verif_sej}
+
+% scheduled.S1.operator_checks: mass 1.3e-15, 2.4e-14, 2.4e-14, 6.9e-14; martingale 5.1e-6, 1.3e-6, 3.2e-7, 8.0e-8;
+% quad_error 2.03e-3, 5.07e-4, 1.27e-4, 3.17e-5; scheduled.S1.orientation: asym 1.00000041, reflected 1.116934,
+% uncompensated 1.00699333 = E_expZ 1.00699301; uncompensated_800_400: put 4.285398, call 5.127486, C-P 0.842088,
+% parity 0.142755, violation +0.6993 = S0_kappa_lin +0.6993; tE_independence spread 8.0e-11; domain_check -6.5e-10;
+% jump_reach_800: L 0.617/0.783/0.950, dx 0.00154/0.00196/0.00238, err -2.35e-5/-3.77e-5/-5.52e-5
+The announcement operator \eqref{eq:pstep} of Table~\ref{tab:verif-sej} is also tested on its own, without time
+stepping.  Applied to the constant function it returns one to $\VerSejMassMax$ or better on all four grids
+(Lemma~\ref{lem:weights}(i) for the shifted density); applied to $e^{x}$ it returns $e^{x}$ with a maximum
+relative error of $\VerSejMartA$, $\VerSejMartB$, $\VerSejMartC$ and $\VerSejMartD$ on
+$\Mx=200$ to $1600$, falling by a factor of $\VerSejMartFactor$ per halving of $\dx$, the interpolation error of $e^{x}$ promised in
+Section~\ref{sec:astep}; and applied to the exact Black--Scholes value at $\tauE$ it reproduces the exact
+mixture value at $\ln K$ to $\VerSejQuadA$, $\VerSejQuadB$, $\VerSejQuadC$ and
+$\VerSejQuadD$, again second order.  With the asymmetric law $(0.3,20,10)$ the ratio
+$(\Eop^{h}e^{x})/e^{x}$ at $\ln K$ is $\VerSejAsym$, where the reflected kernel applied to $e^{x}$ would give
+$\VerSejRefl=\E[e^{Z}]\E[e^{-Z}]$, a deviation more than four orders of magnitude above the grid error.  Because
+$\ln(\E[e^{Z}]\E[e^{-Z}])$ involves only the even cumulants of $Z$, this identity catches a reflection through the
+reversed compensator but cannot see the asymmetry of the law, which Figure~\ref{fig:skew} checks.  Dropping the compensator makes
+the ratio $\VerSejUncompRatio=\E[e^{Z}]$ and, on the $(800,400)$ grid, prices the put at $\VerSejUncompPut$ and the call at
+$\VerSejUncompCall$, so that $C-P=\VerSejUncompCP$ against the parity value $\VerSejUncompParity$: the violation $\VerSejViolation$ equals
+$S_0(\E[e^{Z}]-1)=\VerSejSkappa$, which is the failure that \eqref{eq:mart} forbids, now in numbers.  Moving
+$\tE/T$ over $0.10$, $0.25$, $0.50$, $0.75$ and $0.90$ changes the European put on the $(800,400)$ grid by
+at most $\VerSejTESpread$, Proposition~\ref{prop:cf}(v) on the grid; doubling the half-width changes it by
+$\VerSejDomain$; and setting the announcement reach to $4$, $6$ or $8$ mean moves at fixed $\Mx=800$
+gives errors of $\VerSejReachErrA$, $\VerSejReachErrB$ and $\VerSejReachErrC$ with $\dx=\VerSejReachDxA$,
+$\VerSejReachDxB$ and $\VerSejReachDxC$, that is, the error follows $\dx^2$ and the reach itself is immaterial.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_skew.pdf}
+\caption{Black--Scholes implied volatility of European options with the asymmetric announcement law
+$Z\sim\DE(0.3,20,10)$ (down-move probability $\VerSkewPDown$, mean down move $\VerSkewMeanDown$, mean up move $\VerSkewMeanUp$,
+skewness $\VerSkewSkewness$) at $\tE=T/2$, with $\sigma=0.25$, $r=0.04$, $T=9/252$, $S_0=100$; puts for $K\le100$,
+calls above.  Lines are COS values from the product characteristic function, markers the finite-difference
+values on the $(800,400)$ grid, which agree with them to within $\VerSkewIVAgree$ in implied volatility.  The law of
+$Z$ produces a put skew, $\mathrm{IV}(90)-\mathrm{IV}(110)=\VerSkewNinetyShort$; the mirrored law of $-Z$ produces the
+opposite, $\VerSkewMirNinetyShort$; the symmetric law $\DE(0.5,12,12)$ produces a smile whose lowest value among the
+plotted strikes, $\VerSkewSymMin$, is at the money.  That the markers follow the lines of the
+correct law, and not of the mirrored one, checks the orientation of the announcement operator \eqref{eq:pstep}.}
+\label{fig:skew}
+\end{figure}
+
+% scheduled.S2: E_Z -0.055, P_down 0.70, mean_down 0.100, mean_up 0.050, E_expZ 0.952153, kappa_E -0.049029,
+% skewness -1.256; laws.correct: skew_90_110 +0.13346, skew_95_105 +0.07179, fd_minus_cos max |-3.93e-5| at K=100;
+% laws.mirrored: kappa_E +0.061558, skew -0.15333, -0.08565, fd_minus_cos max |-4.79e-5| at K=95;
+% iv_fd vs iv_cos differ by at most 7e-6 (derived from the rows); symmetric_cos_iv: 0.65113, 0.62185, 0.66321
+Figure~\ref{fig:skew} uses the asymmetric law $\DE(0.3,20,10)$: a down move with probability $\VerSkewPDown$ of mean
+size $\VerSkewMeanDown$ against an up move of mean size $\VerSkewMeanUp$, so $\E[Z]=\VerSkewEZ$, the skewness is $\VerSkewSkewness$ and
+$\E[e^{Z}]=\VerSkewEexpZ$, which makes $\kE=\VerSkewKappa$ negative and the compensation an upward shift.  The
+implied volatilities of the European options at $S_0=100$ show a put skew, $\mathrm{IV}(90)-\mathrm{IV}(110)
+=\VerSkewNinety$ and $\mathrm{IV}(95)-\mathrm{IV}(105)=\VerSkewNinetyFive$; the mirrored law of $-Z$, with
+$\kE=\VerSkewMirKappa$, gives $\VerSkewMirNinety$ and $\VerSkewMirNinetyFive$; and the symmetric base law gives a smile with
+$\VerSkewSymNinety$, $\VerSkewSymAtm$ and $\VerSkewSymOneTen$ at $K=90$, $100$ and $110$.  The finite-difference prices on the
+$(800,400)$ grid differ from the COS prices by at most $\VerSkewFdCosMax$ over the \VerSkewNOptWords{} options, which
+is $\VerSkewIVDiffMax$ or less in implied volatility.  A reflected announcement kernel would have produced the law of
+$-Z$ shifted by $+\kE$ instead of by its own compensator, that is, the mirrored skew with the forward price multiplied
+by $\E[e^{Z}]\E[e^{-Z}]$; the solver produces the correct curve.
+
+% scheduled.S4.scale (JSON only, not tabulated): straddle_over_S0 0.0377 (eta inf) .. 0.1742 (eta 6); iv_atm 0.25 .. 1.158
+A sweep over the scale of the announcement law that is in the JSON but not tabulated records that the
+at-the-money straddle of the base case rises from $\VerScaleStraddleMin$ to $\VerScaleStraddleMax$ percent of $S_0$, and its
+implied volatility from $\VerScaleIVMin$ to $\VerScaleIVMax$, as the mean absolute move rises from zero to
+$\VerScaleEAbsZMax$.
+
+\subsection{The published benchmark with background jumps and an announcement}\label{app:verif-ls}
+
+\VerFloatAnywhere{tables/verif_ls}
+
+% scheduled.S8: source, sets (parameters, rows: fst, richardson, dev, eu_ls, eu_cos, eu_fd_minus_cos, day365_change),
+% summary
+Table~4 of the arXiv version of \citet{leung2014} prices American puts under Kou dynamics with a double-exponential
+announcement jump by a Fourier transform method, for two parameter sets, nine strikes from $80$ to $120$ and three
+announcement dates, and lists the European put of each strike; Table~\ref{tab:verif-ls} transcribes these values from
+the printed table and sets the solver beside them.  The source writes the Poisson intensity as $\kappa$, the Kou rates
+as $\lambda_1,\lambda_2$ and the announcement law as $\DE(u,\eta_1,\eta_2)$, and compensates the announcement jump by
+$\log\E[e^{Z}]$, which is the compensator $\kE$ of \eqref{eq:mart}; the mapping to the notation of this paper is in the
+table note.  The announcement dates are written there as ``$T-2$D'', ``$1.5$M'' and ``$3$D'', and I take a day to be
+one trading day of $1/252$ year and $1.5$ months to be $T/2$; with calendar days the comparison is worse
+(Section~\ref{sec:verif-sej}).  The cosine values from the product characteristic
+function reproduce every published European value within its rounding ($\VerLSNWithinCos$ of $\VerLSNEu$), so the mapping
+and the compensator are those of the source.  The American values are compared at the resolution of the printed
+digits, half a unit in the second decimal: $\VerLSNWithin$ of the $\VerLSNAm$ extrapolated values are within it, and the
+largest deviation, $\VerLSMaxDev$, is at $K=\VerLSWorstK$ in set~$\VerLSWorstSet$.  The test is weaker than those of
+Section~\ref{sec:verif-american}, whose references carry six or more digits, but it is the only external check of the
+combination of background jumps, an announcement and early exercise.
+
+\subsection{Three models with the same variance: densities and smiles}\label{app:verif-models}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=0.8\textwidth]{fig_models.pdf}
+\caption{Three models with the same variance $\VerModVar$ of $\ln S_T$ over $T=9/252$
+(Table~\ref{tab:verif-sej-models}): (a) one compensated jump $\DE(0.5,12,12)$ at $\tE=T/2$ on
+$\sigma=0.25$; (b) Kou with $\lambda T=1$ and the same jump law; (c) Black--Scholes with $\sigma=\VerModSigmaCShort$.
+Left: terminal densities of $\ln(S_T/S_0)$ by Fourier inversion of the characteristic functions; the Poisson
+model has the highest peak ($\VerModDensB$ against $\VerModDensA$ and $\VerModDensC$) because it spends probability $e^{-1}$ on
+no jump at all.  Right: European implied-volatility smiles from the COS prices on a grid of unit strike steps; the
+Gaussian is flat at $\VerModSigmaCShort$; the scheduled-jump smile has its minimum, $\VerModSmileAMin$, at
+$K=\VerModSmileAMinK$, one strike below the money, and is $\VerModIVAtmAShort$ at $K=100$; the Poisson model is lower at the
+money ($\VerModIVAtmBShort$) and higher at $K=80$ and $120$ ($\VerModSmileEightyB$ and $\VerModSmileOneTwentyB$ against $\VerModSmileEightyA$
+and $\VerModSmileOneTwentyA$).}
+\label{fig:models}
+\end{figure}
+
+% scheduled.S5: excess_kurtosis 2.227 / 4.453 / 0; density.at_zero 4.007/5.215/3.138; core 0.02:
+% 0.1509/0.1945/0.1188; tails 0.05: 0.6198/0.5331/0.6912; 0.10: 0.3511/0.2843/0.4292; 0.20: 0.1056/0.1045/0.1139;
+% fd_a_minus_cos max 9.4e-6, fd_b_minus_cos max 2.9e-5
+Figure~\ref{fig:models} shows the terminal laws and the smiles of the three models of Table~\ref{tab:verif-sej-models}.
+The three terminal laws differ in shape at equal variance: the excess kurtosis is $\VerModKurtA$, $\VerModKurtB$ and
+$\VerModKurtC$; the density at zero is $\VerModDensA$, $\VerModDensB$ and $\VerModDensC$; the probability of a terminal log return
+within $0.02$ of zero is $\VerModCoreA$, $\VerModCoreB$ and $\VerModCoreC$; and the probability of a move beyond $0.05$,
+$0.10$ and $0.20$ is $\VerModTailFiveA$, $\VerModTailTenA$, $\VerModTailTwentyA$ for the scheduled jump, $\VerModTailFiveB$,
+$\VerModTailTenB$, $\VerModTailTwentyB$ for the Poisson model and $\VerModTailFiveC$, $\VerModTailTenC$, $\VerModTailTwentyC$ for the
+Gaussian.  At these thresholds the Gaussian has the most mass beyond the threshold and the Poisson model the least; the
+far-tail advantage of the double-exponential laws, which the kurtosis records, lies beyond the thresholds tabulated.
+The smiles cross: near the money the Poisson model is below the scheduled jump and the Gaussian above both, and twenty
+percent out of the money the order reverses, which is the reading of the wing clause of P7 given in
+Section~\ref{sec:verif-sej}.
+
+\subsection{Run times of the jump operator and the LCP solvers}\label{sec:verif-timing}
+
+\VerFloatAnywhere{tables/verif_timing}
+
+% core.timing: jump[*].apply_* / build_* (medians of reps), dense_MB; lcp[*].time (medians of lcp_reps);
+% work_precision[*] (time, err against core.T8.reference.100); cpu_load_percent
+Table~\ref{tab:verif-timing} gives wall-clock times on one machine, taken in a single process after the pooled runs of
+the script had finished: the median of $\VerTimeReps$ evaluations of the jump operator and of $\VerTimeLcpReps$ full
+pricings.  One evaluation of the jump operator costs $\VerTimeDenseApply$ milliseconds as a dense matrix--vector
+product at $\Mx=6400$, $\VerTimeFFTApply$ by FFT and $\VerTimeRecApply$ by the recursion, with set-up costs of
+$\VerTimeDenseBuild$, $\VerTimeFFTBuild$ and $\VerTimeRecBuild$ milliseconds and a dense matrix of $\VerTimeDenseMB$ megabytes.
+The FFT overtakes the dense form from $\Mx=800$ ($\VerTimeFFTEight$ against $\VerTimeDenseEight$ milliseconds) and the
+recursion from $\Mx=400$ ($\VerTimeRecFour$ against $\VerTimeDenseFour$).  A full American pricing on the $(400,200)$ grid
+takes $\VerTimeLcpIT$ seconds with the splitting, $\VerTimeLcpBS$ with Brennan--Schwartz and $\VerTimeLcpPSOR$ with PSOR, the
+last because the sweeps are pure-Python loops.  Panel C sets the run time against the error at $S_0=100$, measured
+against the time-converged exact-LCP reference of Appendix~\ref{app:verif-time}: on the $(1600,800)$ grid the splitting
+takes $\VerWPITTimeFine$ seconds for an error of $\VerWPITErrFine$ and Brennan--Schwartz $\VerWPBSTimeFine$ seconds for
+$\VerWPBSErrFine$, so in this implementation the splitting is both the faster and, on every grid of the panel, the more
+accurate of the two.  The machine was not idle: the system-wide processor load over the timing pass, all processes
+included, was $\VerTimeCPULoad$ percent of its \VerEnvCPUWords{} logical processors, so the times are indicative only,
+and the per-grid run times recorded alongside the ladders in the JSON were measured inside the process pool and are
+less reliable still.  For the empirical study, where a few thousand solves of size $(800,400)$ or smaller are needed
+per model, the ordering of the columns matters more than their values.
+
+\subsection{Run times and software}\label{app:num-runtime}
+
+% verification_log.txt: total runtime 110.2 s (core), 124.1 s (scheduled); workers=4; numpy 2.4.2, python 3.14.3;
+% output/verification_env.json (verif_env.py): scipy 1.17.1, matplotlib 3.10.8 (both installed before the runs),
+% Windows 11, 12 logical processors, 15.83 GiB; core.T4.90.rows[-1].runtime 18.7 s
+The full verification takes $\VerRunCore$ seconds of wall clock for the script \texttt{verify\_core.py} and
+$\VerRunSched$ seconds for the script \texttt{verify\_scheduled.py}, with a pool of \VerRunWorkersWords{} worker processes for the ladders on a
+\VerEnvOS{} machine with \VerEnvCPUWords{} logical processors and $\VerEnvMem$~GiB of memory that was running other work at
+the same time (Appendix~\ref{sec:verif-timing}); the $(12800,6400)$ American put at $S_0=90$ with the recursion takes
+$\VerRunMaxSolve$ seconds inside the pool.  The
+code is pure \texttt{numpy} and \texttt{scipy}; the runs reported here used Python~\VerEnvPython, numpy~\VerEnvNumpy,
+scipy~\VerEnvScipy{} and matplotlib~\VerEnvMatplotlib.  The results are deterministic up to floating-point rounding; the only
+randomness in the suite is the fixed-seed vector used to compare the three jump-operator forms.  The
+timings are the one quantity that is not reproducible to the digit, for the reasons given in
+Appendix~\ref{sec:verif-timing}.
+
+\subsection{Reproducing the results}\label{app:num-reproduce}
+
+From the paper folder, with the project interpreter,
+\begin{quote}\ttfamily\small
+python code/scripts/verify\_core.py \quad\quad [-{}-fast] [-{}-workers W]\\
+python code/scripts/verify\_scheduled.py \ [-{}-fast] [-{}-workers W]\\
+python code/scripts/verif\_env.py\\
+python code/scripts/verif\_macros.py\\
+python -m pytest code/tests -q
+\end{quote}
+regenerate the verification tables (\path{tables/verif_*.tex}) and figures (in \path{figures/}), the file
+\path{output/verification.json} (every number that appears in a table, merged from the two scripts) and
+the log \path{output/verification_log.txt}.  The third command records the machine, the versions of the
+software and the run time of the two scripts with \texttt{-{}-fast}, which it runs in a temporary copy of
+\path{code/} so that nothing in the paper folder is overwritten, in \path{output/verification_env.json};
+the fourth reads these outputs and writes \path{tables/verif_macros.tex}, the macros through which the
+text of Section~\ref{sec:verification}, this appendix, the abstract and the conclusion quotes the
+verification numbers.  \texttt{verify\_core.py} runs first, since the convergence and boundary figures
+combine data from both scripts and are rendered by whichever runs last; \texttt{-{}-fast} shortens the
+ladders and grids to a check that took $\VerFastCore$ and $\VerFastSched$ seconds with the default pool of
+\VerFastWorkersWords{} workers, and \texttt{-{}-workers 1} disables the process pool.  The test suite carries the reference
+numbers of Section~\ref{sec:verification} as literals.  It also contains a comparison of every solver path with an
+earlier, independent implementation of the scheme to a relative tolerance of $10^{-12}$; that implementation is
+included in \path{code/reference/} of the public repository.  The scripts of the empirical part
+(Appendix~\ref{app:data}) call the same
+\texttt{price\_fd} and \texttt{price\_european\_cos} with the defaults stated here: hat weights, dense jump
+operator, operator splitting, four Rannacher half steps, the half-width rule \eqref{eq:Lrule} with $c_E=6$,
+and $x_c=\ln K$.

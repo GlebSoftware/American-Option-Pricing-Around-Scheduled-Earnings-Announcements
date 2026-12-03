@@ -1,0 +1,48 @@
+% Written by code/scripts/results_analysis.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Pre-event RMSE in implied-volatility points (event averages) by the pre-registered cuts, development sample (announcements of 2021 only: no 2020 event has the four prior announcements that DJ-hist and Kou-SEJ-P need), common sample. Quote-level cuts ($|\Delta|$ at the quote's own IV, days to expiration) average the per-event RMSE over the event's quotes in the bin; event-level cuts use terciles fixed on the development sample (implied/historical variance: $\sigma_J^{2,Q}/\sigma_J^{2,\mathrm{hist}}$). Events: events with quotes in the cell.}
+\label{tab:res-cuts-dev}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+Cut & Events & BS-HV & CRR-HV & BS-IVlong & Mkt-ATM & DJ-hist & DJ-impl. & Kou-SEJ-P & Kou-SEJ-Q & Q-prereg \\
+\midrule
+\multicolumn{11}{l}{\emph{Year}} \\
+\quad 2021 & 1,386 & 12.84 & 12.16 & 6.98 & 4.04 & 8.99 & 4.04 & 9.00 & 4.20 & 4.44 \\
+\multicolumn{11}{l}{\emph{Timing}} \\
+\quad AMC & 733 & 13.69 & 13.22 & 7.13 & 3.85 & 9.26 & 3.85 & 9.42 & 4.12 & 4.31 \\
+\quad BMO & 653 & 11.89 & 10.97 & 6.81 & 4.26 & 8.68 & 4.26 & 8.52 & 4.29 & 4.59 \\
+\multicolumn{11}{l}{\emph{$|\Delta|$ bin}} \\
+\quad 0.15--0.35 & 959 & 11.47 & 11.46 & 5.37 & 2.01 & 7.72 & 2.01 & 7.63 & 2.42 & 2.37 \\
+\quad 0.35--0.65 & 1,347 & 10.80 & 10.74 & 4.60 & 1.37 & 7.57 & 1.37 & 7.29 & 1.51 & 2.47 \\
+\quad 0.65--0.85 & 1,378 & 14.25 & 13.14 & 8.51 & 5.57 & 9.88 & 5.57 & 10.12 & 5.71 & 5.77 \\
+\multicolumn{11}{l}{\emph{DTE bin (days)}} \\
+\quad 5--15 & 72 & 27.48 & 27.27 & 17.48 & 5.23 & 14.21 & 5.23 & 13.85 & 5.94 & 6.25 \\
+\quad 16--30 & 1,119 & 13.14 & 12.44 & 7.36 & 3.95 & 9.27 & 3.95 & 9.23 & 4.14 & 4.42 \\
+\quad 31--45 & 393 & 10.23 & 9.69 & 4.01 & 3.84 & 7.19 & 3.84 & 7.46 & 3.84 & 3.98 \\
+\multicolumn{11}{l}{\emph{Past $|$move$|$ tercile}} \\
+\quad T1 & 327 & 9.68 & 8.47 & 5.71 & 4.15 & 7.25 & 4.15 & 8.00 & 4.26 & 4.32 \\
+\quad T2 & 619 & 11.84 & 11.21 & 6.41 & 3.98 & 7.95 & 3.98 & 8.34 & 4.05 & 4.25 \\
+\quad T3 & 440 & 16.60 & 16.23 & 8.72 & 4.05 & 11.73 & 4.05 & 10.66 & 4.38 & 4.81 \\
+\multicolumn{11}{l}{\emph{Implied/hist.\ variance tercile}} \\
+\quad T1 & 425 & 10.77 & 10.17 & 5.69 & 3.76 & 10.56 & 3.76 & 8.85 & 3.87 & 4.06 \\
+\quad T2 & 596 & 12.50 & 11.80 & 7.00 & 4.04 & 6.95 & 4.04 & 7.24 & 4.14 & 4.40 \\
+\quad T3 & 365 & 15.81 & 15.06 & 8.44 & 4.38 & 10.47 & 4.38 & 12.04 & 4.69 & 4.95 \\
+\multicolumn{11}{l}{\emph{VIX tercile}} \\
+\quad T1 & 822 & 12.39 & 11.67 & 6.86 & 3.98 & 8.74 & 3.98 & 8.70 & 4.15 & 4.34 \\
+\quad T2 & 511 & 12.55 & 11.98 & 6.86 & 3.99 & 8.89 & 3.99 & 8.83 & 4.11 & 4.43 \\
+\quad T3 & 53 & 22.65 & 21.41 & 9.95 & 5.51 & 13.82 & 5.51 & 15.20 & 5.99 & 6.18 \\
+\multicolumn{11}{l}{\emph{Spread tercile}} \\
+\quad T1 & 921 & 11.98 & 11.31 & 6.60 & 3.66 & 8.68 & 3.66 & 8.60 & 3.87 & 4.00 \\
+\quad T2 & 420 & 14.43 & 13.76 & 7.73 & 4.81 & 9.58 & 4.81 & 9.75 & 4.89 & 5.31 \\
+\quad T3 & 45 & 15.62 & 14.55 & 7.87 & 4.74 & 9.78 & 4.74 & 10.08 & 4.55 & 5.46 \\
+\multicolumn{11}{l}{\emph{Price tercile}} \\
+\quad T1 & 181 & 14.68 & 14.25 & 8.00 & 4.39 & 11.38 & 4.38 & 10.83 & 4.55 & 4.82 \\
+\quad T2 & 405 & 14.55 & 13.29 & 8.36 & 5.16 & 10.48 & 5.16 & 10.32 & 5.15 & 5.69 \\
+\quad T3 & 800 & 11.56 & 11.11 & 6.05 & 3.40 & 7.69 & 3.40 & 7.91 & 3.65 & 3.73 \\
+\bottomrule
+\end{tabular}}
+\end{table}

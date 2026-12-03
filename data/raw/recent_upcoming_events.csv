@@ -1,0 +1,25 @@
+symbol,event_date,event_when,snapshot_date,n_quotes,n_expirations,extra_events_in_window
+TSLA,2026-10-21,After market close,2026-10-12,182,4,0
+NVDA,2026-11-18,,2026-10-12,176,4,0
+META,2026-11-04,,2026-10-12,192,4,0
+NFLX,2026-10-20,After market close,2026-10-12,168,4,0
+AMD,2026-11-03,After market close,2026-10-12,190,4,0
+AMZN,2026-10-29,,2026-10-12,184,4,0
+GOOGL,2026-10-28,After market close,2026-10-12,184,4,0
+MSFT,2026-10-28,After market close,2026-10-12,196,4,0
+AAPL,2026-11-02,After market close,2026-10-12,198,4,0
+PLTR,2026-11-02,,2026-10-12,176,4,0
+COIN,2026-10-29,,2026-10-12,172,4,0
+SMCI,2026-11-03,,2026-10-12,172,4,0
+INTC,2026-10-29,After market close,2026-10-12,176,4,0
+UBER,2026-11-04,Before market open,2026-10-12,170,4,0
+HOOD,2026-10-27,After market close,2026-10-12,188,4,0
+DIS,2026-11-12,,2026-10-12,184,4,0
+BA,2026-10-27,Before market open,2026-10-12,170,4,0
+PYPL,2026-10-27,Before market open,2026-10-12,166,4,0
+ROKU,2026-10-29,,2026-10-12,172,4,0
+CVNA,2026-10-28,After market close,2026-10-12,176,4,0
+MRNA,2026-11-05,,2026-10-12,178,4,0
+ABNB,2026-11-05,After market close,2026-10-12,166,4,0
+NOW,2026-10-28,After market close,2026-10-12,196,4,0
+TTD,2026-11-05,,2026-10-12,98,4,0

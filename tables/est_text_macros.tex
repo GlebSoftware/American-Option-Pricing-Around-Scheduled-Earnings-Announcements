@@ -1,0 +1,145 @@
+% Written by code/scripts/estimate_text.py -- do not edit by hand.  Numbers quoted in Section 6 and Appendix C that
+% tables/est_macros.tex does not carry (output/estimation_text.json).  Input by sections/06_estimation.tex.
+\newcommand{\EstNpastMedDev}{5}% median n_past of primary-sample events with n_past >= 4, dev
+\newcommand{\EstNpastMaxDev}{7}% largest n_past of primary-sample events, dev
+\newcommand{\EstNpastShareDev}{36}% percent of primary-sample events with n_past >= 4, dev
+\newcommand{\EstNpastMedHold}{11}% median n_past of primary-sample events with n_past >= 4, holdout
+\newcommand{\EstNpastMaxHold}{21}% largest n_past of primary-sample events, holdout
+\newcommand{\EstNpastShareHold}{91}% percent of primary-sample events with n_past >= 4, holdout
+\newcommand{\EstNpastMedAll}{9}% median n_past of primary-sample events with n_past >= 4, all
+\newcommand{\EstNpastMaxAll}{21}% largest n_past of primary-sample events, all
+\newcommand{\EstNpastShareAll}{70}% percent of primary-sample events with n_past >= 4, all
+\newcommand{\EstCalTolExp}{\ensuremath{-}4}% exponent of the tolerance of an exact Kou-SEJ-Q calibration (max abs IV residual < 10^x)
+\newcommand{\EstCalPoolMin}{250}% minimum number of standardized moves of a pooled shape
+\newcommand{\EstRegPLo}{0.05}% lower bound of p, pre-registered variant
+\newcommand{\EstRegPHi}{0.95}% upper bound of p, pre-registered variant
+\newcommand{\EstRegEtaMin}{1.5}% lower bound of eta1, pre-registered variant
+\newcommand{\EstCalMaxNfev}{200}% maximum function evaluations of the calibration
+\newcommand{\EstKPEtaOneFloor}{1.5}% floor of eta1 in the pricing estimator (recent_price.scaled_law)
+\newcommand{\EstKPEtaTwoFloorExp}{\ensuremath{-}3}% exponent of the floor of eta2 in the pricing estimator
+\newcommand{\EstDegenRate}{1,000}% rate above which a sign-split law counts as near-degenerate
+\newcommand{\EstMainEventsDev}{3,861}% main-study events with a kept quote, dev
+\newcommand{\EstKPPricedDev}{1,448}% events priced by Kou-SEJ-P, dev
+\newcommand{\EstKPHistNDev}{1,644}% events with n_past >= 4, dev
+\newcommand{\EstKPNonPosDev}{196}% events with n_past >= 4 whose corrected prior second moment <= 0, dev
+\newcommand{\EstKPNonPosPctDev}{11.9}% same, percent of the events with n_past >= 4, dev
+\newcommand{\EstKPMedPDev}{0.50}% median p_E of the Kou-SEJ-P law, dev
+\newcommand{\EstKPMedEtaOneDev}{29.1}% median eta1 of the Kou-SEJ-P law, dev
+\newcommand{\EstKPMedEtaTwoDev}{28.5}% median eta2 of the Kou-SEJ-P law, dev
+\newcommand{\EstKPMedSdDev}{5.35}% median sd(Z) of the Kou-SEJ-P law (%), dev
+\newcommand{\EstKPDegenDev}{3}% Kou-SEJ-P laws with a rate above 1000, dev
+\newcommand{\EstKPDegenPctDev}{0.2}% same, percent of the priced events, dev
+\newcommand{\EstKPVarRatioDev}{0.76}% median corrected prior variance over the mean squared prior move (Kou-SEJ-P over DJ-hist), dev
+\newcommand{\EstCalAttDev}{3,845}% events with a Kou-SEJ-Q calibration (decomposition pair), dev
+\newcommand{\EstCalExactDev}{3,650}% exact Kou-SEJ-Q calibrations, dev
+\newcommand{\EstCalExactPctDev}{94.9}% percent exact Kou-SEJ-Q calibrations, dev
+\newcommand{\EstCalResNinetyNineDev}{1.62}% 99th percentile of the larger ATM IV residual (vol points), dev
+\newcommand{\EstCalShapeFirmPctDev}{38}% percent of Kou-SEJ-Q calibrations with the firm announcement shape, dev
+\newcommand{\EstCalShapePoolPctDev}{8}% percent of Kou-SEJ-Q calibrations with the pooled announcement shape, dev
+\newcommand{\EstCalShapeSymPctDev}{54}% percent of Kou-SEJ-Q calibrations with the symmetric announcement shape, dev
+\newcommand{\EstCalJRatioDev}{1.14}% median calibrated announcement variance over the decomposition variance (exact, sJ2 > 0), dev
+\newcommand{\EstCalJRatioLoDev}{1.04}% 10th percentile of the same ratio, dev
+\newcommand{\EstCalJRatioHiDev}{1.25}% 90th percentile of the same ratio, dev
+\newcommand{\EstCalBgRatioDev}{0.989}% median calibrated background sigma over the decomposition background sigma, dev
+\newcommand{\EstCalSigJDev}{7.27}% median calibrated announcement sd (%), dev
+\newcommand{\EstCalSigJDJDev}{6.73}% median decomposition announcement sd on the same events (%), dev
+\newcommand{\EstRegPricedDev}{3,645}% events priced by Kou-SEJ-Q-prereg, dev
+\newcommand{\EstRegClippedDev}{1,714}% Kou-SEJ-Q-prereg skew fits clipped, dev
+\newcommand{\EstRegClippedPctDev}{47}% percent clipped, dev
+\newcommand{\EstRegSteepPctDev}{88}% percent of clipped fits in which the market skew slope is more negative than the closest model's, dev
+\newcommand{\EstRegMedPDev}{0.73}% median p of Kou-SEJ-Q-prereg, dev
+\newcommand{\EstRegPHiPctDev}{4}% percent of Kou-SEJ-Q-prereg fits with p at the upper bound, dev
+\newcommand{\EstMainEventsHold}{6,135}% main-study events with a kept quote, holdout
+\newcommand{\EstKPPricedHold}{5,631}% events priced by Kou-SEJ-P, holdout
+\newcommand{\EstKPHistNHold}{5,776}% events with n_past >= 4, holdout
+\newcommand{\EstKPNonPosHold}{145}% events with n_past >= 4 whose corrected prior second moment <= 0, holdout
+\newcommand{\EstKPNonPosPctHold}{2.5}% same, percent of the events with n_past >= 4, holdout
+\newcommand{\EstKPMedPHold}{0.50}% median p_E of the Kou-SEJ-P law, holdout
+\newcommand{\EstKPMedEtaOneHold}{26.5}% median eta1 of the Kou-SEJ-P law, holdout
+\newcommand{\EstKPMedEtaTwoHold}{26.3}% median eta2 of the Kou-SEJ-P law, holdout
+\newcommand{\EstKPMedSdHold}{5.56}% median sd(Z) of the Kou-SEJ-P law (%), holdout
+\newcommand{\EstKPDegenHold}{1}% Kou-SEJ-P laws with a rate above 1000, holdout
+\newcommand{\EstKPDegenPctHold}{0.0}% same, percent of the priced events, holdout
+\newcommand{\EstKPVarRatioHold}{0.83}% median corrected prior variance over the mean squared prior move (Kou-SEJ-P over DJ-hist), holdout
+\newcommand{\EstCalAttHold}{6,132}% events with a Kou-SEJ-Q calibration (decomposition pair), holdout
+\newcommand{\EstCalExactHold}{5,992}% exact Kou-SEJ-Q calibrations, holdout
+\newcommand{\EstCalExactPctHold}{97.7}% percent exact Kou-SEJ-Q calibrations, holdout
+\newcommand{\EstCalResNinetyNineHold}{0.72}% 99th percentile of the larger ATM IV residual (vol points), holdout
+\newcommand{\EstCalShapeFirmPctHold}{92}% percent of Kou-SEJ-Q calibrations with the firm announcement shape, holdout
+\newcommand{\EstCalShapePoolPctHold}{8}% percent of Kou-SEJ-Q calibrations with the pooled announcement shape, holdout
+\newcommand{\EstCalShapeSymPctHold}{0}% percent of Kou-SEJ-Q calibrations with the symmetric announcement shape, holdout
+\newcommand{\EstCalJRatioHold}{1.17}% median calibrated announcement variance over the decomposition variance (exact, sJ2 > 0), holdout
+\newcommand{\EstCalJRatioLoHold}{1.05}% 10th percentile of the same ratio, holdout
+\newcommand{\EstCalJRatioHiHold}{1.32}% 90th percentile of the same ratio, holdout
+\newcommand{\EstCalBgRatioHold}{0.983}% median calibrated background sigma over the decomposition background sigma, holdout
+\newcommand{\EstCalSigJHold}{7.54}% median calibrated announcement sd (%), holdout
+\newcommand{\EstCalSigJDJHold}{6.89}% median decomposition announcement sd on the same events (%), holdout
+\newcommand{\EstRegPricedHold}{6,003}% events priced by Kou-SEJ-Q-prereg, holdout
+\newcommand{\EstRegClippedHold}{2,458}% Kou-SEJ-Q-prereg skew fits clipped, holdout
+\newcommand{\EstRegClippedPctHold}{41}% percent clipped, holdout
+\newcommand{\EstRegSteepPctHold}{92}% percent of clipped fits in which the market skew slope is more negative than the closest model's, holdout
+\newcommand{\EstRegMedPHold}{0.71}% median p of Kou-SEJ-Q-prereg, holdout
+\newcommand{\EstRegPHiPctHold}{2}% percent of Kou-SEJ-Q-prereg fits with p at the upper bound, holdout
+\newcommand{\EstMainEventsAll}{9,996}% main-study events with a kept quote, all
+\newcommand{\EstKPPricedAll}{7,079}% events priced by Kou-SEJ-P, all
+\newcommand{\EstKPHistNAll}{7,420}% events with n_past >= 4, all
+\newcommand{\EstKPNonPosAll}{341}% events with n_past >= 4 whose corrected prior second moment <= 0, all
+\newcommand{\EstKPNonPosPctAll}{4.6}% same, percent of the events with n_past >= 4, all
+\newcommand{\EstKPMedPAll}{0.50}% median p_E of the Kou-SEJ-P law, all
+\newcommand{\EstKPMedEtaOneAll}{26.9}% median eta1 of the Kou-SEJ-P law, all
+\newcommand{\EstKPMedEtaTwoAll}{26.6}% median eta2 of the Kou-SEJ-P law, all
+\newcommand{\EstKPMedSdAll}{5.50}% median sd(Z) of the Kou-SEJ-P law (%), all
+\newcommand{\EstKPDegenAll}{4}% Kou-SEJ-P laws with a rate above 1000, all
+\newcommand{\EstKPDegenPctAll}{0.1}% same, percent of the priced events, all
+\newcommand{\EstKPVarRatioAll}{0.82}% median corrected prior variance over the mean squared prior move (Kou-SEJ-P over DJ-hist), all
+\newcommand{\EstCalAttAll}{9,977}% events with a Kou-SEJ-Q calibration (decomposition pair), all
+\newcommand{\EstCalExactAll}{9,642}% exact Kou-SEJ-Q calibrations, all
+\newcommand{\EstCalExactPctAll}{96.6}% percent exact Kou-SEJ-Q calibrations, all
+\newcommand{\EstCalResNinetyNineAll}{1.14}% 99th percentile of the larger ATM IV residual (vol points), all
+\newcommand{\EstCalShapeFirmPctAll}{71}% percent of Kou-SEJ-Q calibrations with the firm announcement shape, all
+\newcommand{\EstCalShapePoolPctAll}{8}% percent of Kou-SEJ-Q calibrations with the pooled announcement shape, all
+\newcommand{\EstCalShapeSymPctAll}{21}% percent of Kou-SEJ-Q calibrations with the symmetric announcement shape, all
+\newcommand{\EstCalJRatioAll}{1.16}% median calibrated announcement variance over the decomposition variance (exact, sJ2 > 0), all
+\newcommand{\EstCalJRatioLoAll}{1.05}% 10th percentile of the same ratio, all
+\newcommand{\EstCalJRatioHiAll}{1.30}% 90th percentile of the same ratio, all
+\newcommand{\EstCalBgRatioAll}{0.986}% median calibrated background sigma over the decomposition background sigma, all
+\newcommand{\EstCalSigJAll}{7.45}% median calibrated announcement sd (%), all
+\newcommand{\EstCalSigJDJAll}{6.84}% median decomposition announcement sd on the same events (%), all
+\newcommand{\EstRegPricedAll}{9,648}% events priced by Kou-SEJ-Q-prereg, all
+\newcommand{\EstRegClippedAll}{4,172}% Kou-SEJ-Q-prereg skew fits clipped, all
+\newcommand{\EstRegClippedPctAll}{43}% percent clipped, all
+\newcommand{\EstRegSteepPctAll}{90}% percent of clipped fits in which the market skew slope is more negative than the closest model's, all
+\newcommand{\EstRegMedPAll}{0.71}% median p of Kou-SEJ-Q-prereg, all
+\newcommand{\EstRegPHiPctAll}{3}% percent of Kou-SEJ-Q-prereg fits with p at the upper bound, all
+\newcommand{\EstLinSEFourFive}{33.1}% delta-method SE/truth (%), sJ=0.04, spread 5%, 1 quote
+\newcommand{\EstLinSETwoFourFive}{22.5}% delta-method SE/truth (%), sJ=0.04, spread 5%, 2 quotes
+\newcommand{\EstLinMCFourFive}{33.1}% Monte Carlo SE/truth (%), sJ=0.04, spread 5%, 1 quote
+\newcommand{\EstLinMaxDiff}{1.3}% largest |delta-method SE / MC SE - 1| (%), one quote, all 12 cells
+\newcommand{\EstLinMaxDiffTwo}{1.4}% largest |delta-method SE / MC SE - 1| (%), two quotes, all 12 cells
+\newcommand{\EstLinNegLin}{8.6}% normal approximation of P(sigma_J^2 estimate < 0) (%), cell with the largest discrepancy
+\newcommand{\EstLinNegMC}{9.9}% Monte Carlo share negative (%), same cell
+\newcommand{\EstDesThSd}{2}% daily sd of the jump-free threshold design (%)
+\newcommand{\EstDesKouSigma}{0.30}% Kou design sigma
+\newcommand{\EstDesKouLamDay}{0.3}% Kou design intensity per trading day
+\newcommand{\EstDesKouLamYear}{75.6}% Kou design intensity per year
+\newcommand{\EstDesKouP}{0.4}% Kou design p
+\newcommand{\EstDesKouEtaOne}{25}% Kou design eta1
+\newcommand{\EstDesKouEtaTwo}{20}% Kou design eta2
+\newcommand{\EstDesAnnGauss}{72}% ordinary days of design (iii)
+\newcommand{\EstDesAnnEvents}{8}% announcement days of design (iii)
+\newcommand{\EstDesAnnSd}{6}% sd of the announcement jump of design (iii) (%)
+\newcommand{\EstDesDeP}{0.45}% p_E of the DE-law design
+\newcommand{\EstDesDeEtaOne}{20}% eta_1,E of the DE-law design
+\newcommand{\EstDesDeEtaTwo}{16}% eta_2,E of the DE-law design
+\newcommand{\EstDesDeSd}{8.00}% sd(Z) of the DE-law design (%)
+\newcommand{\EstDesDeUp}{5.00}% mean up move of the DE-law design (%)
+\newcommand{\EstDesDeDown}{6.25}% mean down move of the DE-law design (%)
+\newcommand{\EstDesContK}{2}% trading days of diffusion in the contaminated design
+\newcommand{\EstDesContSigmaD}{2}% daily diffusion sd of the contaminated design (%)
+\newcommand{\EstDesTwoTOne}{14}% shorter maturity of the two-expiry design (trading days)
+\newcommand{\EstDesTwoTTwo}{28}% longer maturity of the two-expiry design (trading days)
+\newcommand{\EstDesTwoSigma}{0.30}% background sigma of the two-expiry design
+\newcommand{\EstDesTwoRate}{0.04}% interest rate of the two-expiry design
+\newcommand{\EstDesMleGridSpacing}{3.8}% spacing of the FFT grid of the likelihood (x 1e-4)
+\newcommand{\EstDesMleMaxiter}{3,000}% Nelder-Mead iteration limit
+\newcommand{\EstDesMleDensErr}{3.8}% largest relative error of the FFT density against direct inversion at seven points (x 1e-5)

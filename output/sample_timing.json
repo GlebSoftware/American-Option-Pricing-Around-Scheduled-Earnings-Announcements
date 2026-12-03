@@ -1,0 +1,1157 @@
+{
+  "generated_utc": "2026-10-15T22:49:53Z",
+  "script_sha256": "f23665bd78aba2a99ddf214c3387701f1998efb1c882bf31f3162649dd44bfd4",
+  "status": "post-freeze, not pre-registered (exploratory); no price, parameter or verdict changed",
+  "diagnostic": {
+    "flagged": {
+      "n": 20687,
+      "n_fall": 20660,
+      "fall_median": 10.036117495676999,
+      "no_fall_share": 0.12284607938044531,
+      "n_dj": 20617,
+      "dj_negative_share": 0.07091235388271815,
+      "n_move": 20687,
+      "rms_move": 0.08305139402085798
+    },
+    "imputed": {
+      "n": 917,
+      "n_fall": 915,
+      "fall_median": 3.7865750654220154,
+      "no_fall_share": 0.3377049180327869,
+      "n_dj": 911,
+      "dj_negative_share": 0.16245883644346873,
+      "n_move": 917,
+      "rms_move": 0.06801067797109533
+    },
+    "flagged_by_kind": {
+      "AMC": {
+        "n": 10946,
+        "n_fall": 10930,
+        "fall_median": 11.175920916123678,
+        "no_fall_share": 0.13019213174748398,
+        "n_dj": 10923,
+        "dj_negative_share": 0.0724160029295981,
+        "n_move": 10946,
+        "rms_move": 0.08704001114646893
+      },
+      "BMO": {
+        "n": 9741,
+        "n_fall": 9730,
+        "fall_median": 8.957216737956186,
+        "no_fall_share": 0.11459403905447071,
+        "n_dj": 9694,
+        "dj_negative_share": 0.06921807303486693,
+        "n_move": 9741,
+        "rms_move": 0.07832739087738416
+      }
+    },
+    "fall_median_by_price_tercile": {
+      "1": {
+        "flagged": 11.350279094719811,
+        "imputed": 3.9806865941528824
+      },
+      "2": {
+        "flagged": 9.644958814092172,
+        "imputed": 2.590036249368144
+      },
+      "3": {
+        "flagged": 9.621744518128047,
+        "imputed": 4.634472926955336
+      }
+    },
+    "n_in_sample": 21604
+  },
+  "n_imputed_events_total": 1334,
+  "counts": {
+    "full": {
+      "dev": {
+        "events": 1386,
+        "quotes": 19373,
+        "post_events": 932
+      },
+      "holdout": {
+        "events": 5507,
+        "quotes": 87516,
+        "post_events": 3986
+      }
+    },
+    "without_imputed": {
+      "dev": {
+        "events": 1355,
+        "quotes": 18861,
+        "post_events": 908
+      },
+      "holdout": {
+        "events": 5421,
+        "quotes": 85872,
+        "post_events": 3917
+      }
+    }
+  },
+  "reproduction_of_results_summary": {
+    "comparisons": 272,
+    "max_abs_diff": 4.998619322904574e-07,
+    "failures": [],
+    "verdict": "pass"
+  },
+  "rmse_changes": [
+    {
+      "split": "dev",
+      "model": "BS-HV",
+      "metric": "rmse_ev",
+      "full": 12.840771813941833,
+      "excl": 12.740388526876954,
+      "diff": -0.10038328706487931
+    },
+    {
+      "split": "dev",
+      "model": "BS-HV",
+      "metric": "rmse_vega_ev",
+      "full": 11.293877645712348,
+      "excl": 11.21349976862901,
+      "diff": -0.08037787708333788
+    },
+    {
+      "split": "dev",
+      "model": "CRR-HV",
+      "metric": "rmse_ev",
+      "full": 12.157183687184778,
+      "excl": 12.08885908644359,
+      "diff": -0.06832460074118885
+    },
+    {
+      "split": "dev",
+      "model": "CRR-HV",
+      "metric": "rmse_vega_ev",
+      "full": 10.959678860427807,
+      "excl": 10.899382373563139,
+      "diff": -0.06029648686466871
+    },
+    {
+      "split": "dev",
+      "model": "BS-IVlong",
+      "metric": "rmse_ev",
+      "full": 6.9797562295638285,
+      "excl": 6.941840415456181,
+      "diff": -0.03791581410764788
+    },
+    {
+      "split": "dev",
+      "model": "BS-IVlong",
+      "metric": "rmse_vega_ev",
+      "full": 6.231047879189486,
+      "excl": 6.199604580763516,
+      "diff": -0.0314432984259696
+    },
+    {
+      "split": "dev",
+      "model": "Mkt-ATM",
+      "metric": "rmse_ev",
+      "full": 4.044767400563273,
+      "excl": 4.003640614846929,
+      "diff": -0.04112678571634465
+    },
+    {
+      "split": "dev",
+      "model": "Mkt-ATM",
+      "metric": "rmse_vega_ev",
+      "full": 3.583465968217987,
+      "excl": 3.5482189151375065,
+      "diff": -0.035247053080480484
+    },
+    {
+      "split": "dev",
+      "model": "DJ-hist",
+      "metric": "rmse_ev",
+      "full": 8.986168715472848,
+      "excl": 8.921422236690187,
+      "diff": -0.06474647878266104
+    },
+    {
+      "split": "dev",
+      "model": "DJ-hist",
+      "metric": "rmse_vega_ev",
+      "full": 8.618682265752204,
+      "excl": 8.568478445852193,
+      "diff": -0.05020381990001077
+    },
+    {
+      "split": "dev",
+      "model": "DJ-implied",
+      "metric": "rmse_ev",
+      "full": 4.0439859595737095,
+      "excl": 4.002182903769755,
+      "diff": -0.04180305580395416
+    },
+    {
+      "split": "dev",
+      "model": "DJ-implied",
+      "metric": "rmse_vega_ev",
+      "full": 3.5827066297051373,
+      "excl": 3.5468138465169092,
+      "diff": -0.03589278318822808
+    },
+    {
+      "split": "dev",
+      "model": "Kou-SEJ-P",
+      "metric": "rmse_ev",
+      "full": 8.996702021912617,
+      "excl": 8.924451254818505,
+      "diff": -0.07225076709411127
+    },
+    {
+      "split": "dev",
+      "model": "Kou-SEJ-P",
+      "metric": "rmse_vega_ev",
+      "full": 8.461142415372636,
+      "excl": 8.402983912888041,
+      "diff": -0.058158502484594976
+    },
+    {
+      "split": "dev",
+      "model": "Kou-SEJ-Q",
+      "metric": "rmse_ev",
+      "full": 4.203315637482933,
+      "excl": 4.166195714791191,
+      "diff": -0.037119922691742246
+    },
+    {
+      "split": "dev",
+      "model": "Kou-SEJ-Q",
+      "metric": "rmse_vega_ev",
+      "full": 3.811118397600499,
+      "excl": 3.7792490351198706,
+      "diff": -0.03186936248062855
+    },
+    {
+      "split": "dev",
+      "model": "Kou-SEJ-Q-prereg",
+      "metric": "rmse_ev",
+      "full": 4.443690328925538,
+      "excl": 4.398538987546208,
+      "diff": -0.04515134137932986
+    },
+    {
+      "split": "dev",
+      "model": "Kou-SEJ-Q-prereg",
+      "metric": "rmse_vega_ev",
+      "full": 3.997417892605692,
+      "excl": 3.957771357014879,
+      "diff": -0.03964653559081288
+    },
+    {
+      "split": "holdout",
+      "model": "BS-HV",
+      "metric": "rmse_ev",
+      "full": 15.591744128789285,
+      "excl": 15.558488627506454,
+      "diff": -0.033255501282830835
+    },
+    {
+      "split": "holdout",
+      "model": "BS-HV",
+      "metric": "rmse_vega_ev",
+      "full": 13.710845483829669,
+      "excl": 13.677136934780618,
+      "diff": -0.03370854904905052
+    },
+    {
+      "split": "holdout",
+      "model": "CRR-HV",
+      "metric": "rmse_ev",
+      "full": 14.45017938721901,
+      "excl": 14.411964046131121,
+      "diff": -0.03821534108788782
+    },
+    {
+      "split": "holdout",
+      "model": "CRR-HV",
+      "metric": "rmse_vega_ev",
+      "full": 13.18765822603273,
+      "excl": 13.151838138708605,
+      "diff": -0.03582008732412412
+    },
+    {
+      "split": "holdout",
+      "model": "BS-IVlong",
+      "metric": "rmse_ev",
+      "full": 8.814686833151377,
+      "excl": 8.808928347454671,
+      "diff": -0.005758485696706117
+    },
+    {
+      "split": "holdout",
+      "model": "BS-IVlong",
+      "metric": "rmse_vega_ev",
+      "full": 7.88266784944988,
+      "excl": 7.874735683549821,
+      "diff": -0.007932165900059296
+    },
+    {
+      "split": "holdout",
+      "model": "Mkt-ATM",
+      "metric": "rmse_ev",
+      "full": 4.551346843246583,
+      "excl": 4.552553925351074,
+      "diff": 0.0012070821044902758
+    },
+    {
+      "split": "holdout",
+      "model": "Mkt-ATM",
+      "metric": "rmse_vega_ev",
+      "full": 4.0361516199749365,
+      "excl": 4.034948816904029,
+      "diff": -0.0012028030709076987
+    },
+    {
+      "split": "holdout",
+      "model": "DJ-hist",
+      "metric": "rmse_ev",
+      "full": 8.909968842469024,
+      "excl": 8.875669188212747,
+      "diff": -0.03429965425627657
+    },
+    {
+      "split": "holdout",
+      "model": "DJ-hist",
+      "metric": "rmse_vega_ev",
+      "full": 8.372500173488124,
+      "excl": 8.335742545892124,
+      "diff": -0.036757627595999764
+    },
+    {
+      "split": "holdout",
+      "model": "DJ-implied",
+      "metric": "rmse_ev",
+      "full": 4.5566268739434195,
+      "excl": 4.557917719678224,
+      "diff": 0.0012908457348048685
+    },
+    {
+      "split": "holdout",
+      "model": "DJ-implied",
+      "metric": "rmse_vega_ev",
+      "full": 4.041449833972419,
+      "excl": 4.04033108299592,
+      "diff": -0.001118750976499605
+    },
+    {
+      "split": "holdout",
+      "model": "Kou-SEJ-P",
+      "metric": "rmse_ev",
+      "full": 9.403305882800243,
+      "excl": 9.376261028239288,
+      "diff": -0.0270448545609554
+    },
+    {
+      "split": "holdout",
+      "model": "Kou-SEJ-P",
+      "metric": "rmse_vega_ev",
+      "full": 8.75745361164753,
+      "excl": 8.727524218635622,
+      "diff": -0.029929393011908445
+    },
+    {
+      "split": "holdout",
+      "model": "Kou-SEJ-Q",
+      "metric": "rmse_ev",
+      "full": 4.649711446621995,
+      "excl": 4.650414824252764,
+      "diff": 0.0007033776307689976
+    },
+    {
+      "split": "holdout",
+      "model": "Kou-SEJ-Q",
+      "metric": "rmse_vega_ev",
+      "full": 4.239741764355097,
+      "excl": 4.237707738256593,
+      "diff": -0.002034026098503894
+    },
+    {
+      "split": "holdout",
+      "model": "Kou-SEJ-Q-prereg",
+      "metric": "rmse_ev",
+      "full": 5.46962704975939,
+      "excl": 5.466634126869505,
+      "diff": -0.0029929228898852855
+    },
+    {
+      "split": "holdout",
+      "model": "Kou-SEJ-Q-prereg",
+      "metric": "rmse_vega_ev",
+      "full": 4.91575036134119,
+      "excl": 4.9104565773484445,
+      "diff": -0.005293783992745382
+    }
+  ],
+  "largest_rmse_change": {
+    "split": "dev",
+    "model": "BS-HV",
+    "metric": "rmse_ev",
+    "full": 12.840771813941833,
+    "excl": 12.740388526876954,
+    "diff": -0.10038328706487931
+  },
+  "prediction_components": [
+    {
+      "split": "dev",
+      "metric": "predictions",
+      "key": "pre_DJ-hist",
+      "full": 23.68712911438141,
+      "excl": 23.587830537764432,
+      "diff": -0.09929857661697739,
+      "verdict_full": "inconclusive",
+      "verdict_excl": "inconclusive"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions",
+      "key": "pre_DJ-implied",
+      "full": 68.277444274728,
+      "excl": 68.37014384715548,
+      "diff": 0.0926995724274775,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions",
+      "key": "pre_Kou-SEJ-P",
+      "full": 25.08204284836698,
+      "excl": 25.06368139948326,
+      "diff": -0.018361448883720044,
+      "verdict_full": "inconclusive",
+      "verdict_excl": "inconclusive"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions",
+      "key": "pre_Kou-SEJ-Q",
+      "full": 66.25500543608804,
+      "excl": 66.29732810364224,
+      "diff": 0.04232266755420255,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions",
+      "key": "pre_Kou-SEJ-Q-prereg",
+      "full": 64.60544360401063,
+      "excl": 64.70529773329842,
+      "diff": 0.09985412928779169,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions",
+      "key": "post_DJ-hist",
+      "full": 0.0,
+      "excl": 0.0,
+      "diff": 0.0,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions",
+      "key": "post_DJ-implied",
+      "full": 34.07890999338553,
+      "excl": 34.120304062899606,
+      "diff": 0.04139406951407665,
+      "verdict_full": "fails",
+      "verdict_excl": "fails"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions",
+      "key": "post_Kou-SEJ-P",
+      "full": 0.0,
+      "excl": 0.0,
+      "diff": 0.0,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions",
+      "key": "post_Kou-SEJ-Q",
+      "full": 30.627200628114092,
+      "excl": 30.851522417653488,
+      "diff": 0.2243217895393954,
+      "verdict_full": "fails",
+      "verdict_excl": "fails"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions",
+      "key": "post_Kou-SEJ-Q-prereg",
+      "full": 34.07890999338553,
+      "excl": 34.120304062899606,
+      "diff": 0.04139406951407665,
+      "verdict_full": "fails",
+      "verdict_excl": "fails"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions",
+      "key": "dj",
+      "full": 58.43092343777854,
+      "excl": 58.60625817138116,
+      "diff": 0.1753347336026181,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions",
+      "key": "kou_Kou-SEJ-Q",
+      "full": 54.957401607184096,
+      "excl": 55.024916454695784,
+      "diff": 0.06751484751168846,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions",
+      "key": "kou_Kou-SEJ-Q-prereg",
+      "full": 52.75557724518407,
+      "excl": 52.90040540307754,
+      "diff": 0.14482815789347114,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions_iv",
+      "key": "pre_DJ-hist",
+      "full": 30.018468938789656,
+      "excl": 29.975273376713176,
+      "diff": -0.04319556207648034,
+      "verdict_full": "holds",
+      "verdict_excl": "inconclusive"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions_iv",
+      "key": "pre_DJ-implied",
+      "full": 68.5066753138393,
+      "excl": 68.58664949403386,
+      "diff": 0.07997418019456859,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions_iv",
+      "key": "pre_Kou-SEJ-P",
+      "full": 29.93643877274984,
+      "excl": 29.95149844926941,
+      "diff": 0.015059676519566523,
+      "verdict_full": "inconclusive",
+      "verdict_excl": "inconclusive"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions_iv",
+      "key": "pre_Kou-SEJ-Q",
+      "full": 67.26586455715073,
+      "excl": 67.29930405181726,
+      "diff": 0.03343949466652418,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions_iv",
+      "key": "pre_Kou-SEJ-Q-prereg",
+      "full": 65.39390004500498,
+      "excl": 65.47562911235315,
+      "diff": 0.08172906734816365,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions_iv",
+      "key": "post_DJ-hist",
+      "full": 0.0,
+      "excl": 0.0,
+      "diff": 0.0,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions_iv",
+      "key": "post_DJ-implied",
+      "full": 32.855024610841554,
+      "excl": 32.87593082834104,
+      "diff": 0.020906217499486957,
+      "verdict_full": "fails",
+      "verdict_excl": "fails"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions_iv",
+      "key": "post_Kou-SEJ-P",
+      "full": 0.0,
+      "excl": 0.0,
+      "diff": 0.0,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions_iv",
+      "key": "post_Kou-SEJ-Q",
+      "full": 29.035129828493734,
+      "excl": 29.25446048243857,
+      "diff": 0.2193306539448372,
+      "verdict_full": "fails",
+      "verdict_excl": "fails"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions_iv",
+      "key": "post_Kou-SEJ-Q-prereg",
+      "full": 32.855024610841554,
+      "excl": 32.87593082834104,
+      "diff": 0.020906217499486957,
+      "verdict_full": "fails",
+      "verdict_excl": "fails"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions_iv",
+      "key": "dj",
+      "full": 54.99766265671635,
+      "excl": 55.13963135484832,
+      "diff": 0.14196869813196855,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions_iv",
+      "key": "kou_Kou-SEJ-Q",
+      "full": 53.279372516226275,
+      "excl": 53.31706571267594,
+      "diff": 0.03769319644966629,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "dev",
+      "metric": "predictions_iv",
+      "key": "kou_Kou-SEJ-Q-prereg",
+      "full": 50.60756354826066,
+      "excl": 50.713619673015295,
+      "diff": 0.10605612475463744,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions",
+      "key": "pre_DJ-hist",
+      "full": 38.93520145520928,
+      "excl": 39.0534540551792,
+      "diff": 0.11825259996992088,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions",
+      "key": "pre_DJ-implied",
+      "full": 70.52370082691958,
+      "excl": 70.45923352042007,
+      "diff": -0.06446730649950894,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions",
+      "key": "pre_Kou-SEJ-P",
+      "full": 36.12754500095623,
+      "excl": 36.188953431900316,
+      "diff": 0.0614084309440841,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions",
+      "key": "pre_Kou-SEJ-Q",
+      "full": 69.07745937801302,
+      "excl": 69.01611968598334,
+      "diff": -0.061339692029676485,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions",
+      "key": "pre_Kou-SEJ-Q-prereg",
+      "full": 64.14699321687536,
+      "excl": 64.09733556983497,
+      "diff": -0.049657647040390884,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions",
+      "key": "post_DJ-hist",
+      "full": 0.0,
+      "excl": 0.0,
+      "diff": 0.0,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions",
+      "key": "post_DJ-implied",
+      "full": 25.345359669573497,
+      "excl": 25.748182075560088,
+      "diff": 0.4028224059865906,
+      "verdict_full": "fails",
+      "verdict_excl": "fails"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions",
+      "key": "post_Kou-SEJ-P",
+      "full": 0.0,
+      "excl": 0.0,
+      "diff": 0.0,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions",
+      "key": "post_Kou-SEJ-Q",
+      "full": 20.57216396324133,
+      "excl": 20.915069672651576,
+      "diff": 0.3429057094102461,
+      "verdict_full": "fails",
+      "verdict_excl": "fails"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions",
+      "key": "post_Kou-SEJ-Q-prereg",
+      "full": 25.345359669573497,
+      "excl": 25.748182075560088,
+      "diff": 0.4028224059865906,
+      "verdict_full": "fails",
+      "verdict_excl": "fails"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions",
+      "key": "dj",
+      "full": 51.729474467258406,
+      "excl": 51.530039936430086,
+      "diff": -0.19943453082832008,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions",
+      "key": "kou_Kou-SEJ-Q",
+      "full": 51.587048560369375,
+      "excl": 51.44433138085206,
+      "diff": -0.14271717951731233,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions",
+      "key": "kou_Kou-SEJ-Q-prereg",
+      "full": 43.86781158848303,
+      "excl": 43.735973062517616,
+      "diff": -0.13183852596541357,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions_iv",
+      "key": "pre_DJ-hist",
+      "full": 42.85457246558284,
+      "excl": 42.95288314495337,
+      "diff": 0.09831067937052751,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions_iv",
+      "key": "pre_DJ-implied",
+      "full": 70.77538704903537,
+      "excl": 70.70462415211651,
+      "diff": -0.07076289691886473,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions_iv",
+      "key": "pre_Kou-SEJ-P",
+      "full": 39.69048103196124,
+      "excl": 39.73539941622201,
+      "diff": 0.04491838426076811,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions_iv",
+      "key": "pre_Kou-SEJ-Q",
+      "full": 70.17837511817191,
+      "excl": 70.11011200643797,
+      "diff": -0.06826311173394117,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions_iv",
+      "key": "pre_Kou-SEJ-Q-prereg",
+      "full": 64.91972287013081,
+      "excl": 64.86397710118943,
+      "diff": -0.05574576894137806,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions_iv",
+      "key": "post_DJ-hist",
+      "full": 0.0,
+      "excl": 0.0,
+      "diff": 0.0,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions_iv",
+      "key": "post_DJ-implied",
+      "full": 22.419183906455096,
+      "excl": 22.743944223441858,
+      "diff": 0.32476031698676167,
+      "verdict_full": "fails",
+      "verdict_excl": "fails"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions_iv",
+      "key": "post_Kou-SEJ-P",
+      "full": 0.0,
+      "excl": 0.0,
+      "diff": 0.0,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions_iv",
+      "key": "post_Kou-SEJ-Q",
+      "full": 17.276234159833937,
+      "excl": 17.54043617598383,
+      "diff": 0.2642020161498948,
+      "verdict_full": "fails",
+      "verdict_excl": "fails"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions_iv",
+      "key": "post_Kou-SEJ-Q-prereg",
+      "full": 22.419183906455096,
+      "excl": 22.743944223441858,
+      "diff": 0.32476031698676167,
+      "verdict_full": "fails",
+      "verdict_excl": "fails"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions_iv",
+      "key": "dj",
+      "full": 48.85922774247612,
+      "excl": 48.6470527120217,
+      "diff": -0.21217503045442498,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions_iv",
+      "key": "kou_Kou-SEJ-Q",
+      "full": 50.552374828868786,
+      "excl": 50.40224658585431,
+      "diff": -0.15012824301447836,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    },
+    {
+      "split": "holdout",
+      "metric": "predictions_iv",
+      "key": "kou_Kou-SEJ-Q-prereg",
+      "full": 41.83293494935665,
+      "excl": 41.697078287334634,
+      "diff": -0.13585666202201452,
+      "verdict_full": "holds",
+      "verdict_excl": "holds"
+    }
+  ],
+  "largest_component_change": {
+    "split": "holdout",
+    "metric": "predictions",
+    "key": "post_DJ-implied",
+    "full": 25.345359669573497,
+    "excl": 25.748182075560088,
+    "diff": 0.4028224059865906,
+    "verdict_full": "fails",
+    "verdict_excl": "fails"
+  },
+  "overall_verdicts": {
+    "dev": {
+      "predictions": {
+        "full": {
+          "P1": "fails",
+          "P1_literal": "fails",
+          "P5": "holds",
+          "P5_literal": "holds"
+        },
+        "without_imputed": {
+          "P1": "fails",
+          "P1_literal": "fails",
+          "P5": "holds",
+          "P5_literal": "holds"
+        }
+      },
+      "predictions_iv": {
+        "full": {
+          "P1": "fails",
+          "P1_literal": "fails",
+          "P5": "holds",
+          "P5_literal": "holds"
+        },
+        "without_imputed": {
+          "P1": "fails",
+          "P1_literal": "fails",
+          "P5": "holds",
+          "P5_literal": "holds"
+        }
+      }
+    },
+    "holdout": {
+      "predictions": {
+        "full": {
+          "P1": "fails",
+          "P1_literal": "fails",
+          "P5": "holds",
+          "P5_literal": "holds"
+        },
+        "without_imputed": {
+          "P1": "fails",
+          "P1_literal": "fails",
+          "P5": "holds",
+          "P5_literal": "holds"
+        }
+      },
+      "predictions_iv": {
+        "full": {
+          "P1": "fails",
+          "P1_literal": "fails",
+          "P5": "holds",
+          "P5_literal": "holds"
+        },
+        "without_imputed": {
+          "P1": "fails",
+          "P1_literal": "fails",
+          "P5": "holds",
+          "P5_literal": "holds"
+        }
+      }
+    }
+  },
+  "premium": {
+    "full": {
+      "dev": {
+        "n": 8226,
+        "ratio": 1.7032188704344988,
+        "lo": 1.596729433800212,
+        "hi": 1.819508790581158,
+        "mean_J2": 0.008040542726187146,
+        "mean_z2": 0.004720792415913034
+      },
+      "holdout": {
+        "n": 13009,
+        "ratio": 1.1428772784407186,
+        "lo": 1.093297187315801,
+        "hi": 1.194085427338903,
+        "mean_J2": 0.007791376583440897,
+        "mean_z2": 0.00681733439838006
+      }
+    },
+    "without_imputed": {
+      "dev": {
+        "n": 7846,
+        "ratio": 1.6667297580167653,
+        "lo": 1.5552114167036644,
+        "hi": 1.785391286826111,
+        "mean_J2": 0.008007534498121095,
+        "mean_z2": 0.004804338831538729
+      },
+      "holdout": {
+        "n": 12507,
+        "ratio": 1.1303325224846599,
+        "lo": 1.0806480172087611,
+        "hi": 1.179878048283395,
+        "mean_J2": 0.007812505827901174,
+        "mean_z2": 0.006911688085137973
+      }
+    }
+  },
+  "statements": {
+    "07/D: the median fall of the near ATM IV was smaller with an imputed timing than with a flag, than with either flag, and in every price tercile": true,
+    "07/D: the near ATM IV did not fall in a larger share of the imputed-timing events": true,
+    "07/D: the decomposition was negative more often with an imputed timing": true,
+    "07/D: the RMS realized move was smaller with an imputed timing": true,
+    "07/D: without the imputed-timing events no overall verdict of P1 or P5 changed, under either metric and for the primary and the literal variant": true,
+    "D: without them no component verdict of P1 or P5 changed (pre-registered metric)": true,
+    "D: the premium ratio stayed above one in both samples, with intervals excluding one": true
+  },
+  "macros": {
+    "DatTimFallImp": "3.8",
+    "DatTimFallFlag": "10.0",
+    "DatTimNoFallImpPct": "34",
+    "DatTimNoFallFlagPct": "12",
+    "DatTimNegImpPct": "16.2",
+    "DatTimNegFlagPct": "7.1",
+    "DatTimRmsImpPct": "6.8",
+    "DatTimRmsFlagPct": "8.3",
+    "DatTimInSampleImp": "917",
+    "DatTimInSampleFlag": "20,687",
+    "DatTimFallImpTerc": "2.6--4.6",
+    "DatTimFallFlagTerc": "9.6--11.4",
+    "DatTimFallAMC": "11.2",
+    "DatTimFallBMO": "9.0",
+    "DatTimCommonAll": "6,893",
+    "DatTimCommonImp": "117",
+    "DatTimCommonImpDev": "31",
+    "DatTimCommonImpHold": "86",
+    "DatTimRmseMaxDiff": "0.10",
+    "DatTimRmseVegaBSHVDevFull": "11.29",
+    "DatTimRmseVegaBSHVDev": "11.21",
+    "DatTimRmseVegaBSHVHoldFull": "13.71",
+    "DatTimRmseVegaBSHVHold": "13.68",
+    "DatTimRmseVegaDJhistDevFull": "8.62",
+    "DatTimRmseVegaDJhistDev": "8.57",
+    "DatTimRmseVegaDJhistHoldFull": "8.37",
+    "DatTimRmseVegaDJhistHold": "8.34",
+    "DatTimRmseVegaDJimplDevFull": "3.58",
+    "DatTimRmseVegaDJimplDev": "3.55",
+    "DatTimRmseVegaDJimplHoldFull": "4.04",
+    "DatTimRmseVegaDJimplHold": "4.04",
+    "DatTimRmseVegaKouPDevFull": "8.46",
+    "DatTimRmseVegaKouPDev": "8.40",
+    "DatTimRmseVegaKouPHoldFull": "8.76",
+    "DatTimRmseVegaKouPHold": "8.73",
+    "DatTimRmseVegaKouQDevFull": "3.81",
+    "DatTimRmseVegaKouQDev": "3.78",
+    "DatTimRmseVegaKouQHoldFull": "4.24",
+    "DatTimRmseVegaKouQHold": "4.24",
+    "DatTimPredMaxDiff": "0.4",
+    "DatTimPOneDJhistDevFull": "23.7",
+    "DatTimPOneDJhistDev": "23.6",
+    "DatTimPFiveKouQDevFull": "55.0",
+    "DatTimPFiveKouQDev": "55.0",
+    "DatTimPremDevFull": "1.70",
+    "DatTimPremDev": "1.67",
+    "DatTimPremDevCI": "[1.56, 1.79]",
+    "DatTimPremDevN": "7,846",
+    "DatTimPremImpDev": "380",
+    "DatTimPOneDJhistHoldFull": "38.9",
+    "DatTimPOneDJhistHold": "39.1",
+    "DatTimPFiveKouQHoldFull": "51.6",
+    "DatTimPFiveKouQHold": "51.4",
+    "DatTimPremHoldFull": "1.14",
+    "DatTimPremHold": "1.13",
+    "DatTimPremHoldCI": "[1.08, 1.18]",
+    "DatTimPremHoldN": "12,507",
+    "DatTimPremImpHold": "502"
+  },
+  "numbers": {
+    "DatTimFallImp": 3.7865750654220154,
+    "DatTimFallFlag": 10.036117495676999,
+    "DatTimNoFallImpPct": 0.3377049180327869,
+    "DatTimNoFallFlagPct": 0.12284607938044531,
+    "DatTimNegImpPct": 0.16245883644346873,
+    "DatTimNegFlagPct": 0.07091235388271815,
+    "DatTimRmsImpPct": 0.06801067797109533,
+    "DatTimRmsFlagPct": 0.08305139402085798,
+    "DatTimInSampleImp": "917",
+    "DatTimInSampleFlag": "20,687",
+    "DatTimFallImpTerc": "2.6--4.6",
+    "DatTimFallFlagTerc": "9.6--11.4",
+    "DatTimFallAMC": 11.175920916123678,
+    "DatTimFallBMO": 8.957216737956186,
+    "DatTimCommonAll": "6,893",
+    "DatTimCommonImp": "117",
+    "DatTimCommonImpDev": "31",
+    "DatTimCommonImpHold": "86",
+    "DatTimRmseMaxDiff": 0.10038328706487931,
+    "DatTimRmseVegaBSHVDevFull": "11.29",
+    "DatTimRmseVegaBSHVDev": "11.21",
+    "DatTimRmseVegaBSHVHoldFull": "13.71",
+    "DatTimRmseVegaBSHVHold": "13.68",
+    "DatTimRmseVegaDJhistDevFull": "8.62",
+    "DatTimRmseVegaDJhistDev": "8.57",
+    "DatTimRmseVegaDJhistHoldFull": "8.37",
+    "DatTimRmseVegaDJhistHold": "8.34",
+    "DatTimRmseVegaDJimplDevFull": "3.58",
+    "DatTimRmseVegaDJimplDev": "3.55",
+    "DatTimRmseVegaDJimplHoldFull": "4.04",
+    "DatTimRmseVegaDJimplHold": "4.04",
+    "DatTimRmseVegaKouPDevFull": "8.46",
+    "DatTimRmseVegaKouPDev": "8.40",
+    "DatTimRmseVegaKouPHoldFull": "8.76",
+    "DatTimRmseVegaKouPHold": "8.73",
+    "DatTimRmseVegaKouQDevFull": "3.81",
+    "DatTimRmseVegaKouQDev": "3.78",
+    "DatTimRmseVegaKouQHoldFull": "4.24",
+    "DatTimRmseVegaKouQHold": "4.24",
+    "DatTimPredMaxDiff": 0.4028224059865906,
+    "DatTimPOneDJhistDevFull": "23.7",
+    "DatTimPOneDJhistDev": "23.6",
+    "DatTimPFiveKouQDevFull": "55.0",
+    "DatTimPFiveKouQDev": "55.0",
+    "DatTimPremDevFull": 1.7032188704344988,
+    "DatTimPremDev": 1.6667297580167653,
+    "DatTimPremDevCI": "[1.56, 1.79]",
+    "DatTimPremDevN": "7,846",
+    "DatTimPremImpDev": "380",
+    "DatTimPOneDJhistHoldFull": "38.9",
+    "DatTimPOneDJhistHold": "39.1",
+    "DatTimPFiveKouQHoldFull": "51.6",
+    "DatTimPFiveKouQHold": "51.4",
+    "DatTimPremHoldFull": 1.1428772784407186,
+    "DatTimPremHold": 1.1303325224846599,
+    "DatTimPremHoldCI": "[1.08, 1.18]",
+    "DatTimPremHoldN": "12,507",
+    "DatTimPremImpHold": "502"
+  },
+  "runtime_s": 28.1
+}

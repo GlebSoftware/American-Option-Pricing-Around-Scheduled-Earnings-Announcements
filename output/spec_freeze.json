@@ -1,0 +1,706 @@
+{
+  "frozen_utc": "2026-10-14T22:05:43Z",
+  "note": "Specification frozen on the development sample (2020-01-22..2021-12-31) before any holdout (2022-01-01..2025-04-22) quote was priced.",
+  "dev_run_complete_under_this_hash": true,
+  "spec_hash": "6f421a5fba13a1191a98f091ec09136e625b9826ac6479fdc83358d61cbcef27",
+  "files": {
+    "code/scripts/results_price.py": "6a036a4c586bb79d473d22e69b5cac99f64f195ab51642d3e503ecf8c6116362",
+    "code/scripts/recent_price.py": "146eb9c0a0bb33bc4f1aed17cff6510f0d70966835c5b1ff94338dc93cdab10b",
+    "code/kousej/__init__.py": "0aeefa81a52a6ef49076f8cd3e2872dec7a804deb48844eaf55c3230260540ab",
+    "code/kousej/bench.py": "7712255df2f2ebe763ca9b9f96286c6b9500c4db97a35aa3cddd151c87e29ce7",
+    "code/kousej/cos.py": "c137a48067d0c25a0c1553fa072d23814cc92bc2b42f71f4997a9cbe7a2eb0f9",
+    "code/kousej/data.py": "d59bb0d69a70133431f66a63caa5ae6696a64a886d53fda98f7c7cd3894b2245",
+    "code/kousej/fd.py": "2317c514f090d2edb19ab46b569facc10612dd190c13ed1d38be258c7e4b079a",
+    "code/kousej/model.py": "2a357b06f46d8dcad97c58fc1294abd0019b0f99b92c7a102ce3e9ee9c672160",
+    "code/kousej/plotting.py": "285d6815cee8cc9be91dd9889013a015f8beeb312646bb070629ed20a5f3ad2c"
+  },
+  "pricing_files": [
+    "code/scripts/results_price.py",
+    "code/scripts/recent_price.py",
+    "code/kousej/__init__.py",
+    "code/kousej/model.py",
+    "code/kousej/cos.py",
+    "code/kousej/fd.py",
+    "code/kousej/bench.py",
+    "code/kousej/data.py"
+  ],
+  "settings": {
+    "seed": 20261014,
+    "trading_days_per_year": 252.0,
+    "calendar_days_per_year": 365.0,
+    "min_past": 4,
+    "pool_min": 250,
+    "cos_terms": 4096,
+    "cos_truncation_L": 10.0,
+    "crr_steps": 500,
+    "crr_method": "control variate BS + (CRR_am - CRR_eu)",
+    "fd_grid": [
+      400,
+      200
+    ],
+    "fd_fraction": 0.1,
+    "fd_strata": "year x tercile_past_move (missing tercile = own stratum)",
+    "fd_selection": "per stratum the max(1, round(0.10 n)) events with the smallest U(0,1) draw of default_rng(seed).random(max_event_id + 1)[event_id]",
+    "fd_lcp": "Ikonen-Toivanen (kousej.fd default), Rannacher start, dense announcement operator",
+    "calib_tol": 0.0001,
+    "calib_max_nfev": 200,
+    "calib_targets": "ATM call and put IVs (strike_atm of atm_iv.parquet) of the two shortest expirations containing the event with ATM IV in (0.05, 3) (the decomposition pair of sample_events.py), mean of the valid call/put IVs, inverted at S_pre, r, q of the expiration, T trading years",
+    "calib_params": "log background sigma (calendar clock), log announcement variance",
+    "q_shape": "firm sign-split shape of recent_price.hist_law when it is defined; else the pooled shape of the event's calendar quarter (standardized prior moves x / hist_sigma_J of events with n_past >= 4 that settled before the quarter, >= 250 moves, estimate_firms.py rule); else symmetric",
+    "prereg_family": "zero-mean double exponential: p/eta1 = (1-p)/eta2, variance dj_sigma_J^2, one free parameter p",
+    "prereg_p_bounds": [
+      0.05,
+      0.95
+    ],
+    "prereg_eta1_min": 1.5,
+    "prereg_skew_rule": "near expiration = shortest kept expiration of the event; OTM kept quotes (calls with ln(K/F) >= 0, puts with ln(K/F) < 0), or all kept quotes of that expiration when the OTM ones have < 2 distinct strikes; OLS of IV on k = ln(K/F)/(sigma_ATM sqrt(T)) and k^2 (>= 4 quotes, k < 0 and k >= 0 both present, >= 3 distinct k) or on k alone (>= 2 distinct k); p solves slope_model(p) = slope_market on the same strikes and kinds (grid scan of 9 points, then Brent); no sign change -> the p closest to the market slope (bounded 1-D minimisation around the best grid point, flag clipped); no slope -> p = 0.5 (flag no_skew)",
+    "t_E": "(lag_pre + 0.01)/252 trading years",
+    "iv_bracket": [
+      0.0001,
+      10.0
+    ],
+    "clocks": "sigma_hv per trading year over T; option-implied vols per calendar year over DTE/365, sigma_eff = sigma_cal sqrt((DTE/365)/T)",
+    "dj_implied_rule": "priced when dj_available and dj_sigma_bg2 > 0 and dj_sigma_J2 > 0 (events.parquet values)",
+    "kou_p_rule": "recent_price.hist_law on prior moves with z2 = x^2 - sigma_hv_prior^2 dd/252 (missing prior sigma_hv -> the current event's sigma_hv), recent_price.scaled_law (eta1 >= 1.5, eta2 >= 1e-3)",
+    "post_rule": "background diffusion only (see module docstring)",
+    "universe": "sample_quotes.parquet keep == True"
+  },
+  "models": [
+    "BS-HV",
+    "CRR-HV",
+    "BS-IVlong",
+    "Mkt-ATM",
+    "DJ-hist",
+    "DJ-implied",
+    "Kou-SEJ-P",
+    "Kou-SEJ-Q",
+    "Kou-SEJ-Q-prereg",
+    "Kou-SEJ-Q-Am"
+  ],
+  "deviations": [
+    {
+      "item": "Kou-SEJ-P estimator",
+      "plan": "DE fit by MLE (PLAN.md)",
+      "used": "sign-split moment estimator of the recent study (recent_price.hist_law / scaled_law)",
+      "reason": "the same estimator as the recent study; the development sample has at most 8 announcements per firm, below the 12 that estimate_firms.py requires for a per-firm DE MLE"
+    },
+    {
+      "item": "Kou-SEJ-Q primary specification",
+      "plan": "announcement variance from the two-expiry decomposition, asymmetry from the pre-event skew (preregistration.md)",
+      "used": "the recent study's calibration (shape from the firm history, background and announcement variance fitted to the pair's ATM IVs); the literal pre-registered variant is priced as Kou-SEJ-Q-prereg and reported alongside",
+      "reason": "keeps the main study and the recent study on one specification"
+    },
+    {
+      "item": "clock of option-implied inputs",
+      "plan": "time in trading years (PLAN.md)",
+      "used": "calendar-time accrual for option-implied volatilities (sigma_eff = sigma_cal sqrt((DTE/365)/T))",
+      "reason": "the decomposition in events.parquet (shared announcement variance) is computed with T = DTE/365; one clock keeps DJ-implied, Kou-SEJ-Q and Kou-SEJ-Q-prereg comparable"
+    },
+    {
+      "item": "CRR-HV",
+      "plan": "American CRR binomial",
+      "used": "CRR control variate BS + (CRR_am - CRR_eu), 500 steps",
+      "reason": "relative error < 1e-3 at a few hundred steps (checked on dev)"
+    },
+    {
+      "item": "post-event leg",
+      "plan": "the same metrics at d_post",
+      "used": "each model's background diffusion at S_post, r_post, q_post, T_post",
+      "reason": "the announcement has passed"
+    }
+  ],
+  "amendments": [
+    {
+      "time_utc": "2026-10-14T23:50:23Z",
+      "kind": "input_hashes",
+      "reason": "record the sha256 of the input files of the pricer and of the analysis (the freeze hashed code only)",
+      "diff_summary": "no file of the specification changed (spec hash unchanged); the inputs were hashed after the holdout run, and the last-write times show which files predate the freeze",
+      "files": {},
+      "spec_hash": "6f421a5fba13a1191a98f091ec09136e625b9826ac6479fdc83358d61cbcef27",
+      "inputs": {
+        "data/derived/events.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "e176dc6304bffa54fe5ff3fcc1803f8bf3e5baab3d0c6baca2e690f7a0cdbd15",
+          "bytes": 7490485,
+          "last_written_utc": "2026-10-13T20:40:44Z",
+          "written_before_freeze": true
+        },
+        "data/derived/sample_quotes.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "1a7c5580e2c057acee172ff9bb944425749ceee063bf49b5019860f7395e7b67",
+          "bytes": 89691625,
+          "last_written_utc": "2026-10-14T21:13:28Z",
+          "written_before_freeze": true
+        },
+        "data/derived/atm_iv.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "ae18f8f1e06cefd35e30e958ca21ddbbe77e9d7794e76c748c40515f25afab2b",
+          "bytes": 134213829,
+          "last_written_utc": "2026-10-13T19:20:12Z",
+          "written_before_freeze": true
+        },
+        "data/derived/sample_expirations.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "26394675a5dbb90d9e1348d4c962f3c21d8a017c908b8bbe51a981a512ba04e3",
+          "bytes": 3001534,
+          "last_written_utc": "2026-10-13T20:40:44Z",
+          "written_before_freeze": true
+        },
+        "data/raw/dividends.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "5b001e6ed6b3c865ec2fc539e100b42e2fd1279d424846170bb3b49e8dbb781a",
+          "bytes": 105608,
+          "last_written_utc": "2026-10-13T19:09:13Z",
+          "written_before_freeze": true
+        },
+        "data/derived/event_laws.parquet": {
+          "role": "pricer checks",
+          "exists": true,
+          "sha256": "4cf4529f86246ed5737b9a2617e8818850816cf2e13d0f9fa6f5b02abda2e082",
+          "bytes": 5551293,
+          "last_written_utc": "2026-10-14T23:08:47Z",
+          "written_before_freeze": false
+        },
+        "data/derived/results_priced.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "23b9bf5861a008268dacd0356f3d9452ac993a84d941cf8386d08bd9e596b01c",
+          "bytes": 64325292,
+          "last_written_utc": "2026-10-14T22:19:06Z",
+          "written_before_freeze": false
+        },
+        "data/derived/results_events.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "359af59052b770b9df9a1fa57cc7192a1bffbf26c0f8930e02efbe62b0a4c24b",
+          "bytes": 4367709,
+          "last_written_utc": "2026-10-14T22:19:06Z",
+          "written_before_freeze": false
+        },
+        "data/derived/sample_weekly.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "d8d803e22350a265bcaa576d53bb128dfbeb0fff3eb4d66953f39bef0bf96707",
+          "bytes": 3171217,
+          "last_written_utc": "2026-10-14T21:13:28Z",
+          "written_before_freeze": true
+        },
+        "output/estimation_firms.json": {
+          "role": "analysis checks",
+          "exists": true,
+          "sha256": "8fa8cbf318a4db9a25d78aaf11b7b655a7064027ee95e4f820c218ed7cffb9ce",
+          "bytes": 174366,
+          "last_written_utc": "2026-10-14T23:08:50Z",
+          "written_before_freeze": false
+        },
+        "output/results_price_checks.json": {
+          "role": "analysis checks",
+          "exists": true,
+          "sha256": "f2d2577536d6e6ec8222246a0afae3fc2c6b12c38106f778fd52f999424cff33",
+          "bytes": 74550,
+          "last_written_utc": "2026-10-14T22:05:25Z",
+          "written_before_freeze": true
+        }
+      }
+    },
+    {
+      "time_utc": "2026-10-15T01:12:39Z",
+      "reason": "caption string only; no numerical change: the caption of tables/recent_errors.tex (written by code/scripts/recent_price.py) printed the literal text '{len(CA):,}' because one line of the caption was not an f-string, and it described the firms with a word the paper does not use; the caption now prints the number of quotes of Panel B and describes the firms as large firms with large past announcement moves",
+      "diff_summary": "code/scripts/recent_price.py, function main, write_table(TAB / 'recent_errors.tex', ...): the caption string only (one string made an f-string, one phrase reworded); no function used by results_price.py (hist_law, scaled_law, de_abs_mean) and no number changed",
+      "files": {
+        "code/scripts/recent_price.py": "ae04a4dea17aad8b7491815fe90f5473c42bfe5d8f623bd928409877a9a3daa7"
+      },
+      "spec_hash": "9add41f09af454c59407bb058e16a18d903b6fabc80c085f5d9995c25e33ef4e"
+    },
+    {
+      "time_utc": "2026-10-15T01:33:16Z",
+      "reason": "data-error correction of the event inputs; the pricing code and the specification are unchanged. The post-event parity spot of SR (Spire) on 2021-02-05 was the parity spot of the SPY chain of that day (388.06 against 61.85 at d_pre and 64.40 at the next snapshot): another underlying's chain filed under the ticker. It gave the SR 2021-02-04 announcement a realized log move of +1.836 that entered the past moves of the 15 later SR events, the development tercile cut points of the past move and the development premium ratio. A search of all 1,243,993 testable parity spots for the same failure mode found two more such spots (SSD 2021-03-03, also the SPY spot of the day, which entered the background volatility of two SSD events; FCPT 2021-02-19, a mixed chain with a 76% dispersion that the tolerance rule already rejected). code/scripts/sample_events.py now applies a spot-consistency screen to every parity spot, and events.parquet, sample_expirations.parquet, sample_quotes.parquet and sample_weekly.parquet were rebuilt; the main study is re-priced from these inputs under the same code.",
+      "diff_summary": "Screen rule: a parity spot fails when it lies more than a factor of 3 above both the previous and the next parity spot of the same ticker (within one firm identity) or more than a factor of 3 below both, i.e. min(|ln(S/S_prev)|, |ln(S/S_next)|) > ln 3 with log ratios of the same sign; the threshold lies in the gap of this statistic between 0.93 (largest passing) and 1.33 (smallest failing), so any factor from 2.53 to 3.80 flags the same 3 spots. Effects: an event whose d_pre or d_post spot fails leaves the primary sample (in_sample False, sample_fail_reason) and has no realized move, so the move enters no later past_moves, n_past, hist_sigma_J, past_abs_move_mean; a failing spot leaves the background-volatility return series and cannot be a weekly settlement spot. Events affected: SR 2021-02-04 (event 24202) leaves the primary sample (it had no kept quote); FCPT 2021-02-17 (already outside the tolerance rule; its unvalidated weekly settlement spot is dropped, no kept weekly quote); the 15 later SR events (24203-24217) lose the move (hist_sigma_J of SR 2022-02-02 0.821 -> 0.017, SR 2021-11-22 now has 3 prior moves); SSD 2021-04-26 and 2021-07-26: sigma_hv 3.264 -> 0.254 and 3.493 -> 0.203; development tercile cut points (past move q1 0.037046 -> 0.037019, q2 0.065201 -> 0.065140; price q1 36.616 -> 36.612, q2 89.144 -> 89.145; spread q1 0.171996 -> 0.171990; VIX unchanged) change tercile_past_move of 41 events and tercile_price of 2, and with them the strata of the frozen FD subsample rule. Kept quotes unchanged (151,969). No file of the specification changed in this amendment (spec hash as after the caption amendment).",
+      "files": {},
+      "spec_hash": "9add41f09af454c59407bb058e16a18d903b6fabc80c085f5d9995c25e33ef4e"
+    },
+    {
+      "time_utc": "2026-10-15T01:53:13Z",
+      "kind": "input_hashes",
+      "reason": "record the sha256 of the corrected input files and of the re-priced outputs after the data-error correction (amendment of 2026-10-15T01:33:16Z): both samples re-priced from the screened events.parquet, sample_expirations.parquet and sample_quotes.parquet with the code of the caption amendment of 2026-10-15T01:12:39Z",
+      "diff_summary": "no file of the specification changed since the caption amendment of 2026-10-15T01:12:39Z (spec hash 9add41f09af4); events, sample_expirations, sample_quotes, sample_weekly, event_laws, results_priced, results_events, estimation_firms.json and results_price_checks.json were re-written after the freeze by the correction and the re-pricing; atm_iv and dividends are unchanged",
+      "files": {},
+      "spec_hash": "9add41f09af454c59407bb058e16a18d903b6fabc80c085f5d9995c25e33ef4e",
+      "inputs": {
+        "data/derived/events.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "719ca97c261cc3a1307a610207f73329f8f7e2bf2bbe0b3cdfcc0667cfb2a301",
+          "bytes": 7817052,
+          "last_written_utc": "2026-10-15T01:32:59Z",
+          "written_before_freeze": false
+        },
+        "data/derived/sample_quotes.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "e31e17cd7ddf5d493370b53a1d427acc2860aac98f9706d4deef866a131368fe",
+          "bytes": 89660560,
+          "last_written_utc": "2026-10-15T01:23:51Z",
+          "written_before_freeze": false
+        },
+        "data/derived/atm_iv.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "ae18f8f1e06cefd35e30e958ca21ddbbe77e9d7794e76c748c40515f25afab2b",
+          "bytes": 134213829,
+          "last_written_utc": "2026-10-13T19:20:12Z",
+          "written_before_freeze": true
+        },
+        "data/derived/sample_expirations.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "98f3ab9c4059ad43722e02a7756f8de66691d98f8476d4697f8f34d58fbc9961",
+          "bytes": 3001534,
+          "last_written_utc": "2026-10-15T01:32:59Z",
+          "written_before_freeze": false
+        },
+        "data/raw/dividends.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "5b001e6ed6b3c865ec2fc539e100b42e2fd1279d424846170bb3b49e8dbb781a",
+          "bytes": 105608,
+          "last_written_utc": "2026-10-13T19:09:13Z",
+          "written_before_freeze": true
+        },
+        "data/derived/event_laws.parquet": {
+          "role": "pricer checks",
+          "exists": true,
+          "sha256": "e138abe401cdb9700a830dbd393d45d2c593ba3c3d1ee8fd46fc789e254da3ad",
+          "bytes": 5992691,
+          "last_written_utc": "2026-10-15T01:51:24Z",
+          "written_before_freeze": false
+        },
+        "data/derived/results_priced.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "458079acca4883fed3643eed2f85cafc0759535ce185779db3ba91bce6da5abc",
+          "bytes": 64322804,
+          "last_written_utc": "2026-10-15T01:52:27Z",
+          "written_before_freeze": false
+        },
+        "data/derived/results_events.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "3fcc857abd58256551ecbf6c723195c27dc15bad935290d9fcf8b4ca6c729b05",
+          "bytes": 4366850,
+          "last_written_utc": "2026-10-15T01:52:27Z",
+          "written_before_freeze": false
+        },
+        "data/derived/sample_weekly.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "48353dee1f8d5f2339c636804b1e67539cbe6354f042ea71de35260cc4f6d306",
+          "bytes": 3171075,
+          "last_written_utc": "2026-10-15T01:23:51Z",
+          "written_before_freeze": false
+        },
+        "output/estimation_firms.json": {
+          "role": "analysis checks",
+          "exists": true,
+          "sha256": "c07862aa5efb3636011e8c0e8ec672acada3feabf85805d88438f27a6596cbcc",
+          "bytes": 202846,
+          "last_written_utc": "2026-10-15T01:51:28Z",
+          "written_before_freeze": false
+        },
+        "output/results_price_checks.json": {
+          "role": "analysis checks",
+          "exists": true,
+          "sha256": "a3a83279edeae62a29b3790e5ec66f3681c22d40b8b1a1c33a41e1cd997a9d55",
+          "bytes": 74549,
+          "last_written_utc": "2026-10-15T01:42:03Z",
+          "written_before_freeze": false
+        }
+      }
+    },
+    {
+      "time_utc": "2026-10-15T12:42:09Z",
+      "reason": "code release (kousej package): portable paths and interface fixes; no number of the frozen specification changes. data.py: the options database is found through options_db_path() (environment variable KOUSEJ_OPTIONS_DB, else data/external/ in the paper folder, else the file next to the paper folder, the path used so far) instead of an absolute default path; importing the module creates no folder (ensure_dirs(), called by code/scripts/_bootstrap.py; KOUSEJ_PAPER_DIR may name the paper folder); opt_scan() names the remedy when the file is absent; SQL literals of numpy scalars and booleans; keyword forms bs_price_vec, bs_vega_vec, bs_delta_vec, implied_vol_vec (the positional functions call them; same arithmetic); docstrings. fd.py: Grid(x_center=...) within one step of ln K moves the centre to ln K instead of shrinking the domain to |ln K - x_center| M/2 (a bug of a public option; the pricing uses x_center=None, the verification centres at least 2.7 steps away, so no frozen or verification number changes); FDResult.price/delta/gamma/theta raise ValueError outside the grid instead of extrapolating the spline (0 of the FD-priced quotes lie outside their grid) and return a float only for a scalar argument; docstrings, including the different american defaults of IMEXCNABSolver (False) and price_fd (True). bench.py: dj_decompose documents its convention for an inverted term structure and returns the signed diffusion variance with return_var=True (default output unchanged). model.py, plotting.py: docstrings only.",
+      "diff_summary": "data.py: options_db_path, ensure_dirs, opt_scan check, _sql_literal, *_vec keyword forms, docstrings; fd.py: _build_grid fit_strike branch for |ln K - x_center| < dx, FDResult._interp range check and return type, docstrings; bench.py: dj_decompose return_var keyword and docstring, bs_price docstring; model.py, plotting.py: docstrings. Confirmed by re-pricing both samples under the new spec hash (results_priced.parquet and results_events.parquet compared with the files priced under spec hash 9add41f09af4).",
+      "files": {
+        "code/kousej/bench.py": "911d93794f25059577306f08d315b8eaa1e6f21399595f3ea5414a2383ec07a1",
+        "code/kousej/data.py": "64164d2adffc7d11a3f0cd10b0c05d2dadfc07c4a32fea7de833f335324f6d80",
+        "code/kousej/fd.py": "6d4aba26bfc66f29bb4d5765ec73a3ed49dccbef41b3a9133f85e35b713bc786",
+        "code/kousej/model.py": "f8ce4f413d7a9c10403570181c7c7ee47ff5971dfebfedae472f7ca9c69e2a21",
+        "code/kousej/plotting.py": "8288341e3b02e669f5620aced5f84822d187a64b071f2eebbb014a580302888f"
+      },
+      "spec_hash": "7666a6fa97fd21490bf4effbf9bb8ae406e9ebc195313d6b68f590a9fe9e5c6d",
+      "changed_not_covered": [
+        "code/scripts/recent_price.py",
+        "code/scripts/results_price.py"
+      ]
+    },
+    {
+      "time_utc": "2026-10-15T12:45:56Z",
+      "reason": "bug fix of the ex-ante block of recent_price.py and non-numerical text; no price of the main study or of the recent study changed. (1) The ex-ante table (Appendix E) took the calibration pair and every column from the nearest quoted expiration, which for 20 of its 22 priced events expires before the announcement; the block now keeps only the expirations that contain the announcement (the rule of price_event and of the recent study), takes the ATM straddle and the 25-delta quotes from quotes that pass the quote filters, and prints an undefined straddle as '--' instead of 0.0. NVDA and DIS, excluded before because their second quoted expiration preceded the event, are now priced. The snapshot is that of 12 October 2026 and the first scheduled announcement is on 20 October 2026, so the corrected table is still ex ante; the superseded table is archived by code/scripts/exante_stamp.py --archive. (2) Text only: invalid escape sequences in two table strings made raw strings (same output), table cells print a math minus and no negative zero, captions of recent_errors, recent_predictions, recent_byname and exante_forecasts corrected, the P6 row of recent_predictions labeled as a gain, the showcase figure's labels, legend and ticks fixed, the docstring reworded. (3) results_price.py: the warning filter around the import of recent_price removed (no longer needed) and --amend-files added.",
+      "diff_summary": "code/scripts/recent_price.py: functions f2 (negative zero), tcell (new), write_table (cells through tcell) and main (ex-ante loop, captions, labels, figure); the functions used by results_price.py (hist_law, scaled_law, de_abs_mean) and price_event, calib_q, two_exp, the metrics and every number of the recent study are unchanged: a re-run reproduces recent_priced.parquet byte for byte and every recent_* table up to the text changes listed. code/scripts/results_price.py: amend() and main() only (argparse option --amend-files; the import of recent_price without a warning filter); no pricing function changed. The kousej files are covered by the amendment of 2026-10-15T12:42:09Z.",
+      "files": {
+        "code/scripts/results_price.py": "2d0021c8bb13a1512336571ef103c1080524cfb91de86a7dc922bd70152d8f72",
+        "code/scripts/recent_price.py": "8202e077a9c991140be949a41ccaea2ff3c2361f377a921d5b81c6a83fb5921b"
+      },
+      "spec_hash": "89a015b9f64c00e3edc00c565341a75444854b61bd792f720eb1921e9bebf038",
+      "changed_not_covered": []
+    },
+    {
+      "time_utc": "2026-10-15T13:58:22Z",
+      "kind": "input_hashes",
+      "reason": "record the input and output hashes after re-pricing both samples under spec hash 89a015b9f64c (the amendments of 2026-10-15T12:42:09Z, kousej package, and 12:45:56Z, results_price.py and recent_price.py); the pricing inputs are unchanged",
+      "diff_summary": "results_priced.parquet byte-identical to the file priced under spec hash 9add41f09af4; results_events.parquet identical in every column except runtime_s (the wall-clock seconds spent per event); the pricing inputs (events, sample_quotes, atm_iv, sample_expirations, dividends) unchanged; the check-only files estimation_firms.json and results_price_checks.json were rewritten by their own scripts since the previous record",
+      "files": {},
+      "spec_hash": "89a015b9f64c00e3edc00c565341a75444854b61bd792f720eb1921e9bebf038",
+      "inputs": {
+        "data/derived/events.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "719ca97c261cc3a1307a610207f73329f8f7e2bf2bbe0b3cdfcc0667cfb2a301",
+          "bytes": 7817052,
+          "last_written_utc": "2026-10-15T06:08:28Z",
+          "written_before_freeze": false
+        },
+        "data/derived/sample_quotes.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "e31e17cd7ddf5d493370b53a1d427acc2860aac98f9706d4deef866a131368fe",
+          "bytes": 89660560,
+          "last_written_utc": "2026-10-15T12:24:19Z",
+          "written_before_freeze": false
+        },
+        "data/derived/atm_iv.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "ae18f8f1e06cefd35e30e958ca21ddbbe77e9d7794e76c748c40515f25afab2b",
+          "bytes": 134213829,
+          "last_written_utc": "2026-10-13T19:20:12Z",
+          "written_before_freeze": true
+        },
+        "data/derived/sample_expirations.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "98f3ab9c4059ad43722e02a7756f8de66691d98f8476d4697f8f34d58fbc9961",
+          "bytes": 3001534,
+          "last_written_utc": "2026-10-15T06:08:29Z",
+          "written_before_freeze": false
+        },
+        "data/raw/dividends.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "5b001e6ed6b3c865ec2fc539e100b42e2fd1279d424846170bb3b49e8dbb781a",
+          "bytes": 105608,
+          "last_written_utc": "2026-10-13T19:09:13Z",
+          "written_before_freeze": true
+        },
+        "data/derived/event_laws.parquet": {
+          "role": "pricer checks",
+          "exists": true,
+          "sha256": "e138abe401cdb9700a830dbd393d45d2c593ba3c3d1ee8fd46fc789e254da3ad",
+          "bytes": 5992691,
+          "last_written_utc": "2026-10-15T13:33:39Z",
+          "written_before_freeze": false
+        },
+        "data/derived/results_priced.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "458079acca4883fed3643eed2f85cafc0759535ce185779db3ba91bce6da5abc",
+          "bytes": 64322804,
+          "last_written_utc": "2026-10-15T13:57:04Z",
+          "written_before_freeze": false
+        },
+        "data/derived/results_events.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "d88a8d82232508c08f06c3f45b46f7f9a290f0cb0a3dfe11a050e51709ef3e4f",
+          "bytes": 4369618,
+          "last_written_utc": "2026-10-15T13:57:04Z",
+          "written_before_freeze": false
+        },
+        "data/derived/sample_weekly.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "48353dee1f8d5f2339c636804b1e67539cbe6354f042ea71de35260cc4f6d306",
+          "bytes": 3171075,
+          "last_written_utc": "2026-10-15T12:24:20Z",
+          "written_before_freeze": false
+        },
+        "output/estimation_firms.json": {
+          "role": "analysis checks",
+          "exists": true,
+          "sha256": "543b2a844ad23f2d37ecd6d226a9e175e947f3869524e91631a18cec077f407d",
+          "bytes": 276744,
+          "last_written_utc": "2026-10-15T13:33:50Z",
+          "written_before_freeze": false
+        },
+        "output/results_price_checks.json": {
+          "role": "analysis checks",
+          "exists": true,
+          "sha256": "884eae15e44ccd6b9809174de6b140b546ea9d7b565d18cfc1c4cbc33ffca2ca",
+          "bytes": 74571,
+          "last_written_utc": "2026-10-15T11:34:58Z",
+          "written_before_freeze": false
+        }
+      }
+    },
+    {
+      "time_utc": "2026-10-15T14:20:08Z",
+      "reason": "code release (non-numerical text and interfaces): corrected docstrings and run options; no number of the frozen specification changes",
+      "diff_summary": "kousej/fd.py: AnnouncementOperator.martingale_check docstring (a reflected kernel gives E[e^Z]E[e^-Z], a deviation of about Var Z for every law), module docstring on the stability of the explicit jump treatment and 'reversed kernel' for the FFT form, American spelling of comments and messages; kousej/model.py: ScheduledJump.mirrored docstring; kousej/plotting.py: spelling of comments; kousej/data.py: duckdb_connect reads KOUSEJ_DUCKDB_THREADS and KOUSEJ_DUCKDB_MEMORY when no argument is given (unset: DuckDB defaults, as before); results_price.py and recent_price.py: default --workers from the processor count (capped at 8), usage lines with 'python', import os in recent_price.py. Verified by re-pricing both samples under the new spec hash.",
+      "files": {
+        "code/scripts/results_price.py": "98cd314d8046a1a0a9f0019e617736d4842ec0f48d2e27e344d0d8bc0203c642",
+        "code/scripts/recent_price.py": "bebe7992fe348c6a7c392420aabbd833631347784e7cb4f7f79b633ec2c5d2c3",
+        "code/kousej/data.py": "86caebade24d45976403e0bee9b2ca38bb31eec68475c4b806ab30d92850deed",
+        "code/kousej/fd.py": "b3f0ee77aec6a2ae66baffb07dc21d2583d6521392b5cfff21f43a8523facc09",
+        "code/kousej/model.py": "197135f3fe7a154da088c819e738ce183f0ee285df0d6f72785936a9fa47cf13",
+        "code/kousej/plotting.py": "12fb90235604d9c6f9ed85020f8ffaa114e17a1cf5adab0f798f34c50fbdaff8"
+      },
+      "spec_hash": "fc9dc7a8434b96937eafface5b3b9e5aca7543d0e9f4eef9815aecd2491a7dd1",
+      "changed_not_covered": []
+    },
+    {
+      "time_utc": "2026-10-15T17:58:16Z",
+      "kind": "input_hashes",
+      "reason": "record the input and output hashes after re-pricing both samples under spec hash fc9dc7a8434b (the non-numerical amendment of 2026-10-15T14:20:08Z), and add data/derived/premium_events.parquet (written by estimate_firms.py; the trading-clock decomposition) as an analysis input of results_analysis.py",
+      "diff_summary": "results_priced.parquet is byte-identical to the records of 2026-10-15T01:53:13Z and 13:58:22Z; results_events.parquet differs from the record of 13:58:22Z only in the per-event runtime_s column; output/estimation_firms.json (check-only) changed with the post-freeze exploratory additions of estimate_firms.py; premium_events.parquet is new in the list (role analysis). No pricing input changed.",
+      "files": {},
+      "spec_hash": "fc9dc7a8434b96937eafface5b3b9e5aca7543d0e9f4eef9815aecd2491a7dd1",
+      "inputs": {
+        "data/derived/events.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "719ca97c261cc3a1307a610207f73329f8f7e2bf2bbe0b3cdfcc0667cfb2a301",
+          "bytes": 7817052,
+          "last_written_utc": "2026-10-15T06:08:28Z",
+          "written_before_freeze": false
+        },
+        "data/derived/sample_quotes.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "e31e17cd7ddf5d493370b53a1d427acc2860aac98f9706d4deef866a131368fe",
+          "bytes": 89660560,
+          "last_written_utc": "2026-10-15T12:24:19Z",
+          "written_before_freeze": false
+        },
+        "data/derived/atm_iv.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "ae18f8f1e06cefd35e30e958ca21ddbbe77e9d7794e76c748c40515f25afab2b",
+          "bytes": 134213829,
+          "last_written_utc": "2026-10-13T19:20:12Z",
+          "written_before_freeze": true
+        },
+        "data/derived/sample_expirations.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "98f3ab9c4059ad43722e02a7756f8de66691d98f8476d4697f8f34d58fbc9961",
+          "bytes": 3001534,
+          "last_written_utc": "2026-10-15T06:08:29Z",
+          "written_before_freeze": false
+        },
+        "data/raw/dividends.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "5b001e6ed6b3c865ec2fc539e100b42e2fd1279d424846170bb3b49e8dbb781a",
+          "bytes": 105608,
+          "last_written_utc": "2026-10-13T19:09:13Z",
+          "written_before_freeze": true
+        },
+        "data/derived/event_laws.parquet": {
+          "role": "pricer checks",
+          "exists": true,
+          "sha256": "e138abe401cdb9700a830dbd393d45d2c593ba3c3d1ee8fd46fc789e254da3ad",
+          "bytes": 5992691,
+          "last_written_utc": "2026-10-15T14:00:08Z",
+          "written_before_freeze": false
+        },
+        "data/derived/results_priced.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "458079acca4883fed3643eed2f85cafc0759535ce185779db3ba91bce6da5abc",
+          "bytes": 64322804,
+          "last_written_utc": "2026-10-15T17:49:37Z",
+          "written_before_freeze": false
+        },
+        "data/derived/results_events.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "458ed75cc9651aaba65fdfb2504fa5dcf1a7015e7407992101cd55097d454b39",
+          "bytes": 4366884,
+          "last_written_utc": "2026-10-15T17:49:37Z",
+          "written_before_freeze": false
+        },
+        "data/derived/sample_weekly.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "48353dee1f8d5f2339c636804b1e67539cbe6354f042ea71de35260cc4f6d306",
+          "bytes": 3171075,
+          "last_written_utc": "2026-10-15T12:24:20Z",
+          "written_before_freeze": false
+        },
+        "data/derived/premium_events.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "2d87a85fba6970d81f74ce46f02743c4ec93420c08461379f3145f4de6e4eb7a",
+          "bytes": 1603851,
+          "last_written_utc": "2026-10-15T14:00:08Z",
+          "written_before_freeze": false
+        },
+        "output/estimation_firms.json": {
+          "role": "analysis checks",
+          "exists": true,
+          "sha256": "c94edeae365d9197791f701158e389d89e3090c7b21931a0e10da4131eeab794",
+          "bytes": 276743,
+          "last_written_utc": "2026-10-15T14:00:15Z",
+          "written_before_freeze": false
+        },
+        "output/results_price_checks.json": {
+          "role": "analysis checks",
+          "exists": true,
+          "sha256": "884eae15e44ccd6b9809174de6b140b546ea9d7b565d18cfc1c4cbc33ffca2ca",
+          "bytes": 74571,
+          "last_written_utc": "2026-10-15T11:34:58Z",
+          "written_before_freeze": false
+        }
+      }
+    },
+    {
+      "time_utc": "2026-10-15T18:24:05Z",
+      "reason": "code release (American spelling of docstrings, comments and one settings description); no number of the frozen specification changes",
+      "diff_summary": "kousej/__init__.py, kousej/bench.py, kousej/cos.py, kousej/data.py: 'vectorised' -> 'vectorized', 'honoured' -> 'honored', 'serialisable' -> 'serializable', 'Parenthesised' -> 'Parenthesized' in docstrings and comments; results_price.py: 'vectorised' -> 'vectorized' in a docstring and a comment, 'minimisation' -> 'minimization' in the description string of the prereg_skew setting. No statement that is executed changes. Verified by re-pricing both samples under the new spec hash.",
+      "files": {
+        "code/scripts/results_price.py": "4e18c6a254f7729e713e32587044a580188e8b1be8ac41546eb377a373cc6cd4",
+        "code/kousej/__init__.py": "6dc8d8a35bae45739ad911299ec8ddfcfe16828ab249df9c290547a793f103a7",
+        "code/kousej/bench.py": "977b0102d686a143cfbfd3ed1d99a86b2faf2d35f835e83f57000a25f8ce1a45",
+        "code/kousej/cos.py": "b7d350c2a925c73de68a5d51c18052cd3407be3b759f027ba68d794ba4e6c3cb",
+        "code/kousej/data.py": "5c901ce93853f6578c427abb4dd4faf6369448e4b93b8da8c7a11fa9fd4fed94"
+      },
+      "spec_hash": "b5ed8104f847507129b30b7b89da02ee81768ba28adf3bd55d48ef0ec0c6731f"
+    },
+    {
+      "time_utc": "2026-10-15T18:50:28Z",
+      "kind": "input_hashes",
+      "reason": "record the input and output hashes after re-pricing both samples under spec hash b5ed8104f847 (the non-numerical amendment of 2026-10-15T18:24:05Z, American spelling of docstrings and comments)",
+      "diff_summary": "results_priced.parquet is byte-identical to every input-hash record since 2026-10-15T01:53:13Z; results_events.parquet differs from the record of 17:58:16Z only in the per-event runtime_s column; output/estimation_firms.json (check-only) differs only in the spelling of one note and its run time (estimate_firms.py re-run, every table, macro file and parquet byte-identical). No pricing input changed.",
+      "files": {},
+      "spec_hash": "b5ed8104f847507129b30b7b89da02ee81768ba28adf3bd55d48ef0ec0c6731f",
+      "inputs": {
+        "data/derived/events.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "719ca97c261cc3a1307a610207f73329f8f7e2bf2bbe0b3cdfcc0667cfb2a301",
+          "bytes": 7817052,
+          "last_written_utc": "2026-10-15T06:08:28Z",
+          "written_before_freeze": false
+        },
+        "data/derived/sample_quotes.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "e31e17cd7ddf5d493370b53a1d427acc2860aac98f9706d4deef866a131368fe",
+          "bytes": 89660560,
+          "last_written_utc": "2026-10-15T12:24:19Z",
+          "written_before_freeze": false
+        },
+        "data/derived/atm_iv.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "ae18f8f1e06cefd35e30e958ca21ddbbe77e9d7794e76c748c40515f25afab2b",
+          "bytes": 134213829,
+          "last_written_utc": "2026-10-13T19:20:12Z",
+          "written_before_freeze": true
+        },
+        "data/derived/sample_expirations.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "98f3ab9c4059ad43722e02a7756f8de66691d98f8476d4697f8f34d58fbc9961",
+          "bytes": 3001534,
+          "last_written_utc": "2026-10-15T06:08:29Z",
+          "written_before_freeze": false
+        },
+        "data/raw/dividends.parquet": {
+          "role": "pricing",
+          "exists": true,
+          "sha256": "5b001e6ed6b3c865ec2fc539e100b42e2fd1279d424846170bb3b49e8dbb781a",
+          "bytes": 105608,
+          "last_written_utc": "2026-10-13T19:09:13Z",
+          "written_before_freeze": true
+        },
+        "data/derived/event_laws.parquet": {
+          "role": "pricer checks",
+          "exists": true,
+          "sha256": "e138abe401cdb9700a830dbd393d45d2c593ba3c3d1ee8fd46fc789e254da3ad",
+          "bytes": 5992691,
+          "last_written_utc": "2026-10-15T18:27:17Z",
+          "written_before_freeze": false
+        },
+        "data/derived/results_priced.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "458079acca4883fed3643eed2f85cafc0759535ce185779db3ba91bce6da5abc",
+          "bytes": 64322804,
+          "last_written_utc": "2026-10-15T18:49:12Z",
+          "written_before_freeze": false
+        },
+        "data/derived/results_events.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "2c01460dda912b5a11fb555a5a4a9ce68f37277907a2747f5ca06594d5efe004",
+          "bytes": 4366826,
+          "last_written_utc": "2026-10-15T18:49:12Z",
+          "written_before_freeze": false
+        },
+        "data/derived/sample_weekly.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "48353dee1f8d5f2339c636804b1e67539cbe6354f042ea71de35260cc4f6d306",
+          "bytes": 3171075,
+          "last_written_utc": "2026-10-15T12:24:20Z",
+          "written_before_freeze": false
+        },
+        "data/derived/premium_events.parquet": {
+          "role": "analysis",
+          "exists": true,
+          "sha256": "2d87a85fba6970d81f74ce46f02743c4ec93420c08461379f3145f4de6e4eb7a",
+          "bytes": 1603851,
+          "last_written_utc": "2026-10-15T18:27:17Z",
+          "written_before_freeze": false
+        },
+        "output/estimation_firms.json": {
+          "role": "analysis checks",
+          "exists": true,
+          "sha256": "2c2e8777cfae534a78369cf4283ce2773589a4c8bc96608e496688eb9be5ace8",
+          "bytes": 276742,
+          "last_written_utc": "2026-10-15T18:27:19Z",
+          "written_before_freeze": false
+        },
+        "output/results_price_checks.json": {
+          "role": "analysis checks",
+          "exists": true,
+          "sha256": "884eae15e44ccd6b9809174de6b140b546ea9d7b565d18cfc1c4cbc33ffca2ca",
+          "bytes": 74571,
+          "last_written_utc": "2026-10-15T11:34:58Z",
+          "written_before_freeze": false
+        }
+      }
+    }
+  ],
+  "dev_checks_summary": {
+    "fd_grid_convergence": "pass",
+    "calibration": "pass",
+    "cos_vs_quadrature": "pass",
+    "put_call_parity_european": "pass",
+    "cos_vs_fd_european": "pass",
+    "nan_and_range": "pass",
+    "bshv_iv_equals_sigma_hv": "pass",
+    "kou_p_law_vs_event_laws": "pass",
+    "crr_control_variate": "pass",
+    "mkt_atm_at_atm_strike": "pass",
+    "dev_diagnostics_iv_points": null,
+    "generated_utc": null
+  }
+}

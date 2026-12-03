@@ -1,0 +1,37 @@
+% E_exante.tex -- ex-ante model prices for announcements after the 12 October 2026 close.
+% Written from code/scripts/recent_price.py outputs (tables/exante_forecasts.tex, output/exante_hash.txt); the counts
+% are \DatRecUpcoming (tables/data_macros.tex, data_sample_tables.py) and \RecExN (tables/recent_macros.tex); the
+% first-written time, the hash and the superseded version come from code/scripts/exante_stamp.py
+% (tables/exante_stamp_macros.tex, output/exante_stamp.json), which reads every recorded write of the table.
+\InputIfFileExists{tables/exante_stamp_macros}{}{}
+\section{Ex-ante model prices for announcements after 12 October 2026}\label{app:exante}
+
+Table~\ref{tab:exante} records, before the events, the model prices for the announcements of the firms of
+Section~\ref{sec:recent} scheduled between 13 October and 30 November 2026.  The prices use only the end-of-day chain
+of \DatRecSnapshot{} and information available at that close, with the models and the calibration of
+Section~\ref{sec:recent}: Kou-SEJ-Q is fitted to the two shortest expirations that contain the announcement, and every
+column of the table refers to the first of them.  Each of the \DatRecUpcoming{} scheduled announcements has two such
+expirations and is priced (\RecExN{} rows).  The straddle and 25-delta columns use only quotes that pass the filters of
+Section~\ref{sec:recent}, the straddle at the strike nearest the spot whose call and put both pass them; where no
+strike does, the straddle columns are left empty.
+
+The table was first written on \ExAnteFirstWritten, before the first announcement it covers (\ExAnteFirstEvent).  The
+SHA-256 hash of the table file begins \texttt{\ExAnteHash}.  \ExAnteLaterText{} The full hashes of the table and of the file of all priced quotes
+are in \texttt{output/exante\_hash.txt} of the code repository and of the replication archive, and every recorded write of the table, with its
+time and hash, is in \texttt{output/exante\_stamp.json}.
+
+A first version of the table, first written on \ExAntePrevFirstWritten{} (hash beginning \texttt{\ExAntePrevHash}),
+took the calibration pair and every column from the nearest quoted expiration.  For \ExAntePrevNexpBefore{} of its
+\ExAntePrevNpriced{} priced events that expiration ends before the announcement, so its move and smile columns did
+not forecast the announcement, and it left \ExAntePrevNunpriced{} events unpriced whose second quoted expiration
+preceded the event.  I corrected the error before the first announcement of the table, as a recorded amendment of the
+frozen code in \texttt{output/spec\_freeze.json}; the first version is archived in \ExAntePrevArchive{} with its hash.
+
+The table makes three forecasts that can be checked after the announcements: the size of the move (the market's
+straddle-implied move, the option-implied announcement standard deviation $\sigma_J^{Q}$, and the historical
+$\sigma_J^{P}$ and Kou-SEJ-P move); the shape of the pre-event smile (the Kou-SEJ-Q minus market implied volatility
+at the 25-delta put and call); and, through the stored quotes, the prices of the longer expirations.  A later version
+of this paper will report the realized moves and the post-event chains against these numbers.  No claim about them
+is made here.
+
+\input{tables/exante_forecasts}

@@ -1,0 +1,52 @@
+% Written by code/scripts/results_analysis.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Regressions of per-event loss differentials (mean squared IV error, IV points$^2$; not the pre-registered vega-scaled metric) on the pre-registered characteristics, common sample. Q $-$ BS-HV: Kou-SEJ-Q minus BS-HV; Q $-$ DJ-impl.: Kou-SEJ-Q minus DJ-implied; negative coefficients favor Kou-SEJ-Q. Tercile dummies (T1 omitted) use the development-sample cut points; wing and deep shares are the event's shares of quotes with $|\Delta|$ in 0.15--0.35 and 0.65--0.85. Standard errors in parentheses, two-way clustered by firm and calendar quarter \citep{cameron2011}. The development sample has only 4 quarter clusters (the holdout 14), so its standard errors are not used for inference; Table~\ref{tab:res-regress-alt} gives, for the key coefficients, wild-cluster bootstrap $p$-values and the same regressions with other losses.}
+\label{tab:res-regress}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+ & \multicolumn{2}{c}{Development 2021} & \multicolumn{2}{c}{Holdout 2022--2025} & \multicolumn{2}{c}{All 2021--2025} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Regressor & Q $-$ BS-HV & Q $-$ DJ-impl. & Q $-$ BS-HV & Q $-$ DJ-impl. & Q $-$ BS-HV & Q $-$ DJ-impl. \\
+\midrule
+Intercept & $-$369.45 & 4.60 & $-$144.61 & $-$6.27 & $-$198.58 & $-$3.38 \\
+ & (102.72) & (6.58) & (378.15) & (3.57) & (297.33) & (3.41) \\
+BMO & 81.71 & $-$4.09 & 255.11 & $-$0.06 & 220.31 & $-$0.89 \\
+ & (32.68) & (1.27) & (175.97) & (1.39) & (141.41) & (1.24) \\
+Past move T2 & $-$120.86 & $-$1.29 & $-$350.99 & 2.53 & $-$314.86 & 1.76 \\
+ & (22.61) & (1.60) & (220.35) & (1.73) & (181.99) & (1.52) \\
+Past move T3 & $-$376.23 & 4.38 & $-$692.24 & 9.80 & $-$634.57 & 8.69 \\
+ & (64.66) & (1.76) & (120.94) & (1.97) & (105.79) & (1.81) \\
+Var.\ ratio T2 & $-$128.57 & $-$0.21 & $-$192.82 & 2.47 & $-$193.93 & 1.23 \\
+ & (50.93) & (1.97) & (80.83) & (2.29) & (65.60) & (1.65) \\
+Var.\ ratio T3 & $-$255.72 & 1.17 & $-$522.42 & 4.46 & $-$499.36 & 3.13 \\
+ & (58.23) & (2.88) & (182.95) & (1.98) & (155.68) & (1.47) \\
+VIX T2 & 32.29 & 1.11 & $-$195.52 & 2.32 & $-$149.66 & 1.79 \\
+ & (38.34) & (0.75) & (236.08) & (0.57) & (186.54) & (0.40) \\
+VIX T3 & $-$251.61 & 13.24 & $-$87.56 & 3.88 & $-$98.06 & 3.68 \\
+ & (212.28) & (3.87) & (110.83) & (1.18) & (99.33) & (0.94) \\
+Spread T2 & $-$9.90 & $-$1.96 & 102.72 & 2.14 & 83.69 & 1.32 \\
+ & (42.75) & (3.42) & (111.74) & (1.46) & (96.32) & (1.38) \\
+Spread T3 & $-$7.14 & $-$8.59 & 54.76 & 3.34 & 34.43 & 1.24 \\
+ & (71.56) & (6.35) & (98.82) & (2.66) & (84.24) & (2.75) \\
+Price T2 & 16.32 & $-$3.31 & 78.61 & 0.98 & 71.05 & 0.20 \\
+ & (66.40) & (2.60) & (126.43) & (3.93) & (107.11) & (3.28) \\
+Price T3 & 47.12 & 0.32 & 90.57 & 5.37 & 89.55 & 4.63 \\
+ & (85.28) & (2.54) & (165.70) & (4.21) & (128.21) & (3.51) \\
+Wing share & 110.96 & 7.03 & $-$674.71 & $-$2.43 & $-$546.09 & $-$0.87 \\
+ & (305.86) & (15.42) & (645.62) & (4.27) & (523.41) & (4.62) \\
+Deep share & 113.43 & $-$7.00 & 290.99 & $-$5.91 & 255.88 & $-$5.86 \\
+ & (246.19) & (9.63) & (174.16) & (5.76) & (146.89) & (5.16) \\
+Mean DTE (10 days) & 110.08 & $-$0.07 & 83.10 & $-$1.51 & 97.58 & $-$1.25 \\
+ & (39.22) & (1.55) & (64.16) & (0.63) & (50.59) & (0.65) \\
+\midrule
+Mean of $d$ & $-$235.56 & 0.73 & $-$440.15 & $-$0.59 & $-$399.01 & $-$0.33 \\
+Events & 1,386 & 1,386 & 5,507 & 5,507 & 6,893 & 6,893 \\
+Firms / quarters & 636 / 4 & 636 / 4 & 940 / 14 & 940 / 14 & 1016 / 18 & 1016 / 18 \\
+$R^2$ & 0.052 & 0.021 & 0.005 & 0.012 & 0.005 & 0.011 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,27 @@
+% Written by code/scripts/sample_quotes.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{The kept primary sample by announcement year. Events and firms with at least one kept pre-event quote. DTE (calendar days from $d_{\mathrm{pre}}$ to expiration) and the relative spread $(\mathrm{ask}-\mathrm{bid})/\mathrm{mid}$ are medians over kept quotes. ATM IV and the straddle-implied move (ATM call mid plus put mid over spot) are medians over events, taken from the shortest kept expiration at $d_{\mathrm{pre}}$. The realized move is $\abs{\ln(S_{\mathrm{post}}/S_{\mathrm{pre}})}$ with parity-implied spots, adjusted for dividends and splits. 2025 ends on 22 April.}
+\label{tab:sample-summary}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & & & Kept & \multicolumn{5}{c}{Median} \\
+\cmidrule(l){5-9}
+Year & Events & Firms & quotes & DTE & spread (\%) & ATM IV (\%) & straddle (\%) & $\abs{\text{move}}$ (\%) \\
+\midrule
+2020 & 1,883 & 837 & 27,251 & 25 & 10.8 & 50.4 & 9.8 & 4.1 \\
+2021 & 1,978 & 812 & 27,589 & 25 & 10.3 & 42.0 & 8.3 & 3.4 \\
+2022 & 1,783 & 733 & 29,856 & 28 & 9.5 & 48.3 & 9.5 & 4.7 \\
+2023 & 2,029 & 760 & 31,473 & 25 & 8.7 & 41.0 & 7.7 & 4.4 \\
+2024 & 1,761 & 788 & 26,290 & 23 & 9.4 & 42.2 & 7.9 & 4.8 \\
+2025 & 562 & 527 & 9,510 & 28 & 10.1 & 46.4 & 8.8 & 4.5 \\
+\midrule
+Development & 3,861 & 1,003 & 54,840 & 25 & 10.5 & 46.2 & 8.9 & 3.8 \\
+Holdout & 6,135 & 1,052 & 97,129 & 25 & 9.2 & 43.8 & 8.3 & 4.6 \\
+All & 9,996 & 1,281 & 151,969 & 25 & 9.7 & 44.6 & 8.5 & 4.3 \\
+\bottomrule
+\end{tabular}}
+\end{table}

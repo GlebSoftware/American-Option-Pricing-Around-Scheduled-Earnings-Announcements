@@ -1,0 +1,213 @@
+verify_scheduled.py -- FULL run; numpy 2.4.2, python 3.14.3; workers=4
+
+==============================================================================
+S1  European call/put, sigma=0.25, no background jumps, scheduled jump at t_E = T/2
+    T=9/252, S0=K=100, r=0.04, q=0, p_E=0.5, eta1_E=eta2_E=12
+==============================================================================
+  E|Z|=0.083333 sd(Z)=0.117851 E[e^Z]=1.00699301 kappa_E=0.00696867 (linear 0.00699301)
+  cumulants c1=-0.006656 c2=0.016121 (sigma^2 T=0.002232 + Var Z=0.013889) c4=5.787e-04; martingale check 0.00e+00
+  put: COS(2^12,L=10)=4.61125402 COS(2^14,L=12)=4.61125402 mixture=4.61125402 (+-8e-14) |COS-mixture|=2.5e-13; BS without event 1.81278775 (event premium +2.798466)
+    M= 200 N= 100 dx=0.00783 L=0.783  V=4.61064991  |err|=6.041e-04  (0.02s)
+    M= 400 N= 200 dx=0.00392 L=0.783  V=4.61110319  |err|=1.508e-04  (0.03s)
+    M= 800 N= 400 dx=0.00196 L=0.783  V=4.61121632  |err|=3.770e-05  (0.09s)
+    M=1600 N= 800 dx=0.00098 L=0.783  V=4.61124459  |err|=9.425e-06  (0.20s)
+    M=3200 N=1600 dx=0.00049 L=0.783  V=4.61125166  |err|=2.356e-06  (0.51s)
+    observed orders [2.0, 2.0, 2.0, 2.0]
+    COS (2^16, L=30) minus the reference (2^14, L=12): +2.6e-13
+  call: COS(2^12,L=10)=4.75400917 COS(2^14,L=12)=4.75400917 mixture=4.75400917 (+-7e-14) |COS-mixture|=2.4e-13; BS without event 1.95554290 (event premium +2.798466)
+    M= 200 N= 100 dx=0.00783 L=0.783  V=4.75391735  |err|=9.182e-05  (0.02s)
+    M= 400 N= 200 dx=0.00392 L=0.783  V=4.75398642  |err|=2.275e-05  (0.03s)
+    M= 800 N= 400 dx=0.00196 L=0.783  V=4.75400349  |err|=5.677e-06  (0.09s)
+    M=1600 N= 800 dx=0.00098 L=0.783  V=4.75400775  |err|=1.420e-06  (0.21s)
+    M=3200 N=1600 dx=0.00049 L=0.783  V=4.75400881  |err|=3.549e-07  (0.50s)
+    observed orders [2.01, 2.0, 2.0, 2.0]
+    COS (2^16, L=30) minus the reference (2^14, L=12): +2.6e-13
+  put-call parity at (1600, 800): C-P=0.14276316; S0-Ke^-rT=0.14275515; diff=+8.01e-06
+  M= 200 dx=0.00783 eta*dx=0.094: mass error 1.3e-15; martingale max|(P e^x)/e^x - 1| 5.1e-06; |P[BS(tau_E)](lnK) - mixture| 2.03e-03
+  M= 400 dx=0.00392 eta*dx=0.047: mass error 2.4e-14; martingale max|(P e^x)/e^x - 1| 1.3e-06; |P[BS(tau_E)](lnK) - mixture| 5.07e-04
+  M= 800 dx=0.00196 eta*dx=0.024: mass error 2.4e-14; martingale max|(P e^x)/e^x - 1| 3.2e-07; |P[BS(tau_E)](lnK) - mixture| 1.27e-04
+  M=1600 dx=0.00098 eta*dx=0.012: mass error 6.9e-14; martingale max|(P e^x)/e^x - 1| 8.0e-08; |P[BS(tau_E)](lnK) - mixture| 3.17e-05
+  asymmetric law: (P e^x)/e^x at lnK = 1.00000041 (must be 1); reflected kernel would give 1.012608
+  uncompensated: (P e^x)/e^x = 1.00699333 = E[e^Z] = 1.00699301
+  uncompensated (800,400): put 4.285398 call 5.127486; C-P=0.842088 vs parity 0.142755: violation +0.6993 ~ S0(E[e^Z]-1)=+0.6993
+  t_E/T=0.10: V_put=4.61121632 (COS 4.61125402, diff -3.77e-05)
+  t_E/T=0.25: V_put=4.61121632 (COS 4.61125402, diff -3.77e-05)
+  t_E/T=0.50: V_put=4.61121632 (COS 4.61125402, diff -3.77e-05)
+  t_E/T=0.75: V_put=4.61121632 (COS 4.61125402, diff -3.77e-05)
+  t_E/T=0.90: V_put=4.61121632 (COS 4.61125402, diff -3.77e-05)
+  domain check at dx fixed: L=0.783 -> 1.567 changes V_put by -6.55e-10
+  jump_reach=4/eta at M=800: L=0.617 dx=0.00154 V=4.61123048 (err -2.35e-05)
+  jump_reach=6/eta at M=800: L=0.783 dx=0.00196 V=4.61121632 (err -3.77e-05)
+  jump_reach=8/eta at M=800: L=0.950 dx=0.00238 V=4.61119878 (err -5.52e-05)
+
+==============================================================================
+S2  Asymmetric announcement law p_E=0.3, eta1_E=20, eta2_E=10: skew sign; mirrored law for contrast
+==============================================================================
+  E[Z]=-0.055000 P(Z<0)=0.70 mean down 0.100 up 0.050; E[e^Z]=0.952153 kappa_E=-0.049029 skewness=-1.256
+  correct (law of $Z$): kappa_E=-0.049029
+    K=   85 put  FD    0.725896 COS    0.725896 FD-COS +2.06e-07 IV_FD 0.72908 IV_COS 0.72908
+    K=   90 put  FD    1.361216 COS    1.361216 FD-COS +6.29e-10 IV_FD 0.67539 IV_COS 0.67539
+    K=   95 put  FD    2.465876 COS    2.465883 FD-COS -7.46e-06 IV_FD 0.62444 IV_COS 0.62444
+    K=  100 put  FD    4.305848 COS    4.305888 FD-COS -3.93e-05 IV_FD 0.58125 IV_COS 0.58125
+    K=  105 call FD    2.271387 COS    2.271405 FD-COS -1.80e-05 IV_FD 0.55265 IV_COS 0.55265
+    K=  110 call FD    1.044599 COS    1.044590 FD-COS +9.16e-06 IV_FD 0.54193 IV_COS 0.54193
+    K=  115 call FD    0.462124 COS    0.462100 FD-COS +2.34e-05 IV_FD 0.54633 IV_COS 0.54633
+    skew IV(90)-IV(110) = +0.13346; IV(95)-IV(105) = +0.07179
+  mirrored (law of $-Z$): kappa_E=+0.061558
+    K=   85 put  FD    0.249221 COS    0.249212 FD-COS +9.32e-06 IV_FD 0.55724 IV_COS 0.55724
+    K=   90 put  FD    0.798522 COS    0.798532 FD-COS -1.06e-05 IV_FD 0.55478 IV_COS 0.55478
+    K=   95 put  FD    2.138820 COS    2.138868 FD-COS -4.79e-05 IV_FD 0.57472 IV_COS 0.57473
+    K=  100 put  FD    4.546461 COS    4.546495 FD-COS -3.37e-05 IV_FD 0.61324 IV_COS 0.61324
+    K=  105 call FD    3.033177 COS    3.033156 FD-COS +2.10e-05 IV_FD 0.66037 IV_COS 0.66036
+    K=  110 call FD    1.996112 COS    1.996095 FD-COS +1.75e-05 IV_FD 0.70811 IV_COS 0.70811
+    K=  115 call FD    1.337961 COS    1.337949 FD-COS +1.20e-05 IV_FD 0.75312 IV_COS 0.75312
+    skew IV(90)-IV(110) = -0.15333; IV(95)-IV(105) = -0.08565
+  symmetric law (COS): IV(90)=0.65113 IV(100)=0.62185 IV(110)=0.66321
+
+==============================================================================
+S3  American put with the scheduled jump vs European: EEP and boundary, grid (1600,800)
+==============================================================================
+  base (r=0.04): ATM European 4.611245 (COS 4.611254) American 4.634190 EEP 0.022945; no-event BS 1.812788 American 1.821245 (EEP 0.008559)
+    S= 85.0: V_eu 15.557228 V_am 15.618556 EEP 0.061328 no-event EEP 0.142391
+    S= 90.0: V_eu 11.246699 V_am 11.298386 EEP 0.051687 no-event EEP 0.120855
+    S= 95.0: V_eu  7.502765 V_am  7.539979 EEP 0.037213 no-event EEP 0.039834
+    S=100.0: V_eu  4.611245 V_am  4.634190 EEP 0.022945 no-event EEP 0.008559
+    S=105.0: V_eu  2.689500 V_am  2.702717 EEP 0.013217 no-event EEP 0.001103
+    boundary: S*(t=0)=69.945 (no event 90.671); just before t_E: nan; just after t_E: 92.918 (no event 92.918); min(V_cont - g) = +3.67e-04; V(t_E^-)-V(t_E^+) at ATM = +3.135454
+  r=0.10 (r=0.1): ATM European 4.499573 (COS 4.499582) American 4.560910 EEP 0.061337; no-event BS 1.708409 American 1.734632 (EEP 0.026324)
+    S= 85.0: V_eu 15.360172 V_am 15.515326 EEP 0.155154 no-event EEP 0.356072
+    S= 90.0: V_eu 11.066030 V_am 11.198935 EEP 0.132905 no-event EEP 0.331637
+    S= 95.0: V_eu  7.350742 V_am  7.448746 EEP 0.098003 no-event EEP 0.129255
+    S=100.0: V_eu  4.499573 V_am  4.560910 EEP 0.061337 no-event EEP 0.026324
+    S=105.0: V_eu  2.618047 V_am  2.653505 EEP 0.035458 no-event EEP 0.003224
+    boundary: S*(t=0)=75.424 (no event 92.464); just before t_E: nan; just after t_E: 94.109 (no event 94.109); min(V_cont - g) = +3.65e-04; V(t_E^-)-V(t_E^+) at ATM = +3.161020
+  American ladder M= 200 N= 100 V_am=4.63328400 (0.01s)
+  American ladder M= 400 N= 200 V_am=4.63395961 (0.03s)
+  American ladder M= 800 N= 400 V_am=4.63414120 (0.06s)
+  American ladder M=1600 N= 800 V_am=4.63418981 (0.11s)
+  American ladder M=3200 N=1600 V_am=4.63420256 (0.29s)
+  differences ['6.76e-04', '1.82e-04', '4.86e-05', '1.28e-05'] ratios [3.72, 3.74, 3.81]; Richardson 4.634207; PSOR (400,200) 4.633953, BS 4.633953 vs IT 4.633959609906127
+
+==============================================================================
+S4  Price dependence on t_E placement and on the announcement-move scale (ATM, grid (1600,800))
+==============================================================================
+  t_E= -1.0d in_life=False Eur put 1.812774 (ref 1.812788) call 1.955529 Am put 1.821341 EEP 0.008567 IV 0.25000 premium -0.000013
+  t_E=  0.5d in_life=True  Eur put 4.611245 (ref 4.611254) call 4.754008 Am put 4.647174 EEP 0.035929 IV 0.62185 premium +2.798457
+  t_E=  1.0d in_life=True  Eur put 4.611245 (ref 4.611254) call 4.754008 Am put 4.645765 EEP 0.034520 IV 0.62185 premium +2.798457
+  t_E=  2.0d in_life=True  Eur put 4.611245 (ref 4.611254) call 4.754008 Am put 4.642785 EEP 0.031541 IV 0.62185 premium +2.798457
+  t_E=  4.5d in_life=True  Eur put 4.611245 (ref 4.611254) call 4.754008 Am put 4.634190 EEP 0.022945 IV 0.62185 premium +2.798457
+  t_E=  7.0d in_life=True  Eur put 4.611245 (ref 4.611254) call 4.754008 Am put 4.623249 EEP 0.012004 IV 0.62185 premium +2.798457
+  t_E=  8.5d in_life=True  Eur put 4.611245 (ref 4.611254) call 4.754008 Am put 4.614762 EEP 0.003517 IV 0.62185 premium +2.798457
+  t_E= 10.0d in_life=False Eur put 1.812774 (ref 1.812788) call 1.955529 Am put 1.821341 EEP 0.008567 IV 0.25000 premium -0.000013
+  t_E= 12.0d in_life=False Eur put 1.812774 (ref 1.812788) call 1.955529 Am put 1.821341 EEP 0.008567 IV 0.25000 premium -0.000013
+  eta=  inf: E|Z| 0.0000 sd 0.0000 kappa_E +0.000000 put 1.812788 call 1.955543 straddle 3.768331 (0.03768 S0) IV 0.25000 Am 1.821341 EEP 0.008553
+  eta= 50.0: E|Z| 0.0200 sd 0.0283 kappa_E +0.000400 put 2.108177 call 2.250934 straddle 4.359112 (0.04359 S0) IV 0.28924 Am 2.119228 EEP 0.011050
+  eta= 25.0: E|Z| 0.0400 sd 0.0566 kappa_E +0.001601 put 2.766546 call 2.909305 straddle 5.675851 (0.05676 S0) IV 0.37669 Am 2.782044 EEP 0.015498
+  eta= 12.0: E|Z| 0.0833 sd 0.1179 kappa_E +0.006969 put 4.611245 call 4.754008 straddle 9.365252 (0.09365 S0) IV 0.62185 Am 4.634190 EEP 0.022945
+  eta=  8.0: E|Z| 0.1250 sd 0.1768 kappa_E +0.015748 put 6.578804 call 6.721573 straddle 13.300378 (0.13300 S0) IV 0.88369 Am 6.606542 EEP 0.027737
+  eta=  6.0: E|Z| 0.1667 sd 0.2357 kappa_E +0.028171 put 8.636661 call 8.779438 straddle 17.416099 (0.17416 S0) IV 1.15813 Am 8.668052 EEP 0.031391
+
+==============================================================================
+S5  Same total variance of ln S_T: (a) scheduled jump, (b) Poisson-Kou with lambda T = 1, (c) BS with inflated sigma
+==============================================================================
+  (a) Var ln S_T = 0.016121 (sigma^2 T 0.002232 + Var Z 0.013889); c4 5.787e-04
+  (b) Kou lambda=28.000/yr: Var 0.016121; c4 1.157e-03; P(0)=0.368 P(1)=0.368 P(>=2)=0.264; kappa 0.006993
+  (c) BS sigma_inflated = 0.671855; excess kurtosis a/b/c = 2.227/4.453/0
+  K=   90 put  (a)  1.240840 IV 0.65113 (b)  1.183683 IV 0.63938 (c)  1.343460 IV 0.67185; FD-COS (a) -9.5e-08 (b) -2.0e-06; American (a) 1.246907 (b) 1.183863 (c) 1.344860
+  K=  100 put  (a)  4.611254 IV 0.62185 (b)  4.243668 IV 0.57298 (c)  4.987244 IV 0.67185; FD-COS (a) -9.4e-06 (b) -2.9e-05; American (a) 4.634190 (b) 4.244225 (c) 4.994650
+  K=  100 call (a)  4.754009 IV 0.62185 (b)  4.386424 IV 0.57298 (c)  5.129999 IV 0.67185; FD-COS (a) -1.4e-06 (b) -2.5e-05
+  K=  110 call (a)  1.723886 IV 0.66321 (b)  1.718643 IV 0.66233 (c)  1.775557 IV 0.67185; FD-COS (a) +3.8e-06 (b) -2.3e-06
+  IV smile K=80/90/100/110/120: (a) 0.7304 0.6511 0.6219 0.6632 0.7277; (b) 0.7650 0.6394 0.5730 0.6623 0.7667; (c) flat 0.6719
+  densities integrate to (a) 0.99999 (b) 0.99996 (c) 1.00000; at 0: (a) 4.007 (b) 5.215 (c) 3.138
+  P(|ln S_T/S0| > 0.05): (a) 0.6198 (b) 0.5331 (c) 0.6912
+  P(|ln S_T/S0| > 0.10): (a) 0.3511 (b) 0.2843 (c) 0.4292
+  P(|ln S_T/S0| > 0.20): (a) 0.1056 (b) 0.1045 (c) 0.1139
+  P(|ln S_T/S0| < 0.02): (a) 0.1509 (b) 0.1945 (c) 0.1188
+
+==============================================================================
+S6  Base case (S0=K=100): fixed-dx temporal ladders at M=1600, N=25..3200 for the European put,
+    the splitting (IT) and the exact LCP (Brennan-Schwartz, BS); joint ladders of the early-exercise premium
+    EEP = FD American - FD European; time-converged exact-LCP reference from deeper BS time ladders
+==============================================================================
+  temporal eu: V 4.61111875 4.61121571 4.61123746 4.61124289 4.61124425 4.61124459 4.61124468 4.61124470
+           ratios 4.46, 4.00, 4.00, 4.00, 4.00, 4.00
+  temporal it: V 4.63370693 4.63403644 4.63413940 4.63417439 4.63418613 4.63418981 4.63419091 4.63419131
+           ratios 3.20, 2.94, 2.98, 3.19, 3.37, 2.67
+  temporal bs: V 4.63365180 4.63399774 4.63411690 4.63416240 4.63418041 4.63418732 4.63419003 4.63419103
+           ratios 2.90, 2.62, 2.53, 2.60, 2.55, 2.69
+  BS deep time ladder M=1600: N [25, 50, 100, 200, 400, 800, 1600, 3200, 6400, 12800]; V 4.633651802 4.633997737 4.634116904 4.634162405 4.634180406 4.634187321 4.634190028 4.634191035 4.634191400 4.634191530; ratios 2.90, 2.62, 2.53, 2.60, 2.55, 2.69, 2.76, 2.79; tail estimate +7.29e-08
+  BS deep time ladder M=3200: N [3200, 6400, 12800]; V 4.634202468 4.634202910 4.634203074; ratios 2.71; tail estimate +9.57e-08
+  time-converged exact-LCP reference 4.634206922 (with the geometric tails 4.634207025); EEP reference 0.022952904
+  (1600,800) eu: error -9.425e-06, temporal part -1.133e-07 (1 percent)
+  (1600,800) it: error -1.711e-05, temporal part -1.790e-06 (10 percent)
+  (1600,800) eep_it: error -7.683e-06, temporal part -1.677e-06 (22 percent)
+  (1600,800) bs: error -1.960e-05, temporal part -4.282e-06 (22 percent)
+  (1600,800) eep_bs: error -1.018e-05, temporal part -4.169e-06 (41 percent)
+  joint eu: V 4.61064991 4.61110319 4.61121632 4.61124459 4.61125166; ratios 4.01, 4.00, 4.00; errors -6.04e-04 -1.51e-04 -3.77e-05 -9.42e-06 -2.36e-06; orders 2.00, 2.00, 2.00, 2.00
+  joint it: V 4.63328400 4.63395961 4.63414120 4.63418981 4.63420256; ratios 3.72, 3.74, 3.81; errors -9.23e-04 -2.47e-04 -6.57e-05 -1.71e-05 -4.36e-06; orders 1.90, 1.91, 1.94, 1.97
+  joint bs: V 4.63327310 4.63395275 4.63413696 4.63418732 4.63420135; ratios 3.69, 3.66, 3.59; errors -9.34e-04 -2.54e-04 -7.00e-05 -1.96e-05 -5.57e-06; orders 1.88, 1.86, 1.84, 1.82
+  joint eep_it: V 0.02263409 0.02285642 0.02292488 0.02294522 0.02295090; ratios 3.25, 3.37, 3.58; errors -3.19e-04 -9.65e-05 -2.80e-05 -7.68e-06 -2.00e-06; orders 1.72, 1.78, 1.87, 1.94
+  joint eep_bs: V 0.02262319 0.02284956 0.02292064 0.02294273 0.02294969; ratios 3.19, 3.22, 3.17; errors -3.30e-04 -1.03e-04 -3.23e-05 -1.02e-05 -3.21e-06; orders 1.67, 1.68, 1.66, 1.66
+
+==============================================================================
+S7  Calls with a dividend yield and an asymmetric announcement law: C(S,K,r,q;Z) = P(K,S,q,r;Z*), where Z* is
+    the law of -Z under the share measure, DE(0.560000,11,14) for Z ~ DE(0.4,15,10); sigma=0.3 r=0.04 q=0.08 T=0.079365 t_E=0.011905
+==============================================================================
+  S=95: COS call 3.06284232, COS dual put 3.06284232 (difference -5.0e-12)
+    (400,200): Am call 3.09516369 vs dual put 3.09506335 (+1.00e-04); Eu call - COS -1.19e-04; EEP call 0.032441
+    (800,400): Am call 3.09535366 vs dual put 3.09531518 (+3.85e-05); Eu call - COS -2.70e-05; EEP call 0.032538
+    (1600,800): Am call 3.09539983 vs dual put 3.09539210 (+7.72e-06); Eu call - COS -7.09e-06; EEP call 0.032565
+  S=100: COS call 5.33363338, COS dual put 5.33363338 (difference -3.0e-12)
+    (400,200): Am call 5.39576086 vs dual put 5.39556095 (+2.00e-04); Eu call - COS -8.51e-05; EEP call 0.062213
+    (800,400): Am call 5.39594975 vs dual put 5.39589969 (+5.01e-05); Eu call - COS -2.13e-05; EEP call 0.062338
+    (1600,800): Am call 5.39600047 vs dual put 5.39598792 (+1.25e-05); Eu call - COS -5.31e-06; EEP call 0.062372
+  S=105: COS call 8.36757416, COS dual put 8.36757416 (difference -1.9e-12)
+    (400,200): Am call 8.47541860 vs dual put 8.47509949 (+3.19e-04); Eu call - COS +6.37e-05; EEP call 0.107781
+    (800,400): Am call 8.47550522 vs dual put 8.47543674 (+6.85e-05); Eu call - COS +1.59e-05; EEP call 0.107915
+    (1600,800): Am call 8.47552856 vs dual put 8.47551044 (+1.81e-05); Eu call - COS +4.22e-06; EEP call 0.107950
+
+==============================================================================
+S8  leung2014, arXiv:1412.8414v2, Table 4, p. 22: American puts with Kou background jumps and a DE announcement; grids ((1600, 800), (3200, 1600)); Richardson
+    of the two grids against the printed two-decimal values; one trading day = 1/252 year (1/365 as a check)
+==============================================================================
+  set 1 K= 80.0: T-2D FST 0.10 FD 0.1042 Rich 0.1042 (+0.0042); 1.5M FST 0.10 FD 0.1045 Rich 0.1045 (+0.0045); 3D FST 0.10 FD 0.1045 Rich 0.1045 (+0.0045); EU 0.10 COS 0.1040 FD-COS +4.3e-05
+  set 1 K= 85.0: T-2D FST 0.37 FD 0.3673 Rich 0.3672 (-0.0028); 1.5M FST 0.37 FD 0.3687 Rich 0.3686 (-0.0014); 3D FST 0.37 FD 0.3687 Rich 0.3686 (-0.0014); EU 0.37 COS 0.3665 FD-COS +1.1e-04
+  set 1 K= 90.0: T-2D FST 1.02 FD 1.0179 Rich 1.0177 (-0.0023); 1.5M FST 1.02 FD 1.0224 Rich 1.0222 (+0.0022); 3D FST 1.02 FD 1.0226 Rich 1.0224 (+0.0024); EU 1.02 COS 1.0155 FD-COS +2.1e-04
+  set 1 K= 95.0: T-2D FST 2.30 FD 2.3009 Rich 2.3006 (+0.0006); 1.5M FST 2.31 FD 2.3127 Rich 2.3124 (+0.0024); 3D FST 2.31 FD 2.3135 Rich 2.3132 (+0.0032); EU 2.29 COS 2.2946 FD-COS +2.9e-04
+  set 1 K=100.0: T-2D FST 4.40 FD 4.3994 Rich 4.3991 (-0.0009); 1.5M FST 4.42 FD 4.4232 Rich 4.4229 (+0.0029); 3D FST 4.43 FD 4.4265 Rich 4.4262 (-0.0038); EU 4.38 COS 4.3832 FD-COS +3.3e-04
+  set 1 K=105.0: T-2D FST 7.35 FD 7.3552 Rich 7.3549 (+0.0049); 1.5M FST 7.39 FD 7.3924 Rich 7.3921 (+0.0021); 3D FST 7.40 FD 7.4032 Rich 7.4029 (+0.0029); EU 7.32 COS 7.3163 FD-COS +2.9e-04
+  set 1 K=110.0: T-2D FST 11.07 FD 11.0687 Rich 11.0685 (-0.0015); 1.5M FST 11.11 FD 11.1123 Rich 11.1121 (+0.0021); 3D FST 11.14 FD 11.1399 Rich 11.1397 (-0.0003); EU 10.98 COS 10.9841 FD-COS +2.0e-04
+  set 1 K=115.0: T-2D FST 15.36 FD 15.3628 Rich 15.3627 (+0.0027); 1.5M FST 15.40 FD 15.3992 Rich 15.3990 (-0.0010); 3D FST 15.45 FD 15.4511 Rich 15.4510 (+0.0010); EU 15.20 COS 15.1980 FD-COS +1.0e-04
+  set 1 K=120.0: T-2D FST 20.06 FD 20.0561 Rich 20.0560 (-0.0040); 1.5M FST 20.07 FD 20.0731 Rich 20.0731 (+0.0031); 3D FST 20.14 FD 20.1374 Rich 20.1374 (-0.0026); EU 19.77 COS 19.7665 FD-COS +2.0e-05
+  set 2 K= 80.0: T-2D FST 0.01 FD 0.0104 Rich 0.0104 (+0.0004); 1.5M FST 0.01 FD 0.0106 Rich 0.0106 (+0.0006); 3D FST 0.01 FD 0.0107 Rich 0.0107 (+0.0007); EU 0.01 COS 0.0103 FD-COS +2.0e-06
+  set 2 K= 85.0: T-2D FST 0.05 FD 0.0501 Rich 0.0501 (+0.0001); 1.5M FST 0.05 FD 0.0511 Rich 0.0511 (+0.0011); 3D FST 0.05 FD 0.0515 Rich 0.0515 (+0.0015); EU 0.05 COS 0.0499 FD-COS +9.7e-06
+  set 2 K= 90.0: T-2D FST 0.22 FD 0.2199 Rich 0.2198 (-0.0002); 1.5M FST 0.22 FD 0.2243 Rich 0.2243 (+0.0043); 3D FST 0.23 FD 0.2263 Rich 0.2263 (-0.0037); EU 0.22 COS 0.2192 FD-COS +4.1e-05
+  set 2 K= 95.0: T-2D FST 0.84 FD 0.8424 Rich 0.8423 (+0.0023); 1.5M FST 0.86 FD 0.8601 Rich 0.8599 (-0.0001); 3D FST 0.87 FD 0.8682 Rich 0.8681 (-0.0019); EU 0.84 COS 0.8400 FD-COS +1.2e-04
+  set 2 K=100.0: T-2D FST 2.54 FD 2.5382 Rich 2.5380 (-0.0020); 1.5M FST 2.60 FD 2.5960 Rich 2.5958 (-0.0042); 3D FST 2.63 FD 2.6265 Rich 2.6264 (-0.0036); EU 2.53 COS 2.5317 FD-COS +1.8e-04
+  set 2 K=105.0: T-2D FST 5.68 FD 5.6822 Rich 5.6820 (+0.0020); 1.5M FST 5.81 FD 5.8089 Rich 5.8088 (-0.0012); 3D FST 5.91 FD 5.9059 Rich 5.9058 (-0.0042); EU 5.66 COS 5.6644 FD-COS +1.4e-04
+  set 2 K=110.0: T-2D FST 10.01 FD 10.0112 Rich 10.0112 (+0.0012); 1.5M FST 10.10 FD 10.0977 Rich 10.0976 (-0.0024); 3D FST 10.28 FD 10.2798 Rich 10.2798 (-0.0002); EU 9.87 COS 9.8689 FD-COS +5.7e-05
+  set 2 K=115.0: T-2D FST 15.00 FD 15.0000 Rich 15.0000 (-0.0000); 1.5M FST 15.00 FD 15.0000 Rich 15.0000 (-0.0000); 3D FST 15.08 FD 15.0779 Rich 15.0779 (-0.0021); EU 14.57 COS 14.5719 FD-COS +1.4e-05
+  set 2 K=120.0: T-2D FST 20.00 FD 20.0000 Rich 20.0000 (-0.0000); 1.5M FST 20.00 FD 20.0000 Rich 20.0000 (-0.0000); 3D FST 20.01 FD 20.0094 Rich 20.0093 (-0.0007); EU 19.45 COS 19.4539 FD-COS -2.5e-06
+  American: max |Richardson - FST| 0.0049, 54/54 within 0.005; finest grid 0.0052, 53/54; European COS vs EU: max 0.0046, 18/18; FD European - COS max 1.3e-03; 1/365 day changes the values by at most 8.6e-03; monotone in t_E: FD True, published True
+
+==============================================================================
+S9  Delta, gamma and theta with the announcement at t_E = T/2 (base case): European put against the COS
+    reference differentiated with the same stencil, with 0 and 4 Rannacher half steps at the start of each leg;
+    American put at S = K by self-convergence
+==============================================================================
+  European (800,400) sig^2dt/dx^2=1.45 half steps 0: max|delta err| 4.95e-06 max|gamma err| 1.59e-06 max|theta err| 3.20e-04; gamma 2nd diff FD/ref 2.41e-05/2.41e-05
+  European (800,400) sig^2dt/dx^2=1.45 half steps 4: max|delta err| 5.04e-06 max|gamma err| 1.63e-06 max|theta err| 3.23e-04; gamma 2nd diff FD/ref 2.41e-05/2.41e-05
+  European (800,25) sig^2dt/dx^2=24.24 half steps 0: max|delta err| 3.03e-06 max|gamma err| 9.61e-06 max|theta err| 4.51e-04; gamma 2nd diff FD/ref 4.48e-05/2.41e-05
+  European (800,25) sig^2dt/dx^2=24.24 half steps 4: max|delta err| 2.97e-05 max|gamma err| 9.99e-06 max|theta err| 2.89e-03; gamma 2nd diff FD/ref 2.41e-05/2.41e-05
+  American at S=K, delta: -0.482296 -0.482313 -0.482318 -0.482319; differences -1.7e-05 -4.3e-06 -1.0e-06
+  American at S=K, gamma: 0.040218 0.040219 0.040219 0.040219; differences +6.5e-07 +1.1e-07 +1.4e-08
+  American at S=K, theta: -10.459244 -10.456610 -10.455246 -10.454557; differences +2.6e-03 +1.4e-03 +6.9e-04
+  saved figures/fig_convergence.pdf
+  saved figures/fig_boundary.pdf
+  saved figures/fig_gamma.pdf
+  saved figures/fig_kernel.pdf
+  saved figures/fig_skew.pdf
+  saved figures/fig_models.pdf
+  wrote tables/verif_temporal.tex
+  wrote tables/verif_calls.tex
+total runtime 209.4 s

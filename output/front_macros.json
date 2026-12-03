@@ -1,0 +1,179 @@
+{
+ "generated_utc": "2026-10-15T22:51:33Z",
+ "results_summary_generated_utc": "2026-10-15T22:47:26Z",
+ "n_macros": 32,
+ "statements_checked": "all passed",
+ "macros": {
+  "FrFirmsKept": {
+   "tex": "1,281",
+   "value": 1281,
+   "source": "sample_summary.json funnel.events.firms_kept.all"
+  },
+  "FrFirmsKeptDev": {
+   "tex": "1,003",
+   "value": 1003,
+   "source": "sample_summary.json funnel.events.firms_kept.dev"
+  },
+  "FrFirmsKeptHold": {
+   "tex": "1,052",
+   "value": 1052,
+   "source": "sample_summary.json funnel.events.firms_kept.holdout"
+  },
+  "FrNpastMedHold": {
+   "tex": "11",
+   "value": 11.0,
+   "source": "estimation_text.json histories.holdout.npast_median"
+  },
+  "FrNpastMaxAll": {
+   "tex": "21",
+   "value": 21,
+   "source": "estimation_text.json histories.all.npast_max"
+  },
+  "FrNpredWords": {
+   "tex": "eight",
+   "value": 8,
+   "source": "number of predictions in results_summary.json predictions.dev.overall"
+  },
+  "FrPredHoldBoth": {
+   "tex": "P5 and P7",
+   "value": [
+    "P5",
+    "P7"
+   ],
+   "source": "predictions.<split>.overall: holds in dev and holdout"
+  },
+  "FrNHoldBothWords": {
+   "tex": "two",
+   "value": 2,
+   "source": "len of the list above (holds in dev and holdout)"
+  },
+  "FrPredHoldOnly": {
+   "tex": "P3 and P8",
+   "value": [
+    "P3",
+    "P8"
+   ],
+   "source": "predictions.<split>.overall: holds in the holdout, not in dev"
+  },
+  "FrNHoldOnlyWords": {
+   "tex": "two",
+   "value": 2,
+   "source": "len of the list above (holds in the holdout, not in dev)"
+  },
+  "FrPredFailBoth": {
+   "tex": "P1, P2, P4 and P6",
+   "value": [
+    "P1",
+    "P2",
+    "P4",
+    "P6"
+   ],
+   "source": "predictions.<split>.overall: fails in dev and holdout"
+  },
+  "FrNFailBothWords": {
+   "tex": "four",
+   "value": 4,
+   "source": "len of the list above (fails in dev and holdout)"
+  },
+  "FrMnyInner": {
+   "tex": "0.6",
+   "value": 0.6,
+   "source": "settings.moneyness_bins[5]"
+  },
+  "FrMnyOuter": {
+   "tex": "1.0",
+   "value": 1.0,
+   "source": "settings.moneyness_bins[6]"
+  },
+  "FrMktFlatLowDev": {
+   "tex": "3.27",
+   "value": 3.266906270965523,
+   "source": "fig_moneyness.dev.by_moneyness, lower bin centered at -0.8: minus mean error of DJ-implied (market minus flat level)"
+  },
+  "FrMktFlatHighDev": {
+   "tex": "$-$0.27",
+   "value": -0.2686705569071134,
+   "source": "fig_moneyness.dev.by_moneyness, upper bin centered at 0.8: minus mean error of DJ-implied (market minus flat level)"
+  },
+  "FrQFlatLowDev": {
+   "tex": "0.39",
+   "value": 0.3934189355157014,
+   "source": "fig_moneyness.dev.by_moneyness, lower bin centered at -0.8: mean error of Kou-SEJ-Q minus that of DJ-implied (model minus flat level)"
+  },
+  "FrQFlatHighDev": {
+   "tex": "0.91",
+   "value": 0.910174396533142,
+   "source": "fig_moneyness.dev.by_moneyness, upper bin centered at 0.8: mean error of Kou-SEJ-Q minus that of DJ-implied (model minus flat level)"
+  },
+  "FrMktFlatLowHold": {
+   "tex": "4.17",
+   "value": 4.168538908146033,
+   "source": "fig_moneyness.holdout.by_moneyness, lower bin centered at -0.8: minus mean error of DJ-implied (market minus flat level)"
+  },
+  "FrMktFlatHighHold": {
+   "tex": "$-$1.23",
+   "value": -1.2277107832598937,
+   "source": "fig_moneyness.holdout.by_moneyness, upper bin centered at 0.8: minus mean error of DJ-implied (market minus flat level)"
+  },
+  "FrQFlatLowHold": {
+   "tex": "0.63",
+   "value": 0.6281304640913783,
+   "source": "fig_moneyness.holdout.by_moneyness, lower bin centered at -0.8: mean error of Kou-SEJ-Q minus that of DJ-implied (model minus flat level)"
+  },
+  "FrQFlatHighHold": {
+   "tex": "1.39",
+   "value": 1.386174999816675,
+   "source": "fig_moneyness.holdout.by_moneyness, upper bin centered at 0.8: mean error of Kou-SEJ-Q minus that of DJ-implied (model minus flat level)"
+  },
+  "FrDTEGapBSHVDev": {
+   "tex": "17.2",
+   "value": 17.248382,
+   "source": "cuts.dev.dte: rmse.BS-HV.pt of row 5--15 minus that of row 31--45"
+  },
+  "FrDTEGapDJhistDev": {
+   "tex": "7.0",
+   "value": 7.021923,
+   "source": "cuts.dev.dte: rmse.DJ-hist.pt of row 5--15 minus that of row 31--45"
+  },
+  "FrDTEGapKouPDev": {
+   "tex": "6.4",
+   "value": 6.393133,
+   "source": "cuts.dev.dte: rmse.Kou-SEJ-P.pt of row 5--15 minus that of row 31--45"
+  },
+  "FrDTEGapKouQDev": {
+   "tex": "2.1",
+   "value": 2.098012,
+   "source": "cuts.dev.dte: rmse.Kou-SEJ-Q.pt of row 5--15 minus that of row 31--45"
+  },
+  "FrDTEGapBSHVHold": {
+   "tex": "16.9",
+   "value": 16.945048,
+   "source": "cuts.holdout.dte: rmse.BS-HV.pt of row 5--15 minus that of row 31--45"
+  },
+  "FrDTEGapDJhistHold": {
+   "tex": "4.1",
+   "value": 4.083988000000001,
+   "source": "cuts.holdout.dte: rmse.DJ-hist.pt of row 5--15 minus that of row 31--45"
+  },
+  "FrDTEGapKouPHold": {
+   "tex": "5.3",
+   "value": 5.325334,
+   "source": "cuts.holdout.dte: rmse.Kou-SEJ-P.pt of row 5--15 minus that of row 31--45"
+  },
+  "FrDTEGapKouQHold": {
+   "tex": "0.8",
+   "value": 0.7703489999999995,
+   "source": "cuts.holdout.dte: rmse.Kou-SEJ-Q.pt of row 5--15 minus that of row 31--45"
+  },
+  "FrSejLadRatioMin": {
+   "tex": "3.7",
+   "value": 3.72,
+   "source": "min of VerSejLadRatioC, D, E (tables/verif_macros.tex), one decimal"
+  },
+  "FrSejLadRatioMax": {
+   "tex": "3.8",
+   "value": 3.81,
+   "source": "max of VerSejLadRatioC, D, E (tables/verif_macros.tex), one decimal"
+  }
+ }
+}

@@ -1,0 +1,108 @@
+% 08b_recent.tex -- recent announcements of large firms with large past announcement moves (May 2025 to October
+% 2026), the last subsection of the Results (input by sections/08_results.tex).  Every number is a macro written by
+% code/scripts/recent_price.py (tables/recent_macros.tex), by code/scripts/recent_postfreeze.py (post-freeze analyses,
+% tables/recent_postfreeze_macros.tex, prefix \RecPf), by code/scripts/data_sample_tables.py (tables/data_macros.tex),
+% by code/scripts/results_analysis.py (tables/results_macros.tex) or by code/scripts/results_text_macros.py
+% (tables/results_text_macros.tex: the date of the first pricing of this sample, the shape comparison as an increase,
+% and the recent macros that hold a negative number, typeset with a math minus, prefix \RtxRec), or comes from a
+% table/figure written by recent_price.py, recent_postfreeze.py or data_recent.py.  The universe table, the moves
+% figure, the mispricing table, the predictions table, the showcase and errors-by-moneyness figures, the by-firm table
+% and the split by the length of the chain are in Appendix F (sections/F_results.tex).
+\InputIfFileExists{tables/recent_postfreeze_macros}{}{}
+\subsection{Recent announcements}\label{sec:recent}
+
+The frozen database of Section~\ref{sec:data} ends on \DatOptLast.  To test the models on recent announcements of
+large, heavily traded firms, I collected end-of-day chains from the live version of the same source for
+\RecEventsOk{} announcements by \DatRecUniverse{} large firms with large past announcement moves between
+\DatRecFirst{} and \DatRecLast{}, each with a snapshot at the last close before the announcement and at the first close
+after it (Section~\ref{sec:data-recent}; Appendix~\ref{app:res-recent} lists the firms).  This sample is not part of the
+pre-registered design, and it is not a test of a frozen specification on unused data: I priced it on
+\RtxRecentPricedDate, before the freeze of the main specification on \RtxFreezeDate, and its results informed that
+specification, whose calibration of Kou-SEJ-Q, estimator of Kou-SEJ-P and descriptive metric were adopted from it
+(deviations (i), (ii) and (iv) of Section~\ref{sec:res-design}).  It is an out-of-calibration check: every model is
+evaluated on an expiration that no calibrated model uses.
+
+\paragraph{Design.}  The models are those of Section~\ref{sec:res-design}, with three differences: BS-HV uses the
+vendor's 30-day historical volatility as the background volatility, because no daily spot series is stored for these
+dates; BS-IVlong uses the at-the-money implied volatility of the longest quoted expiration; and DJ-hist and Kou-SEJ-P
+take the announcement law from the firm's previous announcements (median \RecHistMedian{} prior events), corrected for
+the diffusion between the two snapshots.  Kou-SEJ-Q is calibrated as in \eqref{eq:calib} to the two shortest
+expirations (the calibration converged in \RecCalibOK{} events), and Kou-SEJ-Q-Am adds the finite-difference
+early-exercise premium to the puts.  The vendor quotes three or four expirations at roughly constant tenors, the nearest
+about two weeks out, so I evaluate all models on the \emph{third} expiration, which neither DJ-implied nor Kou-SEJ-Q
+uses: \RecQuotes{} quotes in \RecEvents{} events of \RecFirms{} firms after the filters of Section~\ref{sec:data}.  This is
+the out-of-calibration test that the main sample can supply for only a few events.  Mkt-ATM uses the at-the-money
+volatility of the third expiration and so remains a reference fitted to the evaluated expiration.  In the \RecPfNthree{} events whose
+chain has only three expirations, the longest is the third, so BS-IVlong then uses the at-the-money volatility of the
+evaluation expiration too and coincides with Mkt-ATM; only in the other \RecPfNfour{} events is it a forecast from a
+longer expiration (Table~\ref{tab:recent-ivlong-split} in Appendix~\ref{app:res-recent}).  The fitted expirations
+(\RecQuotesFit{} quotes) are in Panel~B of Table~\ref{tab:recent-errors}.  Errors are implied-volatility differences.
+
+\input{tables/recent_errors}
+
+\paragraph{Results.}  Black--Scholes with historical volatility missed the market by \RecRMSEBSHV{} volatility
+points on the out-of-sample expiration, with a bias of \RtxRecBiasBSHV{} points: as in the main study, a diffusion
+calibrated to ordinary days was far too cheap before an announcement.  Adding the historical announcement law
+removed about a third of that error (\RecRedDJhist\% for DJ-hist and \RecRedKouP\% for Kou-SEJ-P) but left the models
+\RecRMSEDJhist{} and \RecRMSEKouP{} points from the market.  The option-implied models predicted the third
+expiration to within \RecRMSEDJimpl{} points (DJ-implied) and \RecRMSEKouQ{} points (Kou-SEJ-Q), \RecRMSEKouQAm{}
+points with the early-exercise premium, against \RecRMSEMktATM{} points for the reference Mkt-ATM.  Relative to
+BS-HV they captured \RecMCKouQ{} of BS-HV's absolute dollar error (90\% bootstrap interval; Table~\ref{tab:recent-mc}
+in Appendix~\ref{app:res-recent}).  Relative to BS-IVlong the gain was \RtxRecMCLKouQ, an interval that contains zero,
+but this pools two benchmarks.  In the \RecPfNthree{} events with three expirations, where BS-IVlong coincides with
+Mkt-ATM, Kou-SEJ-Q captured \RecPfMCLKouQThree{} of its error; in the \RecPfNfour{} events with a longer expiration,
+where BS-IVlong is a forecast, it captured \RecPfMCLKouQFour{} and DJ-implied \RecPfMCLDJimplFour{} (RMSE
+\RecPfRMSEKouQFour{} and \RecPfRMSEDJimplFour{} against \RecPfRMSEBSIVlongFour{} for BS-IVlong; post-freeze, not
+pre-registered).  Where a longer-dated at-the-money volatility was a genuine forecast, the announcement decomposition
+improved on it.  Replacing the Gaussian announcement jump of DJ-implied by the double-exponential law of Kou-SEJ-Q,
+with the same fitted at-the-money levels, raised the out-of-sample RMSE by \RtxRecShapeWingWorse\% in the wings and by
+\RtxRecShapeATMWorse\% at the money, relative to the RMSE of DJ-implied.  The 90\% intervals of these increases, a
+post-freeze addition, are \RecPfShapeWingWorseEvCI{} and \RecPfShapeATMWorseEvCI{} with events resampled and
+\RecPfShapeWingWorseFirmCI{} and \RecPfShapeATMWorseFirmCI{} with firms resampled.  For the eight largest moves of the
+period the market smile before the announcement was flatter than the smile implied by a double-exponential law fitted
+to the firm's past announcements, which rests on a median of \RecHistMedian{} observations and is noisy
+(Figure~\ref{fig:recent-showcase} in Appendix~\ref{app:res-recent}; Figure~\ref{fig:recent-errors} there shows the same
+pattern across all events).  At these maturities the evidence favored a Gaussian announcement jump calibrated to the
+term structure over a fat-tailed one whose shape is taken from history, clearly at the money and as a point estimate in
+the wings.  For the puts the early-exercise premium had a median of \$\RecEEPmed{} (\RecEEPmedPct\% of the price) and a
+95th percentile of \$\RecEEPpNF{} (\RecEEPpNFPct\%); on the third expiration, which the calibration does not use, it
+lowered the Kou-SEJ-Q error from \RecRMSEKouQ{} to \RecRMSEKouQAm{} points, whereas on the puts of the main study,
+almost all of which lie in the calibration expirations, it did not (Section~\ref{sec:res-eep}).
+
+\paragraph{Pre-registered predictions.}  Table~\ref{tab:recent-predictions} in Appendix~\ref{app:res-recent} applies
+the predictions to the out-of-sample expiration, with the implied-volatility difference and a simpler reading than
+Tables~\ref{tab:res-predictions} and~\ref{tab:res-predictions-b}: a prediction holds only if every stated component
+holds, without intervals, and the post-event half of P1 is not evaluated, since no post-event leg was priced.  P2a,
+P2b, P4 and P6 are judged on Kou-SEJ-Q only, and P4 uses terciles of the recent sample, as the caption of the table
+states.  Event-jump models cut the error of BS-HV by more than 30\% (P1, \RecVerdictPA), option-implied announcement
+variance beat historical variance (P5, \RecVerdictPE), Mkt-ATM was not beaten at the money (P3, \RecVerdictPC), and
+BS-HV under-priced across moneyness (P7, \RecVerdictPG).  The predictions about where the gains concentrate failed:
+the reduction was not larger in the wings (P2a, \RecVerdictPBa) or for firms with larger past moves (P2b,
+\RecVerdictPBb), residuals did not peak in the top VIX tercile (P4, \RecVerdictPD), and the double-exponential shape
+lost \RtxRecShapeATMWorse\% at the money, outside the 5\% band (P6, \RecVerdictPF; its wing-minus-ATM clause held,
+since the shape lost less in the wings, \RtxRecShapeWingWorse\%, than at the money).  The option-implied announcement
+standard deviation was close to the realized one on average, with a ratio of \RecPremRatio{}; as a ratio of mean
+variances, the form of the main study's ratio \eqref{eq:premium}, it was \RecPfPremVar, and \RecPfPremVarCorr{} with
+the realized move corrected for the diffusion between the snapshots (post-freeze).  The ratio of standard deviations
+was \RecPremLowVix{} in the lowest VIX tercile and \RecPremHighVix{} in the highest, but the historical law did not
+forecast the size of the move better than the option-implied one (mean absolute errors \RecMaeP{} and \RecMaeQ{}
+percentage points), so P8 \RecVerdictPH.
+
+\paragraph{Relation to the main sample, and caveats.}  The recent sample agreed with the main study where the two can
+be compared: BS-HV was far too cheap, the historical announcement law removed part of its error but left the models
+far from the market, the option-implied models came within a few volatility points, and the double-exponential shape
+taken from history did not improve on a Gaussian announcement jump with the same at-the-money levels, here on an
+expiration that neither calibrated model uses, so the pattern also held outside the calibration expirations, in a sample that had informed the
+specification.  On the out-of-calibration quotes of the main sample Kou-SEJ-Q was slightly ahead of DJ-implied
+(\ResRMSEOosKouQHold{} against \ResRMSEOosDJimplHold{} in the holdout, \ResNeventsOosHold{} events), here slightly
+behind (\RecRMSEKouQ{} against \RecRMSEDJimpl); neither difference supported a role for the shape.  The two samples
+differ on the premium (the variance ratio of the main study was \ResPremDev{} \ResPremDevCI{} in the development period
+and \ResPremHold{} \ResPremHoldCI{} in the holdout, against \RecPfPremVarCorr{} here in the same form) and on the VIX
+half of P4, which held in the main sample and not here; P1 held here because its post-event half was not evaluated, and
+P8 failed here because the move forecast of the historical law was no better, while in the main holdout it held on a
+payoff comparison that had little power.  The firms were chosen, not sampled, and for their large past moves; the
+intervals resample events, and with firms resampled they are similar (mispricing captured by Kou-SEJ-Q relative to
+BS-HV \RecPfMCKouQFirm, relative to BS-IVlong \RecPfMCLKouQFirm); the background volatility of BS-HV, DJ-hist and
+Kou-SEJ-P is the vendor's historical volatility; dividends are set to zero; quotes are end-of-day; and the vendor's
+constant-tenor expirations mean that the evaluation horizon is about two to four weeks rather than the earnings-week
+contract.

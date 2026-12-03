@@ -1,0 +1,725 @@
+% Written by code/scripts/verif_macros.py -- do not edit by hand.
+% Verification numbers quoted in the running text of Section 5, Appendix B, the abstract and the
+% conclusion.  Sources: output/verification.json (paths core.* and scheduled.*),
+% output/verification_log.txt, output/verification_env.json and the figure data of
+% output/verification_scheduled.json; parameter constants and the solver's time legs from the code.
+% Numeric macros use \ensuremath and work in text and math mode.
+% --- Section 5, design of the suite: wall-clock totals and worker pool (also Appendix B)
+\newcommand{\VerRunCore}{\ensuremath{1662}}                                                                                                % verification_log.txt: verify_core.py 'total runtime 1661.7 s'
+\newcommand{\VerRunSched}{\ensuremath{209}}                                                                                                % verification_log.txt: verify_scheduled.py 'total runtime 209.4 s'
+\newcommand{\VerRunWorkersWords}{four}                                                                                                     % verification_log.txt: 'workers=' of the verify_core.py and verify_scheduled.py mode lines, in words
+% --- Section 5.2, Black--Scholes limit (core.T1)
+\newcommand{\VerBSPutErrCoarse}{\ensuremath{1.50\times10^{-2}}}                                                                            % core.T1.put.rows[0].err
+\newcommand{\VerBSPutErrFine}{\ensuremath{2.34\times10^{-4}}}                                                                              % core.T1.put.rows[3].err
+\newcommand{\VerBSCallErrCoarse}{\ensuremath{1.49\times10^{-2}}}                                                                           % core.T1.call.rows[0].err
+\newcommand{\VerBSCallErrFine}{\ensuremath{2.32\times10^{-4}}}                                                                             % core.T1.call.rows[3].err
+\newcommand{\VerBSOrd}{\ensuremath{2.00}}                                                                                                  % core.T1.put.rows[1:].order and core.T1.call.rows[1:].order (all equal at two decimals)
+\newcommand{\VerBSPutOrdA}{\ensuremath{2.003}}                                                                                             % core.T1.put.rows[1].order
+\newcommand{\VerBSPutOrdB}{\ensuremath{2.001}}                                                                                             % core.T1.put.rows[2].order
+\newcommand{\VerBSPutOrdC}{\ensuremath{2.000}}                                                                                             % core.T1.put.rows[3].order
+\newcommand{\VerBSPutRich}{\ensuremath{7.16586787}}                                                                                        % core.T1.put.richardson
+\newcommand{\VerBSPutExact}{\ensuremath{7.16586783}}                                                                                       % core.T1.put.exact
+\newcommand{\VerBSCallRich}{\ensuremath{9.63487667}}                                                                                       % core.T1.call.richardson
+\newcommand{\VerBSCallExact}{\ensuremath{9.63487663}}                                                                                      % core.T1.call.exact
+\newcommand{\VerBSRichResid}{\ensuremath{4.0\times10^{-8}}}                                                                                % derived: core.T1.put.richardson - .exact (= core.T1.call.richardson - .exact at two digits)
+% --- Section 5.3, Kou European put against COS (core.T2)
+\newcommand{\VerKouKappa}{\ensuremath{0.007575914}}                                                                                        % core.T2.kappa
+\newcommand{\VerCosZeroLamMax}{\ensuremath{3\times10^{-15}}}                                                                               % derived: max_i |core.T2.cos0_minus_bs[i]|
+\newcommand{\VerCosSetDiffNinety}{\ensuremath{7.0\times10^{-6}}}                                                                           % derived: |core.T2.cos_put_ref[0] - core.T2.cos_put_12[0]| (the error of the default setting)
+\newcommand{\VerCosSetDiffAtm}{\ensuremath{5.1\times10^{-6}}}                                                                              % derived: |core.T2.cos_put_ref[1] - core.T2.cos_put_12[1]| (the error of the default setting)
+\newcommand{\VerCosSetDiffOneTen}{\ensuremath{3.8\times10^{-6}}}                                                                           % derived: |core.T2.cos_put_ref[2] - core.T2.cos_put_12[2]| (the error of the default setting)
+\newcommand{\VerCosRefNExp}{\ensuremath{14}}                                                                                               % derived: log2 core.T2.cos_ref_setting.N
+\newcommand{\VerCosRefLc}{\ensuremath{20}}                                                                                                 % core.T2.cos_ref_setting.Lc
+\newcommand{\VerCosCheckNExp}{\ensuremath{16}}                                                                                             % derived: log2 core.T2.cos_check_setting.N
+\newcommand{\VerCosCheckLc}{\ensuremath{30}}                                                                                               % core.T2.cos_check_setting.Lc
+\newcommand{\VerCosRefSelfDiff}{\ensuremath{3\times10^{-11}}}                                                                              % core.T2.cos_ref_selfdiff
+\newcommand{\VerCosLcTwelveErrMax}{\ensuremath{5.9\times10^{-7}}}                                                                          % derived: max_i |core.T2.cos_Lc12_minus_ref[i]| (COS at N = 2^14, L_c = 12 minus the reference)
+\newcommand{\VerCosLitEuroMax}{\ensuremath{4\times10^{-7}}}                                                                                % derived: max_i |core.T2.cos_ref_minus_literature[i]| (against the European values of salmi2011 Table 1)
+\newcommand{\VerCosCallDirectNinety}{\ensuremath{-9.4\times10^{-4}}}                                                                       % core.T2.cos_call_direct_minus_parity[0]
+\newcommand{\VerCosCallDirectOneTen}{\ensuremath{-1.7\times10^{-3}}}                                                                       % core.T2.cos_call_direct_minus_parity[2]
+\newcommand{\VerKouErrAtmA}{\ensuremath{8.37\times10^{-2}}}                                                                                % core.T2.ladder.100.rows[0].err
+\newcommand{\VerKouErrAtmB}{\ensuremath{2.01\times10^{-2}}}                                                                                % core.T2.ladder.100.rows[1].err
+\newcommand{\VerKouErrAtmC}{\ensuremath{4.99\times10^{-3}}}                                                                                % core.T2.ladder.100.rows[2].err
+\newcommand{\VerKouErrAtmD}{\ensuremath{1.25\times10^{-3}}}                                                                                % core.T2.ladder.100.rows[3].err
+\newcommand{\VerKouErrAtmG}{\ensuremath{1.95\times10^{-5}}}                                                                                % core.T2.ladder.100.rows[6].err
+\newcommand{\VerKouOrdAtmB}{\ensuremath{2.05}}                                                                                             % core.T2.ladder.100.rows[1].order
+\newcommand{\VerKouOrdAtmC}{\ensuremath{2.01}}                                                                                             % core.T2.ladder.100.rows[2].order
+\newcommand{\VerKouOrdAtmD}{\ensuremath{2.00}}                                                                                             % core.T2.ladder.100.rows[3].order
+\newcommand{\VerKouOrdAtmE}{\ensuremath{2.00}}                                                                                             % core.T2.ladder.100.rows[4].order
+\newcommand{\VerKouOrdAtmF}{\ensuremath{2.00}}                                                                                             % core.T2.ladder.100.rows[5].order
+\newcommand{\VerKouOrdAtmG}{\ensuremath{2.00}}                                                                                             % core.T2.ladder.100.rows[6].order
+\newcommand{\VerKouOrdOneTenB}{\ensuremath{1.88}}                                                                                          % core.T2.ladder.110.rows[1].order
+\newcommand{\VerKouOrdOneTenC}{\ensuremath{1.97}}                                                                                          % core.T2.ladder.110.rows[2].order
+\newcommand{\VerKouOrdOneTenD}{\ensuremath{1.99}}                                                                                          % core.T2.ladder.110.rows[3].order
+\newcommand{\VerKouOrdOneTenE}{\ensuremath{2.00}}                                                                                          % core.T2.ladder.110.rows[4].order
+\newcommand{\VerKouOrdOneTenF}{\ensuremath{2.00}}                                                                                          % core.T2.ladder.110.rows[5].order
+\newcommand{\VerKouOrdOneTenG}{\ensuremath{1.98}}                                                                                          % core.T2.ladder.110.rows[6].order
+\newcommand{\VerKouOrdNinetyB}{\ensuremath{1.62}}                                                                                          % core.T2.ladder.90.rows[1].order
+\newcommand{\VerKouOrdNinetyC}{\ensuremath{1.92}}                                                                                          % core.T2.ladder.90.rows[2].order
+\newcommand{\VerKouOrdNinetyD}{\ensuremath{1.98}}                                                                                          % core.T2.ladder.90.rows[3].order
+\newcommand{\VerKouOrdNinetyE}{\ensuremath{1.99}}                                                                                          % core.T2.ladder.90.rows[4].order
+\newcommand{\VerKouOrdNinetyF}{\ensuremath{1.99}}                                                                                          % core.T2.ladder.90.rows[5].order
+\newcommand{\VerKouOrdNinetyG}{\ensuremath{1.96}}                                                                                          % core.T2.ladder.90.rows[6].order
+\newcommand{\VerKouLOneTenMin}{\ensuremath{1.59}}                                                                                          % derived: min_k core.T2.ladder.110.rows[k].L
+\newcommand{\VerKouLOneTenMax}{\ensuremath{1.91}}                                                                                          % derived: max_k core.T2.ladder.110.rows[k].L
+\newcommand{\VerKouErrNinetyG}{\ensuremath{1.77\times10^{-6}}}                                                                             % core.T2.ladder.90.rows[6].err
+\newcommand{\VerKouErrOneTenG}{\ensuremath{4.55\times10^{-6}}}                                                                             % core.T2.ladder.110.rows[6].err
+\newcommand{\VerKouLamDtMax}{\ensuremath{5.0\times10^{-4}}}                                                                                % core.T2.ladder.100.rows[0].lam_dt
+\newcommand{\VerKouLamDtMin}{\ensuremath{7.8\times10^{-6}}}                                                                                % core.T2.ladder.100.rows[6].lam_dt
+\newcommand{\VerSplitErrBase}{\ensuremath{1.25\times10^{-3}}}                                                                              % core.T2.error_split.err_800_400
+\newcommand{\VerSplitErrTime}{\ensuremath{1.24\times10^{-3}}}                                                                              % core.T2.error_split.err_800_3200
+\newcommand{\VerSplitErrSpace}{\ensuremath{2.13\times10^{-5}}}                                                                             % core.T2.error_split.err_6400_400
+\newcommand{\VerDomainChange}{\ensuremath{6.1\times10^{-8}}}                                                                               % core.T2.domain_check.change
+\newcommand{\VerDomainL}{\ensuremath{1.76}}                                                                                                % core.T2.domain_check.L
+\newcommand{\VerRannErrZero}{\ensuremath{4.984\times10^{-3}}}                                                                              % core.T2.rannacher_variants_400_200.0
+\newcommand{\VerRannErrTwo}{\ensuremath{4.989\times10^{-3}}}                                                                               % core.T2.rannacher_variants_400_200.2
+\newcommand{\VerRannErrFour}{\ensuremath{4.993\times10^{-3}}}                                                                              % core.T2.rannacher_variants_400_200.4
+\newcommand{\VerMassHat}{\ensuremath{3.4\times10^{-15}}}                                                                                   % core.T2.operator_checks.hat.mass_error
+\newcommand{\VerMassTrap}{\ensuremath{2.2\times10^{-4}}}                                                                                   % core.T2.operator_checks.trap.mass_error
+\newcommand{\VerTrapErrA}{\ensuremath{8.39\times10^{-2}}}                                                                                  % core.T2.trap_ladder_100[0].err
+\newcommand{\VerTrapErrB}{\ensuremath{2.02\times10^{-2}}}                                                                                  % core.T2.trap_ladder_100[1].err
+\newcommand{\VerTrapErrC}{\ensuremath{5.01\times10^{-3}}}                                                                                  % core.T2.trap_ladder_100[2].err
+\newcommand{\VerTrapErrD}{\ensuremath{1.25\times10^{-3}}}                                                                                  % core.T2.trap_ladder_100[3].err
+\newcommand{\VerTrapEtaDxMax}{\ensuremath{0.11}}                                                                                           % derived: eta2 * core.T2.ladder.100.rows[0].dx, eta2 = 3.0775 (verify_core.TOI)
+\newcommand{\VerTrapEtaDxMin}{\ensuremath{0.014}}                                                                                          % derived: eta2 * core.T2.ladder.100.rows[3].dx, eta2 = 3.0775 (verify_core.TOI)
+\newcommand{\VerDenseFFT}{\ensuremath{1.2\times10^{-17}}}                                                                                  % core.T2.operator_checks.hat.dense_fft
+\newcommand{\VerDenseRec}{\ensuremath{8.7\times10^{-14}}}                                                                                  % core.T2.operator_checks.hat.dense_recursion
+\newcommand{\VerOrientHat}{\ensuremath{1.007582}}                                                                                          % core.T2.operator_checks.hat.orientation
+\newcommand{\VerOrientExact}{\ensuremath{1.007576}}                                                                                        % core.T2.operator_checks.hat.orientation_correct
+\newcommand{\VerOrientRefl}{\ensuremath{1.230388}}                                                                                         % core.T2.operator_checks.hat.orientation_reflected
+\newcommand{\VerStabGenA}{\ensuremath{0.999986}}                                                                                           % core.T2.stability_generic.max_root[0]
+\newcommand{\VerStabGenB}{\ensuremath{0.999993}}                                                                                           % core.T2.stability_generic.max_root[1]
+\newcommand{\VerStabGenC}{\ensuremath{0.999999}}                                                                                           % core.T2.stability_generic.max_root[2]
+\newcommand{\VerStabGenD}{\ensuremath{1.0100}}                                                                                             % core.T2.stability_generic.max_root[3]
+\newcommand{\VerStabGenE}{\ensuremath{1.0975}}                                                                                             % core.T2.stability_generic.max_root[4]
+\newcommand{\VerStabGenF}{\ensuremath{1.4404}}                                                                                             % core.T2.stability_generic.max_root[5]
+\newcommand{\VerStabKerA}{\ensuremath{0.9986}}                                                                                             % core.T2.stability_kernel.max_root[0]
+\newcommand{\VerStabKerB}{\ensuremath{0.9993}}                                                                                             % core.T2.stability_kernel.max_root[1]
+\newcommand{\VerStabKerC}{\ensuremath{0.9997}}                                                                                             % core.T2.stability_kernel.max_root[2]
+\newcommand{\VerStabKerD}{\ensuremath{0.9998}}                                                                                             % core.T2.stability_kernel.max_root[3]
+\newcommand{\VerStabKerE}{\ensuremath{0.9999}}                                                                                             % core.T2.stability_kernel.max_root[4]
+% --- Section 5.4, American puts (core.T3, core.T4) and the boundary figure (also scheduled.S3)
+\newcommand{\VerKouBoundT}{\ensuremath{89.517}}                                                                                            % core.T4.boundary_1600_800.S_star_T
+\newcommand{\VerSejBoundToday}{\ensuremath{69.945}}                                                                                        % scheduled.S3.cases.base.S_star_today
+\newcommand{\VerSejBoundTodayNoEv}{\ensuremath{90.671}}                                                                                    % scheduled.S3.cases.base.S_star_today_noevent
+\newcommand{\VerSejGridFloor}{\ensuremath{45.68}}                                                                                          % scheduled.S3.cases.base.S_min
+\newcommand{\VerSejBoundAfter}{\ensuremath{92.918}}                                                                                        % scheduled.S3.cases.base.S_star_after
+\newcommand{\VerAmCaseOneRatioA}{\ensuremath{3.89}}                                                                                        % core.T3.case1.rows[2].ratio
+\newcommand{\VerAmCaseOneRatioBSA}{\ensuremath{3.73}}                                                                                      % core.T3.case1.rows_bs[2].ratio
+\newcommand{\VerAmCaseOneRatioTimeEightA}{\ensuremath{3.94}}                                                                               % core.T3.case1.rows_time8[2].ratio
+\newcommand{\VerAmCaseOneRatioB}{\ensuremath{3.95}}                                                                                        % core.T3.case1.rows[3].ratio
+\newcommand{\VerAmCaseOneRatioBSB}{\ensuremath{3.55}}                                                                                      % core.T3.case1.rows_bs[3].ratio
+\newcommand{\VerAmCaseOneRatioTimeEightB}{\ensuremath{3.94}}                                                                               % core.T3.case1.rows_time8[3].ratio
+\newcommand{\VerAmCaseOneRatioC}{\ensuremath{3.93}}                                                                                        % core.T3.case1.rows[4].ratio
+\newcommand{\VerAmCaseOneRatioBSC}{\ensuremath{3.42}}                                                                                      % core.T3.case1.rows_bs[4].ratio
+\newcommand{\VerAmCaseOneRatioTimeEightC}{\ensuremath{3.96}}                                                                               % core.T3.case1.rows_time8[4].ratio
+\newcommand{\VerAmCaseOneOrdB}{\ensuremath{1.97}}                                                                                          % core.T3.case1.rows[1].order
+\newcommand{\VerAmCaseOneOrdC}{\ensuremath{1.98}}                                                                                          % core.T3.case1.rows[2].order
+\newcommand{\VerAmCaseOneOrdD}{\ensuremath{1.99}}                                                                                          % core.T3.case1.rows[3].order
+\newcommand{\VerAmCaseOneOrdE}{\ensuremath{2.04}}                                                                                          % core.T3.case1.rows[4].order
+\newcommand{\VerAmCaseOneRich}{\ensuremath{7.394044}}                                                                                      % core.T3.case1.richardson
+\newcommand{\VerAmCaseOneRichRef}{\ensuremath{+3\times10^{-6}}}                                                                            % core.T3.case1.richardson_minus_ref
+\newcommand{\VerAmCaseOneRichTimeEight}{\ensuremath{-9\times10^{-7}}}                                                                      % core.T3.case1.richardson_time8_minus_ref
+\newcommand{\VerAmRefOne}{\ensuremath{7.3940416}}                                                                                          % core.T3.case1.ref
+\newcommand{\VerAmCaseOneErrE}{\ensuremath{-7.0\times10^{-5}}}                                                                             % core.T3.case1.rows[4].err
+\newcommand{\VerAmCaseTwoRatioA}{\ensuremath{4.13}}                                                                                        % core.T3.case2.rows[2].ratio
+\newcommand{\VerAmCaseTwoRatioBSA}{\ensuremath{3.72}}                                                                                      % core.T3.case2.rows_bs[2].ratio
+\newcommand{\VerAmCaseTwoRatioTimeEightA}{\ensuremath{3.96}}                                                                               % core.T3.case2.rows_time8[2].ratio
+\newcommand{\VerAmCaseTwoRatioB}{\ensuremath{4.17}}                                                                                        % core.T3.case2.rows[3].ratio
+\newcommand{\VerAmCaseTwoRatioBSB}{\ensuremath{3.63}}                                                                                      % core.T3.case2.rows_bs[3].ratio
+\newcommand{\VerAmCaseTwoRatioTimeEightB}{\ensuremath{3.96}}                                                                               % core.T3.case2.rows_time8[3].ratio
+\newcommand{\VerAmCaseTwoRatioC}{\ensuremath{4.50}}                                                                                        % core.T3.case2.rows[4].ratio
+\newcommand{\VerAmCaseTwoRatioBSC}{\ensuremath{3.35}}                                                                                      % core.T3.case2.rows_bs[4].ratio
+\newcommand{\VerAmCaseTwoRatioTimeEightC}{\ensuremath{3.97}}                                                                               % core.T3.case2.rows_time8[4].ratio
+\newcommand{\VerAmCaseTwoOrdB}{\ensuremath{2.06}}                                                                                          % core.T3.case2.rows[1].order
+\newcommand{\VerAmCaseTwoOrdC}{\ensuremath{2.10}}                                                                                          % core.T3.case2.rows[2].order
+\newcommand{\VerAmCaseTwoOrdD}{\ensuremath{2.26}}                                                                                          % core.T3.case2.rows[3].order
+\newcommand{\VerAmCaseTwoOrdE}{\ensuremath{2.66}}                                                                                          % core.T3.case2.rows[4].order
+\newcommand{\VerAmCaseTwoRich}{\ensuremath{6.090393}}                                                                                      % core.T3.case2.richardson
+\newcommand{\VerAmCaseTwoRichRef}{\ensuremath{+2\times10^{-5}}}                                                                            % core.T3.case2.richardson_minus_ref
+\newcommand{\VerAmCaseTwoRichTimeEight}{\ensuremath{-7\times10^{-8}}}                                                                      % core.T3.case2.richardson_time8_minus_ref
+\newcommand{\VerAmRefTwo}{\ensuremath{6.0903712}}                                                                                          % core.T3.case2.ref
+\newcommand{\VerAmCaseTwoErrE}{\ensuremath{-2.8\times10^{-5}}}                                                                             % core.T3.case2.rows[4].err
+\newcommand{\VerAmRefCRRDiffMax}{\ensuremath{5\times10^{-7}}}                                                                              % derived: max over core.T3.case1/2 of |binomial.ref_minus_crr_rich| (BBSR minus the CRR Richardson value)
+\newcommand{\VerAmRefUnc}{\ensuremath{1\times10^{-6}}}                                                                                     % derived: max over core.T3.case1/2 of |binomial.bbsr_change| (BBSR at 40000 minus at 20000 steps)
+\newcommand{\VerAmPSORDiffOne}{\ensuremath{9.71\times10^{-4}}}                                                                             % core.T3.case1.psor_200_100.max_grid_diff
+\newcommand{\VerAmBSPSOROne}{\ensuremath{2.8\times10^{-11}}}                                                                               % core.T3.case1.psor_200_100.bs_psor_grid_diff
+\newcommand{\VerAmPSORDiffTwo}{\ensuremath{1.26\times10^{-3}}}                                                                             % core.T3.case2.psor_200_100.max_grid_diff
+\newcommand{\VerAmBSPSORTwo}{\ensuremath{3.8\times10^{-11}}}                                                                               % core.T3.case2.psor_200_100.bs_psor_grid_diff
+\newcommand{\VerAmPSORSweeps}{\ensuremath{13.0}}                                                                                           % core.T3.case1.psor_200_100.sweeps_mean (= case2 at one decimal)
+\newcommand{\VerKouAmRatioAtmA}{\ensuremath{4.06}}                                                                                         % core.T4.100.rows[2].ratio
+\newcommand{\VerKouAmRatioAtmB}{\ensuremath{3.94}}                                                                                         % core.T4.100.rows[3].ratio
+\newcommand{\VerKouAmRatioAtmC}{\ensuremath{3.93}}                                                                                         % core.T4.100.rows[4].ratio
+\newcommand{\VerKouAmRatioAtmD}{\ensuremath{3.94}}                                                                                         % core.T4.100.rows[5].ratio
+\newcommand{\VerKouAmRatioAtmE}{\ensuremath{3.97}}                                                                                         % core.T4.100.rows[6].ratio
+\newcommand{\VerKouAmRichAtm}{\ensuremath{2.807879}}                                                                                       % core.T4.100.richardson
+\newcommand{\VerKouAmEstAtm}{\ensuremath{2.3\times10^{-5}}}                                                                                % core.T4.100.error_estimate
+\newcommand{\VerKouAmLitAtm}{\ensuremath{2.807879}}                                                                                        % core.T4.100.literature
+\newcommand{\VerKouAmRichLitAtm}{\ensuremath{+2.3\times10^{-7}}}                                                                           % core.T4.100.richardson_minus_literature
+\newcommand{\VerKouAmRatioOneTenA}{\ensuremath{2.00}}                                                                                      % core.T4.110.rows[2].ratio
+\newcommand{\VerKouAmRatioOneTenB}{\ensuremath{4.76}}                                                                                      % core.T4.110.rows[3].ratio
+\newcommand{\VerKouAmRatioOneTenC}{\ensuremath{3.87}}                                                                                      % core.T4.110.rows[4].ratio
+\newcommand{\VerKouAmRatioOneTenD}{\ensuremath{3.61}}                                                                                      % core.T4.110.rows[5].ratio
+\newcommand{\VerKouAmRatioOneTenE}{\ensuremath{3.83}}                                                                                      % core.T4.110.rows[6].ratio
+\newcommand{\VerKouAmRichOneTen}{\ensuremath{0.561876}}                                                                                    % core.T4.110.richardson
+\newcommand{\VerKouAmRichLitOneTen}{\ensuremath{+2.7\times10^{-7}}}                                                                        % core.T4.110.richardson_minus_literature
+\newcommand{\VerKouAmEstOneTen}{\ensuremath{5.6\times10^{-6}}}                                                                             % core.T4.110.error_estimate
+\newcommand{\VerKouAmNinetyGap}{\ensuremath{0.48}}                                                                                         % derived: 90 - core.T4.boundary_1600_800.S_star_T (S0 = 90 is the key of core.T4.90)
+\newcommand{\VerKouAmNinetyGapPct}{\ensuremath{0.54}}                                                                                      % derived: 100 * (90 - core.T4.boundary_1600_800.S_star_T) / core.T4.boundary_1600_800.S_star_T
+\newcommand{\VerKouAmNinetyDxA}{\ensuremath{0.035}}                                                                                        % core.T4.90.rows[0].dx
+\newcommand{\VerKouAmNinetyDSA}{\ensuremath{3.2}}                                                                                          % derived: 90 * core.T4.90.rows[0].dx
+\newcommand{\VerKouAmNinetyDxB}{\ensuremath{0.018}}                                                                                        % core.T4.90.rows[1].dx
+\newcommand{\VerKouAmNinetyDSB}{\ensuremath{1.6}}                                                                                          % derived: 90 * core.T4.90.rows[1].dx
+\newcommand{\VerKouAmNinetyPayoff}{\ensuremath{10}}                                                                                        % core.T4.90.rows[0..1].V (both equal to the payoff K - S0 = 100 - 90 exactly)
+\newcommand{\VerKouAmNinetyVC}{\ensuremath{10.00273}}                                                                                      % core.T4.90.rows[2].V
+\newcommand{\VerKouAmNinetyVD}{\ensuremath{10.00489}}                                                                                      % core.T4.90.rows[3].V
+\newcommand{\VerKouAmNinetyVE}{\ensuremath{10.00497}}                                                                                      % core.T4.90.rows[4].V
+\newcommand{\VerKouAmNinetyVF}{\ensuremath{10.00506}}                                                                                      % core.T4.90.rows[5].V
+\newcommand{\VerKouAmNinetyVG}{\ensuremath{10.00507}}                                                                                      % core.T4.90.rows[6].V
+\newcommand{\VerKouAmNinetyVH}{\ensuremath{10.00507}}                                                                                      % core.T4.90.rows[7].V
+\newcommand{\VerKouAmRatioNinetyA}{\ensuremath{1.27}}                                                                                      % core.T4.90.rows[3].ratio
+\newcommand{\VerKouAmRatioNinetyB}{\ensuremath{27.08}}                                                                                     % core.T4.90.rows[4].ratio
+\newcommand{\VerKouAmRatioNinetyC}{\ensuremath{0.86}}                                                                                      % core.T4.90.rows[5].ratio
+\newcommand{\VerKouAmRatioNinetyD}{\ensuremath{9.22}}                                                                                      % core.T4.90.rows[6].ratio
+\newcommand{\VerKouAmRatioNinetyE}{\ensuremath{3.31}}                                                                                      % core.T4.90.rows[7].ratio
+\newcommand{\VerKouAmRichNinety}{\ensuremath{10.005072}}                                                                                   % core.T4.90.richardson
+\newcommand{\VerKouAmLitNinety}{\ensuremath{10.005071}}                                                                                    % core.T4.90.literature
+\newcommand{\VerKouAmRichLitNinety}{\ensuremath{+9.2\times10^{-7}}}                                                                        % core.T4.90.richardson_minus_literature
+\newcommand{\VerKouAmEstNinety}{\ensuremath{1.0\times10^{-6}}}                                                                             % core.T4.90.error_estimate
+\newcommand{\VerITPSORA}{\ensuremath{1.18\times10^{-4}}}                                                                                   % core.T4.it_vs_psor[0].max_grid_diff
+\newcommand{\VerITPSORB}{\ensuremath{6.01\times10^{-5}}}                                                                                   % core.T4.it_vs_psor[1].max_grid_diff
+\newcommand{\VerITPSORC}{\ensuremath{3.57\times10^{-5}}}                                                                                   % core.T4.it_vs_psor[2].max_grid_diff
+\newcommand{\VerITPSORFactorA}{\ensuremath{1.96}}                                                                                          % derived: core.T4.it_vs_psor[0].max_grid_diff / core.T4.it_vs_psor[1].max_grid_diff
+\newcommand{\VerITPSORFactorB}{\ensuremath{1.68}}                                                                                          % derived: core.T4.it_vs_psor[1].max_grid_diff / core.T4.it_vs_psor[2].max_grid_diff
+\newcommand{\VerBSPSORA}{\ensuremath{4.5\times10^{-10}}}                                                                                   % core.T4.it_vs_psor[0].bs_psor_grid_diff
+\newcommand{\VerBSPSORB}{\ensuremath{7.6\times10^{-10}}}                                                                                   % core.T4.it_vs_psor[1].bs_psor_grid_diff
+\newcommand{\VerBSPSORC}{\ensuremath{1.1\times10^{-9}}}                                                                                    % core.T4.it_vs_psor[2].bs_psor_grid_diff
+\newcommand{\VerPSORSweepsA}{\ensuremath{16.3}}                                                                                            % core.T4.it_vs_psor[0].sweeps_mean
+\newcommand{\VerPSORSweepsB}{\ensuremath{14.3}}                                                                                            % core.T4.it_vs_psor[1].sweeps_mean
+\newcommand{\VerPSORSweepsC}{\ensuremath{11.4}}                                                                                            % core.T4.it_vs_psor[2].sweeps_mean
+\newcommand{\VerPSORSweepsMax}{\ensuremath{19}}                                                                                            % derived: max_k core.T4.it_vs_psor[k].sweeps_max
+\newcommand{\VerKouAmBSRichAtm}{\ensuremath{2.8078765}}                                                                                    % core.T4.100.bs_richardson
+\newcommand{\VerKouAmBSRichLitAtm}{\ensuremath{-2.5\times10^{-6}}}                                                                         % core.T4.100.bs_richardson_minus_literature
+\newcommand{\VerKouAmITBSRichAtm}{\ensuremath{+2.7\times10^{-6}}}                                                                          % core.T4.100.it_minus_bs_richardson
+\newcommand{\VerKouAmBSRichOneTen}{\ensuremath{0.5618756}}                                                                                 % core.T4.110.bs_richardson
+\newcommand{\VerKouAmBSRichLitOneTen}{\ensuremath{-3.9\times10^{-7}}}                                                                      % core.T4.110.bs_richardson_minus_literature
+\newcommand{\VerKouAmITBSRichOneTen}{\ensuremath{+6.6\times10^{-7}}}                                                                       % core.T4.110.it_minus_bs_richardson
+\newcommand{\VerKouAmBSRichNinety}{\ensuremath{10.0050693}}                                                                                % core.T4.90.bs_richardson
+\newcommand{\VerKouAmBSRichLitNinety}{\ensuremath{-1.7\times10^{-6}}}                                                                      % core.T4.90.bs_richardson_minus_literature
+\newcommand{\VerKouAmITBSRichNinety}{\ensuremath{+2.6\times10^{-6}}}                                                                       % core.T4.90.it_minus_bs_richardson
+\newcommand{\VerKouAmRefAtm}{\ensuremath{2.8078787}}                                                                                       % core.T8.reference.100.value
+\newcommand{\VerKouAmRefLitAtm}{\ensuremath{-3\times10^{-7}}}                                                                              % core.T8.reference.100.minus_literature
+\newcommand{\VerKouAmRefTailAtm}{\ensuremath{3\times10^{-7}}}                                                                              % derived: |core.T8.reference.100.tail_effect| (change of the reference when each time ladder is extended by its last ratio)
+\newcommand{\VerKouAmRefOneTen}{\ensuremath{0.5618765}}                                                                                    % core.T8.reference.110.value
+\newcommand{\VerKouAmRefLitOneTen}{\ensuremath{+5\times10^{-7}}}                                                                           % core.T8.reference.110.minus_literature
+\newcommand{\VerKouAmRefTailOneTen}{\ensuremath{1\times10^{-7}}}                                                                           % derived: |core.T8.reference.110.tail_effect| (change of the reference when each time ladder is extended by its last ratio)
+\newcommand{\VerKouAmRefNt}{\ensuremath{25600}}                                                                                            % core.T8.reference.100.N_last
+\newcommand{\VerKouAmRefMA}{\ensuremath{3200}}                                                                                             % core.T8.reference.100.M[0]
+\newcommand{\VerKouAmRefMB}{\ensuremath{6400}}                                                                                             % core.T8.reference.100.M[1]
+\newcommand{\VerKouAmBSRichRefAtm}{\ensuremath{-2\times10^{-6}}}                                                                           % derived: core.T4.100.bs_richardson - core.T8.reference.100.value
+\newcommand{\VerITBSA}{\ensuremath{1.2\times10^{-4}}}                                                                                      % core.T4.100.bs_rows[1].max_grid_it_minus_bs
+\newcommand{\VerITBSB}{\ensuremath{6.0\times10^{-5}}}                                                                                      % core.T4.100.bs_rows[2].max_grid_it_minus_bs
+\newcommand{\VerITBSC}{\ensuremath{3.6\times10^{-5}}}                                                                                      % core.T4.100.bs_rows[3].max_grid_it_minus_bs
+\newcommand{\VerITBSD}{\ensuremath{1.9\times10^{-5}}}                                                                                      % core.T4.100.bs_rows[4].max_grid_it_minus_bs
+\newcommand{\VerITBSE}{\ensuremath{9.8\times10^{-6}}}                                                                                      % core.T4.100.bs_rows[5].max_grid_it_minus_bs
+\newcommand{\VerITBSF}{\ensuremath{4.8\times10^{-6}}}                                                                                      % core.T4.100.bs_rows[6].max_grid_it_minus_bs
+\newcommand{\VerITBSFactorA}{\ensuremath{1.96}}                                                                                            % core.T4.100.bs_rows[2].max_grid_factor
+\newcommand{\VerITBSFactorB}{\ensuremath{1.68}}                                                                                            % core.T4.100.bs_rows[3].max_grid_factor
+\newcommand{\VerITBSFactorC}{\ensuremath{1.88}}                                                                                            % core.T4.100.bs_rows[4].max_grid_factor
+\newcommand{\VerITBSFactorD}{\ensuremath{1.94}}                                                                                            % core.T4.100.bs_rows[5].max_grid_factor
+\newcommand{\VerITBSFactorE}{\ensuremath{2.05}}                                                                                            % core.T4.100.bs_rows[6].max_grid_factor
+\newcommand{\VerITBSAtmA}{\ensuremath{+6.6\times10^{-5}}}                                                                                  % core.T4.100.bs_rows[1].it_minus_bs
+\newcommand{\VerITBSAtmF}{\ensuremath{+4.1\times10^{-6}}}                                                                                  % core.T4.100.bs_rows[6].it_minus_bs
+\newcommand{\VerJointBSKouFirst}{\ensuremath{3.93}}                                                                                        % core.T4.100.bs_rows[3].ratio
+\newcommand{\VerJointBSKouLast}{\ensuremath{3.85}}                                                                                         % core.T4.100.bs_rows[6].ratio
+\newcommand{\VerJointITKouFirst}{\ensuremath{3.94}}                                                                                        % core.T4.100.rows[3].ratio
+\newcommand{\VerJointITKouLast}{\ensuremath{3.97}}                                                                                         % core.T4.100.rows[6].ratio
+% --- Section 5.5, volatility sweep, kernel resolution and stability (core.T5)
+\newcommand{\VerKernMassHatBound}{\ensuremath{10^{-14}}}                                                                                   % derived: smallest power of ten above max_k core.T5.kernel_demo.mass_rel_hat[k]
+\newcommand{\VerKernCos}{\ensuremath{13.509972}}                                                                                           % core.T5.kernel_demo.cos
+\newcommand{\VerKernTrapVA}{\ensuremath{6114}}                                                                                             % core.T5.kernel_demo.V_trap[0]
+\newcommand{\VerKernTrapVB}{\ensuremath{65.2}}                                                                                             % core.T5.kernel_demo.V_trap[1]
+\newcommand{\VerKernCosShort}{\ensuremath{13.5}}                                                                                           % core.T5.kernel_demo.cos
+\newcommand{\VerKernHatErrA}{\ensuremath{0.58}}                                                                                            % core.T5.kernel_demo.err_hat[0]
+\newcommand{\VerKernHatErrE}{\ensuremath{4.4\times10^{-4}}}                                                                                % core.T5.kernel_demo.err_hat[4]
+\newcommand{\VerHvParabMin}{\ensuremath{8.8}}                                                                                              % core.T5.sigma_rows[0].sig2dtdx2
+\newcommand{\VerHvParabMax}{\ensuremath{17.8}}                                                                                             % core.T5.sigma_rows[3].sig2dtdx2
+\newcommand{\VerHvFdCosA}{\ensuremath{-1.64\times10^{-4}}}                                                                                 % core.T5.sigma_rows[0].fd_minus_cos
+\newcommand{\VerHvFdCosB}{\ensuremath{-2.22\times10^{-4}}}                                                                                 % core.T5.sigma_rows[1].fd_minus_cos
+\newcommand{\VerHvFdCosC}{\ensuremath{-3.11\times10^{-4}}}                                                                                 % core.T5.sigma_rows[2].fd_minus_cos
+\newcommand{\VerHvFdCosD}{\ensuremath{-4.28\times10^{-4}}}                                                                                 % core.T5.sigma_rows[3].fd_minus_cos
+\newcommand{\VerHvFdCosAbsMax}{\ensuremath{4.3\times10^{-4}}}                                                                              % derived: max_k |core.T5.sigma_rows[k].fd_minus_cos|
+\newcommand{\VerHvDxMin}{\ensuremath{0.00135}}                                                                                             % core.T5.sigma_rows[0].dx
+\newcommand{\VerHvDxMax}{\ensuremath{0.00475}}                                                                                             % core.T5.sigma_rows[3].dx
+\newcommand{\VerHvMassHatMax}{\ensuremath{1.6\times10^{-14}}}                                                                              % derived: max_k core.T5.sigma_rows[k].mass_hat
+\newcommand{\VerHvMassTrapMin}{\ensuremath{2.1\times10^{-4}}}                                                                              % core.T5.sigma_rows[0].mass_trap
+\newcommand{\VerHvMassTrapMax}{\ensuremath{8.5\times10^{-4}}}                                                                              % core.T5.sigma_rows[3].mass_trap
+\newcommand{\VerHvMono}{\ensuremath{-7.8\times10^{-8}}}                                                                                    % core.T5.sigma_rows[0].mono_eu (= .mono_am at two digits)
+\newcommand{\VerHvBoundMax}{\ensuremath{8.5\times10^{-8}}}                                                                                 % derived: max_k core.T5.sigma_rows[k].max_bound_minus_eu
+\newcommand{\VerHvBoundMaxSigma}{\ensuremath{0.6}}                                                                                         % core.T5.sigma_rows[1].sigma (the row of that maximum)
+\newcommand{\VerHvITPSORMin}{\ensuremath{2.6\times10^{-4}}}                                                                                % derived: min_k core.T5.sigma_rows[k].it_psor_grid_diff
+\newcommand{\VerHvITPSORMax}{\ensuremath{3.7\times10^{-4}}}                                                                                % derived: max_k core.T5.sigma_rows[k].it_psor_grid_diff
+\newcommand{\VerHvSweepsMin}{\ensuremath{13.1}}                                                                                            % derived: min_k core.T5.sigma_rows[k].psor_mean
+\newcommand{\VerHvSweepsMax}{\ensuremath{18.1}}                                                                                            % derived: max_k core.T5.sigma_rows[k].psor_mean
+\newcommand{\VerKernEtaDxMax}{\ensuremath{1.2}}                                                                                            % core.T5.kernel_demo.eta_dx[0]
+\newcommand{\VerKernEtaDxMin}{\ensuremath{0.075}}                                                                                          % core.T5.kernel_demo.eta_dx[4]
+\newcommand{\VerKernMassHatMax}{\ensuremath{8.7\times10^{-15}}}                                                                            % derived: max_k core.T5.kernel_demo.mass_rel_hat[k]
+\newcommand{\VerKernTrapMassA}{\ensuremath{0.151}}                                                                                         % core.T5.kernel_demo.mass_rel_trap[0]
+\newcommand{\VerKernTrapMassB}{\ensuremath{0.044}}                                                                                         % core.T5.kernel_demo.mass_rel_trap[1]
+\newcommand{\VerKernTrapMassC}{\ensuremath{0.018}}                                                                                         % core.T5.kernel_demo.mass_rel_trap[2]
+\newcommand{\VerKernTrapMassD}{\ensuremath{0.0084}}                                                                                        % core.T5.kernel_demo.mass_rel_trap[3]
+\newcommand{\VerKernTrapMassE}{\ensuremath{0.0040}}                                                                                        % core.T5.kernel_demo.mass_rel_trap[4]
+\newcommand{\VerKernGrowth}{\ensuremath{6}}                                                                                                % derived: lambda * core.T5.kernel_demo.mass_rel_trap[0], lambda = 40 from verification_log.txt
+\newcommand{\VerKernTrapMaxV}{\ensuremath{33238}}                                                                                          % core.T5.kernel_demo.maxV_trap[0]
+\newcommand{\VerKernHatFixedRatioA}{\ensuremath{3.82}}                                                                                     % derived: core.T5.kernel_demo.err_hat[0] / err_hat[1] (N fixed at 200)
+\newcommand{\VerKernHatFixedRatioB}{\ensuremath{4.17}}                                                                                     % derived: core.T5.kernel_demo.err_hat[1] / err_hat[2] (N fixed at 200)
+\newcommand{\VerKernHatFixedRatioC}{\ensuremath{5.23}}                                                                                     % derived: core.T5.kernel_demo.err_hat[2] / err_hat[3] (N fixed at 200)
+\newcommand{\VerKernHatFixedRatioD}{\ensuremath{16.0}}                                                                                     % derived: core.T5.kernel_demo.err_hat[3] / err_hat[4] (N fixed at 200)
+\newcommand{\VerKernHatJointOrdMin}{\ensuremath{1.92}}                                                                                     % derived: min_k log2(core.T5.kernel_demo.err_hat_joint[k] / [k+1]) (N = M/2)
+\newcommand{\VerKernHatJointOrdMax}{\ensuremath{2.00}}                                                                                     % derived: max over the same
+\newcommand{\VerKernHatJointErrE}{\ensuremath{2.3\times10^{-3}}}                                                                           % core.T5.kernel_demo.err_hat_joint[4]
+\newcommand{\VerKernHatJointErrA}{\ensuremath{0.55}}                                                                                       % core.T5.kernel_demo.err_hat_joint[0]
+\newcommand{\VerKernTrapVE}{\ensuremath{13.85}}                                                                                            % core.T5.kernel_demo.V_trap[4]
+\newcommand{\VerKernTrapErrE}{\ensuremath{0.34}}                                                                                           % core.T5.kernel_demo.err_trap[4]
+\newcommand{\VerStabDemoRootA}{\ensuremath{0.9999}}                                                                                        % core.T5.stability_demo.rows[0].max_root
+\newcommand{\VerStabDemoRootB}{\ensuremath{0.9998}}                                                                                        % core.T5.stability_demo.rows[1].max_root
+\newcommand{\VerStabDemoRootC}{\ensuremath{0.9996}}                                                                                        % core.T5.stability_demo.rows[2].max_root
+\newcommand{\VerStabDemoRootD}{\ensuremath{0.9995}}                                                                                        % core.T5.stability_demo.rows[3].max_root
+\newcommand{\VerStabDemoRootE}{\ensuremath{0.9989}}                                                                                        % core.T5.stability_demo.rows[4].max_root
+\newcommand{\VerStabDemoMaxV}{\ensuremath{90.1}}                                                                                           % derived: max_k core.T5.stability_demo.rows[k].maxabsV
+\newcommand{\VerStabDemoVA}{\ensuremath{43.7524}}                                                                                          % core.T5.stability_demo.rows[0].V
+\newcommand{\VerStabDemoVE}{\ensuremath{43.7106}}                                                                                          % core.T5.stability_demo.rows[4].V
+\newcommand{\VerStabDemoCos}{\ensuremath{43.746436}}                                                                                       % core.T5.stability_demo.cos
+\newcommand{\VerStabDemoPeclet}{\ensuremath{0.135}}                                                                                        % core.T5.stability_demo.peclet
+% --- Section 5.6, sign and time direction (core.T6)
+\newcommand{\VerSignEu}{\ensuremath{7.15128}}                                                                                              % core.T6.variants[0].eu
+\newcommand{\VerSignBSPut}{\ensuremath{7.165868}}                                                                                          % core.T6.bs_put
+\newcommand{\VerSignAmIT}{\ensuremath{7.37781}}                                                                                            % core.T6.variants[0].am_it
+\newcommand{\VerSignAmPSOR}{\ensuremath{7.37675}}                                                                                          % core.T6.variants[0].am_psor
+\newcommand{\VerSignSweeps}{\ensuremath{14.2}}                                                                                             % core.T6.variants[0].psor_mean
+\newcommand{\VerSignWrongEu}{\ensuremath{-7.2\times10^{-17}}}                                                                              % core.T6.variants[1].eu
+\newcommand{\VerSignRevDiag}{\ensuremath{0.3053}}                                                                                          % core.T6.variants[2].lhs_diag
+\newcommand{\VerSignDiag}{\ensuremath{1.6947}}                                                                                             % core.T6.variants[0].lhs_diag
+\newcommand{\VerSignRevEu}{\ensuremath{-2.96\times10^{113}}}                                                                               % core.T6.variants[2].eu
+\newcommand{\VerSignRevMax}{\ensuremath{3.0\times10^{113}}}                                                                                % core.T6.variants[2].eu_maxabs
+\newcommand{\VerSignRevAmAtmWords}{zero}                                                                                                   % core.T6.variants[2].am_it (= .am_psor exactly), in words
+\newcommand{\VerSignRevAmMax}{\ensuremath{5.5\times10^{85}}}                                                                               % core.T6.variants[2].am_it_maxdev
+\newcommand{\VerSignRevSweeps}{\ensuremath{30.9}}                                                                                          % core.T6.variants[2].psor_mean
+% --- Section 5.7, start-up and gamma (core.T7)
+\newcommand{\VerGamParabFine}{\ensuremath{0.36}}                                                                                           % core.T7.400_200.0.sig2dtdx2
+\newcommand{\VerGamErrFine}{\ensuremath{1.51\times10^{-4}}}                                                                                % core.T7.400_200.0.max_gamma_err (= .4.max_gamma_err at three digits)
+\newcommand{\VerGamParabCoarse}{\ensuremath{11.6}}                                                                                         % core.T7.800_25.0.sig2dtdx2
+\newcommand{\VerGamErrPlain}{\ensuremath{7.35\times10^{-3}}}                                                                               % core.T7.800_25.0.max_gamma_err
+\newcommand{\VerGamKPlain}{\ensuremath{0.043777}}                                                                                          % core.T7.800_25.0.gamma_K
+\newcommand{\VerGamKRef}{\ensuremath{0.051132}}                                                                                            % core.T7.800_25.0.gamma_K_ref
+\newcommand{\VerGamErrRann}{\ensuremath{5.73\times10^{-5}}}                                                                                % core.T7.800_25.4.max_gamma_err
+\newcommand{\VerGamKRann}{\ensuremath{0.051187}}                                                                                           % core.T7.800_25.4.gamma_K
+\newcommand{\VerGamOscFine}{\ensuremath{7.3\times10^{-4}}}                                                                                 % core.T7.400_200.0.gamma_osc (= .4.gamma_osc at two digits)
+\newcommand{\VerGamOscRefFine}{\ensuremath{7.2\times10^{-4}}}                                                                              % core.T7.400_200.0.gamma_osc_ref
+\newcommand{\VerGamKFine}{\ensuremath{0.051237}}                                                                                           % core.T7.400_200.0.gamma_K (= .4.gamma_K at six decimals)
+\newcommand{\VerGamKRefFine}{\ensuremath{0.051089}}                                                                                        % core.T7.400_200.0.gamma_K_ref
+\newcommand{\VerGamOscPlain}{\ensuremath{2.71\times10^{-2}}}                                                                               % core.T7.800_25.0.gamma_osc
+\newcommand{\VerGamOscRef}{\ensuremath{1.82\times10^{-4}}}                                                                                 % core.T7.800_25.0.gamma_osc_ref
+\newcommand{\VerGamOscRann}{\ensuremath{1.83\times10^{-4}}}                                                                                % core.T7.800_25.4.gamma_osc
+\newcommand{\VerGamDeltaPlain}{\ensuremath{3.4\times10^{-4}}}                                                                              % core.T7.800_25.0.max_delta_err
+\newcommand{\VerGamDeltaRann}{\ensuremath{2.5\times10^{-4}}}                                                                               % core.T7.800_25.4.max_delta_err
+% --- Section 5.8, run times (core.timing; seconds in the JSON, milliseconds in the text)
+\newcommand{\VerTimeDenseApply}{\ensuremath{35.78}}                                                                                        % 1000 * core.timing.jump[5].apply_dense
+\newcommand{\VerTimeFFTApply}{\ensuremath{2.45}}                                                                                           % 1000 * core.timing.jump[5].apply_fft
+\newcommand{\VerTimeRecApply}{\ensuremath{0.28}}                                                                                           % 1000 * core.timing.jump[5].apply_recursion
+\newcommand{\VerTimeDenseBuild}{\ensuremath{5661}}                                                                                         % 1000 * core.timing.jump[5].build_dense
+\newcommand{\VerTimeFFTBuild}{\ensuremath{172}}                                                                                            % 1000 * core.timing.jump[5].build_fft
+\newcommand{\VerTimeRecBuild}{\ensuremath{127}}                                                                                            % 1000 * core.timing.jump[5].build_recursion
+\newcommand{\VerTimeDenseMB}{\ensuremath{313}}                                                                                             % core.timing.jump[5].dense_MB
+\newcommand{\VerTimeFFTEight}{\ensuremath{0.28}}                                                                                           % 1000 * core.timing.jump[2].apply_fft
+\newcommand{\VerTimeDenseEight}{\ensuremath{0.71}}                                                                                         % 1000 * core.timing.jump[2].apply_dense
+\newcommand{\VerTimeRecFour}{\ensuremath{0.07}}                                                                                            % 1000 * core.timing.jump[1].apply_recursion
+\newcommand{\VerTimeDenseFour}{\ensuremath{0.10}}                                                                                          % 1000 * core.timing.jump[1].apply_dense
+\newcommand{\VerTimeLcpIT}{\ensuremath{0.444}}                                                                                             % core.timing.lcp[3].time
+\newcommand{\VerTimeLcpBS}{\ensuremath{0.685}}                                                                                             % core.timing.lcp[4].time
+\newcommand{\VerTimeLcpPSOR}{\ensuremath{4.346}}                                                                                           % core.timing.lcp[5].time
+\newcommand{\VerTimeRecThirtyTwo}{\ensuremath{0.17}}                                                                                       % 1000 * core.timing.jump[4].apply_recursion
+\newcommand{\VerTimeReps}{\ensuremath{50}}                                                                                                 % core.timing.reps
+\newcommand{\VerTimeLcpReps}{\ensuremath{5}}                                                                                               % core.timing.lcp_reps
+\newcommand{\VerTimeCPULoad}{\ensuremath{100}}                                                                                             % core.timing.cpu_load_percent
+\newcommand{\VerWPITTimeFine}{\ensuremath{4.88}}                                                                                           % core.timing.work_precision (1600,800) it .time
+\newcommand{\VerWPBSTimeFine}{\ensuremath{8.48}}                                                                                           % core.timing.work_precision (1600,800) bs .time
+\newcommand{\VerWPITErrFine}{\ensuremath{3.7\times10^{-4}}}                                                                                % derived: |core.timing.work_precision (1600,800) it .err|
+\newcommand{\VerWPBSErrFine}{\ensuremath{3.9\times10^{-4}}}                                                                                % derived: |core.timing.work_precision (1600,800) bs .err|
+% --- Section 5.9, scheduled jump: S1 (scheduled.S1)
+\newcommand{\VerSejEAbsZ}{\ensuremath{0.0833}}                                                                                             % scheduled.S1.E_absZ
+\newcommand{\VerSejSdZ}{\ensuremath{0.1179}}                                                                                               % scheduled.S1.sd_Z
+\newcommand{\VerSejKappa}{\ensuremath{0.00696867}}                                                                                         % scheduled.S1.kappa_E
+\newcommand{\VerSejKappaLin}{\ensuremath{0.00699301}}                                                                                      % scheduled.S1.kappa_lin
+\newcommand{\VerSejKappaRelDiff}{\ensuremath{0.35}}                                                                                        % derived: 100 * (scheduled.S1.kappa_lin / scheduled.S1.kappa_E - 1)
+\newcommand{\VerSejVar}{\ensuremath{0.016121}}                                                                                             % scheduled.S1.cumulants.c2
+\newcommand{\VerSejVarDiff}{\ensuremath{0.002232}}                                                                                         % scheduled.S1.cumulants.sigma2T
+\newcommand{\VerSejVarZ}{\ensuremath{0.013889}}                                                                                            % scheduled.S1.cumulants.varZ
+\newcommand{\VerSejVarShare}{\ensuremath{86}}                                                                                              % derived: 100 * scheduled.S1.cumulants.varZ / scheduled.S1.cumulants.c2
+\newcommand{\VerSejCosPut}{\ensuremath{4.61125402}}                                                                                        % scheduled.S1.put.cos14 (= .cos12 at eight decimals)
+\newcommand{\VerSejCosCheckMax}{\ensuremath{10^{-12}}}                                                                                     % derived: smallest power of ten above max over put and call of |scheduled.S1.<kind>.cos_check_minus_ref|
+\newcommand{\VerSejMixPut}{\ensuremath{4.61125402}}                                                                                        % scheduled.S1.put.mixture
+\newcommand{\VerSejMixErr}{\ensuremath{8\times10^{-14}}}                                                                                   % scheduled.S1.put.mixture_err
+\newcommand{\VerSejCosMix}{\ensuremath{2.5\times10^{-13}}}                                                                                 % derived: |scheduled.S1.put.cos14 - scheduled.S1.put.mixture|
+\newcommand{\VerSejBSNoEv}{\ensuremath{1.81278775}}                                                                                        % scheduled.S1.put.bs_no_event
+\newcommand{\VerSejPremium}{\ensuremath{2.798466}}                                                                                         % scheduled.S1.put.event_premium (= scheduled.S1.call.event_premium at six decimals)
+\newcommand{\VerSejOrd}{\ensuremath{2.00}}                                                                                                 % scheduled.S1.put.rows[1:].order (all equal at two decimals)
+\newcommand{\VerSejOrdMin}{\ensuremath{2.00}}                                                                                              % derived: min of scheduled.S1.put.rows[1:].order and scheduled.S1.call.rows[1:].order
+\newcommand{\VerSejOrdMax}{\ensuremath{2.01}}                                                                                              % derived: max over the same orders
+\newcommand{\VerSejPutErrA}{\ensuremath{6.04\times10^{-4}}}                                                                                % scheduled.S1.put.rows[0].err
+\newcommand{\VerSejPutErrE}{\ensuremath{2.36\times10^{-6}}}                                                                                % scheduled.S1.put.rows[4].err
+\newcommand{\VerSejCallErrA}{\ensuremath{9.18\times10^{-5}}}                                                                               % scheduled.S1.call.rows[0].err
+\newcommand{\VerSejCallErrE}{\ensuremath{3.55\times10^{-7}}}                                                                               % scheduled.S1.call.rows[4].err
+\newcommand{\VerSejCallOrdB}{\ensuremath{2.01}}                                                                                            % scheduled.S1.call.rows[1].order
+\newcommand{\VerSejCallOrdC}{\ensuremath{2.00}}                                                                                            % scheduled.S1.call.rows[2].order
+\newcommand{\VerSejCallOrdD}{\ensuremath{2.00}}                                                                                            % scheduled.S1.call.rows[3].order
+\newcommand{\VerSejCallOrdE}{\ensuremath{2.00}}                                                                                            % scheduled.S1.call.rows[4].order
+\newcommand{\VerSejParity}{\ensuremath{8.0\times10^{-6}}}                                                                                  % scheduled.S1.parity.diff
+\newcommand{\VerSejMassMax}{\ensuremath{6.9\times10^{-14}}}                                                                                % derived: max_k scheduled.S1.operator_checks[k].mass_error
+\newcommand{\VerSejMartA}{\ensuremath{5.1\times10^{-6}}}                                                                                   % scheduled.S1.operator_checks[0].martingale_error
+\newcommand{\VerSejMartB}{\ensuremath{1.3\times10^{-6}}}                                                                                   % scheduled.S1.operator_checks[1].martingale_error
+\newcommand{\VerSejMartC}{\ensuremath{3.2\times10^{-7}}}                                                                                   % scheduled.S1.operator_checks[2].martingale_error
+\newcommand{\VerSejMartD}{\ensuremath{8.0\times10^{-8}}}                                                                                   % scheduled.S1.operator_checks[3].martingale_error
+\newcommand{\VerSejMartFactor}{\ensuremath{4.00}}                                                                                          % derived: scheduled.S1.operator_checks[k].martingale_error / [k+1].martingale_error, k = 0..2 (all equal at two decimals)
+\newcommand{\VerSejQuadA}{\ensuremath{2.03\times10^{-3}}}                                                                                  % scheduled.S1.operator_checks[0].quad_error
+\newcommand{\VerSejQuadB}{\ensuremath{5.07\times10^{-4}}}                                                                                  % scheduled.S1.operator_checks[1].quad_error
+\newcommand{\VerSejQuadC}{\ensuremath{1.27\times10^{-4}}}                                                                                  % scheduled.S1.operator_checks[2].quad_error
+\newcommand{\VerSejQuadD}{\ensuremath{3.17\times10^{-5}}}                                                                                  % scheduled.S1.operator_checks[3].quad_error
+\newcommand{\VerSejAsym}{\ensuremath{1.00000041}}                                                                                          % scheduled.S1.orientation.asym_ratio_at_lnK
+\newcommand{\VerSejRefl}{\ensuremath{1.012608}}                                                                                            % scheduled.S1.orientation.reflected_would_give
+\newcommand{\VerSejUncompRatio}{\ensuremath{1.00699333}}                                                                                   % scheduled.S1.orientation.uncompensated_ratio
+\newcommand{\VerSejUncompPut}{\ensuremath{4.285398}}                                                                                       % scheduled.S1.uncompensated_800_400.put
+\newcommand{\VerSejUncompCall}{\ensuremath{5.127486}}                                                                                      % scheduled.S1.uncompensated_800_400.call
+\newcommand{\VerSejUncompCP}{\ensuremath{0.842088}}                                                                                        % scheduled.S1.uncompensated_800_400.C_minus_P
+\newcommand{\VerSejUncompParity}{\ensuremath{0.142755}}                                                                                    % scheduled.S1.uncompensated_800_400.parity
+\newcommand{\VerSejViolation}{\ensuremath{+0.6993}}                                                                                        % scheduled.S1.uncompensated_800_400.violation
+\newcommand{\VerSejSkappa}{\ensuremath{+0.6993}}                                                                                           % scheduled.S1.uncompensated_800_400.S0_kappa_lin
+\newcommand{\VerSejTESpread}{\ensuremath{8.0\times10^{-11}}}                                                                               % derived: max_k - min_k scheduled.S1.tE_independence_800_400[k].V
+\newcommand{\VerSejDomain}{\ensuremath{-6.5\times10^{-10}}}                                                                                % scheduled.S1.domain_check.change
+\newcommand{\VerSejReachErrA}{\ensuremath{-2.35\times10^{-5}}}                                                                             % scheduled.S1.jump_reach_800[0].err
+\newcommand{\VerSejReachErrB}{\ensuremath{-3.77\times10^{-5}}}                                                                             % scheduled.S1.jump_reach_800[1].err
+\newcommand{\VerSejReachErrC}{\ensuremath{-5.52\times10^{-5}}}                                                                             % scheduled.S1.jump_reach_800[2].err
+\newcommand{\VerSejReachDxA}{\ensuremath{0.00154}}                                                                                         % scheduled.S1.jump_reach_800[0].dx
+\newcommand{\VerSejReachDxB}{\ensuremath{0.00196}}                                                                                         % scheduled.S1.jump_reach_800[1].dx
+\newcommand{\VerSejReachDxC}{\ensuremath{0.00238}}                                                                                         % scheduled.S1.jump_reach_800[2].dx
+% --- Section 5.9, skew orientation: S2 (scheduled.S2) and its figure
+\newcommand{\VerSkewPDown}{\ensuremath{0.70}}                                                                                              % scheduled.S2.P_down
+\newcommand{\VerSkewMeanDown}{\ensuremath{0.100}}                                                                                          % scheduled.S2.mean_down
+\newcommand{\VerSkewMeanUp}{\ensuremath{0.050}}                                                                                            % scheduled.S2.mean_up
+\newcommand{\VerSkewSkewness}{\ensuremath{-1.256}}                                                                                         % scheduled.S2.skewness
+\newcommand{\VerSkewIVAgree}{\ensuremath{10^{-5}}}                                                                                         % derived: smallest power of ten above max |iv_fd - iv_cos| over scheduled.S2.laws[*].rows[*]
+\newcommand{\VerSkewNinetyShort}{\ensuremath{+0.133}}                                                                                      % scheduled.S2.laws['correct (law of $Z$)'].skew_90_110
+\newcommand{\VerSkewMirNinetyShort}{\ensuremath{-0.153}}                                                                                   % scheduled.S2.laws['mirrored (law of $-Z$)'].skew_90_110
+\newcommand{\VerSkewSymMin}{\ensuremath{0.622}}                                                                                            % derived: min_k scheduled.S2.symmetric_cos_iv.iv[k] (attained at K = 100)
+\newcommand{\VerSkewEZ}{\ensuremath{-0.055}}                                                                                               % scheduled.S2.E_Z
+\newcommand{\VerSkewEexpZ}{\ensuremath{0.952153}}                                                                                          % scheduled.S2.E_expZ
+\newcommand{\VerSkewKappa}{\ensuremath{-0.049029}}                                                                                         % scheduled.S2.kappa_E
+\newcommand{\VerSkewNinety}{\ensuremath{+0.13346}}                                                                                         % scheduled.S2.laws['correct (law of $Z$)'].skew_90_110
+\newcommand{\VerSkewNinetyFive}{\ensuremath{+0.07179}}                                                                                     % scheduled.S2.laws['correct (law of $Z$)'].skew_95_105
+\newcommand{\VerSkewMirKappa}{\ensuremath{+0.061558}}                                                                                      % scheduled.S2.laws['mirrored (law of $-Z$)'].kappa_E
+\newcommand{\VerSkewMirNinety}{\ensuremath{-0.15333}}                                                                                      % scheduled.S2.laws['mirrored (law of $-Z$)'].skew_90_110
+\newcommand{\VerSkewMirNinetyFive}{\ensuremath{-0.08565}}                                                                                  % scheduled.S2.laws['mirrored (law of $-Z$)'].skew_95_105
+\newcommand{\VerSkewSymNinety}{\ensuremath{0.65113}}                                                                                       % scheduled.S2.symmetric_cos_iv.iv[1]
+\newcommand{\VerSkewSymAtm}{\ensuremath{0.62185}}                                                                                          % scheduled.S2.symmetric_cos_iv.iv[3]
+\newcommand{\VerSkewSymOneTen}{\ensuremath{0.66321}}                                                                                       % scheduled.S2.symmetric_cos_iv.iv[5]
+\newcommand{\VerSkewFdCosMax}{\ensuremath{4.8\times10^{-5}}}                                                                               % derived: max |fd_minus_cos| over scheduled.S2.laws[*].rows[*]
+\newcommand{\VerSkewNOptWords}{fourteen}                                                                                                   % derived: number of rows of scheduled.S2.laws[*].rows (both laws), the options of the maximum above, in words
+\newcommand{\VerSkewIVDiffMax}{\ensuremath{7\times10^{-6}}}                                                                                % derived: max |iv_fd - iv_cos| over scheduled.S2.laws[*].rows[*]
+% --- Section 5.9, American put with the announcement: S3, S4 (scheduled.S3, scheduled.S4)
+\newcommand{\VerSejAmEu}{\ensuremath{4.611245}}                                                                                            % scheduled.S3.cases.base.eu_atm
+\newcommand{\VerSejAmCos}{\ensuremath{4.611254}}                                                                                           % scheduled.S3.cases.base.cos_atm
+\newcommand{\VerSejAmAm}{\ensuremath{4.634190}}                                                                                            % scheduled.S3.cases.base.am_atm
+\newcommand{\VerSejAmEEP}{\ensuremath{0.022945}}                                                                                           % scheduled.S3.cases.base.EEP_atm
+\newcommand{\VerSejAmEEPNoEv}{\ensuremath{0.008559}}                                                                                       % scheduled.S3.cases.base.EEP_noevent
+\newcommand{\VerSejAmEEPRatioWords}{twelve}                                                                                                % derived: round(scheduled.S3.cases.base.by_S[4].EEP / .EEP_noevent), in words
+\newcommand{\VerSejAmEEPRatioAtm}{\ensuremath{2.7}}                                                                                        % derived: scheduled.S3.cases.base.EEP_atm / .EEP_noevent (both FD American minus FD European on the same grid)
+\newcommand{\VerSejAmEEPOneOFive}{\ensuremath{0.013217}}                                                                                   % scheduled.S3.cases.base.by_S[4].EEP
+\newcommand{\VerSejAmEEPNoEvOneOFive}{\ensuremath{0.001103}}                                                                               % scheduled.S3.cases.base.by_S[4].EEP_noevent
+\newcommand{\VerSejAmEEPEightyFive}{\ensuremath{0.061328}}                                                                                 % scheduled.S3.cases.base.by_S[0].EEP
+\newcommand{\VerSejAmEEPNoEvEightyFive}{\ensuremath{0.142391}}                                                                             % scheduled.S3.cases.base.by_S[0].EEP_noevent
+\newcommand{\VerSejAmEEPHiR}{\ensuremath{0.061337}}                                                                                        % scheduled.S3.cases['r=0.10'].EEP_atm
+\newcommand{\VerSejAmEEPNoEvHiR}{\ensuremath{0.026324}}                                                                                    % scheduled.S3.cases['r=0.10'].EEP_noevent
+\newcommand{\VerSejAmMinCont}{\ensuremath{+3.67\times10^{-4}}}                                                                             % scheduled.S3.cases.base.min_cont_minus_payoff
+\newcommand{\VerSejAmMinContHiR}{\ensuremath{+3.65\times10^{-4}}}                                                                          % scheduled.S3.cases['r=0.10'].min_cont_minus_payoff
+\newcommand{\VerSejBoundTodayHiR}{\ensuremath{75.424}}                                                                                     % scheduled.S3.cases['r=0.10'].S_star_today
+\newcommand{\VerSejBoundAfterHiR}{\ensuremath{94.109}}                                                                                     % scheduled.S3.cases['r=0.10'].S_star_after
+\newcommand{\VerSejAnnVal}{\ensuremath{+3.135454}}                                                                                         % scheduled.S3.cases.base.announcement_value_atm
+\newcommand{\VerSejAnnValHiR}{\ensuremath{+3.161020}}                                                                                      % scheduled.S3.cases['r=0.10'].announcement_value_atm
+\newcommand{\VerSejITMWords}{thirty}                                                                                                       % derived: round(100 * (1 - scheduled.S3.cases.base.S_star_today / K)), K = 100, in words
+\newcommand{\VerPlaceEuOut}{\ensuremath{1.812774}}                                                                                         % scheduled.S4.placement[0].eu_put (all placements outside the life)
+\newcommand{\VerPlaceBSOut}{\ensuremath{1.812788}}                                                                                         % scheduled.S4.placement[0].eu_put_ref
+\newcommand{\VerPlaceIVOut}{\ensuremath{0.25000}}                                                                                          % scheduled.S4.placement[0].iv_eu_put
+\newcommand{\VerPlaceEuIn}{\ensuremath{4.611245}}                                                                                          % scheduled.S4.placement[1..6].eu_put (all equal at six decimals)
+\newcommand{\VerPlaceIVIn}{\ensuremath{0.62185}}                                                                                           % scheduled.S4.placement[1..6].iv_eu_put (all equal at five decimals)
+\newcommand{\VerPlaceAmFirst}{\ensuremath{4.647174}}                                                                                       % scheduled.S4.placement[1].am_put
+\newcommand{\VerPlaceAmLast}{\ensuremath{4.614762}}                                                                                        % scheduled.S4.placement[6].am_put
+\newcommand{\VerPlaceEEPFirst}{\ensuremath{0.035929}}                                                                                      % scheduled.S4.placement[1].EEP
+\newcommand{\VerPlaceEEPLast}{\ensuremath{0.003517}}                                                                                       % scheduled.S4.placement[6].EEP
+\newcommand{\VerPlaceBeforeWords}{one}                                                                                                     % derived: -scheduled.S4.placement[0].tE_days, in words
+\newcommand{\VerPlaceLastWords}{twelve}                                                                                                    % scheduled.S4.placement[8].tE_days, in words
+\newcommand{\VerPlaceAfterWords}{three}                                                                                                    % derived: scheduled.S4.placement[8].tE_days - 252 * T_BASE (T_BASE = 9/252, verify_scheduled), in words
+\newcommand{\VerPlaceInFirstDays}{\ensuremath{0.5}}                                                                                        % scheduled.S4.placement[1].tE_days
+\newcommand{\VerPlaceInLastDays}{\ensuremath{8.5}}                                                                                         % scheduled.S4.placement[6].tE_days
+\newcommand{\VerSejLadDiffB}{\ensuremath{6.76\times10^{-4}}}                                                                               % scheduled.S3.ladder.rows[1].diff
+\newcommand{\VerSejLadDiffC}{\ensuremath{1.82\times10^{-4}}}                                                                               % scheduled.S3.ladder.rows[2].diff
+\newcommand{\VerSejLadDiffD}{\ensuremath{4.86\times10^{-5}}}                                                                               % scheduled.S3.ladder.rows[3].diff
+\newcommand{\VerSejLadDiffE}{\ensuremath{1.28\times10^{-5}}}                                                                               % scheduled.S3.ladder.rows[4].diff
+\newcommand{\VerSejLadRatioC}{\ensuremath{3.72}}                                                                                           % scheduled.S3.ladder.rows[2].ratio
+\newcommand{\VerSejLadRatioD}{\ensuremath{3.74}}                                                                                           % scheduled.S3.ladder.rows[3].ratio
+\newcommand{\VerSejLadRatioE}{\ensuremath{3.81}}                                                                                           % scheduled.S3.ladder.rows[4].ratio
+\newcommand{\VerSejLadOrder}{\ensuremath{1.9}}                                                                                             % derived: log2 of the mean of scheduled.S3.ladder.rows[2:].ratio (each log2 rounds the same)
+\newcommand{\VerSejLadRich}{\ensuremath{4.634207}}                                                                                         % scheduled.S3.ladder.richardson
+\newcommand{\VerSejLadIT}{\ensuremath{4.633960}}                                                                                           % scheduled.S3.ladder.it_400_200
+\newcommand{\VerSejLadPSOR}{\ensuremath{4.633953}}                                                                                         % scheduled.S3.ladder.psor_400_200
+\newcommand{\VerSejLadBS}{\ensuremath{4.633953}}                                                                                           % scheduled.S3.ladder.bs_400_200
+\newcommand{\VerSejLadSplitErr}{\ensuremath{7\times10^{-6}}}                                                                               % derived: scheduled.S3.ladder.it_400_200 - .psor_400_200
+\newcommand{\VerSejLadDiffShort}{\ensuremath{6.8\times10^{-4}}}                                                                            % scheduled.S3.ladder.rows[1].diff
+\newcommand{\VerScaleStraddleMin}{\ensuremath{3.8}}                                                                                        % 100 * scheduled.S4.scale[0].straddle_over_S0
+\newcommand{\VerScaleStraddleMax}{\ensuremath{17.4}}                                                                                       % 100 * scheduled.S4.scale[5].straddle_over_S0
+\newcommand{\VerScaleIVMin}{\ensuremath{0.25}}                                                                                             % scheduled.S4.scale[0].iv_atm
+\newcommand{\VerScaleIVMax}{\ensuremath{1.16}}                                                                                             % scheduled.S4.scale[5].iv_atm
+\newcommand{\VerScaleEAbsZMax}{\ensuremath{0.167}}                                                                                         % scheduled.S4.scale[5].E_absZ
+% --- Section 5.9, same total variance, three models: S5 (scheduled.S5) and its figure
+\newcommand{\VerModVar}{\ensuremath{0.016121}}                                                                                             % scheduled.S5.var_a
+\newcommand{\VerModSigmaCShort}{\ensuremath{0.672}}                                                                                        % scheduled.S5.sigma_c
+\newcommand{\VerModDensB}{\ensuremath{5.215}}                                                                                              % scheduled.S5.density.at_zero.b
+\newcommand{\VerModDensA}{\ensuremath{4.007}}                                                                                              % scheduled.S5.density.at_zero.a
+\newcommand{\VerModDensC}{\ensuremath{3.138}}                                                                                              % scheduled.S5.density.at_zero.c
+\newcommand{\VerModIVAtmAShort}{\ensuremath{0.622}}                                                                                        % scheduled.S5.smile_points.100.a
+\newcommand{\VerModSmileAMin}{\ensuremath{0.621}}                                                                                          % derived: min_k figure_data.models.smile_a[k] (output/verification_scheduled.json), the plotted curve
+\newcommand{\VerModSmileAMinK}{\ensuremath{99}}                                                                                            % figure_data.models.K at that minimum
+\newcommand{\VerModIVAtmBShort}{\ensuremath{0.573}}                                                                                        % scheduled.S5.smile_points.100.b
+\newcommand{\VerModSmileEightyB}{\ensuremath{0.765}}                                                                                       % scheduled.S5.smile_points.80.b
+\newcommand{\VerModSmileOneTwentyB}{\ensuremath{0.767}}                                                                                    % scheduled.S5.smile_points.120.b
+\newcommand{\VerModSmileEightyA}{\ensuremath{0.730}}                                                                                       % scheduled.S5.smile_points.80.a
+\newcommand{\VerModSmileOneTwentyA}{\ensuremath{0.728}}                                                                                    % scheduled.S5.smile_points.120.a
+\newcommand{\VerModPZero}{\ensuremath{0.368}}                                                                                              % scheduled.S5.P0
+\newcommand{\VerModPTwoPlus}{\ensuremath{0.264}}                                                                                           % scheduled.S5.P2plus
+\newcommand{\VerModSigmaC}{\ensuremath{0.671855}}                                                                                          % scheduled.S5.sigma_c
+\newcommand{\VerModFdCosA}{\ensuremath{9.4\times10^{-6}}}                                                                                  % derived: max_k |scheduled.S5.rows[k].fd_a_minus_cos|
+\newcommand{\VerModFdCosB}{\ensuremath{2.9\times10^{-5}}}                                                                                  % derived: max_k |scheduled.S5.rows[k].fd_b_minus_cos|
+\newcommand{\VerModKurtA}{\ensuremath{2.227}}                                                                                              % scheduled.S5.excess_kurtosis.a
+\newcommand{\VerModKurtB}{\ensuremath{4.453}}                                                                                              % scheduled.S5.excess_kurtosis.b
+\newcommand{\VerModKurtC}{\ensuremath{0}}                                                                                                  % scheduled.S5.excess_kurtosis.c
+\newcommand{\VerModCoreA}{\ensuremath{0.151}}                                                                                              % scheduled.S5.density.core['0.02'].a
+\newcommand{\VerModCoreB}{\ensuremath{0.195}}                                                                                              % scheduled.S5.density.core['0.02'].b
+\newcommand{\VerModCoreC}{\ensuremath{0.119}}                                                                                              % scheduled.S5.density.core['0.02'].c
+\newcommand{\VerModTailFiveA}{\ensuremath{0.620}}                                                                                          % scheduled.S5.density.tails['0.05'].a
+\newcommand{\VerModTailFiveB}{\ensuremath{0.533}}                                                                                          % scheduled.S5.density.tails['0.05'].b
+\newcommand{\VerModTailFiveC}{\ensuremath{0.691}}                                                                                          % scheduled.S5.density.tails['0.05'].c
+\newcommand{\VerModTailTenA}{\ensuremath{0.351}}                                                                                           % scheduled.S5.density.tails['0.10'].a
+\newcommand{\VerModTailTenB}{\ensuremath{0.284}}                                                                                           % scheduled.S5.density.tails['0.10'].b
+\newcommand{\VerModTailTenC}{\ensuremath{0.429}}                                                                                           % scheduled.S5.density.tails['0.10'].c
+\newcommand{\VerModTailTwentyA}{\ensuremath{0.106}}                                                                                        % scheduled.S5.density.tails['0.20'].a
+\newcommand{\VerModTailTwentyB}{\ensuremath{0.105}}                                                                                        % scheduled.S5.density.tails['0.20'].b
+\newcommand{\VerModTailTwentyC}{\ensuremath{0.114}}                                                                                        % scheduled.S5.density.tails['0.20'].c
+\newcommand{\VerModPutA}{\ensuremath{4.611254}}                                                                                            % scheduled.S5.rows[1].price_a
+\newcommand{\VerModPutB}{\ensuremath{4.243668}}                                                                                            % scheduled.S5.rows[1].price_b
+\newcommand{\VerModPutC}{\ensuremath{4.987244}}                                                                                            % scheduled.S5.rows[1].price_c
+\newcommand{\VerModRatioB}{\ensuremath{0.92}}                                                                                              % derived: scheduled.S5.rows[1].price_b / .price_a
+\newcommand{\VerModRatioC}{\ensuremath{1.08}}                                                                                              % derived: scheduled.S5.rows[1].price_c / .price_a
+\newcommand{\VerModIVAtmA}{\ensuremath{0.62185}}                                                                                           % scheduled.S5.rows[1].iv_a
+\newcommand{\VerModIVAtmB}{\ensuremath{0.57298}}                                                                                           % scheduled.S5.rows[1].iv_b
+\newcommand{\VerModIVAtmC}{\ensuremath{0.67185}}                                                                                           % scheduled.S5.rows[1].iv_c
+\newcommand{\VerModBelowWords}{eight}                                                                                                      % derived: round(100 * (1 - scheduled.S5.rows[1].price_b / .price_a)), in words
+\newcommand{\VerModAboveWords}{eight}                                                                                                      % derived: round(100 * (scheduled.S5.rows[1].price_c / .price_a - 1)), in words
+\newcommand{\VerModIVNinetyB}{\ensuremath{0.63938}}                                                                                        % scheduled.S5.rows[0].iv_b
+\newcommand{\VerModIVNinetyA}{\ensuremath{0.65113}}                                                                                        % scheduled.S5.rows[0].iv_a
+\newcommand{\VerModIVOneTenB}{\ensuremath{0.66233}}                                                                                        % scheduled.S5.rows[3].iv_b
+\newcommand{\VerModIVOneTenA}{\ensuremath{0.66321}}                                                                                        % scheduled.S5.rows[3].iv_a
+\newcommand{\VerModIVGauss}{\ensuremath{0.67185}}                                                                                          % scheduled.S5.rows[*].iv_c (all equal at five decimals)
+\newcommand{\VerModSmileEightyBLong}{\ensuremath{0.7650}}                                                                                  % scheduled.S5.smile_points.80.b
+\newcommand{\VerModSmileOneTwentyBLong}{\ensuremath{0.7667}}                                                                               % scheduled.S5.smile_points.120.b
+\newcommand{\VerModSmileGaussLong}{\ensuremath{0.6719}}                                                                                    % scheduled.S5.smile_points.80.c (= .120.c at four decimals)
+\newcommand{\VerModSmileEightyALong}{\ensuremath{0.7304}}                                                                                  % scheduled.S5.smile_points.80.a
+\newcommand{\VerModSmileOneTwentyALong}{\ensuremath{0.7277}}                                                                               % scheduled.S5.smile_points.120.a
+\newcommand{\VerModEEPA}{\ensuremath{0.0229}}                                                                                              % scheduled.S5.rows[1].EEP_a
+\newcommand{\VerModEEPB}{\ensuremath{0.0006}}                                                                                              % scheduled.S5.rows[1].EEP_b
+\newcommand{\VerModEEPC}{\ensuremath{0.0074}}                                                                                              % scheduled.S5.rows[1].EEP_c
+\newcommand{\VerModEEPRatioWords}{forty}                                                                                                   % derived: scheduled.S5.rows[1].EEP_a / .EEP_b rounded to tens, in words
+% --- Section 5, the time step: fixed-dx temporal ladders and error splits (core.T8, scheduled.S6; Table verif-temporal)
+\newcommand{\VerSplitShareEu}{\ensuremath{0.1}}                                                                                            % derived: 100 * (core.T2.error_split.err_800_400 - .err_800_3200) / .err_800_400
+\newcommand{\VerSplitAmITBase}{\ensuremath{-1.46\times10^{-3}}}                                                                            % core.T8.split.it[0].err (800,400) against core.T8.reference.100
+\newcommand{\VerSplitAmITTime}{\ensuremath{-1.45\times10^{-3}}}                                                                            % core.T8.split.it[1].err (800,3200)
+\newcommand{\VerSplitAmITSpace}{\ensuremath{-3.23\times10^{-5}}}                                                                           % core.T8.split.it[2].err (6400,400)
+\newcommand{\VerSplitShareKouIT}{\ensuremath{1.1}}                                                                                         % derived: 100 * |core.T8.split.it[0].err - [1].err| / |[0].err| (temporal share at (800,400))
+\newcommand{\VerSplitAmBSBase}{\ensuremath{-1.49\times10^{-3}}}                                                                            % core.T8.split.bs[0].err (800,400) against core.T8.reference.100
+\newcommand{\VerSplitAmBSTime}{\ensuremath{-1.45\times10^{-3}}}                                                                            % core.T8.split.bs[1].err (800,3200)
+\newcommand{\VerSplitAmBSSpace}{\ensuremath{-8.59\times10^{-5}}}                                                                           % core.T8.split.bs[2].err (6400,400)
+\newcommand{\VerSplitShareKouBS}{\ensuremath{3.0}}                                                                                         % derived: 100 * |core.T8.split.bs[0].err - [1].err| / |[0].err| (temporal share at (800,400))
+\newcommand{\VerShareKouIT}{\ensuremath{1}}                                                                                                % derived: 100 * |core.T8.share_ladder_grid.it.temporal / .total| at (3200,1600)
+\newcommand{\VerShareKouITTemporal}{\ensuremath{-1\times10^{-6}}}                                                                          % core.T8.share_ladder_grid.it.temporal
+\newcommand{\VerShareKouITTotal}{\ensuremath{-9\times10^{-5}}}                                                                             % core.T8.share_ladder_grid.it.total
+\newcommand{\VerShareKouBS}{\ensuremath{9}}                                                                                                % derived: 100 * |core.T8.share_ladder_grid.bs.temporal / .total| at (3200,1600)
+\newcommand{\VerShareKouBSTemporal}{\ensuremath{-9\times10^{-6}}}                                                                          % core.T8.share_ladder_grid.bs.temporal
+\newcommand{\VerShareKouBSTotal}{\ensuremath{-1\times10^{-4}}}                                                                             % core.T8.share_ladder_grid.bs.total
+\newcommand{\VerTLEuKouMin}{\ensuremath{3.99}}                                                                                             % derived: min of core.T8.ladders.{90,100,110}.eu.ratio[2:]
+\newcommand{\VerTLEuKouMax}{\ensuremath{4.01}}                                                                                             % derived: max of core.T8.ladders.{90,100,110}.eu.ratio[2:]
+\newcommand{\VerTLBSKouMin}{\ensuremath{2.36}}                                                                                             % derived: min of core.T8.ladders.100.bs.ratio[2:]
+\newcommand{\VerTLBSKouMax}{\ensuremath{2.61}}                                                                                             % derived: max of core.T8.ladders.100.bs.ratio[2:]
+\newcommand{\VerTLBSKouOneTenMin}{\ensuremath{2.00}}                                                                                       % derived: min of core.T8.ladders.110.bs.ratio[2:]
+\newcommand{\VerTLBSKouOneTenMax}{\ensuremath{2.48}}                                                                                       % derived: max of core.T8.ladders.110.bs.ratio[2:]
+\newcommand{\VerTLITKouMin}{\ensuremath{3.15}}                                                                                             % derived: min of core.T8.ladders.100.it.ratio[2:]
+\newcommand{\VerTLITKouMax}{\ensuremath{4.95}}                                                                                             % derived: max of core.T8.ladders.100.it.ratio[2:]
+\newcommand{\VerTLITKouOneTenMin}{\ensuremath{2.18}}                                                                                       % derived: min of core.T8.ladders.110.it.ratio[2:]
+\newcommand{\VerTLITKouOneTenMax}{\ensuremath{3.02}}                                                                                       % derived: max of core.T8.ladders.110.it.ratio[2:]
+\newcommand{\VerTLBSKouOrdMin}{\ensuremath{1.2}}                                                                                           % derived: min of log2 of core.T8.ladders.100.bs.ratio[2:]
+\newcommand{\VerTLBSKouOrdMax}{\ensuremath{1.4}}                                                                                           % derived: max of log2 of core.T8.ladders.100.bs.ratio[2:]
+\newcommand{\VerTLDeepKouMin}{\ensuremath{2.57}}                                                                                           % derived: min of core.T8.deep.100.*.ratio[i] with N[i] > 3200
+\newcommand{\VerTLDeepKouMax}{\ensuremath{2.81}}                                                                                           % derived: max of core.T8.deep.100.*.ratio[i] with N[i] > 3200
+\newcommand{\VerTLDeepKouOrdMin}{\ensuremath{1.4}}                                                                                         % derived: min of log2 of the same ratios
+\newcommand{\VerTLDeepKouOrdMax}{\ensuremath{1.5}}                                                                                         % derived: max of log2 of the same ratios
+\newcommand{\VerTLDeepN}{\ensuremath{25600}}                                                                                               % core.T8.reference.100.N_last
+\newcommand{\VerTLEuSchedMin}{\ensuremath{4.00}}                                                                                           % derived: min of scheduled.S6.ladders.eu.ratio[3:]
+\newcommand{\VerTLEuSchedMax}{\ensuremath{4.00}}                                                                                           % derived: max of scheduled.S6.ladders.eu.ratio[3:]
+\newcommand{\VerTLEuSchedFirst}{\ensuremath{4.46}}                                                                                         % scheduled.S6.ladders.eu.ratio[2]
+\newcommand{\VerTLBSSchedMin}{\ensuremath{2.53}}                                                                                           % derived: min of scheduled.S6.ladders.bs.ratio[2:]
+\newcommand{\VerTLBSSchedMax}{\ensuremath{2.90}}                                                                                           % derived: max of scheduled.S6.ladders.bs.ratio[2:]
+\newcommand{\VerTLITSchedMin}{\ensuremath{2.67}}                                                                                           % derived: min of scheduled.S6.ladders.it.ratio[2:]
+\newcommand{\VerTLITSchedMax}{\ensuremath{3.37}}                                                                                           % derived: max of scheduled.S6.ladders.it.ratio[2:]
+\newcommand{\VerTLBSSchedOrdMin}{\ensuremath{1.3}}                                                                                         % derived: min of log2 of scheduled.S6.ladders.bs.ratio[2:]
+\newcommand{\VerTLBSSchedOrdMax}{\ensuremath{1.5}}                                                                                         % derived: max of log2 of scheduled.S6.ladders.bs.ratio[2:]
+\newcommand{\VerShareSchedEu}{\ensuremath{1}}                                                                                              % derived: 100 * scheduled.S6.share_ladder_grid.eu.share at (1600,800)
+\newcommand{\VerShareSchedIT}{\ensuremath{10}}                                                                                             % derived: 100 * scheduled.S6.share_ladder_grid.it.share at (1600,800)
+\newcommand{\VerShareSchedBS}{\ensuremath{22}}                                                                                             % derived: 100 * scheduled.S6.share_ladder_grid.bs.share at (1600,800)
+\newcommand{\VerShareSchedEEPIT}{\ensuremath{22}}                                                                                          % derived: 100 * scheduled.S6.share_ladder_grid.eep_it.share at (1600,800)
+\newcommand{\VerShareSchedEEPBS}{\ensuremath{41}}                                                                                          % derived: 100 * scheduled.S6.share_ladder_grid.eep_bs.share at (1600,800)
+\newcommand{\VerJointBSSchedFirst}{\ensuremath{3.69}}                                                                                      % scheduled.S6.joint.bs.ratio[2]
+\newcommand{\VerJointBSSchedLast}{\ensuremath{3.59}}                                                                                       % scheduled.S6.joint.bs.ratio[4]
+\newcommand{\VerJointITSchedFirst}{\ensuremath{3.72}}                                                                                      % scheduled.S6.joint.it.ratio[2]
+\newcommand{\VerJointITSchedLast}{\ensuremath{3.81}}                                                                                       % scheduled.S6.joint.it.ratio[4]
+\newcommand{\VerEEPRatioITA}{\ensuremath{3.25}}                                                                                            % scheduled.S6.joint.eep_it.ratio[2]
+\newcommand{\VerEEPRatioBSA}{\ensuremath{3.19}}                                                                                            % scheduled.S6.joint.eep_bs.ratio[2]
+\newcommand{\VerEEPRatioITB}{\ensuremath{3.37}}                                                                                            % scheduled.S6.joint.eep_it.ratio[3]
+\newcommand{\VerEEPRatioBSB}{\ensuremath{3.22}}                                                                                            % scheduled.S6.joint.eep_bs.ratio[3]
+\newcommand{\VerEEPRatioITC}{\ensuremath{3.58}}                                                                                            % scheduled.S6.joint.eep_it.ratio[4]
+\newcommand{\VerEEPRatioBSC}{\ensuremath{3.17}}                                                                                            % scheduled.S6.joint.eep_bs.ratio[4]
+\newcommand{\VerEEPOrdMin}{\ensuremath{1.7}}                                                                                               % derived: min of log2 of scheduled.S6.joint.eep_{it,bs}.ratio[2:]
+\newcommand{\VerEEPOrdMax}{\ensuremath{1.8}}                                                                                               % derived: max of log2 of scheduled.S6.joint.eep_{it,bs}.ratio[2:]
+\newcommand{\VerEEPOrdRefMin}{\ensuremath{1.7}}                                                                                            % derived: min of scheduled.S6.joint.eep_{it,bs}.order[1:] (observed orders against the EEP reference)
+\newcommand{\VerEEPOrdRefMax}{\ensuremath{1.9}}                                                                                            % derived: max of scheduled.S6.joint.eep_{it,bs}.order[1:] (observed orders against the EEP reference)
+\newcommand{\VerSchedAmRef}{\ensuremath{4.634207}}                                                                                         % scheduled.S6.reference.value
+\newcommand{\VerSchedEEPRef}{\ensuremath{0.022953}}                                                                                        % scheduled.S6.reference.eep
+% --- Section 5, American calls with a dividend yield (core.T9, scheduled.S7; Table verif-calls)
+\newcommand{\VerCallErrMaxFine}{\ensuremath{8\times10^{-5}}}                                                                               % derived: max over core.T9.cases of |rows[-1].err_am| (1600,800)
+\newcommand{\VerCallOrdMin}{\ensuremath{1.84}}                                                                                             % derived: min of core.T9.cases[*].rows[1:].order
+\newcommand{\VerCallOrdMax}{\ensuremath{2.00}}                                                                                             % derived: max of core.T9.cases[*].rows[1:].order
+\newcommand{\VerCallEEPErrMaxFine}{\ensuremath{2\times10^{-5}}}                                                                            % derived: max over core.T9.cases of |rows[-1].eep_err|
+\newcommand{\VerCallSymMaxFine}{\ensuremath{4\times10^{-6}}}                                                                               % derived: max over core.T9.cases of |rows[-1].call_minus_dual_put|
+\newcommand{\VerCallRefUnc}{\ensuremath{1\times10^{-6}}}                                                                                   % derived: max over core.T9.cases of |binomial.bbsr_change|
+\newcommand{\VerCallEEPMin}{\ensuremath{0.021}}                                                                                            % derived: min of core.T9.cases[*].eep_ref
+\newcommand{\VerCallEEPMax}{\ensuremath{0.180}}                                                                                            % derived: max of core.T9.cases[*].eep_ref
+\newcommand{\VerSymCosMax}{\ensuremath{5\times10^{-12}}}                                                                                   % derived: max over scheduled.S7.spots of |cos_call_minus_dual|
+\newcommand{\VerSymAmMaxCoarse}{\ensuremath{3\times10^{-4}}}                                                                               % derived: max over scheduled.S7.spots of |rows[0].am_call_minus_dual| (400,200)
+\newcommand{\VerSymAmMaxFine}{\ensuremath{2\times10^{-5}}}                                                                                 % derived: max over scheduled.S7.spots of |rows[-1].am_call_minus_dual| (1600,800)
+\newcommand{\VerSymEuCosMaxFine}{\ensuremath{7\times10^{-6}}}                                                                              % derived: max over scheduled.S7.spots of |rows[-1].eu_call_minus_cos|
+\newcommand{\VerSymEEPMin}{\ensuremath{0.033}}                                                                                             % derived: min of scheduled.S7.spots[*].rows[-1].eep_call
+\newcommand{\VerSymEEPMax}{\ensuremath{0.108}}                                                                                             % derived: max of scheduled.S7.spots[*].rows[-1].eep_call
+\newcommand{\VerSymDualP}{\ensuremath{0.5600}}                                                                                             % scheduled.S7.dual.p
+\newcommand{\VerSymTEDaysWords}{three}                                                                                                     % derived: 252 * scheduled.S7.case.tE, in words
+\newcommand{\VerSymQ}{\ensuremath{0.08}}                                                                                                   % scheduled.S7.case.q
+% --- Section 5, the published benchmark with background jumps and an announcement (scheduled.S8; Table verif-ls)
+\newcommand{\VerLSNAm}{\ensuremath{54}}                                                                                                    % scheduled.S8.summary.n_american
+\newcommand{\VerLSNEu}{\ensuremath{18}}                                                                                                    % scheduled.S8.summary.n_european
+\newcommand{\VerLSNWithin}{\ensuremath{54}}                                                                                                % scheduled.S8.summary.n_within (|Richardson - published| <= 0.005)
+\newcommand{\VerLSNWithinFine}{\ensuremath{53}}                                                                                            % scheduled.S8.summary.n_within_fine (finer grid alone)
+\newcommand{\VerLSNWithinCos}{\ensuremath{18}}                                                                                             % scheduled.S8.summary.n_within_cos
+\newcommand{\VerLSMaxDev}{\ensuremath{0.0049}}                                                                                             % scheduled.S8.summary.max_abs_dev
+\newcommand{\VerLSMaxDevFine}{\ensuremath{0.0052}}                                                                                         % scheduled.S8.summary.max_abs_dev_fine
+\newcommand{\VerLSCosMax}{\ensuremath{0.0046}}                                                                                             % scheduled.S8.summary.max_abs_dev_cos
+\newcommand{\VerLSEuFdCos}{\ensuremath{3\times10^{-4}}}                                                                                    % scheduled.S8.summary.max_abs_eu_fd_minus_cos_fine
+\newcommand{\VerLSDaySens}{\ensuremath{9\times10^{-3}}}                                                                                    % scheduled.S8.summary.max_abs_day365
+\newcommand{\VerLSDayN}{\ensuremath{36}}                                                                                                   % derived: number of scheduled.S8 cells whose date depends on the day length (T-2D, 3D)
+\newcommand{\VerLSDayFail}{three}                                                                                                          % derived: number of those cells with |dev + day365_change| > 0.005 (Richardson deviation shifted by the change at (1600,800) when a day is 1/365 year), in words
+\newcommand{\VerLSWorstK}{\ensuremath{105}}                                                                                                % derived: strike of the largest |Richardson - published| (set 1, T-2D)
+\newcommand{\VerLSWorstSet}{\ensuremath{1}}                                                                                                % derived: parameter set of that cell
+% --- Appendix B, Greeks with the announcement (scheduled.S9)
+\newcommand{\VerSejGreekDeltaFineZero}{\ensuremath{5.0\times10^{-6}}}                                                                      % scheduled.S9.european.800_400.0.max_delta_err
+\newcommand{\VerSejGreekGammaFineZero}{\ensuremath{1.6\times10^{-6}}}                                                                      % scheduled.S9.european.800_400.0.max_gamma_err
+\newcommand{\VerSejGreekThetaFineZero}{\ensuremath{3.2\times10^{-4}}}                                                                      % scheduled.S9.european.800_400.0.max_theta_err
+\newcommand{\VerSejGreekDeltaFineFour}{\ensuremath{5.0\times10^{-6}}}                                                                      % scheduled.S9.european.800_400.4.max_delta_err
+\newcommand{\VerSejGreekGammaFineFour}{\ensuremath{1.6\times10^{-6}}}                                                                      % scheduled.S9.european.800_400.4.max_gamma_err
+\newcommand{\VerSejGreekThetaFineFour}{\ensuremath{3.2\times10^{-4}}}                                                                      % scheduled.S9.european.800_400.4.max_theta_err
+\newcommand{\VerSejGreekParabFine}{\ensuremath{1.45}}                                                                                      % scheduled.S9.european.800_400.0.sig2dtdx2
+\newcommand{\VerSejGreekDeltaCoarseZero}{\ensuremath{3.0\times10^{-6}}}                                                                    % scheduled.S9.european.800_25.0.max_delta_err
+\newcommand{\VerSejGreekGammaCoarseZero}{\ensuremath{9.6\times10^{-6}}}                                                                    % scheduled.S9.european.800_25.0.max_gamma_err
+\newcommand{\VerSejGreekThetaCoarseZero}{\ensuremath{4.5\times10^{-4}}}                                                                    % scheduled.S9.european.800_25.0.max_theta_err
+\newcommand{\VerSejGreekDeltaCoarseFour}{\ensuremath{3.0\times10^{-5}}}                                                                    % scheduled.S9.european.800_25.4.max_delta_err
+\newcommand{\VerSejGreekGammaCoarseFour}{\ensuremath{1.0\times10^{-5}}}                                                                    % scheduled.S9.european.800_25.4.max_gamma_err
+\newcommand{\VerSejGreekThetaCoarseFour}{\ensuremath{2.9\times10^{-3}}}                                                                    % scheduled.S9.european.800_25.4.max_theta_err
+\newcommand{\VerSejGreekParabCoarse}{\ensuremath{24.2}}                                                                                    % scheduled.S9.european.800_25.0.sig2dtdx2
+\newcommand{\VerSejGreekThetaK}{\ensuremath{-10.40}}                                                                                       % scheduled.S9.european.800_400.4.theta_K_ref
+\newcommand{\VerSejGreekOscCoarseZero}{\ensuremath{4.5\times10^{-5}}}                                                                      % scheduled.S9.european.800_25.0.gamma_osc
+\newcommand{\VerSejGreekOscCoarseRef}{\ensuremath{2.4\times10^{-5}}}                                                                       % scheduled.S9.european.800_25.0.gamma_osc_ref
+\newcommand{\VerGamOscPlainFactor}{\ensuremath{149}}                                                                                       % derived: core.T7.800_25.0.gamma_osc / .gamma_osc_ref (Kou European put, plain start, no announcement)
+\newcommand{\VerSejAmDeltaFirst}{\ensuremath{-0.482296}}                                                                                   % scheduled.S9.american[0].delta (400,200)
+\newcommand{\VerSejAmDeltaLast}{\ensuremath{-0.482319}}                                                                                    % scheduled.S9.american[3].delta (3200,1600)
+\newcommand{\VerSejAmDeltaDiffLast}{\ensuremath{1\times10^{-6}}}                                                                           % derived: |scheduled.S9.american[3].delta_diff|
+\newcommand{\VerSejAmGammaFirst}{\ensuremath{0.040218}}                                                                                    % scheduled.S9.american[0].gamma (400,200)
+\newcommand{\VerSejAmGammaLast}{\ensuremath{0.040219}}                                                                                     % scheduled.S9.american[3].gamma (3200,1600)
+\newcommand{\VerSejAmGammaDiffLast}{\ensuremath{1\times10^{-8}}}                                                                           % derived: |scheduled.S9.american[3].gamma_diff|
+\newcommand{\VerSejAmThetaFirst}{\ensuremath{-10.459}}                                                                                     % scheduled.S9.american[0].theta (400,200)
+\newcommand{\VerSejAmThetaLast}{\ensuremath{-10.455}}                                                                                      % scheduled.S9.american[3].theta (3200,1600)
+\newcommand{\VerSejAmThetaDiffLast}{\ensuremath{7\times10^{-4}}}                                                                           % derived: |scheduled.S9.american[3].theta_diff|
+% --- Section 5, accuracy of the production configuration (output/results_price_checks.json, fd_grid_convergence)
+\newcommand{\VerProdGridM}{\ensuremath{400}}                                                                                               % results_price_checks.json: fd_grid_convergence.grid_in_settings[0] (= spec_freeze.json settings.fd_grid)
+\newcommand{\VerProdGridN}{\ensuremath{200}}                                                                                               % results_price_checks.json: fd_grid_convergence.grid_in_settings[1]
+\newcommand{\VerProdRefM}{\ensuremath{3200}}                                                                                               % results_price_checks.json: fd_grid_convergence.grids[-1][0] (the reference grid)
+\newcommand{\VerProdRefN}{\ensuremath{1600}}                                                                                               % results_price_checks.json: fd_grid_convergence.grids[-1][1]
+\newcommand{\VerProdNQuotes}{\ensuremath{40}}                                                                                              % results_price_checks.json: fd_grid_convergence.dev.n_quotes
+\newcommand{\VerProdNEvents}{\ensuremath{12}}                                                                                              % results_price_checks.json: fd_grid_convergence.dev.n_events
+\newcommand{\VerProdDTEMin}{\ensuremath{10}}                                                                                               % derived: min of 252 * results_price_checks.json: fd_grid_convergence.rows[dev].T
+\newcommand{\VerProdDTEMax}{\ensuremath{32}}                                                                                               % derived: max of 252 * results_price_checks.json: fd_grid_convergence.rows[dev].T
+\newcommand{\VerProdKSMin}{\ensuremath{0.93}}                                                                                              % derived: min of results_price_checks.json: fd_grid_convergence.rows[dev].K / .S
+\newcommand{\VerProdKSMax}{\ensuremath{1.17}}                                                                                              % derived: max of results_price_checks.json: fd_grid_convergence.rows[dev].K / .S
+\newcommand{\VerProdDevMax}{\ensuremath{6\times10^{-5}}}                                                                                   % results_price_checks.json: fd_grid_convergence.dev.eep_400x200.max_abs_err
+\newcommand{\VerProdDevMedian}{\ensuremath{8\times10^{-6}}}                                                                                % ... .eep_400x200.median_abs_err
+\newcommand{\VerProdDevRel}{\ensuremath{6\times10^{-5}}}                                                                                   % ... .eep_400x200.max_rel_err_price (relative to the American price)
+\newcommand{\VerProdDevHalfSpread}{\ensuremath{4\times10^{-4}}}                                                                            % ... .eep_400x200.max_err_over_half_spread
+\newcommand{\VerProdDevEEPMedian}{\ensuremath{3\times10^{-4}}}                                                                             % ... .eep_ref.median (EEP on the reference grid)
+\newcommand{\VerProdDevEEPMax}{\ensuremath{2\times10^{-2}}}                                                                                % ... .eep_ref.max
+\newcommand{\VerProdDevEuCos}{\ensuremath{6\times10^{-4}}}                                                                                 % ... .eep_400x200_eu_vs_cos_max_abs (FD European minus COS at (400,200))
+\newcommand{\VerProdDevRatioA}{\ensuremath{3.6}}                                                                                           % derived: eep_400x200.max_abs_err / eep_800x400.max_abs_err
+\newcommand{\VerProdDevRatioB}{\ensuremath{4.3}}                                                                                           % derived: eep_800x400.max_abs_err / eep_1600x800.max_abs_err
+\newcommand{\VerProdStressMax}{\ensuremath{4\times10^{-4}}}                                                                                % results_price_checks.json: fd_grid_convergence.rate_stress_5.5pct.eep_400x200.max_abs_err
+\newcommand{\VerProdStressMedian}{\ensuremath{9\times10^{-5}}}                                                                             % ... .eep_400x200.median_abs_err
+\newcommand{\VerProdStressRel}{\ensuremath{7\times10^{-5}}}                                                                                % ... .eep_400x200.max_rel_err_price (relative to the American price)
+\newcommand{\VerProdStressHalfSpread}{\ensuremath{2\times10^{-3}}}                                                                         % ... .eep_400x200.max_err_over_half_spread
+\newcommand{\VerProdStressEEPMedian}{\ensuremath{6\times10^{-2}}}                                                                          % ... .eep_ref.median (EEP on the reference grid)
+\newcommand{\VerProdStressEEPMax}{\ensuremath{7\times10^{-1}}}                                                                             % ... .eep_ref.max
+\newcommand{\VerProdStressEuCos}{\ensuremath{6\times10^{-4}}}                                                                              % ... .eep_400x200_eu_vs_cos_max_abs (FD European minus COS at (400,200))
+\newcommand{\VerProdStressRatioA}{\ensuremath{4.0}}                                                                                        % derived: eep_400x200.max_abs_err / eep_800x400.max_abs_err
+\newcommand{\VerProdStressRatioB}{\ensuremath{4.8}}                                                                                        % derived: eep_800x400.max_abs_err / eep_1600x800.max_abs_err
+\newcommand{\VerProdSeconds}{\ensuremath{0.04}}                                                                                            % results_price_checks.json: fd_grid_convergence.dev.eep_400x200.seconds_per_solve
+\newcommand{\VerProdStressRate}{\ensuremath{5.5}}                                                                                          % results_price_checks.json: fd_grid_convergence.note ('r = 5.5%')
+\newcommand{\VerProdProvenance}{The grid study was computed on the corrected inputs of deviation~(viii) in Section~\ref{sec:res-design}.}  % derived: last 'fd-check verdict' of results_price_log.txt (2026-10-15T11:34:58Z) against the data-error correction amendment of spec_freeze.json (2026-10-15T01:33:16Z); events checked in data/derived/results_priced.parquet
+% --- Abstract and conclusion (ranges over the ladders of Section 5)
+\newcommand{\VerKouOrdAtmFineMin}{\ensuremath{2.00}}                                                                                       % derived: min_k core.T2.ladder.100.rows[k].order, k = 2..6
+\newcommand{\VerKouOrdAtmFineMax}{\ensuremath{2.01}}                                                                                       % derived: max_k core.T2.ladder.100.rows[k].order, k = 2..6
+\newcommand{\VerKouOrdOffFineMin}{\ensuremath{1.9}}                                                                                        % derived: min of core.T2.ladder.90.rows[2..6].order and core.T2.ladder.110.rows[2..6].order
+\newcommand{\VerKouOrdOffFineMax}{\ensuremath{2.0}}                                                                                        % derived: max over the same orders
+\newcommand{\VerBSSejOrdMin}{\ensuremath{2.00}}                                                                                            % derived: min of core.T1.{put,call}.rows[1:].order and scheduled.S1.{put,call}.rows[1:].order
+\newcommand{\VerBSSejOrdMax}{\ensuremath{2.01}}                                                                                            % derived: max over the same orders
+\newcommand{\VerAmRatioMin}{\ensuremath{3.6}}                                                                                              % derived: min of the ratios of core.T3.case1/2.rows[2..4], core.T4.100.rows[2..6], core.T4.110.rows[4..6] (nested grids) and scheduled.S3.ladder.rows[2..4]; S0 = 90 lies at the exercise boundary
+\newcommand{\VerAmRatioMax}{\ensuremath{4.5}}                                                                                              % derived: max over the same ratios
+\newcommand{\VerKouAmRatioAtmMin}{\ensuremath{3.9}}                                                                                        % derived: min_k core.T4.100.rows[k].ratio, k = 2..6
+\newcommand{\VerKouAmRatioAtmMax}{\ensuremath{4.1}}                                                                                        % derived: max_k core.T4.100.rows[k].ratio, k = 2..6
+\newcommand{\VerKouAmFineLitMax}{\ensuremath{2.3\times10^{-5}}}                                                                            % derived: max over S0 = 90, 100, 110 of |core.T4.<S0>.rows[-1].V - core.T4.<S0>.literature|
+\newcommand{\VerKouAmRichLitMax}{\ensuremath{9.2\times10^{-7}}}                                                                            % derived: max over S0 = 90, 100, 110 of |core.T4.<S0>.richardson_minus_literature|
+% --- Appendix B (the run totals, the operator agreement and the dense size are defined above)
+\newcommand{\VerRunMaxSolve}{\ensuremath{31.8}}                                                                                            % core.T4.90.rows[7].runtime
+\newcommand{\VerEnvPython}{3.14.3}                                                                                                         % verification_log.txt: 'python' of the two mode lines (= verification_env.json python)
+\newcommand{\VerEnvNumpy}{2.4.2}                                                                                                           % verification_log.txt: 'numpy' of the two mode lines (= verification_env.json packages.numpy)
+\newcommand{\VerEnvScipy}{1.17.1}                                                                                                          % verification_env.json: packages.scipy.version
+\newcommand{\VerEnvMatplotlib}{3.10.8}                                                                                                     % verification_env.json: packages.matplotlib.version
+\newcommand{\VerEnvOS}{Windows~11}                                                                                                         % verification_env.json: os.system, os.release
+\newcommand{\VerEnvCPUWords}{twelve}                                                                                                       % verification_env.json: logical_processors, in words
+\newcommand{\VerEnvMem}{\ensuremath{15.8}}                                                                                                 % verification_env.json: memory_GiB (units of 2^30 bytes)
+\newcommand{\VerFastCore}{\ensuremath{501.6}}                                                                                              % verification_env.json: fast['verify_core.py'].total_runtime_s (its log's 'total runtime', one decimal as logged)
+\newcommand{\VerFastSched}{\ensuremath{319.8}}                                                                                             % verification_env.json: fast['verify_scheduled.py'].total_runtime_s (its log's 'total runtime', one decimal as logged)
+\newcommand{\VerFastWorkersWords}{six}                                                                                                     % verification_env.json: fast[*].workers (the default pool), in words
+\newcommand{\VerLegNt}{\ensuremath{800}}                                                                                                   % scheduled.S3.grid.N
+\newcommand{\VerLegHalfA}{\ensuremath{400}}                                                                                                % IMEXCNABSolver.legs[0] at t_E = T/2 on scheduled.S3.grid (verify_scheduled.JUMP_SYM)
+\newcommand{\VerLegHalfB}{\ensuremath{400}}                                                                                                % IMEXCNABSolver.legs[1] at t_E = T/2 on scheduled.S3.grid
+\newcommand{\VerLegEarlyA}{\ensuremath{756}}                                                                                               % IMEXCNABSolver.legs[0] at t_E = scheduled.S4.placement[1].tE_days on scheduled.S3.grid
+\newcommand{\VerLegEarlyB}{\ensuremath{44}}                                                                                                % IMEXCNABSolver.legs[1] at t_E = scheduled.S4.placement[1].tE_days on scheduled.S3.grid

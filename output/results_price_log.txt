@@ -1,0 +1,713 @@
+[2026-10-14T21:33:08Z] devtest30: 30 events, 629 kept quotes; inputs loaded in 2.3s; spec hash 1446925aa1ee
+[2026-10-14T21:33:08Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 30, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 11, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 30, "dj_available": 30, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 53, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 2.3}
+[2026-10-14T21:33:08Z]   1 chunks of <= 100 events, 0 already done, 1 to do with 4 workers
+[2026-10-14T21:33:26Z]   chunk devtest30/0000: 30 events, 629 quotes, 13s, 0 events with errors; 1/1 done, 0.3 min elapsed
+[2026-10-14T21:33:26Z] devtest30: 1/1 chunks done, complete True, 20.8s this run
+[2026-10-14T21:35:47Z] devtest30: 30 events, 629 kept quotes; inputs loaded in 2.2s; spec hash e25e439ccff4
+[2026-10-14T21:35:47Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 30, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 11, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 30, "dj_available": 30, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 53, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 2.2}
+[2026-10-14T21:35:47Z]   1 chunks of <= 100 events, 0 already done, 1 to do with 4 workers
+[2026-10-14T21:36:05Z]   chunk devtest30/0000: 30 events, 629 quotes, 14s, 0 events with errors; 1/1 done, 0.3 min elapsed
+[2026-10-14T21:36:06Z] devtest30: 1/1 chunks done, complete True, 21.2s this run
+[2026-10-14T21:36:50Z] fd-check: 40 quotes; 400x200 max|dEEP| 5.92e-05 rel 5.72e-05 (42 ms); 800x400 max|dEEP| 1.61e-05 rel 1.91e-05 (105 ms); 1600x800 max|dEEP| 3.54e-06 rel 5.04e-06 (276 ms); chosen (400, 200), settings (400, 200)
+[2026-10-14T21:38:16Z] fd-check [dev]: 40 quotes, median EEP 2.26e-04; 400x200 max|dEEP| 5.92e-05 rel 5.72e-05 (47 ms); 800x400 max|dEEP| 1.61e-05 rel 1.91e-05 (114 ms); 1600x800 max|dEEP| 3.54e-06 rel 5.04e-06 (305 ms); chosen [400, 200], settings (400, 200)
+[2026-10-14T21:38:16Z] fd-check [rate_stress_5.5pct]: 40 quotes, median EEP 5.23e-02; 400x200 max|dEEP| 3.79e-04 rel 6.75e-05 (47 ms); 800x400 max|dEEP| 9.44e-05 rel 2.14e-05 (114 ms); 1600x800 max|dEEP| 1.97e-05 rel 5.33e-06 (305 ms); chosen [400, 200], settings (400, 200)
+[2026-10-14T21:38:16Z] fd-check verdict: pass
+[2026-10-14T21:38:34Z] dev: 3861 events, 54840 kept quotes; inputs loaded in 5.4s; spec hash eafd772da8c8
+[2026-10-14T21:38:34Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 3861, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 1368, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 3845, "dj_available": 3845, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 6097, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 5.4}
+[2026-10-14T21:38:36Z]   39 chunks of <= 100 events, 0 already done, 39 to do with 8 workers
+[2026-10-14T21:38:48Z]   chunk dev/0002 FAILED: BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.
+[2026-10-14T21:39:23Z] dev: 3861 events, 54840 kept quotes; inputs loaded in 5.7s; spec hash 8ecc441c7be5
+[2026-10-14T21:39:23Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 3861, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 1368, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 3845, "dj_available": 3845, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 6097, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 5.7}
+[2026-10-14T21:39:25Z]   39 chunks of <= 100 events, 0 already done, 39 to do with 8 workers
+[2026-10-14T21:41:01Z]   chunk dev/0004: 100 events, 1245 quotes, 86s, 0 events with errors; 1/39 done, 1.7 min elapsed
+[2026-10-14T21:41:05Z]   chunk dev/0002: 100 events, 1453 quotes, 91s, 0 events with errors; 2/39 done, 1.8 min elapsed
+[2026-10-14T21:41:06Z]   chunk dev/0000: 100 events, 1789 quotes, 92s, 0 events with errors; 3/39 done, 1.8 min elapsed
+[2026-10-14T21:41:07Z]   chunk dev/0001: 100 events, 1382 quotes, 93s, 0 events with errors; 4/39 done, 1.8 min elapsed
+[2026-10-14T21:41:08Z]   chunk dev/0003: 100 events, 1463 quotes, 94s, 0 events with errors; 5/39 done, 1.9 min elapsed
+[2026-10-14T21:41:10Z]   chunk dev/0005: 100 events, 1323 quotes, 95s, 0 events with errors; 6/39 done, 1.9 min elapsed
+[2026-10-14T21:41:11Z]   chunk dev/0007: 100 events, 1374 quotes, 97s, 0 events with errors; 7/39 done, 1.9 min elapsed
+[2026-10-14T21:41:17Z]   chunk dev/0006: 100 events, 1133 quotes, 103s, 0 events with errors; 8/39 done, 2.0 min elapsed
+[2026-10-14T21:42:33Z]   chunk dev/0008: 100 events, 1374 quotes, 93s, 0 events with errors; 9/39 done, 3.3 min elapsed
+[2026-10-14T21:42:41Z]   chunk dev/0011: 100 events, 1393 quotes, 94s, 0 events with errors; 10/39 done, 3.4 min elapsed
+[2026-10-14T21:42:42Z]   chunk dev/0014: 100 events, 1438 quotes, 91s, 0 events with errors; 11/39 done, 3.4 min elapsed
+[2026-10-14T21:42:45Z]   chunk dev/0009: 100 events, 1550 quotes, 100s, 0 events with errors; 12/39 done, 3.5 min elapsed
+[2026-10-14T21:42:45Z]   chunk dev/0010: 100 events, 1351 quotes, 99s, 0 events with errors; 13/39 done, 3.5 min elapsed
+[2026-10-14T21:42:46Z]   chunk dev/0012: 100 events, 1465 quotes, 98s, 0 events with errors; 14/39 done, 3.5 min elapsed
+[2026-10-14T21:42:49Z]   chunk dev/0013: 100 events, 1767 quotes, 99s, 0 events with errors; 15/39 done, 3.5 min elapsed
+[2026-10-14T21:42:54Z]   chunk dev/0015: 100 events, 1485 quotes, 97s, 0 events with errors; 16/39 done, 3.6 min elapsed
+[2026-10-14T21:43:59Z]   chunk dev/0016: 100 events, 1095 quotes, 86s, 0 events with errors; 17/39 done, 4.7 min elapsed
+[2026-10-14T21:44:08Z]   chunk dev/0018: 100 events, 1188 quotes, 86s, 0 events with errors; 18/39 done, 4.8 min elapsed
+[2026-10-14T21:44:09Z]   chunk dev/0017: 100 events, 1568 quotes, 88s, 0 events with errors; 19/39 done, 4.9 min elapsed
+[2026-10-14T21:44:12Z]   chunk dev/0021: 100 events, 1461 quotes, 86s, 0 events with errors; 20/39 done, 4.9 min elapsed
+[2026-10-14T21:44:12Z]   chunk dev/0020: 100 events, 1493 quotes, 87s, 0 events with errors; 21/39 done, 4.9 min elapsed
+[2026-10-14T21:44:16Z]   chunk dev/0019: 100 events, 1333 quotes, 91s, 0 events with errors; 22/39 done, 5.0 min elapsed
+[2026-10-14T21:44:23Z]   chunk dev/0022: 100 events, 1506 quotes, 94s, 0 events with errors; 23/39 done, 5.1 min elapsed
+[2026-10-14T21:44:25Z]   chunk dev/0023: 100 events, 1225 quotes, 91s, 0 events with errors; 24/39 done, 5.1 min elapsed
+[2026-10-14T21:45:35Z]   chunk dev/0024: 100 events, 1797 quotes, 96s, 0 events with errors; 25/39 done, 6.3 min elapsed
+[2026-10-14T21:45:37Z]   chunk dev/0027: 100 events, 1109 quotes, 85s, 0 events with errors; 26/39 done, 6.3 min elapsed
+[2026-10-14T21:45:38Z]   chunk dev/0025: 100 events, 1262 quotes, 90s, 0 events with errors; 27/39 done, 6.4 min elapsed
+[2026-10-14T21:45:40Z]   chunk dev/0026: 100 events, 1523 quotes, 91s, 0 events with errors; 28/39 done, 6.4 min elapsed
+[2026-10-14T21:45:41Z]   chunk dev/0029: 100 events, 1197 quotes, 86s, 0 events with errors; 29/39 done, 6.4 min elapsed
+[2026-10-14T21:45:48Z]   chunk dev/0028: 100 events, 1652 quotes, 96s, 0 events with errors; 30/39 done, 6.5 min elapsed
+[2026-10-14T21:45:53Z]   chunk dev/0030: 100 events, 1446 quotes, 89s, 0 events with errors; 31/39 done, 6.6 min elapsed
+[2026-10-14T21:45:53Z]   chunk dev/0031: 100 events, 1333 quotes, 88s, 0 events with errors; 32/39 done, 6.6 min elapsed
+[2026-10-14T21:46:45Z]   chunk dev/0038: 61 events, 945 quotes, 53s, 0 events with errors; 33/39 done, 7.5 min elapsed
+[2026-10-14T21:46:58Z]   chunk dev/0032: 100 events, 1611 quotes, 83s, 0 events with errors; 34/39 done, 7.7 min elapsed
+[2026-10-14T21:47:00Z]   chunk dev/0033: 100 events, 1094 quotes, 83s, 0 events with errors; 35/39 done, 7.7 min elapsed
+[2026-10-14T21:47:03Z]   chunk dev/0035: 100 events, 1474 quotes, 83s, 0 events with errors; 36/39 done, 7.8 min elapsed
+[2026-10-14T21:47:03Z]   chunk dev/0034: 100 events, 1655 quotes, 85s, 0 events with errors; 37/39 done, 7.8 min elapsed
+[2026-10-14T21:47:06Z]   chunk dev/0036: 100 events, 1287 quotes, 85s, 0 events with errors; 38/39 done, 7.8 min elapsed
+[2026-10-14T21:47:09Z]   chunk dev/0037: 100 events, 1601 quotes, 81s, 0 events with errors; 39/39 done, 7.9 min elapsed
+[2026-10-14T21:47:10Z] dev: 39/39 chunks done, complete True, 472.7s this run
+[2026-10-14T21:47:13Z] assemble: wrote results_priced.parquet (54,840 quotes, 3,861 events) and results_events.parquet (3,861 events)
+[2026-10-14T21:47:16Z] summary written: results_price_summary.json
+[2026-10-14T21:49:27Z] check fd_grid_convergence: pass {"grids": [[400, 200], [800, 400], [1600, 800], [3200, 1600]], "note": "dev: development-sample quotes with their own rates (about 0-0.1% in 2020-2021); rate_stress_5.5pct: the same quotes and Kou-SEJ-Q parameters with r = 5.5%, where the early-exercise premium is large (no holdout data used)", "dev": {"n_quotes": 40, "n_events": 12, "eep_400x200": {"max_abs_err": 5.923414833564067e-05, "median_ab
+[2026-10-14T21:49:27Z] check calibration: pass {"attempted": 3845, "exact": 3650, "share_exact": 0.9453509453509453, "resid_quantiles": {"0.5": 1.7428058995960782e-11, "0.9": 6.53467712163902e-09, "0.99": 0.016188886517554724, "1.0": 0.12423739398903211}, "not_exact_dj_negative": 183, "not_exact_total": 195, "requadrature_max_abs_iv_diff": 3.093575706714091e-08}
+[2026-10-14T21:49:27Z] check cos_vs_quadrature: pass {"events": 8, "comparisons": 792, "max_abs_diff": 3.612402856845165e-07}
+[2026-10-14T21:49:27Z] check put_call_parity_european: pass {"comparisons": 396, "max_abs_violation_quadrature": 4.263256414560601e-14, "max_abs_violation_bs_models": 7.958078640513122e-13}
+[2026-10-14T21:49:27Z] check cos_vs_fd_european: pass {"quotes": 3187, "events": 387, "max_abs_diff": 0.007112880507236241, "median_abs_diff": 0.00016794892837390663, "max_over_half_spread": 0.010977103116138743}
+[2026-10-14T21:49:27Z] check nan_and_range: pass {}
+[2026-10-14T21:49:27Z] check bshv_iv_equals_sigma_hv: fail {"quotes": 54461, "max_abs_diff": 6.488365397322449e-06, "post_quotes": 42542, "post_max_abs_diff": 0.005598128418140086}
+[2026-10-14T21:49:27Z] check crr_control_variate: pass {"quotes": 300, "steps": 500, "reference_steps": 4000, "max_rel_err": 0.00021369552531869118, "p99_rel_err": 0.00011609883759624556, "vectorised_vs_bench_max_abs": 1.1510792319313623e-12}
+[2026-10-14T21:49:27Z] check mkt_atm_at_atm_strike: pass {"quotes": 9127, "median_abs_diff_quote": 0.0037044242175139352, "pairs_both_kinds": 3837, "median_abs_diff_pair_mean": 1.3052376001132515e-06, "p95_abs_diff_pair_mean": 0.004317643865661115}
+[2026-10-14T21:49:27Z] dev diagnostics [all] 1386 events, 19373 quotes: BS-HV 12.84, CRR-HV 12.16, BS-IVlong 6.98, Mkt-ATM 4.04, DJ-hist 8.99, DJ-implied 4.04, Kou-SEJ-P 9.00, Kou-SEJ-Q 4.20, Kou-SEJ-Q-prereg 4.44
+[2026-10-14T21:49:27Z] dev diagnostics [not_in_calib] 4 events, 93 quotes: BS-HV 15.31, CRR-HV 15.22, BS-IVlong 7.06, Mkt-ATM 3.77, DJ-hist 5.61, DJ-implied 3.76, Kou-SEJ-P 8.11, Kou-SEJ-Q 3.62, Kou-SEJ-Q-prereg 3.78
+[2026-10-14T21:49:27Z] dev diagnostics [in_calib] 1384 events, 19280 quotes: BS-HV 12.84, CRR-HV 12.15, BS-IVlong 6.98, Mkt-ATM 4.05, DJ-hist 8.99, DJ-implied 4.05, Kou-SEJ-P 9.00, Kou-SEJ-Q 4.20, Kou-SEJ-Q-prereg 4.45
+[2026-10-14T21:53:40Z] check fd_grid_convergence: pass {"grids": [[400, 200], [800, 400], [1600, 800], [3200, 1600]], "note": "dev: development-sample quotes with their own rates (about 0-0.1% in 2020-2021); rate_stress_5.5pct: the same quotes and Kou-SEJ-Q parameters with r = 5.5%, where the early-exercise premium is large (no holdout data used)", "dev": {"n_quotes": 40, "n_events": 12, "eep_400x200": {"max_abs_err": 5.923414833564067e-05, "median_ab
+[2026-10-14T21:53:40Z] check calibration: pass {"attempted": 3845, "exact": 3650, "share_exact": 0.9453509453509453, "resid_quantiles": {"0.5": 1.7428058995960782e-11, "0.9": 6.53467712163902e-09, "0.99": 0.016188886517554724, "1.0": 0.12423739398903211}, "not_exact_dj_negative": 183, "not_exact_total": 195, "requadrature_max_abs_iv_diff": 3.093575706714091e-08}
+[2026-10-14T21:53:40Z] check cos_vs_quadrature: pass {"events": 8, "comparisons": 792, "max_abs_diff": 3.612402856845165e-07}
+[2026-10-14T21:53:40Z] check put_call_parity_european: pass {"comparisons": 396, "max_abs_violation_quadrature": 4.263256414560601e-14, "max_abs_violation_bs_models": 7.958078640513122e-13}
+[2026-10-14T21:53:40Z] check cos_vs_fd_european: pass {"quotes": 3187, "events": 387, "max_abs_diff": 0.007112880507236241, "median_abs_diff": 0.00016794892837390663, "max_over_half_spread": 0.010977103116138743}
+[2026-10-14T21:53:40Z] check nan_and_range: pass {}
+[2026-10-14T21:53:40Z] check bshv_iv_equals_sigma_hv: pass {"quotes": 54461, "well_conditioned": 54442, "max_abs_diff_well_conditioned": 1.500416457744791e-11, "max_abs_diff_all": 6.488365397322449e-06, "post_quotes": 42542, "post_well_conditioned": 42426, "post_max_abs_diff_well_conditioned": 1.6471823904851135e-11, "post_max_abs_diff_all": 0.005598128418140086}
+[2026-10-14T21:53:40Z] check crr_control_variate: pass {"quotes": 300, "steps": 500, "reference_steps": 4000, "max_rel_err": 0.00021369552531869118, "p99_rel_err": 0.00011609883759624556, "vectorised_vs_bench_max_abs": 1.1510792319313623e-12}
+[2026-10-14T21:53:40Z] check mkt_atm_at_atm_strike: pass {"quotes": 9127, "median_abs_diff_quote": 0.0037044242175139352, "pairs_both_kinds": 3837, "median_abs_diff_pair_mean": 1.3052376001132515e-06, "p95_abs_diff_pair_mean": 0.004317643865661115}
+[2026-10-14T21:53:40Z] check kou_p_law_vs_event_laws: pass {"events": 1448, "max_rel_diff_var": 4.379507738449061e-15, "max_rel_diff_eta1": 2.3312237357998878e-15, "max_rel_diff_eta2": 2.1408458424887785e-15, "max_abs_diff_p": 0.0, "n_mismatch": 0}
+[2026-10-14T21:53:40Z] dev diagnostics [all] 1386 events, 19373 quotes: BS-HV 12.84, CRR-HV 12.16, BS-IVlong 6.98, Mkt-ATM 4.04, DJ-hist 8.99, DJ-implied 4.04, Kou-SEJ-P 9.00, Kou-SEJ-Q 4.20, Kou-SEJ-Q-prereg 4.44
+[2026-10-14T21:53:40Z] dev diagnostics [not_in_calib] 4 events, 93 quotes: BS-HV 15.31, CRR-HV 15.22, BS-IVlong 7.06, Mkt-ATM 3.77, DJ-hist 5.61, DJ-implied 3.76, Kou-SEJ-P 8.11, Kou-SEJ-Q 3.62, Kou-SEJ-Q-prereg 3.78
+[2026-10-14T21:53:40Z] dev diagnostics [in_calib] 1384 events, 19280 quotes: BS-HV 12.84, CRR-HV 12.15, BS-IVlong 6.98, Mkt-ATM 4.05, DJ-hist 8.99, DJ-implied 4.05, Kou-SEJ-P 9.00, Kou-SEJ-Q 4.20, Kou-SEJ-Q-prereg 4.45
+[2026-10-14T21:54:12Z] dev: 3861 events, 54840 kept quotes; inputs loaded in 5.9s; spec hash 6f421a5fba13
+[2026-10-14T21:54:12Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 3861, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 1368, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 3845, "dj_available": 3845, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 6097, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 5.9}
+[2026-10-14T21:54:15Z]   39 chunks of <= 100 events, 0 already done, 39 to do with 8 workers
+[2026-10-14T21:55:47Z]   chunk dev/0004: 100 events, 1245 quotes, 84s, 0 events with errors; 1/39 done, 1.7 min elapsed
+[2026-10-14T21:55:52Z]   chunk dev/0002: 100 events, 1453 quotes, 88s, 0 events with errors; 2/39 done, 1.8 min elapsed
+[2026-10-14T21:55:53Z]   chunk dev/0001: 100 events, 1382 quotes, 89s, 0 events with errors; 3/39 done, 1.8 min elapsed
+[2026-10-14T21:55:53Z]   chunk dev/0000: 100 events, 1789 quotes, 89s, 0 events with errors; 4/39 done, 1.8 min elapsed
+[2026-10-14T21:55:55Z]   chunk dev/0003: 100 events, 1463 quotes, 91s, 0 events with errors; 5/39 done, 1.8 min elapsed
+[2026-10-14T21:55:56Z]   chunk dev/0005: 100 events, 1323 quotes, 92s, 0 events with errors; 6/39 done, 1.8 min elapsed
+[2026-10-14T21:55:57Z]   chunk dev/0007: 100 events, 1374 quotes, 93s, 0 events with errors; 7/39 done, 1.8 min elapsed
+[2026-10-14T21:56:02Z]   chunk dev/0006: 100 events, 1133 quotes, 99s, 0 events with errors; 8/39 done, 1.9 min elapsed
+[2026-10-14T21:57:13Z]   chunk dev/0008: 100 events, 1374 quotes, 85s, 0 events with errors; 9/39 done, 3.1 min elapsed
+[2026-10-14T21:57:21Z]   chunk dev/0014: 100 events, 1438 quotes, 84s, 0 events with errors; 10/39 done, 3.2 min elapsed
+[2026-10-14T21:57:22Z]   chunk dev/0011: 100 events, 1393 quotes, 89s, 0 events with errors; 11/39 done, 3.3 min elapsed
+[2026-10-14T21:57:25Z]   chunk dev/0009: 100 events, 1550 quotes, 93s, 0 events with errors; 12/39 done, 3.3 min elapsed
+[2026-10-14T21:57:26Z]   chunk dev/0012: 100 events, 1465 quotes, 91s, 0 events with errors; 13/39 done, 3.3 min elapsed
+[2026-10-14T21:57:26Z]   chunk dev/0010: 100 events, 1351 quotes, 93s, 0 events with errors; 14/39 done, 3.3 min elapsed
+[2026-10-14T21:57:26Z]   chunk dev/0013: 100 events, 1767 quotes, 91s, 0 events with errors; 15/39 done, 3.3 min elapsed
+[2026-10-14T21:57:32Z]   chunk dev/0015: 100 events, 1485 quotes, 90s, 0 events with errors; 16/39 done, 3.4 min elapsed
+[2026-10-14T21:58:37Z]   chunk dev/0016: 100 events, 1095 quotes, 84s, 0 events with errors; 17/39 done, 4.5 min elapsed
+[2026-10-14T21:58:47Z]   chunk dev/0018: 100 events, 1188 quotes, 84s, 0 events with errors; 18/39 done, 4.7 min elapsed
+[2026-10-14T21:58:49Z]   chunk dev/0017: 100 events, 1568 quotes, 87s, 0 events with errors; 19/39 done, 4.7 min elapsed
+[2026-10-14T21:58:50Z]   chunk dev/0021: 100 events, 1461 quotes, 83s, 0 events with errors; 20/39 done, 4.7 min elapsed
+[2026-10-14T21:58:54Z]   chunk dev/0020: 100 events, 1493 quotes, 88s, 0 events with errors; 21/39 done, 4.8 min elapsed
+[2026-10-14T21:58:56Z]   chunk dev/0019: 100 events, 1333 quotes, 91s, 0 events with errors; 22/39 done, 4.8 min elapsed
+[2026-10-14T21:59:02Z]   chunk dev/0022: 100 events, 1506 quotes, 95s, 0 events with errors; 23/39 done, 4.9 min elapsed
+[2026-10-14T21:59:04Z]   chunk dev/0023: 100 events, 1225 quotes, 91s, 0 events with errors; 24/39 done, 5.0 min elapsed
+[2026-10-14T22:00:15Z]   chunk dev/0027: 100 events, 1109 quotes, 85s, 0 events with errors; 25/39 done, 6.1 min elapsed
+[2026-10-14T22:00:17Z]   chunk dev/0024: 100 events, 1797 quotes, 100s, 0 events with errors; 26/39 done, 6.2 min elapsed
+[2026-10-14T22:00:23Z]   chunk dev/0029: 100 events, 1197 quotes, 87s, 0 events with errors; 27/39 done, 6.3 min elapsed
+[2026-10-14T22:00:23Z]   chunk dev/0025: 100 events, 1262 quotes, 96s, 0 events with errors; 28/39 done, 6.3 min elapsed
+[2026-10-14T22:00:23Z]   chunk dev/0026: 100 events, 1523 quotes, 94s, 0 events with errors; 29/39 done, 6.3 min elapsed
+[2026-10-14T22:00:33Z]   chunk dev/0028: 100 events, 1652 quotes, 99s, 0 events with errors; 30/39 done, 6.4 min elapsed
+[2026-10-14T22:00:33Z]   chunk dev/0031: 100 events, 1333 quotes, 90s, 0 events with errors; 31/39 done, 6.4 min elapsed
+[2026-10-14T22:00:36Z]   chunk dev/0030: 100 events, 1446 quotes, 94s, 0 events with errors; 32/39 done, 6.5 min elapsed
+[2026-10-14T22:01:28Z]   chunk dev/0038: 61 events, 945 quotes, 55s, 0 events with errors; 33/39 done, 7.4 min elapsed
+[2026-10-14T22:01:44Z]   chunk dev/0032: 100 events, 1611 quotes, 89s, 0 events with errors; 34/39 done, 7.6 min elapsed
+[2026-10-14T22:01:45Z]   chunk dev/0033: 100 events, 1094 quotes, 89s, 0 events with errors; 35/39 done, 7.6 min elapsed
+[2026-10-14T22:01:51Z]   chunk dev/0035: 100 events, 1474 quotes, 88s, 0 events with errors; 36/39 done, 7.7 min elapsed
+[2026-10-14T22:01:51Z]   chunk dev/0034: 100 events, 1655 quotes, 88s, 0 events with errors; 37/39 done, 7.7 min elapsed
+[2026-10-14T22:01:53Z]   chunk dev/0036: 100 events, 1287 quotes, 89s, 0 events with errors; 38/39 done, 7.8 min elapsed
+[2026-10-14T22:01:58Z]   chunk dev/0037: 100 events, 1601 quotes, 85s, 0 events with errors; 39/39 done, 7.9 min elapsed
+[2026-10-14T22:01:58Z] dev: 39/39 chunks done, complete True, 471.9s this run
+[2026-10-14T22:02:02Z] assemble: wrote results_priced.parquet (54,840 quotes, 3,861 events) and results_events.parquet (3,861 events)
+[2026-10-14T22:02:06Z] summary written: results_price_summary.json
+[2026-10-14T22:03:20Z] fd-check [dev]: 40 quotes, median EEP 2.26e-04; 400x200 max|dEEP| 5.92e-05 rel 5.72e-05 (52 ms); 800x400 max|dEEP| 1.61e-05 rel 1.91e-05 (123 ms); 1600x800 max|dEEP| 3.54e-06 rel 5.04e-06 (320 ms); chosen [400, 200], settings (400, 200)
+[2026-10-14T22:03:20Z] fd-check [rate_stress_5.5pct]: 40 quotes, median EEP 5.23e-02; 400x200 max|dEEP| 3.79e-04 rel 6.75e-05 (51 ms); 800x400 max|dEEP| 9.44e-05 rel 2.14e-05 (122 ms); 1600x800 max|dEEP| 1.97e-05 rel 5.33e-06 (320 ms); chosen [400, 200], settings (400, 200)
+[2026-10-14T22:03:20Z] fd-check verdict: pass
+[2026-10-14T22:05:25Z] check fd_grid_convergence: pass {"grids": [[400, 200], [800, 400], [1600, 800], [3200, 1600]], "note": "dev: development-sample quotes with their own rates (about 0-0.1% in 2020-2021); rate_stress_5.5pct: the same quotes and Kou-SEJ-Q parameters with r = 5.5%, where the early-exercise premium is large (no holdout data used)", "dev": {"n_quotes": 40, "n_events": 12, "eep_400x200": {"max_abs_err": 5.923414833564067e-05, "median_ab
+[2026-10-14T22:05:25Z] check calibration: pass {"attempted": 3845, "exact": 3650, "share_exact": 0.9453509453509453, "resid_quantiles": {"0.5": 1.7428058995960782e-11, "0.9": 6.53467712163902e-09, "0.99": 0.016188886517554724, "1.0": 0.12423739398903211}, "not_exact_dj_negative": 183, "not_exact_total": 195, "requadrature_max_abs_iv_diff": 3.093575706714091e-08}
+[2026-10-14T22:05:25Z] check cos_vs_quadrature: pass {"events": 8, "comparisons": 792, "max_abs_diff": 3.612402856845165e-07}
+[2026-10-14T22:05:25Z] check put_call_parity_european: pass {"comparisons": 396, "max_abs_violation_quadrature": 4.263256414560601e-14, "max_abs_violation_bs_models": 7.958078640513122e-13}
+[2026-10-14T22:05:25Z] check cos_vs_fd_european: pass {"quotes": 3187, "events": 387, "max_abs_diff": 0.007112880507236241, "median_abs_diff": 0.00016794892837390663, "max_over_half_spread": 0.010977103116138743}
+[2026-10-14T22:05:25Z] check nan_and_range: pass {}
+[2026-10-14T22:05:25Z] check bshv_iv_equals_sigma_hv: pass {"quotes": 54461, "well_conditioned": 54442, "max_abs_diff_well_conditioned": 1.500416457744791e-11, "max_abs_diff_all": 6.488365397322449e-06, "post_quotes": 42542, "post_well_conditioned": 42426, "post_max_abs_diff_well_conditioned": 1.6471823904851135e-11, "post_max_abs_diff_all": 0.005598128418140086}
+[2026-10-14T22:05:25Z] check kou_p_law_vs_event_laws: pass {"events": 1448, "max_rel_diff_var": 4.379507738449061e-15, "max_rel_diff_eta1": 2.3312237357998878e-15, "max_rel_diff_eta2": 2.1408458424887785e-15, "max_abs_diff_p": 0.0, "n_mismatch": 0}
+[2026-10-14T22:05:25Z] check crr_control_variate: pass {"quotes": 300, "steps": 500, "reference_steps": 4000, "max_rel_err": 0.00021369552531869118, "p99_rel_err": 0.00011609883759624556, "vectorised_vs_bench_max_abs": 1.1510792319313623e-12}
+[2026-10-14T22:05:25Z] check mkt_atm_at_atm_strike: pass {"quotes": 9127, "median_abs_diff_quote": 0.0037044242175139352, "pairs_both_kinds": 3837, "median_abs_diff_pair_mean": 1.3052376001132515e-06, "p95_abs_diff_pair_mean": 0.004317643865661115}
+[2026-10-14T22:05:25Z] dev diagnostics [all] 1386 events, 19373 quotes: BS-HV 12.84, CRR-HV 12.16, BS-IVlong 6.98, Mkt-ATM 4.04, DJ-hist 8.99, DJ-implied 4.04, Kou-SEJ-P 9.00, Kou-SEJ-Q 4.20, Kou-SEJ-Q-prereg 4.44
+[2026-10-14T22:05:25Z] dev diagnostics [not_in_calib] 4 events, 93 quotes: BS-HV 15.31, CRR-HV 15.22, BS-IVlong 7.06, Mkt-ATM 3.77, DJ-hist 5.61, DJ-implied 3.76, Kou-SEJ-P 8.11, Kou-SEJ-Q 3.62, Kou-SEJ-Q-prereg 3.78
+[2026-10-14T22:05:25Z] dev diagnostics [in_calib] 1384 events, 19280 quotes: BS-HV 12.84, CRR-HV 12.15, BS-IVlong 6.98, Mkt-ATM 4.05, DJ-hist 8.99, DJ-implied 4.05, Kou-SEJ-P 9.00, Kou-SEJ-Q 4.20, Kou-SEJ-Q-prereg 4.45
+[2026-10-14T22:05:43Z] spec frozen: spec_freeze.json (spec hash 6f421a5fba13, dev complete True)
+[2026-10-14T22:05:55Z] holdout run under the freeze of 2026-10-14T22:05:43Z (0 amendments)
+[2026-10-14T22:06:02Z] holdout: 6135 events, 97129 kept quotes; inputs loaded in 7.3s; spec hash 6f421a5fba13
+[2026-10-14T22:06:02Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 6135, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 5776, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 6132, "dj_available": 6132, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 9835, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 7.3}
+[2026-10-14T22:06:06Z]   62 chunks of <= 100 events, 0 already done, 62 to do with 8 workers
+[2026-10-14T22:07:39Z]   chunk holdout/0005: 100 events, 1467 quotes, 84s, 0 events with errors; 1/62 done, 1.7 min elapsed
+[2026-10-14T22:07:43Z]   chunk holdout/0007: 100 events, 1206 quotes, 88s, 0 events with errors; 2/62 done, 1.8 min elapsed
+[2026-10-14T22:07:43Z]   chunk holdout/0003: 100 events, 1616 quotes, 89s, 0 events with errors; 3/62 done, 1.8 min elapsed
+[2026-10-14T22:07:50Z]   chunk holdout/0002: 100 events, 1755 quotes, 95s, 0 events with errors; 4/62 done, 1.9 min elapsed
+[2026-10-14T22:07:50Z]   chunk holdout/0000: 100 events, 1941 quotes, 96s, 0 events with errors; 5/62 done, 1.9 min elapsed
+[2026-10-14T22:07:52Z]   chunk holdout/0006: 100 events, 1821 quotes, 97s, 0 events with errors; 6/62 done, 1.9 min elapsed
+[2026-10-14T22:07:53Z]   chunk holdout/0001: 100 events, 1999 quotes, 98s, 0 events with errors; 7/62 done, 2.0 min elapsed
+[2026-10-14T22:07:57Z]   chunk holdout/0004: 100 events, 1667 quotes, 102s, 0 events with errors; 8/62 done, 2.0 min elapsed
+[2026-10-14T22:09:06Z]   chunk holdout/0008: 100 events, 1351 quotes, 87s, 0 events with errors; 9/62 done, 3.2 min elapsed
+[2026-10-14T22:09:11Z]   chunk holdout/0010: 100 events, 1324 quotes, 87s, 0 events with errors; 10/62 done, 3.3 min elapsed
+[2026-10-14T22:09:17Z]   chunk holdout/0009: 100 events, 1489 quotes, 93s, 0 events with errors; 11/62 done, 3.4 min elapsed
+[2026-10-14T22:09:20Z]   chunk holdout/0012: 100 events, 1523 quotes, 90s, 0 events with errors; 12/62 done, 3.4 min elapsed
+[2026-10-14T22:09:22Z]   chunk holdout/0013: 100 events, 1265 quotes, 90s, 0 events with errors; 13/62 done, 3.4 min elapsed
+[2026-10-14T22:09:22Z]   chunk holdout/0011: 100 events, 1458 quotes, 93s, 0 events with errors; 14/62 done, 3.5 min elapsed
+[2026-10-14T22:09:26Z]   chunk holdout/0014: 100 events, 2259 quotes, 94s, 0 events with errors; 15/62 done, 3.5 min elapsed
+[2026-10-14T22:09:27Z]   chunk holdout/0015: 100 events, 1347 quotes, 90s, 0 events with errors; 16/62 done, 3.5 min elapsed
+[2026-10-14T22:10:48Z]   chunk holdout/0016: 100 events, 1933 quotes, 102s, 0 events with errors; 17/62 done, 4.9 min elapsed
+[2026-10-14T22:10:49Z]   chunk holdout/0018: 100 events, 1594 quotes, 92s, 0 events with errors; 18/62 done, 4.9 min elapsed
+[2026-10-14T22:10:52Z]   chunk holdout/0017: 100 events, 2034 quotes, 102s, 0 events with errors; 19/62 done, 5.0 min elapsed
+[2026-10-14T22:11:00Z]   chunk holdout/0019: 100 events, 1429 quotes, 99s, 0 events with errors; 20/62 done, 5.1 min elapsed
+[2026-10-14T22:11:03Z]   chunk holdout/0020: 100 events, 2015 quotes, 101s, 0 events with errors; 21/62 done, 5.1 min elapsed
+[2026-10-14T22:11:05Z]   chunk holdout/0023: 100 events, 1542 quotes, 98s, 0 events with errors; 22/62 done, 5.2 min elapsed
+[2026-10-14T22:11:10Z]   chunk holdout/0022: 100 events, 1902 quotes, 104s, 0 events with errors; 23/62 done, 5.2 min elapsed
+[2026-10-14T22:11:13Z]   chunk holdout/0021: 100 events, 1759 quotes, 111s, 0 events with errors; 24/62 done, 5.3 min elapsed
+[2026-10-14T22:12:30Z]   chunk holdout/0026: 100 events, 1364 quotes, 98s, 0 events with errors; 25/62 done, 6.6 min elapsed
+[2026-10-14T22:12:33Z]   chunk holdout/0025: 100 events, 1370 quotes, 104s, 0 events with errors; 26/62 done, 6.6 min elapsed
+[2026-10-14T22:12:35Z]   chunk holdout/0024: 100 events, 1647 quotes, 106s, 0 events with errors; 27/62 done, 6.7 min elapsed
+[2026-10-14T22:12:41Z]   chunk holdout/0027: 100 events, 1120 quotes, 101s, 0 events with errors; 28/62 done, 6.8 min elapsed
+[2026-10-14T22:12:43Z]   chunk holdout/0029: 100 events, 1134 quotes, 98s, 0 events with errors; 29/62 done, 6.8 min elapsed
+[2026-10-14T22:12:43Z]   chunk holdout/0028: 100 events, 1743 quotes, 101s, 0 events with errors; 30/62 done, 6.8 min elapsed
+[2026-10-14T22:12:50Z]   chunk holdout/0030: 100 events, 1442 quotes, 99s, 0 events with errors; 31/62 done, 6.9 min elapsed
+[2026-10-14T22:12:57Z]   chunk holdout/0031: 100 events, 1794 quotes, 104s, 0 events with errors; 32/62 done, 7.0 min elapsed
+[2026-10-14T22:14:08Z]   chunk holdout/0033: 100 events, 2032 quotes, 95s, 0 events with errors; 33/62 done, 8.2 min elapsed
+[2026-10-14T22:14:14Z]   chunk holdout/0032: 100 events, 1198 quotes, 103s, 0 events with errors; 34/62 done, 8.3 min elapsed
+[2026-10-14T22:14:19Z]   chunk holdout/0036: 100 events, 977 quotes, 95s, 0 events with errors; 35/62 done, 8.4 min elapsed
+[2026-10-14T22:14:25Z]   chunk holdout/0034: 100 events, 1672 quotes, 111s, 0 events with errors; 36/62 done, 8.5 min elapsed
+[2026-10-14T22:14:26Z]   chunk holdout/0035: 100 events, 1809 quotes, 105s, 0 events with errors; 37/62 done, 8.5 min elapsed
+[2026-10-14T22:14:27Z]   chunk holdout/0037: 100 events, 2090 quotes, 103s, 0 events with errors; 38/62 done, 8.5 min elapsed
+[2026-10-14T22:14:29Z]   chunk holdout/0038: 100 events, 1541 quotes, 100s, 0 events with errors; 39/62 done, 8.6 min elapsed
+[2026-10-14T22:14:32Z]   chunk holdout/0039: 100 events, 2308 quotes, 94s, 0 events with errors; 40/62 done, 8.6 min elapsed
+[2026-10-14T22:15:46Z]   chunk holdout/0041: 100 events, 1507 quotes, 92s, 0 events with errors; 41/62 done, 9.8 min elapsed
+[2026-10-14T22:15:53Z]   chunk holdout/0042: 100 events, 1484 quotes, 94s, 0 events with errors; 42/62 done, 10.0 min elapsed
+[2026-10-14T22:15:56Z]   chunk holdout/0040: 100 events, 1599 quotes, 108s, 0 events with errors; 43/62 done, 10.0 min elapsed
+[2026-10-14T22:16:04Z]   chunk holdout/0044: 100 events, 1190 quotes, 98s, 0 events with errors; 44/62 done, 10.1 min elapsed
+[2026-10-14T22:16:05Z]   chunk holdout/0043: 100 events, 1549 quotes, 100s, 0 events with errors; 45/62 done, 10.2 min elapsed
+[2026-10-14T22:16:08Z]   chunk holdout/0045: 100 events, 1728 quotes, 101s, 0 events with errors; 46/62 done, 10.2 min elapsed
+[2026-10-14T22:16:10Z]   chunk holdout/0046: 100 events, 1591 quotes, 101s, 0 events with errors; 47/62 done, 10.3 min elapsed
+[2026-10-14T22:16:13Z]   chunk holdout/0047: 100 events, 1259 quotes, 101s, 0 events with errors; 48/62 done, 10.3 min elapsed
+[2026-10-14T22:17:25Z]   chunk holdout/0049: 100 events, 1353 quotes, 93s, 0 events with errors; 49/62 done, 11.5 min elapsed
+[2026-10-14T22:17:28Z]   chunk holdout/0048: 100 events, 1766 quotes, 103s, 0 events with errors; 50/62 done, 11.5 min elapsed
+[2026-10-14T22:17:34Z]   chunk holdout/0051: 100 events, 1175 quotes, 90s, 0 events with errors; 51/62 done, 11.7 min elapsed
+[2026-10-14T22:17:39Z]   chunk holdout/0050: 100 events, 1474 quotes, 102s, 0 events with errors; 52/62 done, 11.7 min elapsed
+[2026-10-14T22:17:41Z]   chunk holdout/0052: 100 events, 1503 quotes, 95s, 0 events with errors; 53/62 done, 11.8 min elapsed
+[2026-10-14T22:17:46Z]   chunk holdout/0053: 100 events, 1279 quotes, 98s, 0 events with errors; 54/62 done, 11.8 min elapsed
+[2026-10-14T22:17:46Z]   chunk holdout/0054: 100 events, 1302 quotes, 96s, 0 events with errors; 55/62 done, 11.8 min elapsed
+[2026-10-14T22:17:57Z]   chunk holdout/0055: 100 events, 1953 quotes, 104s, 0 events with errors; 56/62 done, 12.0 min elapsed
+[2026-10-14T22:18:15Z]   chunk holdout/0061: 35 events, 404 quotes, 29s, 0 events with errors; 57/62 done, 12.3 min elapsed
+[2026-10-14T22:18:48Z]   chunk holdout/0057: 100 events, 1258 quotes, 80s, 0 events with errors; 58/62 done, 12.9 min elapsed
+[2026-10-14T22:18:48Z]   chunk holdout/0056: 100 events, 1989 quotes, 83s, 0 events with errors; 59/62 done, 12.9 min elapsed
+[2026-10-14T22:18:50Z]   chunk holdout/0059: 100 events, 1307 quotes, 72s, 0 events with errors; 60/62 done, 12.9 min elapsed
+[2026-10-14T22:18:52Z]   chunk holdout/0058: 100 events, 1733 quotes, 78s, 0 events with errors; 61/62 done, 13.0 min elapsed
+[2026-10-14T22:18:58Z]   chunk holdout/0060: 100 events, 1789 quotes, 78s, 0 events with errors; 62/62 done, 13.1 min elapsed
+[2026-10-14T22:18:59Z] holdout: 62/62 chunks done, complete True, 783.7s this run
+[2026-10-14T22:19:06Z] assemble: wrote results_priced.parquet (151,969 quotes, 9,996 events) and results_events.parquet (9,996 events)
+[2026-10-14T22:19:15Z] summary written: results_price_summary.json
+[2026-10-15T01:12:39Z] amendment recorded in spec_freeze.json: caption string only; no numerical change: the caption of tables/recent_errors.tex (written by code/scripts/recent_price.py) printed the literal text '{len(CA):,}' because one line of the caption was not an f-string, and it described the firms with a word the paper does not use; the caption now prints the number of quotes of Panel B and describes the firms as large firms with large past announcement moves (files ['code/scripts/recent_price.py'])
+[2026-10-15T01:33:16Z] amendment recorded in spec_freeze.json: data-error correction of the event inputs; the pricing code and the specification are unchanged. The post-event parity spot of SR (Spire) on 2021-02-05 was the parity spot of the SPY chain of that day (388.06 against 61.85 at d_pre and 64.40 at the next snapshot): another underlying's chain filed under the ticker. It gave the SR 2021-02-04 announcement a realized log move of +1.836 that entered the past moves of the 15 later SR events, the development tercile cut points of the past move and the development premium ratio. A search of all 1,243,993 testable parity spots for the same failure mode found two more such spots (SSD 2021-03-03, also the SPY spot of the day, which entered the background volatility of two SSD events; FCPT 2021-02-19, a mixed chain with a 76% dispersion that the tolerance rule already rejected). code/scripts/sample_events.py now applies a spot-consistency screen to every parity spot, and events.parquet, sample_expirations.parquet, sample_quotes.parquet and sample_weekly.parquet were rebuilt; the main study is re-priced from these inputs under the same code. (files [])
+[2026-10-15T01:33:39Z] dev: 3861 events, 54840 kept quotes; inputs loaded in 6.0s; spec hash 9add41f09af4
+[2026-10-15T01:33:39Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 3861, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 1368, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 3845, "dj_available": 3845, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 6097, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 6.0}
+[2026-10-15T01:33:41Z]   39 chunks of <= 100 events, 0 already done, 39 to do with 8 workers
+[2026-10-15T01:34:48Z]   chunk dev/0004: 100 events, 1245 quotes, 60s, 0 events with errors; 1/39 done, 1.2 min elapsed
+[2026-10-15T01:34:51Z]   chunk dev/0002: 100 events, 1453 quotes, 63s, 0 events with errors; 2/39 done, 1.3 min elapsed
+[2026-10-15T01:34:52Z]   chunk dev/0001: 100 events, 1382 quotes, 64s, 0 events with errors; 3/39 done, 1.3 min elapsed
+[2026-10-15T01:34:52Z]   chunk dev/0000: 100 events, 1789 quotes, 65s, 0 events with errors; 4/39 done, 1.3 min elapsed
+[2026-10-15T01:34:53Z]   chunk dev/0003: 100 events, 1463 quotes, 65s, 0 events with errors; 5/39 done, 1.3 min elapsed
+[2026-10-15T01:34:54Z]   chunk dev/0005: 100 events, 1323 quotes, 66s, 0 events with errors; 6/39 done, 1.3 min elapsed
+[2026-10-15T01:34:54Z]   chunk dev/0007: 100 events, 1374 quotes, 67s, 0 events with errors; 7/39 done, 1.4 min elapsed
+[2026-10-15T01:34:59Z]   chunk dev/0006: 100 events, 1133 quotes, 72s, 0 events with errors; 8/39 done, 1.4 min elapsed
+[2026-10-15T01:35:52Z]   chunk dev/0008: 100 events, 1374 quotes, 64s, 0 events with errors; 9/39 done, 2.3 min elapsed
+[2026-10-15T01:35:58Z]   chunk dev/0014: 100 events, 1438 quotes, 64s, 0 events with errors; 10/39 done, 2.4 min elapsed
+[2026-10-15T01:36:00Z]   chunk dev/0011: 100 events, 1393 quotes, 68s, 0 events with errors; 11/39 done, 2.5 min elapsed
+[2026-10-15T01:36:02Z]   chunk dev/0012: 100 events, 1465 quotes, 69s, 0 events with errors; 12/39 done, 2.5 min elapsed
+[2026-10-15T01:36:02Z]   chunk dev/0009: 100 events, 1550 quotes, 71s, 0 events with errors; 13/39 done, 2.5 min elapsed
+[2026-10-15T01:36:02Z]   chunk dev/0010: 100 events, 1351 quotes, 70s, 0 events with errors; 14/39 done, 2.5 min elapsed
+[2026-10-15T01:36:04Z]   chunk dev/0013: 100 events, 1767 quotes, 70s, 0 events with errors; 15/39 done, 2.5 min elapsed
+[2026-10-15T01:36:07Z]   chunk dev/0015: 100 events, 1485 quotes, 67s, 0 events with errors; 16/39 done, 2.6 min elapsed
+[2026-10-15T01:36:53Z]   chunk dev/0016: 100 events, 1095 quotes, 61s, 0 events with errors; 17/39 done, 3.3 min elapsed
+[2026-10-15T01:37:03Z]   chunk dev/0018: 100 events, 1188 quotes, 62s, 0 events with errors; 18/39 done, 3.5 min elapsed
+[2026-10-15T01:37:03Z]   chunk dev/0017: 100 events, 1568 quotes, 64s, 0 events with errors; 19/39 done, 3.5 min elapsed
+[2026-10-15T01:37:04Z]   chunk dev/0021: 100 events, 1461 quotes, 62s, 0 events with errors; 20/39 done, 3.5 min elapsed
+[2026-10-15T01:37:06Z]   chunk dev/0020: 100 events, 1493 quotes, 64s, 0 events with errors; 21/39 done, 3.5 min elapsed
+[2026-10-15T01:37:09Z]   chunk dev/0019: 100 events, 1333 quotes, 67s, 0 events with errors; 22/39 done, 3.6 min elapsed
+[2026-10-15T01:37:13Z]   chunk dev/0022: 100 events, 1506 quotes, 69s, 0 events with errors; 23/39 done, 3.7 min elapsed
+[2026-10-15T01:37:14Z]   chunk dev/0023: 100 events, 1225 quotes, 68s, 0 events with errors; 24/39 done, 3.7 min elapsed
+[2026-10-15T01:38:04Z]   chunk dev/0024: 100 events, 1797 quotes, 71s, 0 events with errors; 25/39 done, 4.5 min elapsed
+[2026-10-15T01:38:06Z]   chunk dev/0027: 100 events, 1109 quotes, 62s, 0 events with errors; 26/39 done, 4.6 min elapsed
+[2026-10-15T01:38:10Z]   chunk dev/0025: 100 events, 1262 quotes, 67s, 0 events with errors; 27/39 done, 4.6 min elapsed
+[2026-10-15T01:38:10Z]   chunk dev/0026: 100 events, 1523 quotes, 68s, 0 events with errors; 28/39 done, 4.6 min elapsed
+[2026-10-15T01:38:12Z]   chunk dev/0029: 100 events, 1197 quotes, 64s, 0 events with errors; 29/39 done, 4.7 min elapsed
+[2026-10-15T01:38:17Z]   chunk dev/0028: 100 events, 1652 quotes, 71s, 0 events with errors; 30/39 done, 4.7 min elapsed
+[2026-10-15T01:38:19Z]   chunk dev/0031: 100 events, 1333 quotes, 65s, 0 events with errors; 31/39 done, 4.8 min elapsed
+[2026-10-15T01:38:21Z]   chunk dev/0030: 100 events, 1446 quotes, 67s, 0 events with errors; 32/39 done, 4.8 min elapsed
+[2026-10-15T01:38:59Z]   chunk dev/0038: 61 events, 945 quotes, 40s, 0 events with errors; 33/39 done, 5.4 min elapsed
+[2026-10-15T01:39:07Z]   chunk dev/0032: 100 events, 1611 quotes, 63s, 0 events with errors; 34/39 done, 5.6 min elapsed
+[2026-10-15T01:39:09Z]   chunk dev/0033: 100 events, 1094 quotes, 63s, 0 events with errors; 35/39 done, 5.6 min elapsed
+[2026-10-15T01:39:13Z]   chunk dev/0035: 100 events, 1474 quotes, 63s, 0 events with errors; 36/39 done, 5.7 min elapsed
+[2026-10-15T01:39:14Z]   chunk dev/0034: 100 events, 1655 quotes, 65s, 0 events with errors; 37/39 done, 5.7 min elapsed
+[2026-10-15T01:39:18Z]   chunk dev/0036: 100 events, 1287 quotes, 65s, 0 events with errors; 38/39 done, 5.7 min elapsed
+[2026-10-15T01:39:21Z]   chunk dev/0037: 100 events, 1601 quotes, 64s, 0 events with errors; 39/39 done, 5.8 min elapsed
+[2026-10-15T01:39:21Z] dev: 39/39 chunks done, complete True, 348.1s this run
+[2026-10-15T01:39:25Z] assemble: wrote results_priced.parquet (54,840 quotes, 3,861 events) and results_events.parquet (3,861 events)
+[2026-10-15T01:39:29Z] summary written: results_price_summary.json
+[2026-10-15T01:42:03Z] check fd_grid_convergence: pass {"grids": [[400, 200], [800, 400], [1600, 800], [3200, 1600]], "note": "dev: development-sample quotes with their own rates (about 0-0.1% in 2020-2021); rate_stress_5.5pct: the same quotes and Kou-SEJ-Q parameters with r = 5.5%, where the early-exercise premium is large (no holdout data used)", "dev": {"n_quotes": 40, "n_events": 12, "eep_400x200": {"max_abs_err": 5.923414833564067e-05, "median_ab
+[2026-10-15T01:42:03Z] check calibration: pass {"attempted": 3845, "exact": 3650, "share_exact": 0.9453509453509453, "resid_quantiles": {"0.5": 1.7428058995960782e-11, "0.9": 6.53467712163902e-09, "0.99": 0.016188886517554724, "1.0": 0.12423739398903211}, "not_exact_dj_negative": 183, "not_exact_total": 195, "requadrature_max_abs_iv_diff": 3.093575706714091e-08}
+[2026-10-15T01:42:03Z] check cos_vs_quadrature: pass {"events": 8, "comparisons": 792, "max_abs_diff": 3.612402856845165e-07}
+[2026-10-15T01:42:03Z] check put_call_parity_european: pass {"comparisons": 396, "max_abs_violation_quadrature": 4.263256414560601e-14, "max_abs_violation_bs_models": 7.958078640513122e-13}
+[2026-10-15T01:42:03Z] check cos_vs_fd_european: pass {"quotes": 3191, "events": 387, "max_abs_diff": 0.007112880507236241, "median_abs_diff": 0.0001681546980130122, "max_over_half_spread": 0.010977103116138743}
+[2026-10-15T01:42:03Z] check nan_and_range: pass {}
+[2026-10-15T01:42:03Z] check bshv_iv_equals_sigma_hv: pass {"quotes": 54461, "well_conditioned": 54442, "max_abs_diff_well_conditioned": 1.500416457744791e-11, "max_abs_diff_all": 6.488365397322449e-06, "post_quotes": 42542, "post_well_conditioned": 42426, "post_max_abs_diff_well_conditioned": 1.6471823904851135e-11, "post_max_abs_diff_all": 0.005598128418140086}
+[2026-10-15T01:42:03Z] check kou_p_law_vs_event_laws: pass {"events": 1448, "max_rel_diff_var": 4.379507738449061e-15, "max_rel_diff_eta1": 2.3312237357998878e-15, "max_rel_diff_eta2": 2.1408458424887785e-15, "max_abs_diff_p": 0.0, "n_mismatch": 0}
+[2026-10-15T01:42:03Z] check crr_control_variate: pass {"quotes": 300, "steps": 500, "reference_steps": 4000, "max_rel_err": 0.00021369552531869118, "p99_rel_err": 0.00011609883759624556, "vectorised_vs_bench_max_abs": 1.1510792319313623e-12}
+[2026-10-15T01:42:03Z] check mkt_atm_at_atm_strike: pass {"quotes": 9127, "median_abs_diff_quote": 0.0037044242175139352, "pairs_both_kinds": 3837, "median_abs_diff_pair_mean": 1.3052376001132515e-06, "p95_abs_diff_pair_mean": 0.004317643865661115}
+[2026-10-15T01:42:03Z] dev diagnostics [all] 1386 events, 19373 quotes: BS-HV 12.84, CRR-HV 12.16, BS-IVlong 6.98, Mkt-ATM 4.04, DJ-hist 8.99, DJ-implied 4.04, Kou-SEJ-P 9.00, Kou-SEJ-Q 4.20, Kou-SEJ-Q-prereg 4.44
+[2026-10-15T01:42:03Z] dev diagnostics [not_in_calib] 4 events, 93 quotes: BS-HV 15.31, CRR-HV 15.22, BS-IVlong 7.06, Mkt-ATM 3.77, DJ-hist 5.61, DJ-implied 3.76, Kou-SEJ-P 8.11, Kou-SEJ-Q 3.62, Kou-SEJ-Q-prereg 3.78
+[2026-10-15T01:42:03Z] dev diagnostics [in_calib] 1384 events, 19280 quotes: BS-HV 12.84, CRR-HV 12.15, BS-IVlong 6.98, Mkt-ATM 4.05, DJ-hist 8.99, DJ-implied 4.05, Kou-SEJ-P 9.00, Kou-SEJ-Q 4.20, Kou-SEJ-Q-prereg 4.45
+[2026-10-15T01:42:12Z] holdout run under the freeze of 2026-10-14T22:05:43Z (3 amendments)
+[2026-10-15T01:42:18Z] holdout: 6135 events, 97129 kept quotes; inputs loaded in 6.0s; spec hash 9add41f09af4
+[2026-10-15T01:42:18Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 6135, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 5776, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 6132, "dj_available": 6132, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 9835, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 6.0}
+[2026-10-15T01:42:22Z]   62 chunks of <= 100 events, 0 already done, 62 to do with 8 workers
+[2026-10-15T01:43:30Z]   chunk holdout/0005: 100 events, 1467 quotes, 61s, 0 events with errors; 1/62 done, 1.3 min elapsed
+[2026-10-15T01:43:34Z]   chunk holdout/0003: 100 events, 1616 quotes, 65s, 0 events with errors; 2/62 done, 1.4 min elapsed
+[2026-10-15T01:43:34Z]   chunk holdout/0007: 100 events, 1206 quotes, 65s, 0 events with errors; 3/62 done, 1.4 min elapsed
+[2026-10-15T01:43:39Z]   chunk holdout/0002: 100 events, 1755 quotes, 70s, 0 events with errors; 4/62 done, 1.4 min elapsed
+[2026-10-15T01:43:39Z]   chunk holdout/0000: 100 events, 1941 quotes, 70s, 0 events with errors; 5/62 done, 1.4 min elapsed
+[2026-10-15T01:43:40Z]   chunk holdout/0006: 100 events, 1821 quotes, 71s, 0 events with errors; 6/62 done, 1.5 min elapsed
+[2026-10-15T01:43:41Z]   chunk holdout/0001: 100 events, 1999 quotes, 72s, 0 events with errors; 7/62 done, 1.5 min elapsed
+[2026-10-15T01:43:43Z]   chunk holdout/0004: 100 events, 1667 quotes, 75s, 0 events with errors; 8/62 done, 1.5 min elapsed
+[2026-10-15T01:44:37Z]   chunk holdout/0008: 100 events, 1351 quotes, 66s, 0 events with errors; 9/62 done, 2.4 min elapsed
+[2026-10-15T01:44:39Z]   chunk holdout/0010: 100 events, 1324 quotes, 65s, 0 events with errors; 10/62 done, 2.5 min elapsed
+[2026-10-15T01:44:45Z]   chunk holdout/0009: 100 events, 1489 quotes, 71s, 0 events with errors; 11/62 done, 2.5 min elapsed
+[2026-10-15T01:44:47Z]   chunk holdout/0012: 100 events, 1523 quotes, 69s, 0 events with errors; 12/62 done, 2.6 min elapsed
+[2026-10-15T01:44:48Z]   chunk holdout/0013: 100 events, 1265 quotes, 68s, 0 events with errors; 13/62 done, 2.6 min elapsed
+[2026-10-15T01:44:49Z]   chunk holdout/0011: 100 events, 1458 quotes, 70s, 0 events with errors; 14/62 done, 2.6 min elapsed
+[2026-10-15T01:44:52Z]   chunk holdout/0015: 100 events, 1347 quotes, 68s, 0 events with errors; 15/62 done, 2.7 min elapsed
+[2026-10-15T01:44:52Z]   chunk holdout/0014: 100 events, 2259 quotes, 71s, 0 events with errors; 16/62 done, 2.7 min elapsed
+[2026-10-15T01:45:49Z]   chunk holdout/0016: 100 events, 1933 quotes, 72s, 0 events with errors; 17/62 done, 3.6 min elapsed
+[2026-10-15T01:45:50Z]   chunk holdout/0018: 100 events, 1594 quotes, 65s, 0 events with errors; 18/62 done, 3.6 min elapsed
+[2026-10-15T01:45:51Z]   chunk holdout/0017: 100 events, 2034 quotes, 71s, 0 events with errors; 19/62 done, 3.6 min elapsed
+[2026-10-15T01:45:58Z]   chunk holdout/0019: 100 events, 1429 quotes, 71s, 0 events with errors; 20/62 done, 3.8 min elapsed
+[2026-10-15T01:46:00Z]   chunk holdout/0020: 100 events, 2015 quotes, 72s, 0 events with errors; 21/62 done, 3.8 min elapsed
+[2026-10-15T01:46:02Z]   chunk holdout/0023: 100 events, 1542 quotes, 70s, 0 events with errors; 22/62 done, 3.8 min elapsed
+[2026-10-15T01:46:07Z]   chunk holdout/0022: 100 events, 1902 quotes, 75s, 0 events with errors; 23/62 done, 3.9 min elapsed
+[2026-10-15T01:46:07Z]   chunk holdout/0021: 100 events, 1759 quotes, 78s, 0 events with errors; 24/62 done, 3.9 min elapsed
+[2026-10-15T01:47:06Z]   chunk holdout/0026: 100 events, 1364 quotes, 75s, 0 events with errors; 25/62 done, 4.9 min elapsed
+[2026-10-15T01:47:09Z]   chunk holdout/0025: 100 events, 1370 quotes, 79s, 0 events with errors; 26/62 done, 4.9 min elapsed
+[2026-10-15T01:47:10Z]   chunk holdout/0024: 100 events, 1647 quotes, 81s, 0 events with errors; 27/62 done, 5.0 min elapsed
+[2026-10-15T01:47:15Z]   chunk holdout/0027: 100 events, 1120 quotes, 77s, 0 events with errors; 28/62 done, 5.0 min elapsed
+[2026-10-15T01:47:18Z]   chunk holdout/0028: 100 events, 1743 quotes, 77s, 0 events with errors; 29/62 done, 5.1 min elapsed
+[2026-10-15T01:47:18Z]   chunk holdout/0029: 100 events, 1134 quotes, 76s, 0 events with errors; 30/62 done, 5.1 min elapsed
+[2026-10-15T01:47:24Z]   chunk holdout/0030: 100 events, 1442 quotes, 76s, 0 events with errors; 31/62 done, 5.2 min elapsed
+[2026-10-15T01:47:27Z]   chunk holdout/0031: 100 events, 1794 quotes, 80s, 0 events with errors; 32/62 done, 5.2 min elapsed
+[2026-10-15T01:48:22Z]   chunk holdout/0033: 100 events, 2032 quotes, 74s, 0 events with errors; 33/62 done, 6.2 min elapsed
+[2026-10-15T01:48:26Z]   chunk holdout/0032: 100 events, 1198 quotes, 80s, 0 events with errors; 34/62 done, 6.2 min elapsed
+[2026-10-15T01:48:32Z]   chunk holdout/0036: 100 events, 977 quotes, 74s, 0 events with errors; 35/62 done, 6.3 min elapsed
+[2026-10-15T01:48:36Z]   chunk holdout/0034: 100 events, 1672 quotes, 86s, 0 events with errors; 36/62 done, 6.4 min elapsed
+[2026-10-15T01:48:37Z]   chunk holdout/0035: 100 events, 1809 quotes, 82s, 0 events with errors; 37/62 done, 6.4 min elapsed
+[2026-10-15T01:48:40Z]   chunk holdout/0037: 100 events, 2090 quotes, 82s, 0 events with errors; 38/62 done, 6.5 min elapsed
+[2026-10-15T01:48:40Z]   chunk holdout/0039: 100 events, 2308 quotes, 73s, 0 events with errors; 39/62 done, 6.5 min elapsed
+[2026-10-15T01:48:41Z]   chunk holdout/0038: 100 events, 1541 quotes, 77s, 0 events with errors; 40/62 done, 6.5 min elapsed
+[2026-10-15T01:49:37Z]   chunk holdout/0041: 100 events, 1507 quotes, 71s, 0 events with errors; 41/62 done, 7.4 min elapsed
+[2026-10-15T01:49:44Z]   chunk holdout/0042: 100 events, 1484 quotes, 72s, 0 events with errors; 42/62 done, 7.5 min elapsed
+[2026-10-15T01:49:45Z]   chunk holdout/0040: 100 events, 1599 quotes, 82s, 0 events with errors; 43/62 done, 7.5 min elapsed
+[2026-10-15T01:49:53Z]   chunk holdout/0044: 100 events, 1190 quotes, 76s, 0 events with errors; 44/62 done, 7.7 min elapsed
+[2026-10-15T01:49:53Z]   chunk holdout/0043: 100 events, 1549 quotes, 77s, 0 events with errors; 45/62 done, 7.7 min elapsed
+[2026-10-15T01:49:57Z]   chunk holdout/0046: 100 events, 1591 quotes, 77s, 0 events with errors; 46/62 done, 7.7 min elapsed
+[2026-10-15T01:49:59Z]   chunk holdout/0047: 100 events, 1259 quotes, 78s, 0 events with errors; 47/62 done, 7.8 min elapsed
+[2026-10-15T01:49:59Z]   chunk holdout/0045: 100 events, 1728 quotes, 79s, 0 events with errors; 48/62 done, 7.8 min elapsed
+[2026-10-15T01:50:55Z]   chunk holdout/0049: 100 events, 1353 quotes, 71s, 0 events with errors; 49/62 done, 8.7 min elapsed
+[2026-10-15T01:50:57Z]   chunk holdout/0048: 100 events, 1766 quotes, 80s, 0 events with errors; 50/62 done, 8.7 min elapsed
+[2026-10-15T01:51:03Z]   chunk holdout/0051: 100 events, 1175 quotes, 70s, 0 events with errors; 51/62 done, 8.8 min elapsed
+[2026-10-15T01:51:03Z]   chunk holdout/0050: 100 events, 1474 quotes, 79s, 0 events with errors; 52/62 done, 8.9 min elapsed
+[2026-10-15T01:51:07Z]   chunk holdout/0052: 100 events, 1503 quotes, 74s, 0 events with errors; 53/62 done, 8.9 min elapsed
+[2026-10-15T01:51:13Z]   chunk holdout/0053: 100 events, 1279 quotes, 75s, 0 events with errors; 54/62 done, 9.0 min elapsed
+[2026-10-15T01:51:13Z]   chunk holdout/0054: 100 events, 1302 quotes, 74s, 0 events with errors; 55/62 done, 9.0 min elapsed
+[2026-10-15T01:51:19Z]   chunk holdout/0055: 100 events, 1953 quotes, 80s, 0 events with errors; 56/62 done, 9.1 min elapsed
+[2026-10-15T01:51:34Z]   chunk holdout/0061: 35 events, 404 quotes, 22s, 0 events with errors; 57/62 done, 9.4 min elapsed
+[2026-10-15T01:52:03Z]   chunk holdout/0057: 100 events, 1258 quotes, 66s, 0 events with errors; 58/62 done, 9.8 min elapsed
+[2026-10-15T01:52:04Z]   chunk holdout/0056: 100 events, 1989 quotes, 69s, 0 events with errors; 59/62 done, 9.9 min elapsed
+[2026-10-15T01:52:05Z]   chunk holdout/0059: 100 events, 1307 quotes, 61s, 0 events with errors; 60/62 done, 9.9 min elapsed
+[2026-10-15T01:52:10Z]   chunk holdout/0058: 100 events, 1733 quotes, 67s, 0 events with errors; 61/62 done, 10.0 min elapsed
+[2026-10-15T01:52:17Z]   chunk holdout/0060: 100 events, 1789 quotes, 70s, 0 events with errors; 62/62 done, 10.1 min elapsed
+[2026-10-15T01:52:17Z] holdout: 62/62 chunks done, complete True, 604.7s this run
+[2026-10-15T01:52:27Z] assemble: wrote results_priced.parquet (151,969 quotes, 9,996 events) and results_events.parquet (9,996 events)
+[2026-10-15T01:52:38Z] summary written: results_price_summary.json
+[2026-10-15T05:59:38Z] fd-check [dev]: 40 quotes, median EEP 3.07e-04; 400x200 max|dEEP| 6.10e-05 rel 5.72e-05 (45 ms); 800x400 max|dEEP| 1.70e-05 rel 1.91e-05 (109 ms); 1600x800 max|dEEP| 3.93e-06 rel 5.04e-06 (292 ms); chosen [400, 200], settings (400, 200)
+[2026-10-15T05:59:38Z] fd-check [rate_stress_5.5pct]: 40 quotes, median EEP 6.43e-02; 400x200 max|dEEP| 3.79e-04 rel 6.75e-05 (45 ms); 800x400 max|dEEP| 9.44e-05 rel 2.14e-05 (109 ms); 1600x800 max|dEEP| 1.97e-05 rel 5.33e-06 (293 ms); chosen [400, 200], settings (400, 200)
+[2026-10-15T05:59:38Z] fd-check verdict: pass
+[2026-10-15T11:34:58Z] fd-check [dev]: 40 quotes, median EEP 3.07e-04; 400x200 max|dEEP| 6.10e-05 rel 5.72e-05 (36 ms); 800x400 max|dEEP| 1.70e-05 rel 1.91e-05 (85 ms); 1600x800 max|dEEP| 3.93e-06 rel 5.04e-06 (209 ms); chosen [400, 200], settings (400, 200)
+[2026-10-15T11:34:58Z] fd-check [rate_stress_5.5pct]: 40 quotes, median EEP 6.43e-02; 400x200 max|dEEP| 3.79e-04 rel 6.75e-05 (35 ms); 800x400 max|dEEP| 9.44e-05 rel 2.14e-05 (82 ms); 1600x800 max|dEEP| 1.97e-05 rel 5.33e-06 (206 ms); chosen [400, 200], settings (400, 200)
+[2026-10-15T11:34:58Z] fd-check verdict: pass
+[2026-10-15T12:42:09Z] amendment recorded in spec_freeze.json: code release (kousej package): portable paths and interface fixes; no number of the frozen specification changes. data.py: the options database is found through options_db_path() (environment variable KOUSEJ_OPTIONS_DB, else data/external/ in the paper folder, else the file next to the paper folder, the path used so far) instead of an absolute default path; importing the module creates no folder (ensure_dirs(), called by code/scripts/_bootstrap.py; KOUSEJ_PAPER_DIR may name the paper folder); opt_scan() names the remedy when the file is absent; SQL literals of numpy scalars and booleans; keyword forms bs_price_vec, bs_vega_vec, bs_delta_vec, implied_vol_vec (the positional functions call them; same arithmetic); docstrings. fd.py: Grid(x_center=...) within one step of ln K moves the centre to ln K instead of shrinking the domain to |ln K - x_center| M/2 (a bug of a public option; the pricing uses x_center=None, the verification centres at least 2.7 steps away, so no frozen or verification number changes); FDResult.price/delta/gamma/theta raise ValueError outside the grid instead of extrapolating the spline (0 of the FD-priced quotes lie outside their grid) and return a float only for a scalar argument; docstrings, including the different american defaults of IMEXCNABSolver (False) and price_fd (True). bench.py: dj_decompose documents its convention for an inverted term structure and returns the signed diffusion variance with return_var=True (default output unchanged). model.py, plotting.py: docstrings only. (files ['code/kousej/bench.py', 'code/kousej/data.py', 'code/kousej/fd.py', 'code/kousej/model.py', 'code/kousej/plotting.py']; changed, not covered: ['code/scripts/recent_price.py', 'code/scripts/results_price.py'])
+[2026-10-15T12:45:57Z] amendment recorded in spec_freeze.json: bug fix of the ex-ante block of recent_price.py and non-numerical text; no price of the main study or of the recent study changed. (1) The ex-ante table (Appendix E) took the calibration pair and every column from the nearest quoted expiration, which for 20 of its 22 priced events expires before the announcement; the block now keeps only the expirations that contain the announcement (the rule of price_event and of the recent study), takes the ATM straddle and the 25-delta quotes from quotes that pass the quote filters, and prints an undefined straddle as '--' instead of 0.0. NVDA and DIS, excluded before because their second quoted expiration preceded the event, are now priced. The snapshot is that of 12 October 2026 and the first scheduled announcement is on 20 October 2026, so the corrected table is still ex ante; the superseded table is archived by code/scripts/exante_stamp.py --archive. (2) Text only: invalid escape sequences in two table strings made raw strings (same output), table cells print a math minus and no negative zero, captions of recent_errors, recent_predictions, recent_byname and exante_forecasts corrected, the P6 row of recent_predictions labeled as a gain, the showcase figure's labels, legend and ticks fixed, the docstring reworded. (3) results_price.py: the warning filter around the import of recent_price removed (no longer needed) and --amend-files added. (files ['code/scripts/results_price.py', 'code/scripts/recent_price.py']; changed, not covered: [])
+[2026-10-15T12:51:39Z] dev: 3861 events, 54840 kept quotes; inputs loaded in 61.5s; spec hash 89a015b9f64c
+[2026-10-15T12:51:39Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 3861, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 1368, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 3845, "dj_available": 3845, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 6097, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 61.5}
+[2026-10-15T12:52:06Z]   39 chunks of <= 100 events, 0 already done, 39 to do with 8 workers
+[2026-10-15T13:00:02Z]   chunk dev/0004: 100 events, 1245 quotes, 399s, 0 events with errors; 1/39 done, 9.4 min elapsed
+[2026-10-15T13:00:13Z]   chunk dev/0002: 100 events, 1453 quotes, 414s, 0 events with errors; 2/39 done, 9.6 min elapsed
+[2026-10-15T13:00:21Z]   chunk dev/0001: 100 events, 1382 quotes, 422s, 0 events with errors; 3/39 done, 9.7 min elapsed
+[2026-10-15T13:00:21Z]   chunk dev/0005: 100 events, 1323 quotes, 417s, 0 events with errors; 4/39 done, 9.7 min elapsed
+[2026-10-15T13:00:25Z]   chunk dev/0003: 100 events, 1463 quotes, 424s, 0 events with errors; 5/39 done, 9.8 min elapsed
+[2026-10-15T13:00:25Z]   chunk dev/0000: 100 events, 1789 quotes, 428s, 0 events with errors; 6/39 done, 9.8 min elapsed
+[2026-10-15T13:00:31Z]   chunk dev/0007: 100 events, 1374 quotes, 426s, 0 events with errors; 7/39 done, 9.9 min elapsed
+[2026-10-15T13:00:43Z]   chunk dev/0006: 100 events, 1133 quotes, 439s, 0 events with errors; 8/39 done, 10.1 min elapsed
+[2026-10-15T13:04:42Z]   chunk dev/0008: 100 events, 1374 quotes, 279s, 0 events with errors; 9/39 done, 14.1 min elapsed
+[2026-10-15T13:04:58Z]   chunk dev/0011: 100 events, 1393 quotes, 277s, 0 events with errors; 10/39 done, 14.4 min elapsed
+[2026-10-15T13:04:59Z]   chunk dev/0009: 100 events, 1550 quotes, 285s, 0 events with errors; 11/39 done, 14.4 min elapsed
+[2026-10-15T13:05:05Z]   chunk dev/0012: 100 events, 1465 quotes, 281s, 0 events with errors; 12/39 done, 14.5 min elapsed
+[2026-10-15T13:05:07Z]   chunk dev/0014: 100 events, 1438 quotes, 276s, 0 events with errors; 13/39 done, 14.5 min elapsed
+[2026-10-15T13:05:20Z]   chunk dev/0013: 100 events, 1767 quotes, 295s, 0 events with errors; 14/39 done, 14.7 min elapsed
+[2026-10-15T13:05:23Z]   chunk dev/0010: 100 events, 1351 quotes, 302s, 0 events with errors; 15/39 done, 14.8 min elapsed
+[2026-10-15T13:05:25Z]   chunk dev/0015: 100 events, 1485 quotes, 282s, 0 events with errors; 16/39 done, 14.8 min elapsed
+[2026-10-15T13:10:27Z]   chunk dev/0016: 100 events, 1095 quotes, 346s, 0 events with errors; 17/39 done, 19.8 min elapsed
+[2026-10-15T13:10:55Z]   chunk dev/0018: 100 events, 1188 quotes, 356s, 0 events with errors; 18/39 done, 20.3 min elapsed
+[2026-10-15T13:11:08Z]   chunk dev/0017: 100 events, 1568 quotes, 369s, 0 events with errors; 19/39 done, 20.5 min elapsed
+[2026-10-15T13:11:20Z]   chunk dev/0021: 100 events, 1461 quotes, 360s, 0 events with errors; 20/39 done, 20.7 min elapsed
+[2026-10-15T13:11:22Z]   chunk dev/0020: 100 events, 1493 quotes, 375s, 0 events with errors; 21/39 done, 20.7 min elapsed
+[2026-10-15T13:11:39Z]   chunk dev/0019: 100 events, 1333 quotes, 394s, 0 events with errors; 22/39 done, 21.0 min elapsed
+[2026-10-15T13:11:58Z]   chunk dev/0023: 100 events, 1225 quotes, 393s, 0 events with errors; 23/39 done, 21.3 min elapsed
+[2026-10-15T13:12:13Z]   chunk dev/0022: 100 events, 1506 quotes, 410s, 0 events with errors; 24/39 done, 21.6 min elapsed
+[2026-10-15T13:15:34Z]   chunk dev/0024: 100 events, 1797 quotes, 307s, 0 events with errors; 25/39 done, 24.9 min elapsed
+[2026-10-15T13:15:35Z]   chunk dev/0025: 100 events, 1262 quotes, 280s, 0 events with errors; 26/39 done, 25.0 min elapsed
+[2026-10-15T13:15:49Z]   chunk dev/0027: 100 events, 1109 quotes, 268s, 0 events with errors; 27/39 done, 25.2 min elapsed
+[2026-10-15T13:15:50Z]   chunk dev/0026: 100 events, 1523 quotes, 282s, 0 events with errors; 28/39 done, 25.2 min elapsed
+[2026-10-15T13:15:53Z]   chunk dev/0029: 100 events, 1197 quotes, 254s, 0 events with errors; 29/39 done, 25.3 min elapsed
+[2026-10-15T13:16:14Z]   chunk dev/0028: 100 events, 1652 quotes, 292s, 0 events with errors; 30/39 done, 25.6 min elapsed
+[2026-10-15T13:16:27Z]   chunk dev/0030: 100 events, 1446 quotes, 269s, 0 events with errors; 31/39 done, 25.8 min elapsed
+[2026-10-15T13:16:30Z]   chunk dev/0031: 100 events, 1333 quotes, 257s, 0 events with errors; 32/39 done, 25.9 min elapsed
+[2026-10-15T13:18:34Z]   chunk dev/0038: 61 events, 945 quotes, 127s, 0 events with errors; 33/39 done, 27.9 min elapsed
+[2026-10-15T13:18:50Z]   chunk dev/0033: 100 events, 1094 quotes, 195s, 0 events with errors; 34/39 done, 28.2 min elapsed
+[2026-10-15T13:18:52Z]   chunk dev/0032: 100 events, 1611 quotes, 198s, 0 events with errors; 35/39 done, 28.2 min elapsed
+[2026-10-15T13:19:06Z]   chunk dev/0035: 100 events, 1474 quotes, 195s, 0 events with errors; 36/39 done, 28.5 min elapsed
+[2026-10-15T13:19:12Z]   chunk dev/0034: 100 events, 1655 quotes, 203s, 0 events with errors; 37/39 done, 28.6 min elapsed
+[2026-10-15T13:19:21Z]   chunk dev/0036: 100 events, 1287 quotes, 209s, 0 events with errors; 38/39 done, 28.7 min elapsed
+[2026-10-15T13:19:34Z]   chunk dev/0037: 100 events, 1601 quotes, 200s, 0 events with errors; 39/39 done, 28.9 min elapsed
+[2026-10-15T13:19:35Z] dev: 39/39 chunks done, complete True, 1738.0s this run
+[2026-10-15T13:19:45Z] assemble: wrote results_priced.parquet (54,840 quotes, 3,861 events) and results_events.parquet (3,861 events)
+[2026-10-15T13:19:55Z] summary written: results_price_summary.json
+[2026-10-15T13:20:11Z] holdout run under the freeze of 2026-10-14T22:05:43Z (6 amendments)
+[2026-10-15T13:20:31Z] holdout: 6135 events, 97129 kept quotes; inputs loaded in 19.6s; spec hash 89a015b9f64c
+[2026-10-15T13:20:31Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 6135, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 5776, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 6132, "dj_available": 6132, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 9835, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 19.6}
+[2026-10-15T13:20:38Z]   62 chunks of <= 100 events, 0 already done, 62 to do with 8 workers
+[2026-10-15T13:24:35Z]   chunk holdout/0002: 100 events, 1755 quotes, 216s, 0 events with errors; 1/62 done, 4.4 min elapsed
+[2026-10-15T13:24:36Z]   chunk holdout/0007: 100 events, 1206 quotes, 216s, 0 events with errors; 2/62 done, 4.4 min elapsed
+[2026-10-15T13:24:38Z]   chunk holdout/0005: 100 events, 1467 quotes, 218s, 0 events with errors; 3/62 done, 4.4 min elapsed
+[2026-10-15T13:24:43Z]   chunk holdout/0003: 100 events, 1616 quotes, 224s, 0 events with errors; 4/62 done, 4.5 min elapsed
+[2026-10-15T13:24:47Z]   chunk holdout/0006: 100 events, 1821 quotes, 228s, 0 events with errors; 5/62 done, 4.6 min elapsed
+[2026-10-15T13:24:49Z]   chunk holdout/0004: 100 events, 1667 quotes, 229s, 0 events with errors; 6/62 done, 4.6 min elapsed
+[2026-10-15T13:24:51Z]   chunk holdout/0000: 100 events, 1941 quotes, 232s, 0 events with errors; 7/62 done, 4.7 min elapsed
+[2026-10-15T13:25:13Z]   chunk holdout/0001: 100 events, 1999 quotes, 254s, 0 events with errors; 8/62 done, 5.0 min elapsed
+[2026-10-15T13:27:54Z]   chunk holdout/0010: 100 events, 1324 quotes, 196s, 0 events with errors; 9/62 done, 7.7 min elapsed
+[2026-10-15T13:27:54Z]   chunk holdout/0008: 100 events, 1351 quotes, 199s, 0 events with errors; 10/62 done, 7.7 min elapsed
+[2026-10-15T13:28:10Z]   chunk holdout/0013: 100 events, 1265 quotes, 201s, 0 events with errors; 11/62 done, 8.0 min elapsed
+[2026-10-15T13:28:11Z]   chunk holdout/0011: 100 events, 1458 quotes, 207s, 0 events with errors; 12/62 done, 8.0 min elapsed
+[2026-10-15T13:28:11Z]   chunk holdout/0012: 100 events, 1523 quotes, 204s, 0 events with errors; 13/62 done, 8.0 min elapsed
+[2026-10-15T13:28:14Z]   chunk holdout/0009: 100 events, 1489 quotes, 218s, 0 events with errors; 14/62 done, 8.0 min elapsed
+[2026-10-15T13:28:26Z]   chunk holdout/0014: 100 events, 2259 quotes, 215s, 0 events with errors; 15/62 done, 8.3 min elapsed
+[2026-10-15T13:28:36Z]   chunk holdout/0015: 100 events, 1347 quotes, 203s, 0 events with errors; 16/62 done, 8.4 min elapsed
+[2026-10-15T13:31:30Z]   chunk holdout/0018: 100 events, 1594 quotes, 200s, 0 events with errors; 17/62 done, 11.3 min elapsed
+[2026-10-15T13:31:33Z]   chunk holdout/0017: 100 events, 2034 quotes, 218s, 0 events with errors; 18/62 done, 11.4 min elapsed
+[2026-10-15T13:31:36Z]   chunk holdout/0016: 100 events, 1933 quotes, 222s, 0 events with errors; 19/62 done, 11.4 min elapsed
+[2026-10-15T13:31:40Z]   chunk holdout/0019: 100 events, 1429 quotes, 210s, 0 events with errors; 20/62 done, 11.5 min elapsed
+[2026-10-15T13:31:51Z]   chunk holdout/0020: 100 events, 2015 quotes, 220s, 0 events with errors; 21/62 done, 11.7 min elapsed
+[2026-10-15T13:32:03Z]   chunk holdout/0023: 100 events, 1542 quotes, 206s, 0 events with errors; 22/62 done, 11.9 min elapsed
+[2026-10-15T13:32:04Z]   chunk holdout/0022: 100 events, 1902 quotes, 218s, 0 events with errors; 23/62 done, 11.9 min elapsed
+[2026-10-15T13:32:05Z]   chunk holdout/0021: 100 events, 1759 quotes, 232s, 0 events with errors; 24/62 done, 11.9 min elapsed
+[2026-10-15T13:35:27Z]   chunk holdout/0026: 100 events, 1364 quotes, 230s, 0 events with errors; 25/62 done, 15.3 min elapsed
+[2026-10-15T13:35:39Z]   chunk holdout/0027: 100 events, 1120 quotes, 238s, 0 events with errors; 26/62 done, 15.5 min elapsed
+[2026-10-15T13:35:44Z]   chunk holdout/0025: 100 events, 1370 quotes, 251s, 0 events with errors; 27/62 done, 15.5 min elapsed
+[2026-10-15T13:36:01Z]   chunk holdout/0024: 100 events, 1647 quotes, 271s, 0 events with errors; 28/62 done, 15.8 min elapsed
+[2026-10-15T13:36:17Z]   chunk holdout/0028: 100 events, 1743 quotes, 266s, 0 events with errors; 29/62 done, 16.1 min elapsed
+[2026-10-15T13:36:26Z]   chunk holdout/0029: 100 events, 1134 quotes, 263s, 0 events with errors; 30/62 done, 16.2 min elapsed
+[2026-10-15T13:36:33Z]   chunk holdout/0030: 100 events, 1442 quotes, 269s, 0 events with errors; 31/62 done, 16.4 min elapsed
+[2026-10-15T13:36:43Z]   chunk holdout/0031: 100 events, 1794 quotes, 278s, 0 events with errors; 32/62 done, 16.5 min elapsed
+[2026-10-15T13:39:30Z]   chunk holdout/0033: 100 events, 2032 quotes, 232s, 0 events with errors; 33/62 done, 19.3 min elapsed
+[2026-10-15T13:39:51Z]   chunk holdout/0032: 100 events, 1198 quotes, 264s, 0 events with errors; 34/62 done, 19.7 min elapsed
+[2026-10-15T13:40:09Z]   chunk holdout/0035: 100 events, 1809 quotes, 248s, 0 events with errors; 35/62 done, 20.0 min elapsed
+[2026-10-15T13:40:12Z]   chunk holdout/0036: 100 events, 977 quotes, 235s, 0 events with errors; 36/62 done, 20.0 min elapsed
+[2026-10-15T13:40:27Z]   chunk holdout/0038: 100 events, 1541 quotes, 233s, 0 events with errors; 37/62 done, 20.3 min elapsed
+[2026-10-15T13:40:33Z]   chunk holdout/0034: 100 events, 1672 quotes, 289s, 0 events with errors; 38/62 done, 20.4 min elapsed
+[2026-10-15T13:40:35Z]   chunk holdout/0039: 100 events, 2308 quotes, 232s, 0 events with errors; 39/62 done, 20.4 min elapsed
+[2026-10-15T13:40:44Z]   chunk holdout/0037: 100 events, 2090 quotes, 258s, 0 events with errors; 40/62 done, 20.5 min elapsed
+[2026-10-15T13:44:05Z]   chunk holdout/0041: 100 events, 1507 quotes, 254s, 0 events with errors; 41/62 done, 23.9 min elapsed
+[2026-10-15T13:44:22Z]   chunk holdout/0040: 100 events, 1599 quotes, 292s, 0 events with errors; 42/62 done, 24.2 min elapsed
+[2026-10-15T13:44:24Z]   chunk holdout/0042: 100 events, 1484 quotes, 255s, 0 events with errors; 43/62 done, 24.2 min elapsed
+[2026-10-15T13:44:28Z]   chunk holdout/0043: 100 events, 1549 quotes, 256s, 0 events with errors; 44/62 done, 24.3 min elapsed
+[2026-10-15T13:44:46Z]   chunk holdout/0044: 100 events, 1190 quotes, 259s, 0 events with errors; 45/62 done, 24.6 min elapsed
+[2026-10-15T13:44:48Z]   chunk holdout/0045: 100 events, 1728 quotes, 255s, 0 events with errors; 46/62 done, 24.6 min elapsed
+[2026-10-15T13:44:57Z]   chunk holdout/0046: 100 events, 1591 quotes, 262s, 0 events with errors; 47/62 done, 24.8 min elapsed
+[2026-10-15T13:44:58Z]   chunk holdout/0047: 100 events, 1259 quotes, 254s, 0 events with errors; 48/62 done, 24.8 min elapsed
+[2026-10-15T13:47:41Z]   chunk holdout/0049: 100 events, 1353 quotes, 199s, 0 events with errors; 49/62 done, 27.5 min elapsed
+[2026-10-15T13:47:44Z]   chunk holdout/0051: 100 events, 1175 quotes, 196s, 0 events with errors; 50/62 done, 27.6 min elapsed
+[2026-10-15T13:47:50Z]   chunk holdout/0048: 100 events, 1766 quotes, 225s, 0 events with errors; 51/62 done, 27.6 min elapsed
+[2026-10-15T13:48:04Z]   chunk holdout/0050: 100 events, 1474 quotes, 219s, 0 events with errors; 52/62 done, 27.9 min elapsed
+[2026-10-15T13:48:16Z]   chunk holdout/0052: 100 events, 1503 quotes, 210s, 0 events with errors; 53/62 done, 28.1 min elapsed
+[2026-10-15T13:48:20Z]   chunk holdout/0053: 100 events, 1279 quotes, 211s, 0 events with errors; 54/62 done, 28.1 min elapsed
+[2026-10-15T13:48:35Z]   chunk holdout/0054: 100 events, 1302 quotes, 217s, 0 events with errors; 55/62 done, 28.4 min elapsed
+[2026-10-15T13:48:46Z]   chunk holdout/0055: 100 events, 1953 quotes, 229s, 0 events with errors; 56/62 done, 28.6 min elapsed
+[2026-10-15T13:49:32Z]   chunk holdout/0061: 35 events, 404 quotes, 72s, 0 events with errors; 57/62 done, 29.3 min elapsed
+[2026-10-15T13:51:16Z]   chunk holdout/0057: 100 events, 1258 quotes, 212s, 0 events with errors; 58/62 done, 31.1 min elapsed
+[2026-10-15T13:51:17Z]   chunk holdout/0059: 100 events, 1307 quotes, 193s, 0 events with errors; 59/62 done, 31.1 min elapsed
+[2026-10-15T13:51:20Z]   chunk holdout/0056: 100 events, 1989 quotes, 219s, 0 events with errors; 60/62 done, 31.2 min elapsed
+[2026-10-15T13:51:24Z]   chunk holdout/0058: 100 events, 1733 quotes, 214s, 0 events with errors; 61/62 done, 31.2 min elapsed
+[2026-10-15T13:51:53Z]   chunk holdout/0060: 100 events, 1789 quotes, 217s, 0 events with errors; 62/62 done, 31.7 min elapsed
+[2026-10-15T13:51:54Z] holdout: 62/62 chunks done, complete True, 1903.3s this run
+[2026-10-15T13:52:11Z] assemble: wrote results_priced.parquet (151,969 quotes, 9,996 events) and results_events.parquet (9,996 events)
+[2026-10-15T13:52:35Z] summary written: results_price_summary.json
+[2026-10-15T13:53:09Z] assemble: wrote results_priced.parquet (151,969 quotes, 9,996 events) and results_events.parquet (9,996 events)
+[2026-10-15T13:53:32Z] summary written: results_price_summary.json
+[2026-10-15T13:55:29Z] assemble: wrote results_priced.parquet (151,969 quotes, 9,996 events) and results_events.parquet (9,996 events)
+[2026-10-15T13:55:53Z] summary written: results_price_summary.json
+[2026-10-15T13:57:04Z] assemble: wrote results_priced.parquet (151,969 quotes, 9,996 events) and results_events.parquet (9,996 events)
+[2026-10-15T13:57:23Z] summary written: results_price_summary.json
+[2026-10-15T14:20:08Z] amendment recorded in spec_freeze.json: code release (non-numerical text and interfaces): corrected docstrings and run options; no number of the frozen specification changes (files ['code/scripts/results_price.py', 'code/scripts/recent_price.py', 'code/kousej/data.py', 'code/kousej/fd.py', 'code/kousej/model.py', 'code/kousej/plotting.py']; changed, not covered: [])
+[2026-10-15T14:21:03Z] dev: 3861 events, 54840 kept quotes; inputs loaded in 9.6s; spec hash fc9dc7a8434b
+[2026-10-15T14:21:03Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 3861, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 1368, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 3845, "dj_available": 3845, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 6097, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 9.6}
+[2026-10-15T14:21:07Z]   39 chunks of <= 100 events, 0 already done, 39 to do with 8 workers
+[2026-10-15T14:24:41Z]   chunk dev/0004: 100 events, 1245 quotes, 190s, 0 events with errors; 1/39 done, 3.8 min elapsed
+[2026-10-15T14:24:51Z]   chunk dev/0005: 100 events, 1323 quotes, 200s, 0 events with errors; 2/39 done, 4.0 min elapsed
+[2026-10-15T14:24:52Z]   chunk dev/0002: 100 events, 1453 quotes, 201s, 0 events with errors; 3/39 done, 4.0 min elapsed
+[2026-10-15T14:24:54Z]   chunk dev/0000: 100 events, 1789 quotes, 204s, 0 events with errors; 4/39 done, 4.0 min elapsed
+[2026-10-15T14:24:57Z]   chunk dev/0001: 100 events, 1382 quotes, 206s, 0 events with errors; 5/39 done, 4.1 min elapsed
+[2026-10-15T14:25:00Z]   chunk dev/0003: 100 events, 1463 quotes, 209s, 0 events with errors; 6/39 done, 4.1 min elapsed
+[2026-10-15T14:25:08Z]   chunk dev/0007: 100 events, 1374 quotes, 216s, 0 events with errors; 7/39 done, 4.2 min elapsed
+[2026-10-15T14:25:18Z]   chunk dev/0006: 100 events, 1133 quotes, 226s, 0 events with errors; 8/39 done, 4.4 min elapsed
+[2026-10-15T17:33:28Z] dev: 3861 events, 54840 kept quotes; inputs loaded in 3.9s; spec hash fc9dc7a8434b
+[2026-10-15T17:33:28Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 3861, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 1368, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 3845, "dj_available": 3845, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 6097, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 3.9}
+[2026-10-15T17:33:29Z]   39 chunks of <= 100 events, 8 already done, 31 to do with 8 workers
+[2026-10-15T17:34:34Z]   chunk dev/0014: 100 events, 1438 quotes, 60s, 0 events with errors; 9/39 done, 1.2 min elapsed
+[2026-10-15T17:34:34Z]   chunk dev/0008: 100 events, 1374 quotes, 60s, 0 events with errors; 10/39 done, 1.2 min elapsed
+[2026-10-15T17:34:37Z]   chunk dev/0011: 100 events, 1393 quotes, 63s, 0 events with errors; 11/39 done, 1.2 min elapsed
+[2026-10-15T17:34:39Z]   chunk dev/0012: 100 events, 1465 quotes, 64s, 0 events with errors; 12/39 done, 1.2 min elapsed
+[2026-10-15T17:34:39Z]   chunk dev/0015: 100 events, 1485 quotes, 64s, 0 events with errors; 13/39 done, 1.2 min elapsed
+[2026-10-15T17:34:40Z]   chunk dev/0013: 100 events, 1767 quotes, 66s, 0 events with errors; 14/39 done, 1.3 min elapsed
+[2026-10-15T17:34:41Z]   chunk dev/0010: 100 events, 1351 quotes, 67s, 0 events with errors; 15/39 done, 1.3 min elapsed
+[2026-10-15T17:34:41Z]   chunk dev/0009: 100 events, 1550 quotes, 67s, 0 events with errors; 16/39 done, 1.3 min elapsed
+[2026-10-15T17:35:39Z]   chunk dev/0016: 100 events, 1095 quotes, 65s, 0 events with errors; 17/39 done, 2.2 min elapsed
+[2026-10-15T17:35:42Z]   chunk dev/0018: 100 events, 1188 quotes, 65s, 0 events with errors; 18/39 done, 2.3 min elapsed
+[2026-10-15T17:35:42Z]   chunk dev/0017: 100 events, 1568 quotes, 68s, 0 events with errors; 19/39 done, 2.3 min elapsed
+[2026-10-15T17:35:45Z]   chunk dev/0021: 100 events, 1461 quotes, 64s, 0 events with errors; 20/39 done, 2.3 min elapsed
+[2026-10-15T17:35:46Z]   chunk dev/0020: 100 events, 1493 quotes, 67s, 0 events with errors; 21/39 done, 2.4 min elapsed
+[2026-10-15T17:35:49Z]   chunk dev/0019: 100 events, 1333 quotes, 70s, 0 events with errors; 22/39 done, 2.4 min elapsed
+[2026-10-15T17:35:52Z]   chunk dev/0023: 100 events, 1225 quotes, 70s, 0 events with errors; 23/39 done, 2.5 min elapsed
+[2026-10-15T17:35:54Z]   chunk dev/0022: 100 events, 1506 quotes, 73s, 0 events with errors; 24/39 done, 2.5 min elapsed
+[2026-10-15T17:36:50Z]   chunk dev/0027: 100 events, 1109 quotes, 66s, 0 events with errors; 25/39 done, 3.4 min elapsed
+[2026-10-15T17:36:52Z]   chunk dev/0025: 100 events, 1262 quotes, 69s, 0 events with errors; 26/39 done, 3.5 min elapsed
+[2026-10-15T17:36:54Z]   chunk dev/0024: 100 events, 1797 quotes, 75s, 0 events with errors; 27/39 done, 3.5 min elapsed
+[2026-10-15T17:36:54Z]   chunk dev/0026: 100 events, 1523 quotes, 72s, 0 events with errors; 28/39 done, 3.5 min elapsed
+[2026-10-15T17:36:56Z]   chunk dev/0029: 100 events, 1197 quotes, 67s, 0 events with errors; 29/39 done, 3.5 min elapsed
+[2026-10-15T17:37:01Z]   chunk dev/0028: 100 events, 1652 quotes, 75s, 0 events with errors; 30/39 done, 3.6 min elapsed
+[2026-10-15T17:37:02Z]   chunk dev/0030: 100 events, 1446 quotes, 70s, 0 events with errors; 31/39 done, 3.6 min elapsed
+[2026-10-15T17:37:02Z]   chunk dev/0031: 100 events, 1333 quotes, 68s, 0 events with errors; 32/39 done, 3.6 min elapsed
+[2026-10-15T17:37:41Z]   chunk dev/0038: 61 events, 945 quotes, 40s, 0 events with errors; 33/39 done, 4.3 min elapsed
+[2026-10-15T17:37:55Z]   chunk dev/0032: 100 events, 1611 quotes, 65s, 0 events with errors; 34/39 done, 4.5 min elapsed
+[2026-10-15T17:37:57Z]   chunk dev/0033: 100 events, 1094 quotes, 66s, 0 events with errors; 35/39 done, 4.5 min elapsed
+[2026-10-15T17:38:01Z]   chunk dev/0035: 100 events, 1474 quotes, 67s, 0 events with errors; 36/39 done, 4.6 min elapsed
+[2026-10-15T17:38:02Z]   chunk dev/0034: 100 events, 1655 quotes, 68s, 0 events with errors; 37/39 done, 4.6 min elapsed
+[2026-10-15T17:38:04Z]   chunk dev/0036: 100 events, 1287 quotes, 69s, 0 events with errors; 38/39 done, 4.7 min elapsed
+[2026-10-15T17:38:07Z]   chunk dev/0037: 100 events, 1601 quotes, 66s, 0 events with errors; 39/39 done, 4.7 min elapsed
+[2026-10-15T17:38:07Z] dev: 39/39 chunks done, complete True, 282.9s this run
+[2026-10-15T17:38:10Z] assemble: wrote results_priced.parquet (54,840 quotes, 3,861 events) and results_events.parquet (3,861 events)
+[2026-10-15T17:38:14Z] summary written: results_price_summary.json
+[2026-10-15T17:38:19Z] holdout run under the freeze of 2026-10-14T22:05:43Z (8 amendments)
+[2026-10-15T17:38:28Z] holdout: 6135 events, 97129 kept quotes; inputs loaded in 9.6s; spec hash fc9dc7a8434b
+[2026-10-15T17:38:28Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 6135, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 5776, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 6132, "dj_available": 6132, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 9835, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 9.6}
+[2026-10-15T17:38:31Z]   62 chunks of <= 100 events, 0 already done, 62 to do with 8 workers
+[2026-10-15T17:40:40Z]   chunk holdout/0005: 100 events, 1467 quotes, 120s, 0 events with errors; 1/62 done, 2.3 min elapsed
+[2026-10-15T17:40:50Z]   chunk holdout/0007: 100 events, 1206 quotes, 130s, 0 events with errors; 2/62 done, 2.5 min elapsed
+[2026-10-15T17:40:54Z]   chunk holdout/0003: 100 events, 1616 quotes, 135s, 0 events with errors; 3/62 done, 2.6 min elapsed
+[2026-10-15T17:40:58Z]   chunk holdout/0002: 100 events, 1755 quotes, 138s, 0 events with errors; 4/62 done, 2.6 min elapsed
+[2026-10-15T17:40:59Z]   chunk holdout/0000: 100 events, 1941 quotes, 140s, 0 events with errors; 5/62 done, 2.7 min elapsed
+[2026-10-15T17:41:00Z]   chunk holdout/0006: 100 events, 1821 quotes, 141s, 0 events with errors; 6/62 done, 2.7 min elapsed
+[2026-10-15T17:41:01Z]   chunk holdout/0001: 100 events, 1999 quotes, 142s, 0 events with errors; 7/62 done, 2.7 min elapsed
+[2026-10-15T17:41:04Z]   chunk holdout/0004: 100 events, 1667 quotes, 145s, 0 events with errors; 8/62 done, 2.8 min elapsed
+[2026-10-15T17:41:58Z]   chunk holdout/0008: 100 events, 1351 quotes, 78s, 0 events with errors; 9/62 done, 3.7 min elapsed
+[2026-10-15T17:42:04Z]   chunk holdout/0010: 100 events, 1324 quotes, 69s, 0 events with errors; 10/62 done, 3.7 min elapsed
+[2026-10-15T17:42:08Z]   chunk holdout/0009: 100 events, 1489 quotes, 78s, 0 events with errors; 11/62 done, 3.8 min elapsed
+[2026-10-15T17:42:11Z]   chunk holdout/0012: 100 events, 1523 quotes, 72s, 0 events with errors; 12/62 done, 3.9 min elapsed
+[2026-10-15T17:42:12Z]   chunk holdout/0011: 100 events, 1458 quotes, 74s, 0 events with errors; 13/62 done, 3.9 min elapsed
+[2026-10-15T17:42:12Z]   chunk holdout/0013: 100 events, 1265 quotes, 72s, 0 events with errors; 14/62 done, 3.9 min elapsed
+[2026-10-15T17:42:16Z]   chunk holdout/0014: 100 events, 2259 quotes, 74s, 0 events with errors; 15/62 done, 3.9 min elapsed
+[2026-10-15T17:42:16Z]   chunk holdout/0015: 100 events, 1347 quotes, 72s, 0 events with errors; 16/62 done, 4.0 min elapsed
+[2026-10-15T17:43:15Z]   chunk holdout/0016: 100 events, 1933 quotes, 77s, 0 events with errors; 17/62 done, 4.9 min elapsed
+[2026-10-15T17:43:16Z]   chunk holdout/0018: 100 events, 1594 quotes, 68s, 0 events with errors; 18/62 done, 5.0 min elapsed
+[2026-10-15T17:43:18Z]   chunk holdout/0017: 100 events, 2034 quotes, 75s, 0 events with errors; 19/62 done, 5.0 min elapsed
+[2026-10-15T17:43:24Z]   chunk holdout/0019: 100 events, 1429 quotes, 73s, 0 events with errors; 20/62 done, 5.1 min elapsed
+[2026-10-15T17:43:25Z]   chunk holdout/0020: 100 events, 2015 quotes, 73s, 0 events with errors; 21/62 done, 5.1 min elapsed
+[2026-10-15T17:43:27Z]   chunk holdout/0023: 100 events, 1542 quotes, 71s, 0 events with errors; 22/62 done, 5.1 min elapsed
+[2026-10-15T17:43:31Z]   chunk holdout/0022: 100 events, 1902 quotes, 76s, 0 events with errors; 23/62 done, 5.2 min elapsed
+[2026-10-15T17:43:32Z]   chunk holdout/0021: 100 events, 1759 quotes, 80s, 0 events with errors; 24/62 done, 5.2 min elapsed
+[2026-10-15T17:44:27Z]   chunk holdout/0026: 100 events, 1364 quotes, 68s, 0 events with errors; 25/62 done, 6.1 min elapsed
+[2026-10-15T17:44:28Z]   chunk holdout/0025: 100 events, 1370 quotes, 72s, 0 events with errors; 26/62 done, 6.1 min elapsed
+[2026-10-15T17:44:29Z]   chunk holdout/0024: 100 events, 1647 quotes, 73s, 0 events with errors; 27/62 done, 6.2 min elapsed
+[2026-10-15T17:44:34Z]   chunk holdout/0027: 100 events, 1120 quotes, 70s, 0 events with errors; 28/62 done, 6.2 min elapsed
+[2026-10-15T17:44:35Z]   chunk holdout/0029: 100 events, 1134 quotes, 68s, 0 events with errors; 29/62 done, 6.3 min elapsed
+[2026-10-15T17:44:35Z]   chunk holdout/0028: 100 events, 1743 quotes, 70s, 0 events with errors; 30/62 done, 6.3 min elapsed
+[2026-10-15T17:44:42Z]   chunk holdout/0030: 100 events, 1442 quotes, 70s, 0 events with errors; 31/62 done, 6.4 min elapsed
+[2026-10-15T17:44:44Z]   chunk holdout/0031: 100 events, 1794 quotes, 72s, 0 events with errors; 32/62 done, 6.4 min elapsed
+[2026-10-15T17:45:34Z]   chunk holdout/0033: 100 events, 2032 quotes, 66s, 0 events with errors; 33/62 done, 7.3 min elapsed
+[2026-10-15T17:45:38Z]   chunk holdout/0032: 100 events, 1198 quotes, 72s, 0 events with errors; 34/62 done, 7.3 min elapsed
+[2026-10-15T17:45:41Z]   chunk holdout/0036: 100 events, 977 quotes, 66s, 0 events with errors; 35/62 done, 7.4 min elapsed
+[2026-10-15T17:45:44Z]   chunk holdout/0034: 100 events, 1672 quotes, 75s, 0 events with errors; 36/62 done, 7.4 min elapsed
+[2026-10-15T17:45:45Z]   chunk holdout/0035: 100 events, 1809 quotes, 71s, 0 events with errors; 37/62 done, 7.4 min elapsed
+[2026-10-15T17:45:46Z]   chunk holdout/0037: 100 events, 2090 quotes, 71s, 0 events with errors; 38/62 done, 7.5 min elapsed
+[2026-10-15T17:45:48Z]   chunk holdout/0039: 100 events, 2308 quotes, 64s, 0 events with errors; 39/62 done, 7.5 min elapsed
+[2026-10-15T17:45:49Z]   chunk holdout/0038: 100 events, 1541 quotes, 68s, 0 events with errors; 40/62 done, 7.5 min elapsed
+[2026-10-15T17:46:39Z]   chunk holdout/0041: 100 events, 1507 quotes, 61s, 0 events with errors; 41/62 done, 8.3 min elapsed
+[2026-10-15T17:46:43Z]   chunk holdout/0042: 100 events, 1484 quotes, 62s, 0 events with errors; 42/62 done, 8.4 min elapsed
+[2026-10-15T17:46:43Z]   chunk holdout/0040: 100 events, 1599 quotes, 69s, 0 events with errors; 43/62 done, 8.4 min elapsed
+[2026-10-15T17:46:50Z]   chunk holdout/0043: 100 events, 1549 quotes, 66s, 0 events with errors; 44/62 done, 8.5 min elapsed
+[2026-10-15T17:46:51Z]   chunk holdout/0044: 100 events, 1190 quotes, 66s, 0 events with errors; 45/62 done, 8.5 min elapsed
+[2026-10-15T17:46:55Z]   chunk holdout/0046: 100 events, 1591 quotes, 67s, 0 events with errors; 46/62 done, 8.6 min elapsed
+[2026-10-15T17:46:55Z]   chunk holdout/0045: 100 events, 1728 quotes, 68s, 0 events with errors; 47/62 done, 8.6 min elapsed
+[2026-10-15T17:46:58Z]   chunk holdout/0047: 100 events, 1259 quotes, 69s, 0 events with errors; 48/62 done, 8.7 min elapsed
+[2026-10-15T17:47:47Z]   chunk holdout/0049: 100 events, 1353 quotes, 64s, 0 events with errors; 49/62 done, 9.5 min elapsed
+[2026-10-15T17:47:51Z]   chunk holdout/0048: 100 events, 1766 quotes, 71s, 0 events with errors; 50/62 done, 9.5 min elapsed
+[2026-10-15T17:47:52Z]   chunk holdout/0051: 100 events, 1175 quotes, 63s, 0 events with errors; 51/62 done, 9.6 min elapsed
+[2026-10-15T17:47:54Z]   chunk holdout/0050: 100 events, 1474 quotes, 70s, 0 events with errors; 52/62 done, 9.6 min elapsed
+[2026-10-15T17:47:57Z]   chunk holdout/0052: 100 events, 1503 quotes, 66s, 0 events with errors; 53/62 done, 9.6 min elapsed
+[2026-10-15T17:48:01Z]   chunk holdout/0054: 100 events, 1302 quotes, 67s, 0 events with errors; 54/62 done, 9.7 min elapsed
+[2026-10-15T17:48:03Z]   chunk holdout/0053: 100 events, 1279 quotes, 68s, 0 events with errors; 55/62 done, 9.7 min elapsed
+[2026-10-15T17:48:11Z]   chunk holdout/0055: 100 events, 1953 quotes, 73s, 0 events with errors; 56/62 done, 9.9 min elapsed
+[2026-10-15T17:48:23Z]   chunk holdout/0061: 35 events, 404 quotes, 22s, 0 events with errors; 57/62 done, 10.1 min elapsed
+[2026-10-15T17:48:55Z]   chunk holdout/0059: 100 events, 1307 quotes, 61s, 0 events with errors; 58/62 done, 10.6 min elapsed
+[2026-10-15T17:48:55Z]   chunk holdout/0056: 100 events, 1989 quotes, 68s, 0 events with errors; 59/62 done, 10.6 min elapsed
+[2026-10-15T17:48:56Z]   chunk holdout/0057: 100 events, 1258 quotes, 65s, 0 events with errors; 60/62 done, 10.6 min elapsed
+[2026-10-15T17:48:59Z]   chunk holdout/0058: 100 events, 1733 quotes, 67s, 0 events with errors; 61/62 done, 10.7 min elapsed
+[2026-10-15T17:49:07Z]   chunk holdout/0060: 100 events, 1789 quotes, 69s, 0 events with errors; 62/62 done, 10.8 min elapsed
+[2026-10-15T17:49:07Z] holdout: 62/62 chunks done, complete True, 648.1s this run
+[2026-10-15T17:49:15Z] assemble: wrote results_priced.parquet (151,969 quotes, 9,996 events) and results_events.parquet (9,996 events)
+[2026-10-15T17:49:26Z] summary written: results_price_summary.json
+[2026-10-15T17:49:37Z] assemble: wrote results_priced.parquet (151,969 quotes, 9,996 events) and results_events.parquet (9,996 events)
+[2026-10-15T17:49:47Z] summary written: results_price_summary.json
+[2026-10-15T18:24:05Z] amendment recorded in spec_freeze.json: code release (American spelling of docstrings, comments and one settings description); no number of the frozen specification changes (files ['code/scripts/results_price.py', 'code/kousej/__init__.py', 'code/kousej/bench.py', 'code/kousej/cos.py', 'code/kousej/data.py'])
+[2026-10-15T18:27:56Z] dev: 3861 events, 54840 kept quotes; inputs loaded in 5.4s; spec hash b5ed8104f847
+[2026-10-15T18:27:56Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 3861, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 1368, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 3845, "dj_available": 3845, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 6097, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 5.4}
+[2026-10-15T18:27:59Z]   39 chunks of <= 100 events, 0 already done, 39 to do with 8 workers
+[2026-10-15T18:29:08Z]   chunk dev/0004: 100 events, 1245 quotes, 62s, 0 events with errors; 1/39 done, 1.3 min elapsed
+[2026-10-15T18:29:11Z]   chunk dev/0002: 100 events, 1453 quotes, 66s, 0 events with errors; 2/39 done, 1.3 min elapsed
+[2026-10-15T18:29:12Z]   chunk dev/0001: 100 events, 1382 quotes, 66s, 0 events with errors; 3/39 done, 1.3 min elapsed
+[2026-10-15T18:29:12Z]   chunk dev/0000: 100 events, 1789 quotes, 67s, 0 events with errors; 4/39 done, 1.4 min elapsed
+[2026-10-15T18:29:14Z]   chunk dev/0005: 100 events, 1323 quotes, 68s, 0 events with errors; 5/39 done, 1.4 min elapsed
+[2026-10-15T18:29:14Z]   chunk dev/0003: 100 events, 1463 quotes, 68s, 0 events with errors; 6/39 done, 1.4 min elapsed
+[2026-10-15T18:29:16Z]   chunk dev/0007: 100 events, 1374 quotes, 70s, 0 events with errors; 7/39 done, 1.4 min elapsed
+[2026-10-15T18:29:20Z]   chunk dev/0006: 100 events, 1133 quotes, 74s, 0 events with errors; 8/39 done, 1.5 min elapsed
+[2026-10-15T18:30:16Z]   chunk dev/0008: 100 events, 1374 quotes, 67s, 0 events with errors; 9/39 done, 2.4 min elapsed
+[2026-10-15T18:30:22Z]   chunk dev/0011: 100 events, 1393 quotes, 70s, 0 events with errors; 10/39 done, 2.5 min elapsed
+[2026-10-15T18:30:24Z]   chunk dev/0014: 100 events, 1438 quotes, 68s, 0 events with errors; 11/39 done, 2.5 min elapsed
+[2026-10-15T18:30:25Z]   chunk dev/0012: 100 events, 1465 quotes, 71s, 0 events with errors; 12/39 done, 2.6 min elapsed
+[2026-10-15T18:30:25Z]   chunk dev/0009: 100 events, 1550 quotes, 74s, 0 events with errors; 13/39 done, 2.6 min elapsed
+[2026-10-15T18:30:26Z]   chunk dev/0010: 100 events, 1351 quotes, 74s, 0 events with errors; 14/39 done, 2.6 min elapsed
+[2026-10-15T18:30:28Z]   chunk dev/0013: 100 events, 1767 quotes, 74s, 0 events with errors; 15/39 done, 2.6 min elapsed
+[2026-10-15T18:30:31Z]   chunk dev/0015: 100 events, 1485 quotes, 71s, 0 events with errors; 16/39 done, 2.7 min elapsed
+[2026-10-15T18:31:22Z]   chunk dev/0016: 100 events, 1095 quotes, 66s, 0 events with errors; 17/39 done, 3.5 min elapsed
+[2026-10-15T18:31:32Z]   chunk dev/0018: 100 events, 1188 quotes, 68s, 0 events with errors; 18/39 done, 3.7 min elapsed
+[2026-10-15T18:31:33Z]   chunk dev/0017: 100 events, 1568 quotes, 70s, 0 events with errors; 19/39 done, 3.7 min elapsed
+[2026-10-15T18:31:33Z]   chunk dev/0021: 100 events, 1461 quotes, 67s, 0 events with errors; 20/39 done, 3.7 min elapsed
+[2026-10-15T18:31:35Z]   chunk dev/0020: 100 events, 1493 quotes, 69s, 0 events with errors; 21/39 done, 3.7 min elapsed
+[2026-10-15T18:31:37Z]   chunk dev/0019: 100 events, 1333 quotes, 72s, 0 events with errors; 22/39 done, 3.8 min elapsed
+[2026-10-15T18:31:43Z]   chunk dev/0023: 100 events, 1225 quotes, 72s, 0 events with errors; 23/39 done, 3.9 min elapsed
+[2026-10-15T18:31:44Z]   chunk dev/0022: 100 events, 1506 quotes, 76s, 0 events with errors; 24/39 done, 3.9 min elapsed
+[2026-10-15T18:32:34Z]   chunk dev/0024: 100 events, 1797 quotes, 72s, 0 events with errors; 25/39 done, 4.7 min elapsed
+[2026-10-15T18:32:35Z]   chunk dev/0027: 100 events, 1109 quotes, 62s, 0 events with errors; 26/39 done, 4.7 min elapsed
+[2026-10-15T18:32:38Z]   chunk dev/0025: 100 events, 1262 quotes, 67s, 0 events with errors; 27/39 done, 4.8 min elapsed
+[2026-10-15T18:32:40Z]   chunk dev/0026: 100 events, 1523 quotes, 67s, 0 events with errors; 28/39 done, 4.8 min elapsed
+[2026-10-15T18:32:40Z]   chunk dev/0029: 100 events, 1197 quotes, 63s, 0 events with errors; 29/39 done, 4.8 min elapsed
+[2026-10-15T18:32:45Z]   chunk dev/0028: 100 events, 1652 quotes, 70s, 0 events with errors; 30/39 done, 4.9 min elapsed
+[2026-10-15T18:32:48Z]   chunk dev/0031: 100 events, 1333 quotes, 65s, 0 events with errors; 31/39 done, 5.0 min elapsed
+[2026-10-15T18:32:49Z]   chunk dev/0030: 100 events, 1446 quotes, 66s, 0 events with errors; 32/39 done, 5.0 min elapsed
+[2026-10-15T18:33:29Z]   chunk dev/0038: 61 events, 945 quotes, 41s, 0 events with errors; 33/39 done, 5.6 min elapsed
+[2026-10-15T18:33:37Z]   chunk dev/0032: 100 events, 1611 quotes, 63s, 0 events with errors; 34/39 done, 5.8 min elapsed
+[2026-10-15T18:33:38Z]   chunk dev/0033: 100 events, 1094 quotes, 63s, 0 events with errors; 35/39 done, 5.8 min elapsed
+[2026-10-15T18:33:43Z]   chunk dev/0035: 100 events, 1474 quotes, 63s, 0 events with errors; 36/39 done, 5.9 min elapsed
+[2026-10-15T18:33:44Z]   chunk dev/0034: 100 events, 1655 quotes, 65s, 0 events with errors; 37/39 done, 5.9 min elapsed
+[2026-10-15T18:33:46Z]   chunk dev/0036: 100 events, 1287 quotes, 66s, 0 events with errors; 38/39 done, 5.9 min elapsed
+[2026-10-15T18:33:50Z]   chunk dev/0037: 100 events, 1601 quotes, 65s, 0 events with errors; 39/39 done, 6.0 min elapsed
+[2026-10-15T18:33:51Z] dev: 39/39 chunks done, complete True, 359.8s this run
+[2026-10-15T18:33:56Z] assemble: wrote results_priced.parquet (54,840 quotes, 3,861 events) and results_events.parquet (3,861 events)
+[2026-10-15T18:34:00Z] summary written: results_price_summary.json
+[2026-10-15T18:34:04Z] holdout run under the freeze of 2026-10-14T22:05:43Z (10 amendments)
+[2026-10-15T18:34:11Z] holdout: 6135 events, 97129 kept quotes; inputs loaded in 7.3s; spec hash b5ed8104f847
+[2026-10-15T18:34:11Z]   input checks: {"kept_quotes_all": 151969, "kept_events_all": 9996, "prior_moves_vs_events_past_moves": {"events": 6135, "mismatched_lists": 0, "n_past_mismatch": 0}, "pooled_shape_vs_event_laws": {"events": 5776, "max_abs_diff": 0.0}, "decomposition_recomputed_vs_events": {"events_with_pair": 6132, "dj_available": 6132, "max_abs_diff_J2": 0.0, "pair_without_dj": 0, "dj_without_pair": 0}, "pair_q_T_vs_sample_expirations": {"matched_rows": 9835, "max_abs_diff_q": 0.0, "max_abs_diff_T": 0.0}, "load_seconds": 7.3}
+[2026-10-15T18:34:15Z]   62 chunks of <= 100 events, 0 already done, 62 to do with 8 workers
+[2026-10-15T18:35:42Z]   chunk holdout/0005: 100 events, 1467 quotes, 81s, 0 events with errors; 1/62 done, 1.6 min elapsed
+[2026-10-15T18:35:46Z]   chunk holdout/0003: 100 events, 1616 quotes, 85s, 0 events with errors; 2/62 done, 1.7 min elapsed
+[2026-10-15T18:35:46Z]   chunk holdout/0007: 100 events, 1206 quotes, 84s, 0 events with errors; 3/62 done, 1.7 min elapsed
+[2026-10-15T18:35:55Z]   chunk holdout/0002: 100 events, 1755 quotes, 93s, 0 events with errors; 4/62 done, 1.8 min elapsed
+[2026-10-15T18:35:55Z]   chunk holdout/0000: 100 events, 1941 quotes, 93s, 0 events with errors; 5/62 done, 1.8 min elapsed
+[2026-10-15T18:35:56Z]   chunk holdout/0006: 100 events, 1821 quotes, 94s, 0 events with errors; 6/62 done, 1.9 min elapsed
+[2026-10-15T18:35:57Z]   chunk holdout/0001: 100 events, 1999 quotes, 96s, 0 events with errors; 7/62 done, 1.9 min elapsed
+[2026-10-15T18:36:02Z]   chunk holdout/0004: 100 events, 1667 quotes, 100s, 0 events with errors; 8/62 done, 2.0 min elapsed
+[2026-10-15T18:37:11Z]   chunk holdout/0008: 100 events, 1351 quotes, 89s, 0 events with errors; 9/62 done, 3.1 min elapsed
+[2026-10-15T18:37:14Z]   chunk holdout/0010: 100 events, 1324 quotes, 88s, 0 events with errors; 10/62 done, 3.2 min elapsed
+[2026-10-15T18:37:22Z]   chunk holdout/0009: 100 events, 1489 quotes, 96s, 0 events with errors; 11/62 done, 3.3 min elapsed
+[2026-10-15T18:37:25Z]   chunk holdout/0012: 100 events, 1523 quotes, 91s, 0 events with errors; 12/62 done, 3.4 min elapsed
+[2026-10-15T18:37:26Z]   chunk holdout/0013: 100 events, 1265 quotes, 90s, 0 events with errors; 13/62 done, 3.4 min elapsed
+[2026-10-15T18:37:28Z]   chunk holdout/0011: 100 events, 1458 quotes, 93s, 0 events with errors; 14/62 done, 3.4 min elapsed
+[2026-10-15T18:37:32Z]   chunk holdout/0014: 100 events, 2259 quotes, 94s, 0 events with errors; 15/62 done, 3.5 min elapsed
+[2026-10-15T18:37:32Z]   chunk holdout/0015: 100 events, 1347 quotes, 90s, 0 events with errors; 16/62 done, 3.5 min elapsed
+[2026-10-15T18:38:46Z]   chunk holdout/0016: 100 events, 1933 quotes, 95s, 0 events with errors; 17/62 done, 4.7 min elapsed
+[2026-10-15T18:38:47Z]   chunk holdout/0018: 100 events, 1594 quotes, 85s, 0 events with errors; 18/62 done, 4.7 min elapsed
+[2026-10-15T18:38:48Z]   chunk holdout/0017: 100 events, 2034 quotes, 93s, 0 events with errors; 19/62 done, 4.7 min elapsed
+[2026-10-15T18:38:55Z]   chunk holdout/0019: 100 events, 1429 quotes, 89s, 0 events with errors; 20/62 done, 4.8 min elapsed
+[2026-10-15T18:38:57Z]   chunk holdout/0020: 100 events, 2015 quotes, 91s, 0 events with errors; 21/62 done, 4.9 min elapsed
+[2026-10-15T18:38:58Z]   chunk holdout/0023: 100 events, 1542 quotes, 86s, 0 events with errors; 22/62 done, 4.9 min elapsed
+[2026-10-15T18:39:03Z]   chunk holdout/0022: 100 events, 1902 quotes, 91s, 0 events with errors; 23/62 done, 5.0 min elapsed
+[2026-10-15T18:39:03Z]   chunk holdout/0021: 100 events, 1759 quotes, 95s, 0 events with errors; 24/62 done, 5.0 min elapsed
+[2026-10-15T18:39:56Z]   chunk holdout/0026: 100 events, 1364 quotes, 68s, 0 events with errors; 25/62 done, 5.9 min elapsed
+[2026-10-15T18:40:00Z]   chunk holdout/0025: 100 events, 1370 quotes, 73s, 0 events with errors; 26/62 done, 5.9 min elapsed
+[2026-10-15T18:40:03Z]   chunk holdout/0024: 100 events, 1647 quotes, 76s, 0 events with errors; 27/62 done, 6.0 min elapsed
+[2026-10-15T18:40:06Z]   chunk holdout/0027: 100 events, 1120 quotes, 71s, 0 events with errors; 28/62 done, 6.0 min elapsed
+[2026-10-15T18:40:09Z]   chunk holdout/0029: 100 events, 1134 quotes, 71s, 0 events with errors; 29/62 done, 6.1 min elapsed
+[2026-10-15T18:40:10Z]   chunk holdout/0028: 100 events, 1743 quotes, 73s, 0 events with errors; 30/62 done, 6.1 min elapsed
+[2026-10-15T18:40:16Z]   chunk holdout/0030: 100 events, 1442 quotes, 73s, 0 events with errors; 31/62 done, 6.2 min elapsed
+[2026-10-15T18:40:19Z]   chunk holdout/0031: 100 events, 1794 quotes, 76s, 0 events with errors; 32/62 done, 6.3 min elapsed
+[2026-10-15T18:41:09Z]   chunk holdout/0033: 100 events, 2032 quotes, 69s, 0 events with errors; 33/62 done, 7.1 min elapsed
+[2026-10-15T18:41:11Z]   chunk holdout/0032: 100 events, 1198 quotes, 75s, 0 events with errors; 34/62 done, 7.1 min elapsed
+[2026-10-15T18:41:17Z]   chunk holdout/0036: 100 events, 977 quotes, 68s, 0 events with errors; 35/62 done, 7.2 min elapsed
+[2026-10-15T18:41:20Z]   chunk holdout/0035: 100 events, 1809 quotes, 74s, 0 events with errors; 36/62 done, 7.3 min elapsed
+[2026-10-15T18:41:22Z]   chunk holdout/0034: 100 events, 1672 quotes, 80s, 0 events with errors; 37/62 done, 7.3 min elapsed
+[2026-10-15T18:41:23Z]   chunk holdout/0037: 100 events, 2090 quotes, 73s, 0 events with errors; 38/62 done, 7.3 min elapsed
+[2026-10-15T18:41:26Z]   chunk holdout/0039: 100 events, 2308 quotes, 67s, 0 events with errors; 39/62 done, 7.4 min elapsed
+[2026-10-15T18:41:27Z]   chunk holdout/0038: 100 events, 1541 quotes, 71s, 0 events with errors; 40/62 done, 7.4 min elapsed
+[2026-10-15T18:42:15Z]   chunk holdout/0041: 100 events, 1507 quotes, 64s, 0 events with errors; 41/62 done, 8.2 min elapsed
+[2026-10-15T18:42:22Z]   chunk holdout/0042: 100 events, 1484 quotes, 66s, 0 events with errors; 42/62 done, 8.3 min elapsed
+[2026-10-15T18:42:24Z]   chunk holdout/0040: 100 events, 1599 quotes, 75s, 0 events with errors; 43/62 done, 8.3 min elapsed
+[2026-10-15T18:42:30Z]   chunk holdout/0043: 100 events, 1549 quotes, 70s, 0 events with errors; 44/62 done, 8.4 min elapsed
+[2026-10-15T18:42:31Z]   chunk holdout/0044: 100 events, 1190 quotes, 69s, 0 events with errors; 45/62 done, 8.5 min elapsed
+[2026-10-15T18:42:35Z]   chunk holdout/0045: 100 events, 1728 quotes, 71s, 0 events with errors; 46/62 done, 8.5 min elapsed
+[2026-10-15T18:42:36Z]   chunk holdout/0046: 100 events, 1591 quotes, 70s, 0 events with errors; 47/62 done, 8.5 min elapsed
+[2026-10-15T18:42:37Z]   chunk holdout/0047: 100 events, 1259 quotes, 70s, 0 events with errors; 48/62 done, 8.6 min elapsed
+[2026-10-15T18:43:28Z]   chunk holdout/0048: 100 events, 1766 quotes, 73s, 0 events with errors; 49/62 done, 9.4 min elapsed
+[2026-10-15T18:43:29Z]   chunk holdout/0049: 100 events, 1353 quotes, 67s, 0 events with errors; 50/62 done, 9.4 min elapsed
+[2026-10-15T18:43:35Z]   chunk holdout/0051: 100 events, 1175 quotes, 65s, 0 events with errors; 51/62 done, 9.5 min elapsed
+[2026-10-15T18:43:37Z]   chunk holdout/0050: 100 events, 1474 quotes, 73s, 0 events with errors; 52/62 done, 9.6 min elapsed
+[2026-10-15T18:43:40Z]   chunk holdout/0052: 100 events, 1503 quotes, 69s, 0 events with errors; 53/62 done, 9.6 min elapsed
+[2026-10-15T18:43:45Z]   chunk holdout/0054: 100 events, 1302 quotes, 69s, 0 events with errors; 54/62 done, 9.7 min elapsed
+[2026-10-15T18:43:45Z]   chunk holdout/0053: 100 events, 1279 quotes, 70s, 0 events with errors; 55/62 done, 9.7 min elapsed
+[2026-10-15T18:43:53Z]   chunk holdout/0055: 100 events, 1953 quotes, 76s, 0 events with errors; 56/62 done, 9.8 min elapsed
+[2026-10-15T18:44:08Z]   chunk holdout/0061: 35 events, 404 quotes, 23s, 0 events with errors; 57/62 done, 10.1 min elapsed
+[2026-10-15T18:46:04Z]   chunk holdout/0057: 100 events, 1258 quotes, 155s, 0 events with errors; 58/62 done, 12.0 min elapsed
+[2026-10-15T18:46:13Z]   chunk holdout/0056: 100 events, 1989 quotes, 165s, 0 events with errors; 59/62 done, 12.2 min elapsed
+[2026-10-15T18:46:24Z]   chunk holdout/0059: 100 events, 1307 quotes, 166s, 0 events with errors; 60/62 done, 12.3 min elapsed
+[2026-10-15T18:46:41Z]   chunk holdout/0058: 100 events, 1733 quotes, 185s, 0 events with errors; 61/62 done, 12.6 min elapsed
+[2026-10-15T18:47:18Z]   chunk holdout/0060: 100 events, 1789 quotes, 218s, 0 events with errors; 62/62 done, 13.2 min elapsed
+[2026-10-15T18:47:20Z] holdout: 62/62 chunks done, complete True, 795.5s this run
+[2026-10-15T18:47:43Z] assemble: wrote results_priced.parquet (151,969 quotes, 9,996 events) and results_events.parquet (9,996 events)
+[2026-10-15T18:48:30Z] summary written: results_price_summary.json
+[2026-10-15T18:49:12Z] assemble: wrote results_priced.parquet (151,969 quotes, 9,996 events) and results_events.parquet (9,996 events)
+[2026-10-15T18:49:32Z] summary written: results_price_summary.json

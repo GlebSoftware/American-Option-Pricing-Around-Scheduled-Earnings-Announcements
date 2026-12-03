@@ -1,0 +1,1047 @@
+% refs.bib -- bibliography for the merged Kou / IMEX-CNAB / earnings-announcement paper.
+% Entries marked VERIFIED were checked against Crossref / publisher metadata by the review on 2026-10-13.
+% Entries marked CHECK carry details taken from memory or secondary sources: confirm volume/pages before use.
+% Entries marked VERIFIED (Crossref, 2026-10-15) had DOI, volume, issue and pages rechecked against Crossref on that date.
+% abbrvnat sets article and misc titles in sentence case, so proper nouns in titles are braced.
+
+% ---------------------------------------------------------------- jump-diffusion models
+% VERIFIED
+@article{merton1976,
+  author  = {Merton, Robert C.},
+  title   = {Option Pricing When Underlying Stock Returns Are Discontinuous},
+  journal = {Journal of Financial Economics},
+  year    = {1976},
+  volume  = {3},
+  number  = {1--2},
+  pages   = {125--144},
+  doi     = {10.1016/0304-405X(76)90022-2}
+}
+% VERIFIED
+@article{kou2002,
+  author  = {Kou, S. G.},
+  title   = {A Jump-Diffusion Model for Option Pricing},
+  journal = {Management Science},
+  year    = {2002},
+  volume  = {48},
+  number  = {8},
+  pages   = {1086--1101},
+  doi     = {10.1287/mnsc.48.8.1086.166}
+}
+% VERIFIED
+@article{kouwang2004,
+  author  = {Kou, S. G. and Wang, Hui},
+  title   = {Option Pricing Under a Double Exponential Jump Diffusion Model},
+  journal = {Management Science},
+  year    = {2004},
+  volume  = {50},
+  number  = {9},
+  pages   = {1178--1192},
+  doi     = {10.1287/mnsc.1030.0163}
+}
+% VERIFIED (already cited by the author)
+@book{conttankov2004,
+  author    = {Cont, Rama and Tankov, Peter},
+  title     = {Financial Modelling with Jump Processes},
+  publisher = {Chapman \& Hall/CRC},
+  address   = {Boca Raton},
+  year      = {2004}
+}
+% VERIFIED
+@article{ramezani2007,
+  author  = {Ramezani, Cyrus A. and Zeng, Yong},
+  title   = {Maximum Likelihood Estimation of the Double Exponential Jump-Diffusion Process},
+  journal = {Annals of Finance},
+  year    = {2007},
+  volume  = {3},
+  number  = {4},
+  pages   = {487--507},
+  doi     = {10.1007/s10436-006-0062-y}
+}
+% VERIFIED (Crossref, 2026-10-15: SSRN posted content 1998, DOI 10.2139/ssrn.61998, sole author). The series number
+% "Working Paper 18" seen in secondary citations could not be confirmed from a primary source and is omitted; the
+% institution follows the reference lists of Ait-Sahalia (2004) and Ramezani and Zeng (2007). techreport does not
+% print the doi field in abbrvnat, so the DOI is also given in the note.
+@techreport{honore1998,
+  author      = {Honor{\'e}, Peter},
+  title       = {Pitfalls in Estimating Jump-Diffusion Models},
+  institution = {Aarhus School of Business},
+  type        = {Working Paper},
+  year        = {1998},
+  doi         = {10.2139/ssrn.61998},
+  note        = {SSRN abstract 61998, \doi{10.2139/ssrn.61998}}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{aitsahalia2004,
+  author  = {A{\"i}t-Sahalia, Yacine},
+  title   = {Disentangling Diffusion from Jumps},
+  journal = {Journal of Financial Economics},
+  year    = {2004},
+  volume  = {74},
+  number  = {3},
+  pages   = {487--528},
+  doi     = {10.1016/j.jfineco.2003.09.005}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{aitsahaliajacod2009,
+  author  = {A{\"i}t-Sahalia, Yacine and Jacod, Jean},
+  title   = {Testing for Jumps in a Discretely Observed Process},
+  journal = {Annals of Statistics},
+  year    = {2009},
+  volume  = {37},
+  number  = {1},
+  pages   = {184--222},
+  doi     = {10.1214/07-AOS568}
+}
+% VERIFIED
+@article{mancini2009,
+  author  = {Mancini, Cecilia},
+  title   = {Non-parametric Threshold Estimation for Models with Stochastic Diffusion Coefficient and Jumps},
+  journal = {Scandinavian Journal of Statistics},
+  year    = {2009},
+  volume  = {36},
+  number  = {2},
+  pages   = {270--296},
+  doi     = {10.1111/j.1467-9469.2008.00622.x}
+}
+% VERIFIED
+@article{leemykland2008,
+  author  = {Lee, Suzanne S. and Mykland, Per A.},
+  title   = {Jumps in Financial Markets: A New Nonparametric Test and Jump Dynamics},
+  journal = {Review of Financial Studies},
+  year    = {2008},
+  volume  = {21},
+  number  = {6},
+  pages   = {2535--2563},
+  doi     = {10.1093/rfs/hhm056}
+}
+% VERIFIED (Crossref, 2026-10-15: DOI, volume, issue, pages; Crossref's date, 2005, is the advance-access date and
+% RePEc dates volume 4(1) 2006). Crossref and OpenAlex list only the first author; RePEc and the Oxford Research
+% Archive list Barndorff-Nielsen and Shephard.
+@article{bnshephard2006,
+  author  = {Barndorff-Nielsen, Ole E. and Shephard, Neil},
+  title   = {Econometrics of Testing for Jumps in Financial Economics Using Bipower Variation},
+  journal = {Journal of Financial Econometrics},
+  year    = {2006},
+  volume  = {4},
+  number  = {1},
+  pages   = {1--30},
+  doi     = {10.1093/jjfinec/nbi022}
+}
+
+% ---------------------------------------------------------------- PIDE numerics, IMEX, LCP
+% VERIFIED (Crossref, 2026-10-15)
+@article{andersenandreasen2000,
+  author  = {Andersen, Leif and Andreasen, Jesper},
+  title   = {Jump-Diffusion Processes: Volatility Smile Fitting and Numerical Methods for Option Pricing},
+  journal = {Review of Derivatives Research},
+  year    = {2000},
+  volume  = {4},
+  number  = {3},
+  pages   = {231--262},
+  doi     = {10.1023/A:1011354913068}
+}
+% VERIFIED
+@article{dhalluin2004,
+  author  = {d'Halluin, Y. and Forsyth, P. A. and Labahn, G.},
+  title   = {A Penalty Method for {A}merican Options with Jump Diffusion Processes},
+  journal = {Numerische Mathematik},
+  year    = {2004},
+  volume  = {97},
+  number  = {2},
+  pages   = {321--352},
+  doi     = {10.1007/s00211-003-0511-8}
+}
+% VERIFIED
+@article{dhalluin2005,
+  author  = {d'Halluin, Y. and Forsyth, P. A. and Vetzal, K. R.},
+  title   = {Robust Numerical Methods for Contingent Claims under Jump Diffusion Processes},
+  journal = {IMA Journal of Numerical Analysis},
+  year    = {2005},
+  volume  = {25},
+  number  = {1},
+  pages   = {87--112},
+  doi     = {10.1093/imanum/drh011}
+}
+% VERIFIED (Crossref, 2026-10-15: issue 1 added)
+@article{almendral2005,
+  author  = {Almendral, Ariel and Oosterlee, Cornelis W.},
+  title   = {Numerical Valuation of Options with Jumps in the Underlying},
+  journal = {Applied Numerical Mathematics},
+  year    = {2005},
+  volume  = {53},
+  number  = {1},
+  pages   = {1--18},
+  doi     = {10.1016/j.apnum.2004.08.037}
+}
+% VERIFIED
+@article{cont2005,
+  author  = {Cont, Rama and Voltchkova, Ekaterina},
+  title   = {A Finite Difference Scheme for Option Pricing in Jump Diffusion and Exponential {L}{\'e}vy Models},
+  journal = {SIAM Journal on Numerical Analysis},
+  year    = {2005},
+  volume  = {43},
+  number  = {4},
+  pages   = {1596--1626},
+  doi     = {10.1137/S0036142903436186}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{briani2007,
+  author  = {Briani, Maya and Natalini, Roberto and Russo, Giovanni},
+  title   = {Implicit-Explicit Numerical Schemes for Jump-Diffusion Processes},
+  journal = {Calcolo},
+  year    = {2007},
+  volume  = {44},
+  number  = {1},
+  pages   = {33--57},
+  doi     = {10.1007/s10092-007-0128-x}
+}
+% VERIFIED
+@article{toivanen2008,
+  author  = {Toivanen, Jari},
+  title   = {Numerical Valuation of {E}uropean and {A}merican Options under {K}ou's Jump-Diffusion Model},
+  journal = {SIAM Journal on Scientific Computing},
+  year    = {2008},
+  volume  = {30},
+  number  = {4},
+  pages   = {1949--1970},
+  doi     = {10.1137/060674697}
+}
+% VERIFIED
+@article{feng2008,
+  author  = {Feng, Liming and Linetsky, Vadim},
+  title   = {Pricing Options in Jump-Diffusion Models: An Extrapolation Approach},
+  journal = {Operations Research},
+  year    = {2008},
+  volume  = {56},
+  number  = {2},
+  pages   = {304--325},
+  doi     = {10.1287/opre.1070.0419}
+}
+% VERIFIED
+@article{jackson2008,
+  author  = {Jackson, Kenneth R. and Jaimungal, Sebastian and Surkov, Vladimir},
+  title   = {Fourier Space Time-Stepping for Option Pricing with {L}{\'e}vy Models},
+  journal = {Journal of Computational Finance},
+  year    = {2008},
+  volume  = {12},
+  number  = {2},
+  pages   = {1--29},
+  doi     = {10.21314/JCF.2008.178}
+}
+% VERIFIED (Table 1 holds the Kou reference prices)
+@article{salmi2011,
+  author  = {Salmi, Santtu and Toivanen, Jari},
+  title   = {An Iterative Method for Pricing {A}merican Options under Jump-Diffusion Models},
+  journal = {Applied Numerical Mathematics},
+  year    = {2011},
+  volume  = {61},
+  number  = {7},
+  pages   = {821--831},
+  doi     = {10.1016/j.apnum.2011.02.002}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{salmi2012,
+  author  = {Salmi, Santtu and Toivanen, Jari},
+  title   = {Comparison and Survey of Finite Difference Methods for Pricing {A}merican Options under Finite Activity Jump-Diffusion Models},
+  journal = {International Journal of Computer Mathematics},
+  year    = {2012},
+  volume  = {89},
+  number  = {9},
+  pages   = {1112--1134},
+  doi     = {10.1080/00207160.2012.669475}
+}
+% VERIFIED (IMEX-CNAB; stability lambda*dtau < 1/2)
+@article{salmi2014,
+  author  = {Salmi, Santtu and Toivanen, Jari},
+  title   = {{IMEX} Schemes for Pricing Options under Jump-Diffusion Models},
+  journal = {Applied Numerical Mathematics},
+  year    = {2014},
+  volume  = {84},
+  pages   = {33--45},
+  doi     = {10.1016/j.apnum.2014.05.007}
+}
+% VERIFIED
+@article{kwonlee2011a,
+  author  = {Kwon, Yonghoon and Lee, Younhee},
+  title   = {A Second-Order Finite Difference Method for Option Pricing under Jump-Diffusion Models},
+  journal = {SIAM Journal on Numerical Analysis},
+  year    = {2011},
+  volume  = {49},
+  number  = {6},
+  pages   = {2598--2617},
+  doi     = {10.1137/090777529}
+}
+% VERIFIED
+@article{kwonlee2011b,
+  author  = {Kwon, Yonghoon and Lee, Younhee},
+  title   = {A Second-Order Tridiagonal Method for {A}merican Options under Jump-Diffusion Models},
+  journal = {SIAM Journal on Scientific Computing},
+  year    = {2011},
+  volume  = {33},
+  number  = {4},
+  pages   = {1860--1872},
+  doi     = {10.1137/100806552}
+}
+% VERIFIED
+@article{ascher1995,
+  author  = {Ascher, Uri M. and Ruuth, Steven J. and Wetton, Brian T. R.},
+  title   = {Implicit-Explicit Methods for Time-Dependent Partial Differential Equations},
+  journal = {SIAM Journal on Numerical Analysis},
+  year    = {1995},
+  volume  = {32},
+  number  = {3},
+  pages   = {797--823},
+  doi     = {10.1137/0732037}
+}
+% VERIFIED
+@article{ascher1997,
+  author  = {Ascher, Uri M. and Ruuth, Steven J. and Spiteri, Raymond J.},
+  title   = {Implicit-Explicit {R}unge--{K}utta Methods for Time-Dependent Partial Differential Equations},
+  journal = {Applied Numerical Mathematics},
+  year    = {1997},
+  volume  = {25},
+  number  = {2--3},
+  pages   = {151--167}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{frank1997,
+  author  = {Frank, Jason and Hundsdorfer, Willem and Verwer, Jan G.},
+  title   = {On the Stability of Implicit-Explicit Linear Multistep Methods},
+  journal = {Applied Numerical Mathematics},
+  year    = {1997},
+  volume  = {25},
+  number  = {2--3},
+  pages   = {193--205},
+  doi     = {10.1016/S0168-9274(97)00059-7}
+}
+% VERIFIED (Crossref, 2026-10-15: issue 2 added)
+@article{rannacher1984,
+  author  = {Rannacher, Rolf},
+  title   = {Finite Element Solution of Diffusion Problems with Irregular Data},
+  journal = {Numerische Mathematik},
+  year    = {1984},
+  volume  = {43},
+  number  = {2},
+  pages   = {309--327},
+  doi     = {10.1007/BF01390130}
+}
+% VERIFIED
+@article{giles2006,
+  author  = {Giles, Michael B. and Carter, Rebecca},
+  title   = {Convergence Analysis of {C}rank--{N}icolson and {R}annacher Time-Marching},
+  journal = {Journal of Computational Finance},
+  year    = {2006},
+  volume  = {9},
+  number  = {4},
+  pages   = {89--112},
+  doi     = {10.21314/JCF.2006.152}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{pooley2003,
+  author  = {Pooley, David M. and Vetzal, Kenneth R. and Forsyth, Peter A.},
+  title   = {Convergence Remedies for Non-Smooth Payoffs in Option Pricing},
+  journal = {Journal of Computational Finance},
+  year    = {2003},
+  volume  = {6},
+  number  = {4},
+  pages   = {25--40},
+  doi     = {10.21314/JCF.2003.101}
+}
+% VERIFIED
+@article{forsyth2002,
+  author  = {Forsyth, P. A. and Vetzal, K. R.},
+  title   = {Quadratic Convergence for Valuing {A}merican Options Using a Penalty Method},
+  journal = {SIAM Journal on Scientific Computing},
+  year    = {2002},
+  volume  = {23},
+  number  = {6},
+  pages   = {2095--2122},
+  doi     = {10.1137/S1064827500382324}
+}
+% VERIFIED (PSOR; SPD matrices)
+@article{cryer1971,
+  author  = {Cryer, Colin W.},
+  title   = {The Solution of a Quadratic Programming Problem Using Systematic Overrelaxation},
+  journal = {SIAM Journal on Control},
+  year    = {1971},
+  volume  = {9},
+  number  = {3},
+  pages   = {385--392},
+  doi     = {10.1137/0309028}
+}
+% VERIFIED
+@article{ikonen2004,
+  author  = {Ikonen, Samuli and Toivanen, Jari},
+  title   = {Operator Splitting Methods for {A}merican Option Pricing},
+  journal = {Applied Mathematics Letters},
+  year    = {2004},
+  volume  = {17},
+  number  = {7},
+  pages   = {809--814},
+  doi     = {10.1016/j.aml.2004.06.010}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{ikonen2009,
+  author  = {Ikonen, Samuli and Toivanen, Jari},
+  title   = {Operator Splitting Methods for Pricing {A}merican Options under Stochastic Volatility},
+  journal = {Numerische Mathematik},
+  year    = {2009},
+  volume  = {113},
+  number  = {2},
+  pages   = {299--324},
+  doi     = {10.1007/s00211-009-0227-5}
+}
+% VERIFIED (Crossref, 2026-10-15: DOI, volume, issue, first page; the JSTOR record gives the first page only)
+@article{brennanschwartz1977,
+  author  = {Brennan, Michael J. and Schwartz, Eduardo S.},
+  title   = {The Valuation of {A}merican Put Options},
+  journal = {Journal of Finance},
+  year    = {1977},
+  volume  = {32},
+  number  = {2},
+  pages   = {449--462},
+  doi     = {10.2307/2326779}
+}
+% VERIFIED (Crossref, 2026-10-15: issue 3 added)
+@article{jaillet1990,
+  author  = {Jaillet, Patrick and Lamberton, Damien and Lapeyre, Bernard},
+  title   = {Variational Inequalities and the Pricing of {A}merican Options},
+  journal = {Acta Applicandae Mathematicae},
+  year    = {1990},
+  volume  = {21},
+  number  = {3},
+  pages   = {263--289},
+  doi     = {10.1007/BF00047211}
+}
+% VERIFIED (print issue dated 2009)
+@article{fang2008,
+  author  = {Fang, Fang and Oosterlee, Cornelis W.},
+  title   = {A Novel Pricing Method for {E}uropean Options Based on {F}ourier-Cosine Series Expansions},
+  journal = {SIAM Journal on Scientific Computing},
+  year    = {2008},
+  volume  = {31},
+  number  = {2},
+  pages   = {826--848},
+  doi     = {10.1137/080718061}
+}
+% CHECK (issue/pages unverified)
+@article{carrhirsa2003,
+  author  = {Carr, Peter and Hirsa, Ali},
+  title   = {Why Be Backward? Forward Equations for {A}merican Options},
+  journal = {Risk},
+  year    = {2003},
+  volume  = {16},
+  number  = {3},
+  pages   = {103--107}
+}
+% VERIFIED
+@article{amin1993,
+  author  = {Amin, Kaushik I.},
+  title   = {Jump Diffusion Option Valuation in Discrete Time},
+  journal = {Journal of Finance},
+  year    = {1993},
+  volume  = {48},
+  number  = {5},
+  pages   = {1833--1863},
+  doi     = {10.1111/j.1540-6261.1993.tb05130.x}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{hilliardschwartz2005,
+  author  = {Hilliard, Jimmy E. and Schwartz, Adam},
+  title   = {Pricing {E}uropean and {A}merican Derivatives under a Jump-Diffusion Process: A Bivariate Tree Approach},
+  journal = {Journal of Financial and Quantitative Analysis},
+  year    = {2005},
+  volume  = {40},
+  number  = {3},
+  pages   = {671--691},
+  doi     = {10.1017/S0022109000001915}
+}
+% already cited by the author; keep only if used
+@article{broadiedetemple1996,
+  author  = {Broadie, Mark and Detemple, J{\'e}r{\^o}me},
+  title   = {{A}merican Option Valuation: New Bounds, Approximations, and a Comparison of Existing Methods},
+  journal = {Review of Financial Studies},
+  year    = {1996},
+  volume  = {9},
+  number  = {4},
+  pages   = {1211--1250}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{bsm1973,
+  author  = {Black, Fischer and Scholes, Myron},
+  title   = {The Pricing of Options and Corporate Liabilities},
+  journal = {Journal of Political Economy},
+  year    = {1973},
+  volume  = {81},
+  number  = {3},
+  pages   = {637--654},
+  doi     = {10.1086/260062}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{crr1979,
+  author  = {Cox, John C. and Ross, Stephen A. and Rubinstein, Mark},
+  title   = {Option Pricing: A Simplified Approach},
+  journal = {Journal of Financial Economics},
+  year    = {1979},
+  volume  = {7},
+  number  = {3},
+  pages   = {229--263},
+  doi     = {10.1016/0304-405X(79)90015-1}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{neldermead1965,
+  author  = {Nelder, John A. and Mead, Roger},
+  title   = {A Simplex Method for Function Minimization},
+  journal = {The Computer Journal},
+  year    = {1965},
+  volume  = {7},
+  number  = {4},
+  pages   = {308--313},
+  doi     = {10.1093/comjnl/7.4.308}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{lagarias1998,
+  author  = {Lagarias, Jeffrey C. and Reeds, James A. and Wright, Margaret H. and Wright, Paul E.},
+  title   = {Convergence Properties of the {N}elder--{M}ead Simplex Method in Low Dimensions},
+  journal = {SIAM Journal on Optimization},
+  year    = {1998},
+  volume  = {9},
+  number  = {1},
+  pages   = {112--147},
+  doi     = {10.1137/S1052623496303470}
+}
+
+% ---------------------------------------------------------------- scheduled events, earnings announcements
+% VERIFIED
+@article{patell1979,
+  author  = {Patell, James M. and Wolfson, Mark A.},
+  title   = {Anticipated Information Releases Reflected in Call Option Prices},
+  journal = {Journal of Accounting and Economics},
+  year    = {1979},
+  volume  = {1},
+  number  = {2},
+  pages   = {117--140},
+  doi     = {10.1016/0165-4101(79)90003-X}
+}
+% VERIFIED
+@article{patell1981,
+  author  = {Patell, James M. and Wolfson, Mark A.},
+  title   = {The Ex Ante and Ex Post Price Effects of Quarterly Earnings Announcements Reflected in Option and Stock Prices},
+  journal = {Journal of Accounting Research},
+  year    = {1981},
+  volume  = {19},
+  number  = {2},
+  pages   = {434--458},
+  doi     = {10.2307/2490874}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{whaleycheung1982,
+  author  = {Whaley, Robert E. and Cheung, Joseph K.},
+  title   = {Anticipation of Quarterly Earnings Announcements: A Test of Option Market Efficiency},
+  journal = {Journal of Accounting and Economics},
+  year    = {1982},
+  volume  = {4},
+  number  = {2},
+  pages   = {57--83},
+  doi     = {10.1016/0165-4101(82)90014-3}
+}
+% VERIFIED (Crossref, 2026-10-15: DOI, volume, issue, first page; the JSTOR record gives the first page only)
+@article{ederingtonlee1996,
+  author  = {Ederington, Louis H. and Lee, Jae Ha},
+  title   = {The Creation and Resolution of Market Uncertainty: The Impact of Information Releases on Implied Volatility},
+  journal = {Journal of Financial and Quantitative Analysis},
+  year    = {1996},
+  volume  = {31},
+  number  = {4},
+  pages   = {513--539},
+  doi     = {10.2307/2331358}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{donders2000,
+  author  = {Donders, Monique W. M. and Kouwenberg, Roy and Vorst, Ton C. F.},
+  title   = {Options and Earnings Announcements: An Empirical Study of Volatility, Trading Volume, Open Interest and Liquidity},
+  journal = {European Financial Management},
+  year    = {2000},
+  volume  = {6},
+  number  = {2},
+  pages   = {149--171},
+  doi     = {10.1111/1468-036X.00118}
+}
+% VERIFIED
+@techreport{piazzesi2001,
+  author      = {Piazzesi, Monika},
+  title       = {An Econometric Model of the Yield Curve with Macroeconomic Jump Effects},
+  institution = {National Bureau of Economic Research},
+  type        = {NBER Working Paper},
+  number      = {8246},
+  year        = {2001}
+}
+% VERIFIED
+@article{piazzesi2005,
+  author  = {Piazzesi, Monika},
+  title   = {Bond Yields and the {F}ederal {R}eserve},
+  journal = {Journal of Political Economy},
+  year    = {2005},
+  volume  = {113},
+  number  = {2},
+  pages   = {311--344},
+  doi     = {10.1086/427466}
+}
+% VERIFIED
+@article{beber2006,
+  author  = {Beber, Alessandro and Brandt, Michael W.},
+  title   = {The Effect of Macroeconomic News on Beliefs and Preferences: Evidence from the Options Market},
+  journal = {Journal of Monetary Economics},
+  year    = {2006},
+  volume  = {53},
+  number  = {8},
+  pages   = {1997--2039},
+  doi     = {10.1016/j.jmoneco.2006.05.013}
+}
+% VERIFIED (2026-10-15): the Columbia Business School file DJ_2006.pdf has the title "Earnings announcements and
+% equity options", "First draft: November 2003. This draft: September 2004", and the Intel example quoted in the
+% introduction (July 15, 1997; 71.15, 45.19 and 42.96 percent); Columbia's research listing dates it 1 September 2004.
+% The June 2006 NBER Summer Institute version is titled "Anticipated uncertainty, earning announcements and equity
+% options"; a later version is titled "Fundamental uncertainty, earning announcements and equity options".
+% The key keeps its 2006 suffix so that existing citations resolve; year and title are those of the 2004 draft.
+@techreport{dubinsky2006,
+  author      = {Dubinsky, Andrew and Johannes, Michael},
+  title       = {Earnings Announcements and Equity Options},
+  institution = {Graduate School of Business, Columbia University},
+  type        = {Working Paper},
+  month       = sep,
+  year        = {2004},
+  note        = {First draft November 2003. Later versions circulated from 2006 as ``Anticipated uncertainty, earning announcements and equity options'' and ``Fundamental uncertainty, earning announcements and equity options''}
+}
+% VERIFIED
+@article{dubinsky2019,
+  author  = {Dubinsky, Andrew and Johannes, Michael and Kaeck, Andreas and Seeger, Norman J.},
+  title   = {Option Pricing of Earnings Announcement Risks},
+  journal = {Review of Financial Studies},
+  year    = {2019},
+  volume  = {32},
+  number  = {2},
+  pages   = {646--687},
+  doi     = {10.1093/rfs/hhy060}
+}
+% VERIFIED -- closest prior work (Kou + scheduled double-exponential announcement jump, American via LCP)
+@article{leung2014,
+  author  = {Leung, Tim and Santoli, Marco},
+  title   = {Accounting for Earnings Announcements in the Pricing of Equity Options},
+  journal = {Journal of Financial Engineering},
+  year    = {2014},
+  volume  = {1},
+  number  = {4},
+  pages   = {1450031},
+  doi     = {10.1142/S2345768614500317},
+  note    = {arXiv:1412.8414v2; Table~4 of this version gives the American prices with an announcement}
+}
+% VERIFIED (The Accounting Review, not J. Finance)
+@article{barth2014,
+  author  = {Barth, Mary E. and So, Eric C.},
+  title   = {Non-Diversifiable Volatility Risk and Risk Premiums at Earnings Announcements},
+  journal = {The Accounting Review},
+  year    = {2014},
+  volume  = {89},
+  number  = {5},
+  pages   = {1579--1607},
+  doi     = {10.2308/accr-50758}
+}
+% VERIFIED
+@article{kelly2016,
+  author  = {Kelly, Bryan and P{\'a}stor, {\v{L}}ubo{\v{s}} and Veronesi, Pietro},
+  title   = {The Price of Political Uncertainty: Theory and Evidence from the Option Market},
+  journal = {Journal of Finance},
+  year    = {2016},
+  volume  = {71},
+  number  = {5},
+  pages   = {2417--2480},
+  doi     = {10.1111/jofi.12406}
+}
+% VERIFIED
+@article{gao2018,
+  author  = {Gao, Chao and Xing, Yuhang and Zhang, Xiaoyan},
+  title   = {Anticipating Uncertainty: Straddles around Earnings Announcements},
+  journal = {Journal of Financial and Quantitative Analysis},
+  year    = {2018},
+  volume  = {53},
+  number  = {6},
+  pages   = {2587--2617},
+  doi     = {10.1017/S0022109018000285}
+}
+% CHECK (SSRN 4050165)
+@unpublished{desilva2022,
+  author = {de Silva, Tim and Smith, Kevin and So, Eric C.},
+  title  = {Losing Is Optional: Retail Option Trading and Earnings Announcement Volatility},
+  note   = {Working paper, SSRN 4050165},
+  year   = {2022}
+}
+% CHECK
+@article{milian2023,
+  author  = {Milian, Jonathan A.},
+  title   = {The Efficiency of Weekly Option Prices around Earnings Announcements},
+  journal = {Journal of Risk and Financial Management},
+  year    = {2023},
+  volume  = {16},
+  number  = {5},
+  pages   = {270}
+}
+% CHECK
+@article{goyalsaretto2009,
+  author  = {Goyal, Amit and Saretto, Alessio},
+  title   = {Cross-Section of Option Returns and Volatility},
+  journal = {Journal of Financial Economics},
+  year    = {2009},
+  volume  = {94},
+  number  = {2},
+  pages   = {310--326}
+}
+
+% ---------------------------------------------------------------- empirical methodology and inference
+% VERIFIED (Crossref, 2026-10-15)
+@article{bakshi1997,
+  author  = {Bakshi, Gurdip and Cao, Charles and Chen, Zhiwu},
+  title   = {Empirical Performance of Alternative Option Pricing Models},
+  journal = {Journal of Finance},
+  year    = {1997},
+  volume  = {52},
+  number  = {5},
+  pages   = {2003--2049},
+  doi     = {10.1111/j.1540-6261.1997.tb02749.x}
+}
+% VERIFIED
+@article{christoffersenjacobs2004,
+  author  = {Christoffersen, Peter and Jacobs, Kris},
+  title   = {The Importance of the Loss Function in Option Valuation},
+  journal = {Journal of Financial Economics},
+  year    = {2004},
+  volume  = {72},
+  number  = {2},
+  pages   = {291--318},
+  doi     = {10.1016/j.jfineco.2003.02.001}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{dieboldmariano1995,
+  author  = {Diebold, Francis X. and Mariano, Roberto S.},
+  title   = {Comparing Predictive Accuracy},
+  journal = {Journal of Business \& Economic Statistics},
+  year    = {1995},
+  volume  = {13},
+  number  = {3},
+  pages   = {253--263},
+  doi     = {10.1080/07350015.1995.10524599}
+}
+% VERIFIED
+@article{giacominiwhite2006,
+  author  = {Giacomini, Raffaella and White, Halbert},
+  title   = {Tests of Conditional Predictive Ability},
+  journal = {Econometrica},
+  year    = {2006},
+  volume  = {74},
+  number  = {6},
+  pages   = {1545--1578},
+  doi     = {10.1111/j.1468-0262.2006.00718.x}
+}
+% VERIFIED
+@article{hansen2011,
+  author  = {Hansen, Peter R. and Lunde, Asger and Nason, James M.},
+  title   = {The Model Confidence Set},
+  journal = {Econometrica},
+  year    = {2011},
+  volume  = {79},
+  number  = {2},
+  pages   = {453--497},
+  doi     = {10.3982/ECTA5771}
+}
+% VERIFIED
+@article{politisromano1994,
+  author  = {Politis, Dimitris N. and Romano, Joseph P.},
+  title   = {The Stationary Bootstrap},
+  journal = {Journal of the American Statistical Association},
+  year    = {1994},
+  volume  = {89},
+  number  = {428},
+  pages   = {1303--1313}
+}
+% VERIFIED
+@article{petersen2009,
+  author  = {Petersen, Mitchell A.},
+  title   = {Estimating Standard Errors in Finance Panel Data Sets: Comparing Approaches},
+  journal = {Review of Financial Studies},
+  year    = {2009},
+  volume  = {22},
+  number  = {1},
+  pages   = {435--480},
+  doi     = {10.1093/rfs/hhn053}
+}
+% VERIFIED (Crossref, 2026-10-15)
+@article{cameron2011,
+  author  = {Cameron, A. Colin and Gelbach, Jonah B. and Miller, Douglas L.},
+  title   = {Robust Inference with Multiway Clustering},
+  journal = {Journal of Business \& Economic Statistics},
+  year    = {2011},
+  volume  = {29},
+  number  = {2},
+  pages   = {238--249},
+  doi     = {10.1198/jbes.2010.07136}
+}
+% VERIFIED
+@article{harveyliuzhu2016,
+  author  = {Harvey, Campbell R. and Liu, Yan and Zhu, Heqing},
+  title   = {{\ldots} and the Cross-Section of Expected Returns},
+  journal = {Review of Financial Studies},
+  year    = {2016},
+  volume  = {29},
+  number  = {1},
+  pages   = {5--68},
+  doi     = {10.1093/rfs/hhv059}
+}
+% VERIFIED
+@article{bailey2014,
+  author  = {Bailey, David H. and L{\'o}pez de Prado, Marcos},
+  title   = {The Deflated {S}harpe Ratio: Correcting for Selection Bias, Backtest Overfitting, and Non-Normality},
+  journal = {Journal of Portfolio Management},
+  year    = {2014},
+  volume  = {40},
+  number  = {5},
+  pages   = {94--107},
+  doi     = {10.3905/jpm.2014.40.5.094}
+}
+% CHECK
+@article{lo2002,
+  author  = {Lo, Andrew W.},
+  title   = {The Statistics of {S}harpe Ratios},
+  journal = {Financial Analysts Journal},
+  year    = {2002},
+  volume  = {58},
+  number  = {4},
+  pages   = {36--52}
+}
+% VERIFIED
+@article{muravyevpearson2020,
+  author  = {Muravyev, Dmitriy and Pearson, Neil D.},
+  title   = {Options Trading Costs Are Lower than You Think},
+  journal = {Review of Financial Studies},
+  year    = {2020},
+  volume  = {33},
+  number  = {11},
+  pages   = {4973--5014},
+  doi     = {10.1093/rfs/hhaa010}
+}
+
+% ---------------------------------------------------------------- data and institutional sources
+@misc{cboemargin,
+  author       = {{Cboe Exchange, Inc.}},
+  title        = {{M}argin {M}anual},
+  howpublished = {\url{https://cdn.cboe.com/resources/membership/Margin_Manual.pdf}},
+  note         = {Uncovered short equity option: 100\% of premium plus 20\% of underlying less out-of-the-money amount, minimum 100\% of premium plus 10\% of underlying (calls) or 10\% of strike (puts)}
+}
+@misc{dolthuboptions,
+  author       = {{post-no-preference}},
+  title        = {options: {US} Stock Option Chains with {G}reeks and Volatility History ({D}olt{H}ub database)},
+  howpublished = {\url{https://www.dolthub.com/repositories/post-no-preference/options}},
+  note         = {Snapshot of 22 April 2025 used in this paper; end-of-day quotes 2019-02-09 to 2025-04-22},
+  year         = {2025}
+}
+
+% ---------------------------------------------------------------- added 2026-10-13 by the introduction/positioning pass
+% VERIFIED: table lists obtained from the DoltHub SQL API (SHOW TABLES) and the FRED series pages on 2026-10-13.
+% Data sources carry no DOI; the URL is the identifier.
+% VERIFIED (tables: earnings_calendar, eps_history, eps_estimate, income_statement, ...)
+@misc{dolthubearnings,
+  author       = {{post-no-preference}},
+  title        = {earnings: {US} Company Earnings Calendar, Estimates and Financial Statements ({D}olt{H}ub database)},
+  howpublished = {\url{https://www.dolthub.com/repositories/post-no-preference/earnings}},
+  note         = {Table \texttt{earnings\_calendar} (symbol, date, before-open/after-close flag); retrieved 13 October 2026},
+  year         = {2026}
+}
+% VERIFIED (table: us_treasury)
+@misc{dolthubrates,
+  author       = {{post-no-preference}},
+  title        = {rates: {US} {T}reasury Constant-Maturity Yields ({D}olt{H}ub database)},
+  howpublished = {\url{https://www.dolthub.com/repositories/post-no-preference/rates}},
+  note         = {Table \texttt{us\_treasury}; retrieved 13 October 2026},
+  year         = {2026}
+}
+% VERIFIED (tables: dividend, ohlcv, split, symbol)
+@misc{dolthubstocks,
+  author       = {{post-no-preference}},
+  title        = {stocks: {US} Stock Prices, Dividends and Splits ({D}olt{H}ub database)},
+  howpublished = {\url{https://www.dolthub.com/repositories/post-no-preference/stocks}},
+  note         = {Tables \texttt{ohlcv}, \texttt{dividend} and \texttt{split}; retrieved 13 October 2026},
+  year         = {2026}
+}
+% VERIFIED (series page: Board of Governors, H.15 release; percent, daily)
+@misc{freddgs1mo,
+  author       = {{Board of Governors of the Federal Reserve System}},
+  title        = {Market Yield on {U.S.} {T}reasury Securities at 1-Month Constant Maturity, Quoted on an Investment Basis ({DGS1MO})},
+  howpublished = {FRED, Federal Reserve Bank of St.\ Louis, \url{https://fred.stlouisfed.org/series/DGS1MO}},
+  note         = {Daily, percent; retrieved 13 October 2026},
+  year         = {2026}
+}
+% VERIFIED (series page: Chicago Board Options Exchange; index, daily close)
+@misc{fredvixcls,
+  author       = {{Chicago Board Options Exchange}},
+  title        = {{CBOE} {V}olatility {I}ndex: {VIX} ({VIXCLS})},
+  howpublished = {FRED, Federal Reserve Bank of St.\ Louis, \url{https://fred.stlouisfed.org/series/VIXCLS}},
+  note         = {Daily close; retrieved 13 October 2026},
+  year         = {2026}
+}
+
+% ---------------------------------------------------------------- added 2026-10-13 by the theory sections (02-04, Appendix A)
+% VERIFIED (Wiley DOI 10.1111/j.1467-9965.2007.00308.x; arXiv math/0509232) -- convexity preservation with jumps
+@article{ekstromtysk2007,
+  author  = {Ekstr{\"o}m, Erik and Tysk, Johan},
+  title   = {Properties of Option Prices in Models with Jumps},
+  journal = {Mathematical Finance},
+  year    = {2007},
+  volume  = {17},
+  number  = {3},
+  pages   = {381--397},
+  doi     = {10.1111/j.1467-9965.2007.00308.x}
+}
+% VERIFIED (J. Finance 51(5) 1573-1610, DOI 10.1111/j.1540-6261.1996.tb05218.x) -- convexity preservation for one-dimensional diffusions
+@article{bergman1996,
+  author  = {Bergman, Yaacov Z. and Grundy, Bruce D. and Wiener, Zvi},
+  title   = {General Properties of Option Prices},
+  journal = {Journal of Finance},
+  year    = {1996},
+  volume  = {51},
+  number  = {5},
+  pages   = {1573--1610},
+  doi     = {10.1111/j.1540-6261.1996.tb05218.x}
+}
+% VERIFIED (Math. Finance 8(2) 93-126, DOI 10.1111/1467-9965.00047) -- convexity/robustness incl. American options in diffusion models
+@article{elkaroui1998,
+  author  = {El Karoui, Nicole and Jeanblanc-Picqu{\'e}, Monique and Shreve, Steven E.},
+  title   = {Robustness of the {B}lack and {S}choles Formula},
+  journal = {Mathematical Finance},
+  year    = {1998},
+  volume  = {8},
+  number  = {2},
+  pages   = {93--126},
+  doi     = {10.1111/1467-9965.00047}
+}
+% VERIFIED (Appl. Math. Optim. 35, 145-164, DOI 10.1007/BF02683325) -- American put in jump-diffusion as a free-boundary / variational problem
+@article{pham1997,
+  author  = {Pham, Huy{\^e}n},
+  title   = {Optimal Stopping, Free Boundary, and {A}merican Option in a Jump-Diffusion Model},
+  journal = {Applied Mathematics and Optimization},
+  year    = {1997},
+  volume  = {35},
+  number  = {2},
+  pages   = {145--164},
+  doi     = {10.1007/BF02683325}
+}
+% VERIFIED (Crossref and OpenAlex, 2026-10-15: JOTA 33(2) 175-185, Feb. 1981, DOI 10.1007/BF00935545, sole author
+% B. H. Ahn). The DOI previously given here, 10.1007/BF01268170, is Mangasarian's 1977 symmetric-case paper (JOTA 22(4)
+% 465-485); the Mangasarian co-author entry in the KAIST repository record is not in the publisher metadata.
+% Convergence of projected iterative methods for nonsymmetric LCPs.
+@article{ahn1981,
+  author  = {Ahn, B. H.},
+  title   = {Solution of Nonsymmetric Linear Complementarity Problems by Iterative Methods},
+  journal = {Journal of Optimization Theory and Applications},
+  year    = {1981},
+  volume  = {33},
+  number  = {2},
+  pages   = {175--185},
+  doi     = {10.1007/BF00935545}
+}
+% CHECK (standard reference; SIAM Classics reprint 2009) -- LCP theory: P-matrices (unique solution), iterative methods for H-matrices (Chapter 5)
+@book{cottle1992,
+  author    = {Cottle, Richard W. and Pang, Jong-Shi and Stone, Richard E.},
+  title     = {The Linear Complementarity Problem},
+  publisher = {Academic Press},
+  address   = {Boston},
+  year      = {1992}
+}
+% CHECK (standard reference; SIAM Classics reprint 1994) -- M-matrices: Chapter 6
+@book{berman1979,
+  author    = {Berman, Abraham and Plemmons, Robert J.},
+  title     = {Nonnegative Matrices in the Mathematical Sciences},
+  publisher = {Academic Press},
+  address   = {New York},
+  year      = {1979}
+}
+% CHECK (standard reference) -- dynamic programming principle for optimal stopping
+@book{peskir2006,
+  author    = {Peskir, Goran and Shiryaev, Albert},
+  title     = {Optimal Stopping and Free-Boundary Problems},
+  series    = {Lectures in Mathematics, ETH Z{\"u}rich},
+  publisher = {Birkh{\"a}user},
+  address   = {Basel},
+  year      = {2006}
+}
+% CHECK (standard reference) -- stability of IMEX multistep methods, root condition / Schur-Cohn
+@book{hundsdorfer2003,
+  author    = {Hundsdorfer, Willem and Verwer, Jan G.},
+  title     = {Numerical Solution of Time-Dependent Advection-Diffusion-Reaction Equations},
+  series    = {Springer Series in Computational Mathematics},
+  volume    = {33},
+  publisher = {Springer},
+  address   = {Berlin},
+  year      = {2003}
+}
+
+% ---------------------------------------------------------------- added 2026-10-15 for the introduction
+% VERIFIED (Crossref, 2026-10-15: Review of Finance 29(4) 963-1007, online 14 March 2025, DOI 10.1093/rof/rfaf016)
+% -- concave short-dated implied volatility curves before earnings announcements
+@article{alexiou2025,
+  author  = {Alexiou, Lykourgos and Goyal, Amit and Kostakis, Alexandros and Rompolis, Leonidas},
+  title   = {Pricing Event Risk: Evidence from Concave Implied Volatility Curves},
+  journal = {Review of Finance},
+  year    = {2025},
+  volume  = {29},
+  number  = {4},
+  pages   = {963--1007},
+  doi     = {10.1093/rof/rfaf016}
+}
+% VERIFIED (Crossref, 2026-10-15: Numer. Math. 114(1) 27-62, DOI 10.1007/s00211-009-0252-4) -- COS method for
+% early-exercise and discrete barrier options
+@article{fang2009,
+  author  = {Fang, Fang and Oosterlee, Cornelis W.},
+  title   = {Pricing Early-Exercise and Discrete Barrier Options by {F}ourier-Cosine Series Expansions},
+  journal = {Numerische Mathematik},
+  year    = {2009},
+  volume  = {114},
+  number  = {1},
+  pages   = {27--62},
+  doi     = {10.1007/s00211-009-0252-4}
+}
+% VERIFIED (Crossref, 2026-10-15: J. Comput. Finance 13(3) 61-79, March 2010, DOI 10.21314/JCF.2010.222)
+@article{toivanen2010,
+  author  = {Toivanen, Jari},
+  title   = {A High-Order Front-Tracking Finite Difference Method for Pricing {A}merican Options under Jump-Diffusion Models},
+  journal = {Journal of Computational Finance},
+  year    = {2010},
+  volume  = {13},
+  number  = {3},
+  pages   = {61--79},
+  doi     = {10.21314/JCF.2010.222}
+}
+% VERIFIED (Crossref, 2026-10-15: chapter pp. 427-431, DOI 10.1007/3-540-28073-1_67; editors from the Crossref record
+% of the volume, DOI 10.1007/3-540-28073-1) -- American options with discrete dividends on a finite-difference grid
+@incollection{leentvaar2006,
+  author    = {Leentvaar, C. C. W. and Oosterlee, C. W.},
+  title     = {{A}merican Options with Discrete Dividends Solved by Highly Accurate Discretizations},
+  booktitle = {Progress in Industrial Mathematics at {ECMI} 2004},
+  editor    = {Di Bucchianico, A. and Mattheij, R. M. M. and Peletier, M. A.},
+  series    = {Mathematics in Industry},
+  publisher = {Springer},
+  address   = {Berlin, Heidelberg},
+  year      = {2006},
+  pages     = {427--431},
+  doi       = {10.1007/3-540-28073-1_67}
+}
+% VERIFIED (Crossref, 2026-10-15: Wilmott Magazine, September 2003 (Crossref volume 2003, issue 5; omitted here
+% because the magazine is cited by month), pp. 37-47, DOI 10.1002/wilm.42820030514). Crossref lists the authors as Lewis, J. Haug, E. G. Haug; the order here is that
+% of the chapter reprinted in E. G. Haug, Derivatives Models on Models (Wiley, 2007), and of most citing works.
+@article{haug2003,
+  author  = {Haug, Espen Gaarder and Haug, J{\o}rgen and Lewis, Alan},
+  title   = {Back to Basics: A New Approach to the Discrete Dividend Problem},
+  journal = {Wilmott Magazine},
+  year    = {2003},
+  month   = sep,
+  pages   = {37--47},
+  doi     = {10.1002/wilm.42820030514}
+}

@@ -1,0 +1,3 @@
+# written 2026-10-15T13:15:20+00:00 (snapshot 2026-10-12)
+c50765812debd1c043dcc0b74dae2d9bef1a36cf3b068aae590886a8cb97f729  tables/exante_forecasts.tex
+75dc2d7d1567a7f6ae89c09fd59f2279ad375982d7016310eaa3be99bf93f30c  data/derived/exante_forecasts.parquet

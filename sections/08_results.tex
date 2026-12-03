@@ -1,0 +1,494 @@
+% 08_results.tex -- Results: the main study (announcements 2020-2025) and, as its last subsection, the recent
+% announcements (sections/08b_recent.tex, input at the end).  Every number is a macro written by a script:
+% \Res... in tables/results_macros.tex (code/scripts/results_analysis.py; loaded by main.tex), \Rtx... in
+% tables/results_text_macros.tex (code/scripts/results_text_macros.py, which also checks every statement below
+% that is made in words; loaded here), \Amc... in tables/amcal_macros.tex (code/scripts/results_amcal.py),
+% \Dat... in tables/data_macros.tex, \Rec... in tables/recent_macros.tex.  The post-freeze sensitivity checks and
+% exploratory analyses (week- and firm-cluster bootstrap \ResWk... and \ResFm..., the P7 breakdown \ResPSevenX..., the
+% post-event selection \ResPostSel... and \ResPostUnf..., the regression checks \ResRegAlt..., the early-exercise
+% premium against the half-spread) are written by results_analysis.py (REVIEW_ADDITIONS) and checked in words by
+% results_text_macros.py.
+% Tables tables/res_*.tex and figures figures/fig_res_*.pdf are written by results_analysis.py (res_amcal.tex by
+% results_amcal.py).  The secondary tables and figures and their detailed discussion (other samples, cuts, the
+% tests table, MCS, regressions, post-event detail, the post-freeze American calibration, the typical-event smiles,
+% recent announcements by firm) are in Appendix F (sections/F_results.tex).
+\InputIfFileExists{tables/results_text_macros}{}{}
+\section{Results}\label{sec:results}
+
+This section tests the models of Section~\ref{sec:estimation} on the sample of Section~\ref{sec:data} against the
+pre-registered plan.  I wrote the analysis plan of this section on \RtxPreregDate, before any announcement had been matched to its
+option chains and before any model price or pricing error had been computed.  The plan was not deposited with a
+registry or time-stamped by a third party.  It is a file of the replication package (\texttt{output/preregistration.md},
+SHA-256 beginning \texttt{\RtxPreregSha}), and the time it was written rests on my own record and on the file's
+modification time, which a reader cannot check independently; the freeze record described below hashes the pricing
+code, not the plan.  In this paper, pre-registered means written down in that file before any announcement was
+matched to its chains or priced.  Before this study I had worked with the same options database in a master's
+project of April 2025, which applied an earlier and faulty implementation of a Kou model with an announcement jump
+to an earnings-week trading exercise; it computed none of the statistics of this section, and none of its results
+are used here.  The plan fixes the samples, the models, the primary metric, the tests, the cuts, eight predictions
+(P1--P8) and the rule that decides when a prediction fails, and it will be deposited with the replication archive
+(see the data and code availability statement, which also gives the address of the code repository).  The plan splits the announcements into a development sample, from \DatWindowFirst{}
+to \DatDevLast, on which the specification could be adjusted, and a holdout, from \DatHoldFirst{} to
+\DatWindowLast, to be priced once with the specification frozen.  I froze the specification on \RtxFreezeDate{} at
+\RtxFreezeTime, after the development sample had been priced and before any holdout quote was; the freeze record
+\texttt{output/spec\_freeze.json} holds the time, every setting and the SHA-256 hashes of the pricing code (and, in
+later amendments, of its input files), and no parameter or model changed afterwards; a data correction found after
+both samples had been priced was recorded as an amendment, and both samples were priced again with the frozen code
+(deviation~(viii) below); later amendments, to non-numerical code and to the ex-ante table of
+Appendix~\ref{app:exante}, changed no price of this section.  Every table reports the two samples separately, and every pre-registered test is
+reported, including those that fail; Appendix~\ref{app:results} holds the secondary tables.
+
+The main findings are three.  First, Black--Scholes with the trailing historical volatility (BS-HV) was far too
+cheap before an announcement, and every event-jump model reduced its error; the models that use the event's own
+at-the-money quotes came closest to the market, and most of their advantage is the at-the-money level, which
+they fit by construction.  Second, the double-exponential announcement law, with the asymmetry and tail ratio of the
+firm's past moves, did not improve on a Gaussian one with the same calibrated level: Kou-SEJ-Q was worse than
+DJ-implied away from the money, and its large gain over Kou-SEJ-P, which takes its whole law from the firm's past
+moves, measures the option-implied announcement variance, not the shape.  The pre-registered variant, which fits the
+asymmetry to the skew slope but keeps the decomposition's variance, was also worse in the wings; a law whose shape is
+calibrated to the smile was not priced.  Third, the option-implied announcement variance exceeded the realized one on
+average, a difference between the risk-neutral and the realized law and not a pricing error; in the holdout the ratio
+was within clock and term-structure uncertainty of one (Section~\ref{sec:res-premium}).  Of the \FrNpredWords{}
+predictions (stated in Table~\ref{tab:res-predictions}), \FrPredHoldBoth{} held in both samples, \FrPredHoldOnly{}
+in the holdout only, and \FrPredFailBoth{} failed in both (Section~\ref{sec:res-predictions}).
+
+\subsection{Models, samples and metrics}\label{sec:res-design}
+
+\paragraph{Models.}  Every model was priced at the pre-event snapshot $d_{\mathrm{pre}}$ with information of that
+close, apart from the known dividends noted below: the parity-implied spot, the 1-month rate, the dividend yield of
+the option's life (Section~\ref{sec:data-spot}) and the event inputs of Section~\ref{sec:estimation}.  Nine models are
+priced on every event, eight European and one American; a tenth, Kou-SEJ-Q-Am, is priced on a stratified tenth of the
+events.  \textbf{BS-HV} is Black--Scholes with the background volatility $\sigma_{\mathrm{HV}}$, and
+\textbf{CRR-HV}, the American one, the binomial price with the same volatility.  \textbf{BS-IVlong} uses the at-the-money implied
+volatility of the longer expiration of the decomposition pair \eqref{eq:twoexp}; \textbf{Mkt-ATM} uses that of the
+quote's own expiration and is the market reference of P3 rather than a forecast.  \textbf{DJ-hist} is the
+deterministic-time Gaussian announcement jump of \citet{dubinsky2006} on Black--Scholes, with total variance
+$\sigma_{\mathrm{HV}}^2T+\sigma_J^{2,\mathrm{hist}}$ and the firm's mean squared past announcement move (at least
+\DatMinPast{} of them) as $\sigma_J^{2,\mathrm{hist}}$; \textbf{DJ-implied} is the same with the option-implied background
+and announcement variance of \eqref{eq:twoexp} \citep{dubinsky2006,dubinsky2019}, and inside the two decomposition
+expirations it coincides with Mkt-ATM.  \textbf{Kou-SEJ-P} is Kou-SEJ with $\lambda=0$, background $\sigma_{\mathrm{HV}}$
+and the historical ($\Prob$) announcement law \eqref{eq:pricing-est}, the law of the comparison in \citet{leung2014},
+whose Kou model with a double-exponential announcement jump Kou-SEJ adopts.  \textbf{Kou-SEJ-Q}, the primary
+option-implied specification, takes the shape of that law and calibrates the background volatility and the
+announcement variance to the at-the-money implied volatilities of the two decomposition expirations \eqref{eq:calib};
+the fit was exact to \RtxCalibTol{} in all but \RtxCalibNotExactAll{} of the \ResNeventsAll{} events of the common sample.
+\textbf{Kou-SEJ-Q-prereg}, the literal pre-registered variant \eqref{eq:prereg}, puts the decomposition's background and
+$\sigma_J^{2,Q}$ into a zero-mean double-exponential law whose sign probability matches the slope of the nearest
+expiration's smile; in \ResSkewClippedAll{} of the \ResNeventsAll{} events (\ResSkewClippedShareAll\%) no admissible law
+matched that slope, and the closest one was used.  \textbf{Kou-SEJ-Q-Am} adds to Kou-SEJ-Q the early-exercise premium of
+the finite-difference solver of Section~\ref{sec:method}, on one tenth of the events stratified by year and past-move
+tercile.
+
+\paragraph{Samples and metrics.}  I priced the \ResNquotesPricedAll{} kept quotes of \ResNeventsPricedAll{} events
+(Table~\ref{tab:sample-funnel}).  The comparisons use the common sample on which all nine models are defined: \ResNquotesDev{} quotes in \ResNeventsDev{} events of \ResNfirmsDev{} firms in the development sample and
+\ResNquotesHold{} quotes in \ResNeventsHold{} events of \ResNfirmsHold{} firms in the holdout.  DJ-hist and Kou-SEJ-P
+need \DatMinPast{} prior announcements and the calendar starts on \DatCalFirst, so the development part of the
+common sample consists of the announcements of \ResYearsSpanDev{} only.  Errors are model minus market, in volatility
+points, that is percentage points of implied volatility (`vol.\ points' or `IV points' in the tables).  The pre-registered primary metric is the price error divided by the Black--Scholes vega at the quote's own
+implied volatility, and it decides every verdict.  The descriptive tables use the exact implied-volatility difference,
+a deviation in presentation: it is the metric of the recent study (Section~\ref{sec:recent}), and it avoids the
+first-order vega approximation, which misstates errors of several volatility points away from the money (BS-HV's RMSE
+for $0.15\le|\Delta|<0.35$ is \RtxDeltaWingRMSEvegaBSHVDev{} vega-scaled against \RtxDeltaWingRMSEBSHVDev{} in implied
+volatility, development sample); since the ranking of option models can depend on the loss
+\citep{christoffersenjacobs2004}, I report both.  Each statistic is a per-event RMSE or mean averaged over events, the
+event being the unit of inference; 90\% intervals are percentiles of \ResNboot{} bootstrap draws that resample events
+with all their quotes.  Mispricing captured,
+$\mathrm{MC}=1-\sum|V_{\mathrm{model}}-\mathrm{mid}|/\sum|V_{\mathrm{bench}}-\mathrm{mid}|$, is a ratio of sums of
+dollar errors over quotes.  The event bootstrap, which the plan names, treats announcements as independent, while
+announcements cluster in weeks with shared market news and within firms, and the tests of
+Section~\ref{sec:res-tests} cluster by week.  As a post-freeze sensitivity check, not pre-registered, the tables also
+give intervals from a bootstrap that resamples announcement weeks instead (column `Week-cl.'; \ResWkNclustersDev{}
+development and \ResWkNclustersHold{} holdout weeks).  Over the counted components of the predictions the median
+ratio of their width to that of the event intervals is \ResWkWidthRatioDev{} in the development sample and
+\ResWkWidthRatioHold{} in the holdout, and the largest ratio \ResWkWidthRatioMaxHold; for the vega-scaled RMSEs of
+Table~\ref{tab:res-errors} the median ratios are \ResWkWidthRatioErrDev{} and \ResWkWidthRatioErrHold.  Resampling
+firms widens the intervals less (median ratios \ResFmWidthRatioDev{} and \ResFmWidthRatioHold).  Every verdict of
+this section uses the event bootstrap; Section~\ref{sec:res-predictions} lists the component verdicts that the
+week-clustered intervals would change.
+
+\paragraph{What each comparison measures.}  BS-HV, CRR-HV, DJ-hist and Kou-SEJ-P use no option price and are out
+of sample everywhere; their distance from the market combines model error, the noise of estimating an announcement
+law from a few past moves, and the earnings variance risk premium (Section~\ref{sec:res-premium}).  Mkt-ATM,
+DJ-implied and Kou-SEJ-Q reproduce the at-the-money implied volatilities of the two decomposition expirations by
+construction, and \ResShareInCalibDev\% (development) and \ResShareInCalibHold\% (holdout) of the common-sample quotes lie
+in those expirations.  Their advantage over the first group is therefore largely the value of the market's
+at-the-money level, not evidence about the announcement law, and their differences from one another measure the smile
+away from the at-the-money strike: flat for Mkt-ATM and DJ-implied, double-exponential for Kou-SEJ-Q.  Their
+out-of-sample test is on those strikes and on expirations outside the pair, of which the main sample has few
+(\ResNquotesOosHold{} holdout quotes in \ResNeventsOosHold{} events) and the recent sample of Section~\ref{sec:recent} one
+per chain.
+
+\paragraph{Deviations from the pre-registered plan.}  Each is recorded in the freeze record or the analysis output.
+\begin{enumerate}
+\item[(i)] The primary Kou-SEJ-Q is the calibration \eqref{eq:calib} of the recent study, chosen to keep the two studies on
+one specification; the literal pre-registered variant is reported in every table and verdict.  The recent study of
+Section~\ref{sec:recent} was priced, and its results seen, on \RtxRecentPricedDate, before the freeze, and
+deviations (i), (ii) and (iv) adopt its calibration, its estimator and its descriptive metric; it is therefore not an
+independent test of the frozen specification.
+\item[(ii)] Kou-SEJ-P uses
+the moment estimator \eqref{eq:pricing-est} instead of maximum likelihood, because in the development period a firm had
+at most \RtxDevMaxPast{} announcements, fewer than the \RtxMLEMinMoves{} that the per-firm likelihood fit requires.
+\item[(iii)] Option-implied volatilities accrue in calendar time, the clock of the decomposition, and $\sigma_{\mathrm{HV}}$ in
+trading time; CRR-HV uses a binomial control variate.
+\item[(iv)] The
+descriptive tables use the implied-volatility difference.  The first complete version of the analysis judged the
+predictions on it without labeling the change; a re-computation from the stored prices flagged this, and the verdicts
+were moved to the pre-registered metric, with the implied-volatility verdicts kept as a sensitivity check.
+\item[(v)] The
+pre-registered failure rule leaves open how components combine and which statistic represents each prediction.  I
+fixed these rules after the headline RMSEs of both samples had been displayed: three labels (holds, inconclusive,
+fails); a prediction holds if every counted component holds and fails if any fails; components with fewer than
+\RtxMinEvents{} events are not judged; RMSE differences below \RtxTieTol{} volatility points are ties; and each
+prediction has the statistic given in the notes of Table~\ref{tab:res-predictions-b}.  No model or setting of the
+specification changed afterwards, and the one re-pricing on changed inputs, that of deviation~(viii), applied the
+frozen code to corrected inputs; the order of these steps cannot be verified from the files.
+\item[(vi)] The earnings-week weeklies of the
+secondary sample were priced in the analysis step, from the frozen per-event parameters.
+\item[(vii)] The dividend yield
+uses the realized dividend table, a known-dividend assumption (declaration dates are not in the data), for
+\ResNquotesDivPricedAll{} of the \ResNquotesPricedAll{} kept quotes; the same yield enters the model and the market
+implied volatilities.  The spot rule of Section~\ref{sec:data-spot} is a further deviation, labeled there.
+\item[(viii)] The
+spot-consistency screen of Section~\ref{sec:data-spot} was added after both samples had been priced.  It removed
+\DatScreenRemoved{} announcement, none of whose quotes had been kept, from the primary sample and its move from the
+histories of the firm's later announcements, and it corrected $\sigma_{\mathrm{HV}}$ of \DatScreenHVEvents{} other
+announcements; the development tercile cut points, and with them the strata of the American subsample, were
+recomputed by the frozen rules.  Both samples were priced again with the frozen code, and every number of this
+section comes from that pricing.  Before the correction the holdout common sample had \RtxPreCorrHoldEvents{} events
+and \RtxPreCorrHoldQuotes{} quotes, against \ResNeventsHold{} and \ResNquotesHold{} after it: with the corrected
+$\sigma_{\mathrm{HV}}$ of the two \RtxPreCorrSSDFirm{} announcements, the diffusion-corrected second moment of the
+firm's past moves, which had not been positive, became positive for its \RtxPreCorrGainEvents{} holdout announcements
+with kept quotes, so that Kou-SEJ-P, and with it the common sample, was defined for them (\RtxPreCorrGainQuotes{}
+quotes).  Through the recomputed strata the American subsample of the holdout changed from \RtxPreCorrAmEvents{}
+events and \RtxPreCorrAmQuotes{} quotes to \RtxPostCorrAmEvents{} and \RtxPostCorrAmQuotes.  No event-average RMSE
+recorded in the analysis log moved by more than \RtxPreCorrMaxDiff{} points, and every verdict and the model
+confidence sets were unchanged (\texttt{output/results\_analysis\_log.txt}).
+\end{enumerate}
+
+
+\subsection{Pre-event pricing errors}\label{sec:res-errors}
+
+Table~\ref{tab:res-errors} reports the errors at $d_{\mathrm{pre}}$.  BS-HV was far too cheap: its event-average
+RMSE was \ResRMSEBSHVDev{} \ResRMSEBSHVDevCI{} volatility points in the development sample and \ResRMSEBSHVHold{}
+\ResRMSEBSHVHoldCI{} in the holdout, with mean errors of \ResBiasBSHVDev{} and \ResBiasBSHVHold; a volatility
+estimated from ordinary days leaves out the announcement variance.  The American binomial price changed little
+(CRR-HV \ResRMSECRRHVDev{} and \ResRMSECRRHVHold).  Adding the firm's historical announcement variance removed
+most of the bias (DJ-hist \ResBiasDJhistDev{} and \ResBiasDJhistHold) but much less of the dispersion: DJ-hist and
+Kou-SEJ-P stayed \ResRMSEDJhistDev{} and \ResRMSEKouPDev{} points from the market in the development sample and
+\ResRMSEDJhistHold{} and \ResRMSEKouPHold{} in the holdout.  A few past moves are a noisy estimate of the variance
+the market prices for the next announcement, and the market prices the risk-neutral law.  The flat at-the-money
+volatility of the longer expiration did better than either (BS-IVlong \ResRMSEBSIVlongDev{} and
+\ResRMSEBSIVlongHold): one option-implied number carried more information than the firm's announcement history.
+
+\input{tables/res_errors}
+
+The models that use the event's own at-the-money quotes were closest: Mkt-ATM at \ResRMSEMktATMDev{} and
+\ResRMSEMktATMHold, DJ-implied at \ResRMSEDJimplDev{} and \ResRMSEDJimplHold, Kou-SEJ-Q at \ResRMSEKouQDev{}
+\ResRMSEKouQDevCI{} and \ResRMSEKouQHold{} \ResRMSEKouQHoldCI.  This mainly records that they fit the at-the-money
+level.  Within the group the double-exponential law was slightly worse than the flat implied volatility in both
+samples and under both metrics (vega-scaled \ResRMSEvegaKouQDev{} against \ResRMSEvegaDJimplDev, and
+\ResRMSEvegaKouQHold{} against \ResRMSEvegaDJimplHold).  The literal variant Kou-SEJ-Q-prereg was biased low
+(\ResBiasKouQpreDev{} and \ResBiasKouQpreHold): it gives the double-exponential law the variance of the Gaussian
+decomposition without refitting the level, and at equal variance a fat-tailed announcement law has a lower
+at-the-money implied volatility (Table~\ref{tab:verif-sej-models}).  This at-the-money effect of the equal-variance
+comparison, on which P7 builds, is why the primary specification calibrates at-the-money prices rather than the variance.
+
+Figure~\ref{fig:res-moneyness} shows the errors across moneyness.  Every model under-priced the outer bins of
+standardized moneyness, in part by selection: the delta filter keeps a strike far from the money only when its own
+implied volatility is high.  The in-the-money bin ($0.65<|\Delta|\le0.85$) had the largest RMSE for every model, as
+prices there are dominated by intrinsic value and most exposed to early exercise and dividends.  In the broad sample
+that includes 2020 and on the core quotes with a relative spread of at most \DatSpreadCore\%, the option-implied models
+again came first, and on the few out-of-calibration quotes of the holdout Kou-SEJ-Q had a lower RMSE than DJ-implied
+while Mkt-ATM was lower still (Table~\ref{tab:res-errors-alt} in Appendix~\ref{app:res-alt}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_res_moneyness.pdf}
+\caption{Pre-event errors across moneyness, common sample (development: announcements of \ResYearsSpanDev;
+holdout: \ResYearsSpanHold).  (a, b)~Mean signed implied-volatility error, model minus market in volatility
+points, over the quotes in each bin of standardized moneyness $\ln(K/F)/(\sigma_{\mathrm{ATM}}\sqrt{\tau})$, with
+90\% event-bootstrap intervals; the bins were fixed before any error by moneyness was computed.  (c, d)~Event-average
+RMSE by $|\Delta|$ bin with 90\% intervals.  Mkt-ATM is not drawn; inside the calibration expirations it coincides
+with DJ-implied.  The outer moneyness bins are affected by the delta filter (see the text).}
+\label{fig:res-moneyness}
+\end{figure}
+
+\subsection{Mispricing captured}\label{sec:res-mc}
+
+Table~\ref{tab:res-mc} reports the share of BS-HV's dollar error that each model removed.  Kou-SEJ-Q captured
+\ResMCKouQDev{} \ResMCKouQDevCI{} in the development sample and \ResMCKouQHold{} \ResMCKouQHoldCI{} in the holdout,
+DJ-implied \ResMCDJimplDev{} and \ResMCDJimplHold, and Kou-SEJ-P \ResMCKouPDev{} \ResMCKouPDevCI{} and
+\ResMCKouPHold{} \ResMCKouPHoldCI; the RMSE reductions in the same table, the statistic of P1, group the models in
+the same way.  For DJ-implied and Kou-SEJ-Q most of the captured mispricing is the at-the-money level they are
+fitted to, so their MC measures how far BS-HV is from the market's level rather than the merit of an announcement
+law.  For Kou-SEJ-P, which uses no option price, MC is an out-of-sample number, and what it leaves uncaptured
+contains the variance risk premium as well as model error.  Relative to BS-IVlong the historical-variance models
+captured negative fractions (DJ-hist \ResMCivlDJhistDev{} and \ResMCivlDJhistHold; Kou-SEJ-P \ResMCivlKouPDev{} and
+\ResMCivlKouPHold), against \ResMCivlKouQDev{} and \ResMCivlKouQHold{} for Kou-SEJ-Q.
+
+\input{tables/res_mc}
+
+\subsection{Where the models differ}\label{sec:res-cuts}
+
+Appendix~\ref{app:res-cuts} reports the RMSE and the mispricing captured by every pre-registered cut
+(Tables~\ref{tab:res-cuts-dev}--\ref{tab:res-cuts-all}, Figure~\ref{fig:res-mc-cuts}); three patterns carry the argument.
+First, moneyness.  The option-implied models fitted to the at-the-money level (Mkt-ATM, DJ-implied and Kou-SEJ-Q) had
+their smallest errors for $0.35\le|\Delta|\le0.65$, as they should; Kou-SEJ-Q-prereg, which is not refitted to that
+level, had its smallest in the wing bin (Appendix~\ref{app:res-cuts}).  For $0.15\le|\Delta|<0.35$ the
+double-exponential smile of Kou-SEJ-Q was worse than the flat volatility of DJ-implied (RMSE \RtxDeltaWingRMSEKouQDev{}
+against \RtxDeltaWingRMSEDJimplDev{} in the development sample, \RtxDeltaWingRMSEKouQHold{} against
+\RtxDeltaWingRMSEDJimplHold{} in the holdout), although its mean error there was smaller.  The market smile was the
+familiar put skew of equity options, before and after the announcement (P7 in Section~\ref{sec:res-predictions}), and
+the firm-specific shape that Kou-SEJ-Q takes from a few past moves added more dispersion than it removed bias; in two
+of the four typical events of Figure~\ref{fig:res-showcase} in Appendix~\ref{app:res-cuts} (\ResShowB{} and
+\ResShowC) the asymmetry taken from the firm's history tilts the Kou-SEJ-Q smile against the market's.  Second, the variance that
+BS-HV omits was largest where little time remained and where past moves had been large: BS-HV's error was largest for
+5--15 days to expiration (\RtxDTEShortRMSEBSHVDev{} and \RtxDTEShortRMSEBSHVHold) and rose from the bottom to the top
+tercile of the firm's past announcement moves, and so did the share of it captured by Kou-SEJ-Q.  Third, the errors of
+Kou-SEJ-Q were largest in the top VIX tercile (in the development sample a small tercile, because its cut points include
+the high-VIX months of 2020), and in the holdout the lowest price tercile, the pre-registered size proxy, had the
+largest errors of every model.
+
+\subsection{Tests of equal accuracy}\label{sec:res-tests}
+
+Table~\ref{tab:res-tests} in Appendix~\ref{app:res-mcs} reports Diebold--Mariano tests \citep{dieboldmariano1995} on
+per-event loss differentials, with standard errors clustered by announcement week, the conditional test of
+\citet{giacominiwhite2006} and Mincer--Zarnowitz regressions.  Under the implied-volatility loss every model beat
+BS-HV with $|t|>3$, the hurdle of \citet{harveyliuzhu2016}, in both samples; under the vega-scaled loss DJ-hist missed
+it in the development sample ($t={}$\RtxDMvegatDJhistvsBSHVDev).  The option-implied announcement variance beat the
+historical one (Kou-SEJ-Q against Kou-SEJ-P: $t={}$\ResDMtKouQvsKouPDev{} and \ResDMtKouQvsKouPHold; DJ-implied against
+DJ-hist: \ResDMtDJimplvsDJhistDev{} and \ResDMtDJimplvsDJhistHold); the holdout statistics fell short of the hurdle,
+consistent with the heavy tail of the historical models' per-event losses, whose pooled RMSE is more than twice the
+event average (Table~\ref{tab:res-errors}).  Whether the double-exponential shape lost to the Gaussian depended on the
+loss.  With the implied-volatility difference Kou-SEJ-Q and DJ-implied were indistinguishable over all quotes
+($t={}$\ResDMtKouQvsDJimplDev{} and \ResDMtKouQvsDJimplHold), while on the quotes with $|\Delta|<0.35$ Kou-SEJ-Q had the
+larger loss ($t={}$\ResDMtKouQvsDJimplWingDev{} and \ResDMtKouQvsDJimplWingHold).  With the pre-registered vega-scaled loss
+it had the larger loss over all quotes as well ($t={}$\RtxDMvegatKouQvsDJimplDev{} and \RtxDMvegatKouQvsDJimplHold): where
+the price is convex in volatility, dividing a price error by vega enlarges over-pricing errors and shrinks under-pricing
+ones, and the steeper smile of Kou-SEJ-Q over-priced part of the wings.  No prediction rests on this test.  On the
+out-of-calibration quotes Kou-SEJ-Q had the smaller loss, not significantly ($t={}$\ResDMtKouQvsDJimplOosHold,
+\ResNeventsOosHold{} events).  The Mincer--Zarnowitz slopes of the option-implied models are close to one, largely by
+construction, since they are fitted to the at-the-money level of the same expirations; those of BS-HV and the
+historical-variance models are well below.  The 90\% Model Confidence Set (10\% level) of \citet{hansen2011} held only
+models that use the at-the-money quotes, always including Mkt-ATM, and with the vega-scaled loss Kou-SEJ-Q left it
+(Table~\ref{tab:res-mcs} in Appendix~\ref{app:res-mcs}).  Regressions of the loss differentials on the
+pre-registered characteristics locate the disadvantage of Kou-SEJ-Q relative to DJ-implied in the top tercile of the
+firm's past moves, where the shape taken from history hurt most, under every loss and every kind of standard error
+(holdout: two-way clustered $t={}$\ResRegAltQDPastmoveTThreeMseTtwHold{} with the reported loss, wild cluster
+bootstrap $p$-value \ResRegAltQDPastmoveTThreeMsePwcrHold; Tables~\ref{tab:res-regress} and~\ref{tab:res-regress-alt} in
+Appendix~\ref{app:res-mcs}).  A top-VIX-tercile coefficient appeared only with the squared implied-volatility loss and
+not with the per-event RMSE or the pre-registered vega-scaled loss, so I do not read the VIX terciles as a location of
+the disadvantage.
+
+\subsection{After the announcement}\label{sec:res-post}
+
+At $d_{\mathrm{post}}$ every model was priced with its background diffusion only, on the contracts quoted at
+$d_{\mathrm{pre}}$ whose post-event quote passed the filters (\ResNeventsPostDev{} development and
+\ResNeventsPostHold{} holdout events; Table~\ref{tab:res-post} in Appendix~\ref{app:res-post}).  P1 predicted that the
+event-jump models would then lose their advantage over BS-HV, which presumes a common background, and the models do
+not share one.  DJ-hist and Kou-SEJ-P use $\sigma_{\mathrm{HV}}$, so their post-event prices are BS-HV's by
+construction.  DJ-implied, Kou-SEJ-Q and Kou-SEJ-Q-prereg use option-implied backgrounds, which were closer to the
+post-event market: in implied-volatility differences the RMSE of DJ-implied was \ResPostRedDJimplDev\% and
+\ResPostRedDJimplHold\% below BS-HV's, that of Kou-SEJ-Q \ResPostRedKouQDev\% and \ResPostRedKouQHold\%
+(vega-scaled, the statistic of P1: \ResPostRedvegaDJimplDev\% and \ResPostRedvegaDJimplHold\%, and
+\ResPostRedvegaKouQDev\% and \ResPostRedvegaKouQHold\%).  The post-event comparison therefore measures the choice of
+background volatility, not the announcement model.  The post-event sample is also selected on the move: after a large
+move the strikes quoted before the announcement leave the delta window of the filters, so the events with a
+post-event quote (\ResPostSelShareDev\% of the development and \ResPostSelShareHold\% of the holdout common sample) had
+smaller moves relative to their option-implied announcement s.d.\ (median $|x|/\sigma_J^Q$ of \ResPostSelZWithHold{}
+against \ResPostSelZWithoutHold{} for the other events, holdout).  Without the post-event filters, on every
+post-linked contract with a post-event implied volatility (a sensitivity check, not pre-registered), the vega-scaled
+reductions were \ResPostUnfRedvegaKouQDev\% \ResPostUnfRedvegaKouQDevCI{} and \ResPostUnfRedvegaKouQHold\%
+\ResPostUnfRedvegaKouQHoldCI{} for Kou-SEJ-Q, still far outside the predicted $\pm5\%$.  Across the announcement,
+DJ-implied and Kou-SEJ-Q predicted larger falls of the at-the-money implied volatility than the market's, because
+their background was below the post-event market level (Table~\ref{tab:res-crush} in Appendix~\ref{app:res-post}), with
+or without the post-event filters.
+
+\subsection{The early-exercise premium}\label{sec:res-eep}
+
+Table~\ref{tab:res-eep} reports the early-exercise premium of the American Kou-SEJ-Q on its subsample
+(\ResEEPFDNDev{} development and \ResEEPFDNHold{} holdout events) and of CRR-HV on all quotes.  By
+Theorem~\ref{thm:noexercise} a put is not exercised at the instant before the announcement; its premium comes from
+exercise after the jump has moved it into the money and grows with the interest rate.  In the development period the
+median 1-month rate was \DatRateMedDevPct\% and the put premium negligible (median \$\ResEEPFDPutMedDev).  In the
+holdout, at a median rate of \DatRateMedHoldPct\%, the median put premium was \$\ResEEPFDPutMedHold{}
+(\ResEEPFDPutMedPctHold\% of the European price), its 90th percentile \$\ResEEPFDPutPNinetyHold, and the median for
+in-the-money puts \$\ResEEPFDDeepMedHold.  Against the cost of trading the option the premium was small: it exceeded
+the quote's half-spread for none of the development puts, for \ResEEPFDPutShareHSHold\% of the holdout puts
+(\ResEEPFDDeepShareHSHold\% of those in the money; median premium \ResEEPFDPutMedHSHold{} of the half-spread) and
+for \ResEEPFDDivShareHSDev\% and \ResEEPFDDivShareHSHold\% of the calls with a dividend.
+
+\input{tables/res_eep}
+
+The American price helped for calls whose life holds an ex-dividend date, cutting the RMSE of Kou-SEJ-Q on them by
+\ResEEPFDDivRedDev\% \ResEEPFDDivRedDevCI{} and \ResEEPFDDivRedHold\% \ResEEPFDDivRedHoldCI.  The binomial CRR-HV
+gained on the same kind of calls over BS-HV (\ResEEPCRRDivRedDev\% and \ResEEPCRRDivRedHold\%), and on the American
+subsample the finite-difference and binomial premia of these calls had a correlation of \ResEEPCorrFDCRRDivDev{}
+(development) and \ResEEPCorrFDCRRDivHold{} (holdout).  The gain therefore comes from American exercise under the
+continuous dividend yield $q=D/(ST)$ of Section~\ref{sec:data-spot}, which both methods share, rather than from the
+finite-difference solver, and that yield is an approximation to a discrete payment (Appendix~\ref{app:res-amcal}).  For puts it did not
+help: in the holdout the American Kou-SEJ-Q had the higher RMSE on puts (\ResEEPFDPutRedHold\% \ResEEPFDPutRedHoldCI),
+with the largest relative increase in the at-the-money bin, and its mean put error rose from \ResEEPFDPutBiasEuHold{} to \ResEEPFDPutBiasAmHold{} points.  The
+European Kou-SEJ-Q is calibrated to European-inverted implied volatilities of American at-the-money quotes, which
+already contain the premium, so adding the finite-difference premium counts it twice at the money.  This is a
+property of the frozen specification, which I report rather than change.  A post-freeze exploratory analysis, not
+pre-registered (Appendix~\ref{app:res-amcal}, Table~\ref{tab:res-amcal}), recalibrates the American price to the
+American quotes.  It confirms the double count at the calibration strikes of expirations without a dividend, where the
+mean put error of the frozen American model, \AmcBiasPutNoDivCalibKouQAmHold, falls to \AmcBiasPutNoDivCalibAmCalHold,
+but it removes only \AmcShareRemovedPutAllbinsAmCalHold\% \AmcShareRemovedPutAllbinsAmCalHoldCI{} of the rise of the
+mean error over all puts, a rise that is largest in the in-the-money bin; calibrated consistently, the American price still did not help
+for puts, while it still helped for calls with a dividend.  The double count at the money therefore explains only part
+of the put result.  CRR-HV's gain for in-the-money puts in the holdout (\ResEEPCRRDeepRedHold\%) reflected mainly that
+BS-HV under-priced everything.  On the American subsample, with Kou-SEJ-Q-Am among the candidate models, the 90\% MCS
+was \{\ResMCSAmsetHold\} in the holdout (\ResMCSAmNHold{} events), on the strength of the dividend-paying calls.
+
+\subsection{The earnings variance premium, and the historical against the option-implied law}\label{sec:res-premium}
+
+Panel~A of Table~\ref{tab:res-premium} reports the ratio \eqref{eq:premium} of the mean option-implied announcement
+variance to the mean diffusion-corrected squared realized move over all primary-sample announcements with a
+decomposition, the numbers of Table~\ref{tab:est-premium}: \ResPremDev{} \ResPremDevCI{} in the development period
+(2020 included) and \ResPremHold{} \ResPremHoldCI{} in the holdout.  In the development period it rose with the VIX,
+from \ResPremVixLowDev{} in the bottom tercile to \ResPremVixHighDev{} in the top (Table~\ref{tab:est-premium};
+difference \ResPremVixDiffDev{} \ResPremVixDiffDevCI); in the holdout the difference was \ResPremVixDiffHold{}
+\ResPremVixDiffHoldCI, an interval that contains zero.  These ratios count maturities in calendar time and assume a
+flat background term structure.  On the trading clock they were \EstPremTrDev{} and \EstPremTrHold{} (Panel~A; holdout
+interval with announcement-week clusters [\EstPremTrWkHoldLo, \EstPremTrWkHoldHi]), and a placebo decomposition over the same
+expirations after the announcement averaged \EstPlacPostDev{} and \EstPlacPostHold{} of the realized variance and rose
+with the VIX (Section~\ref{sec:est-premium}, Appendix~\ref{app:est-premium-ts}): the holdout ratio is within clock and
+term-structure uncertainty of one, and part of the development VIX gradient is a term-structure effect.  Under a flat
+background term structure, a ratio above one means that the risk-neutral announcement law had more variance than the
+realized moves, a variance risk premium in the sense of \citet{dubinsky2006}: a statement about two laws, not about
+mispricing.  On the priced events of the
+holdout the ratio was only \ResPremPricedHold{} \ResPremPricedHoldCI, an interval that contains one, which is closer to
+the finding of \citet{gao2018} that at-the-money straddles bought shortly before announcements earned positive returns
+on average.
+
+\input{tables/res_premium}
+
+Panel~B compares the two laws on the objects each should be good at.  On pre-event mids Kou-SEJ-Q reduced the RMSE
+of Kou-SEJ-P by \ResPQfitRedDev\% and \ResPQfitRedHold\%, as a law fitted to the same chain should.  On realized
+values the historical law was at best slightly better.  On the settlement payoffs of the earnings-week weeklies, the
+pre-registered secondary sample, Kou-SEJ-P had the lower RMSE in the holdout (\RtxWeeklyPayoffRMSEKouPHold{} against
+\RtxWeeklyPayoffRMSEKouQHold{} percent of the spot over \ResPQweeklyNHold{} events, a reduction of
+\ResPQweeklyRedHold\% \ResPQweeklyRedHoldCI; the development sample has \ResPQweeklyNDev{} such events), but the test
+had little power: payoffs were dominated by the realized move, and BS-HV, which under-priced on average, had the
+lowest payoff RMSE of all (\RtxWeeklyPayoffRMSEBSHVHold).  On the post-event mid of the same contract, a secondary
+comparison that I added at the analysis stage, with the verdict rules and after the headline RMSEs had been displayed,
+and that is not counted because P8 names payoffs, the historical law was worse in both samples: Kou-SEJ-Q was closer
+(\ResPQpostRedDev\% and \ResPQpostRedHold\% from using Kou-SEJ-P instead).  The two laws' expected absolute moves were about equally far from the realized absolute
+move (mean absolute errors \ResPQmaePHold{} and \ResPQmaeQHold{} percentage points in the holdout; means
+\ResPQmeanEabsPHold\%, \ResPQmeanEabsQHold\% and \ResPQmeanAbsMoveHold\% for the historical law, the option-implied law
+and the realized move, which also contains the ordinary trading day between the snapshots).
+
+\subsection{The pre-registered predictions}\label{sec:res-predictions}
+
+Tables~\ref{tab:res-predictions} and~\ref{tab:res-predictions-b} evaluate P1--P8 with the pre-registered rule: a
+component fails if its point estimate has the opposite sign or if its 90\% interval excludes the predicted
+magnitude by more than its own width; it holds if the point estimate satisfies the prediction and is inconclusive
+otherwise.  Verdicts use the pre-registered metric and the pre-registered event bootstrap; the column `IV diff.'
+repeats them with the implied-volatility difference, and the column `Week-cl.' gives the interval with announcement
+weeks resampled and, where it differs, the verdict the rule would give with it.  With the implied-volatility difference
+every overall verdict is the same, and \ResNverdictFlipsDev{} development and \ResNverdictFlipsHold{} holdout
+components change (in italics in Table~\ref{tab:res-predictions}): the development P1 and P2 past-move components of
+DJ-hist, and the P2 wing components of DJ-hist and Kou-SEJ-P in both samples.  With week-clustered intervals
+\ResWkNflipsWordDev{} development and \ResWkNflipsWordHold{} holdout component change (P1 and P6 below), and no
+prediction's verdict changes; with firms resampled, no component verdict changes.
+
+\input{tables/res_predictions}
+
+\paragraph{P1: \ResVerdictPOneDev{} (development), \ResVerdictPOneHold{} (holdout).}  The pre-event half held for
+the option-implied models (Kou-SEJ-Q cut BS-HV's RMSE by \ResPredPOnepreKouQDev\% and \ResPredPOnepreKouQHold\%) and
+for the historical ones in the holdout (DJ-hist \ResPredPOnepreDJhistHold\%, Kou-SEJ-P \ResPredPOnepreKouPHold\%).
+In the development sample the historical models fell short of 30\% (DJ-hist \ResPredPOnepreDJhistDev\%
+\ResPredPOnepreDJhistDevCI, Kou-SEJ-P \ResPredPOnepreKouPDev\% \ResPredPOnepreKouPDevCI) by less than the width of
+their intervals, so these components are inconclusive; with the implied-volatility difference the DJ-hist component
+held by \ResPredIVPOnepreDJhistMarginDev{} percentage points.  The post-event half failed for DJ-implied and
+Kou-SEJ-Q (Kou-SEJ-Q \ResPredPOnepostKouQDev\% and \ResPredPOnepostKouQHold\%, against $\pm5\%$ predicted) for the
+reason of Section~\ref{sec:res-post}, and held by construction for DJ-hist and Kou-SEJ-P.  With week-clustered
+intervals the holdout post-event component of Kou-SEJ-Q would be inconclusive (\ResWkPredPOnepostKouQHoldCI{}
+against \ResPredPOnepostKouQHoldCI{} with events resampled), while that of DJ-implied would still fail
+(\ResWkPredPOnepostDJimplHoldCI), so the verdict would not change.
+
+\paragraph{P2: \ResVerdictPTwoDev, \ResVerdictPTwoHold.}  DJ-hist, DJ-implied, Kou-SEJ-P and Kou-SEJ-Q reduced the
+error by less in the wings than at the money (wing-minus-ATM difference of the reductions for Kou-SEJ-Q:
+\ResPredPTwowingKouQDev{} and \ResPredPTwowingKouQHold{} percentage points).  The wing component held only for the
+literal variant Kou-SEJ-Q-prereg (\ResPredPTwowingKouQpreDev{} \ResPredPTwowingKouQpreDevCI{} and
+\ResPredPTwowingKouQpreHold{} \ResPredPTwowingKouQpreHoldCI), and as in P6 this came from its worse at-the-money fit,
+not from better wings: its wing RMSE was close to that of Kou-SEJ-Q (\RtxDeltaWingRMSEKouQpreDev{} against
+\RtxDeltaWingRMSEKouQDev{} in the development sample, \RtxDeltaWingRMSEKouQpreHold{} against
+\RtxDeltaWingRMSEKouQHold{} in the holdout), its at-the-money RMSE much larger (\RtxDeltaATMRMSEKouQpreDev{} against
+\RtxDeltaATMRMSEKouQDev, and \RtxDeltaATMRMSEKouQpreHold{} against \RtxDeltaATMRMSEKouQHold).  With the implied-volatility difference DJ-hist and Kou-SEJ-P had
+positive differences (DJ-hist \ResPredIVPTwowingDJhistDev{} and \ResPredIVPTwowingDJhistHold), because under that metric
+BS-HV's wing errors are larger relative to its at-the-money errors (ratio \RtxBSHVWingOverATMIVDev{} against
+\RtxBSHVWingOverATMVegaDev{} vega-scaled, development).  The past-move half held in the holdout for all four models and
+in the development sample for all but DJ-hist (\ResPredPTwopastDJhistDev{} \ResPredPTwopastDJhistDevCI).
+
+\paragraph{P3: \ResVerdictPThreeDev, \ResVerdictPThreeHold.}  The minimum over models of the at-the-money RMSE minus
+that of Mkt-ATM was attained by DJ-implied, which coincides with Mkt-ATM inside the calibration expirations, so the
+difference came from the out-of-calibration quotes alone: \ResPredPThreeminatmDev{} \ResPredPThreeminatmDevCI{}
+volatility points in the development sample (\ResNeventsOosAtmDev{} events with such at-the-money quotes) and
+\ResPredPThreeminatmHold{} \ResPredPThreeminatmHoldCI{} in the holdout (\ResNeventsOosAtmHold{} events).  Under the
+rule a negative point estimate, however small, is the opposite sign, so P3 fails in the development sample.  The
+statistic is an average over all development events with at-the-money quotes, so the minimum of \RtxMinEvents{} events
+of deviation~(v) does not exclude it, although only these \ResNeventsOosAtmDev{} events can move it (\ResPThreeNnegDev{}
+of their differences are negative and \ResPThreeNposDev{} positive); I report the verdict the rule gives.  Every other model was worse than
+Mkt-ATM at the money (the closest, Kou-SEJ-Q, by \ResPredPThreeminatmexdjDev{} and \ResPredPThreeminatmexdjHold).
+For the models that use no option price P3 is an efficiency statement; for DJ-implied it is close to an identity.
+
+\paragraph{P4: \ResVerdictPFourDev, \ResVerdictPFourHold{} (literal variant: \ResVerdictPFourlitDev,
+\ResVerdictPFourlitHold).}  Kou-SEJ-Q's residuals were largest in the top VIX tercile (\ResPredPFourVIXKouQDev{} and
+\ResPredPFourVIXKouQHold{} points above the larger of the other two) but not in the small top relative-spread tercile
+(\ResPredPFourrelativespreadKouQDev{} \ResPredPFourrelativespreadKouQDevCI{} and \ResPredPFourrelativespreadKouQHold{}
+\ResPredPFourrelativespreadKouQHoldCI); the holdout failure rested on the sign of a number close to zero.  The
+pre-registration speaks of `residual errors' without naming a model, and the spread component was positive in both
+samples for BS-HV, CRR-HV, DJ-hist, Kou-SEJ-P and Kou-SEJ-Q-prereg and negative in both only for Kou-SEJ-Q, so the
+verdict depends on whose residuals are tested.
+
+\paragraph{P5: \ResVerdictPFiveDev, \ResVerdictPFiveHold.}  DJ-implied reduced the RMSE of DJ-hist by
+\ResPredPFivedjDev\% and \ResPredPFivedjHold\%, Kou-SEJ-Q that of Kou-SEJ-P by \ResPredPFivekouKouQDev\% and
+\ResPredPFivekouKouQHold\%.  Much of this was the value of the at-the-money level, and part of the remainder the variance
+risk premium that the historical law omits.
+
+\paragraph{P6: \ResVerdictPSixDev, \ResVerdictPSixHold.}  The double-exponential shape did not help in the wings:
+the wing-minus-ATM difference of the gain of Kou-SEJ-Q over DJ-implied was \ResPredPSixwingKouQDev{} and
+\ResPredPSixwingKouQHold{} percentage points, and at the money the gain was \ResPredPSixatmKouQDev\% and
+\ResPredPSixatmKouQHold\%, outside the $\pm5\%$ band (inconclusive under the rule in the development sample).  The
+literal variant's large positive wing-minus-ATM difference came from its much worse at-the-money fit
+(\ResPredPSixatmKouQpreHold\% in the holdout), not from better wings.  With \RtxSeedCheckNseeds{} other bootstrap seeds
+\RtxSeedCheckNchanged{} component verdict changed, the development at-the-money component of P6 (inconclusive to
+fails); no prediction's verdict changed.  The same component fails with week-clustered intervals
+(\ResWkPredPSixatmKouQDevCI{} against \ResPredPSixatmKouQDevCI); it sits at the boundary of the rule, and the
+prediction fails through its wing component either way.
+
+\paragraph{P7: \ResVerdictPSevenDev, \ResVerdictPSevenHold.}  BS-HV under-priced in every $|\Delta|$ bin (mean errors
+\ResPredPSevenbshvwingDev, \ResPredPSevenbshvATMDev{} and \ResPredPSevenbshvdeepDev{} from the wing to the
+in-the-money bin in the development sample, \ResPredPSevenbshvwingHold, \ResPredPSevenbshvATMHold{} and
+\ResPredPSevenbshvdeepHold{} in the holdout), and DJ-implied under-priced the wings relative to the money
+(\ResPredPSevendjwingatmDev{} and \ResPredPSevendjwingatmHold).  The empirical clause compares each model's wing error
+with its own at-the-money error, so the crossings of the equal-variance smiles noted in Section~\ref{sec:verif-sej} drop
+out: relative to its own at-the-money volatility, the smile of a fat-tailed announcement law rises away from the money
+while the Gaussian smile is flat (Table~\ref{tab:verif-sej-models}; Figure~\ref{fig:models} in
+Appendix~\ref{app:verif-models}).  The clause held as registered, but an exploratory breakdown that was not
+pre-registered shows that it measures the background equity smile rather than the tails of the announcement law.  It
+nets an under-pricing of out-of-the-money puts against an over-pricing of out-of-the-money calls: against the
+at-the-money error of the same side, \ResPSevenXPutsSameDev{} \ResPSevenXPutsSameDevCI{} for puts and
+\ResPSevenXCallsSameDev{} \ResPSevenXCallsSameDevCI{} for calls in the development sample, \ResPSevenXPutsSameHold{} and
+\ResPSevenXCallsSameHold{} in the holdout, with puts \ResPSevenXPutShareDev\% and \ResPSevenXPutShareHold\% of the
+wing quotes.  The market smile was thus the familiar put skew with some curvature, which on average over the two wings
+rises away from the money.  The flat post-event at-the-money model shows the same sign after the announcement, when no
+announcement remains in the chain (\ResPSevenXPostAggDev{} \ResPSevenXPostAggDevCI{} and \ResPSevenXPostAggHold{}
+\ResPSevenXPostAggHoldCI, on bins of the post-event $|\Delta|$), and on the same contracts the pre-event value was not
+more negative than the post-event one (pre minus post \ResPSevenXChgDiffDev{} \ResPSevenXChgDiffDevCI{} and
+\ResPSevenXChgDiffHold{} \ResPSevenXChgDiffHoldCI).  The first clause is the omitted-variance reading of the
+verification study.
+
+\paragraph{P8: \ResVerdictPEightDev, \ResVerdictPEightHold.}  The premium components held in both samples (ratio
+minus one \ResPredPEightratioDev{} and \ResPredPEightratioHold; high minus low VIX tercile \ResPredPEightratiovixDev{}
+and \ResPredPEightratiovixHold), and Kou-SEJ-Q fitted the mids better.  The payoff component held in the holdout and
+was not judged in the development sample, whose \ResPQweeklyNDev{} weekly events are fewer than \RtxMinEvents; hence
+the inconclusive verdict.  As Section~\ref{sec:res-premium} showed, the payoff comparison had little power.
+Section~\ref{sec:discussion} reads the failures.
+
+\input{sections/08b_recent}
+
+\ifdefined\FloatBarrier\FloatBarrier\fi

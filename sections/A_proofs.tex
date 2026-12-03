@@ -1,0 +1,364 @@
+% A_proofs.tex -- Appendix A: proofs and derivations for Sections 2-4.  Loaded after \appendix in main.tex.
+\section{Proofs and derivations}\label{app:proofs}
+
+\subsection{The compensators \texorpdfstring{$\kappa$ and $\kE$}{kappa and kappa\_E}}\label{app:kappa}
+
+For the density \eqref{eq:fY},
+\[
+\E\big[e^{Y}\big]=\int_0^\infty p\,\eta_1e^{-(\eta_1-1)y}\,\dd y+\int_{-\infty}^0(1-p)\,\eta_2e^{(\eta_2+1)y}\,\dd y
+=\frac{p\,\eta_1}{\eta_1-1}+\frac{(1-p)\,\eta_2}{\eta_2+1},
+\]
+where the first integral converges iff $\eta_1>1$ and the second iff $\eta_2>-1$, a weaker requirement than the
+$\eta_2>0$ needed for $f_Y$ to be a density.  Subtracting $1=p+(1-p)$ term by term,
+$\kappa=p\big(\tfrac{\eta_1}{\eta_1-1}-1\big)+(1-p)\big(\tfrac{\eta_2}{\eta_2+1}-1\big)
+=\tfrac{p}{\eta_1-1}-\tfrac{1-p}{\eta_2+1}$, which is \eqref{eq:kappa}.  The compensation formula for the
+compound Poisson process gives $\E\big[\sum_{k\le N_t}(e^{Y_k}-1)\big]=\lambda\kappa t$, so
+$\sum_{k\le N_t}(e^{Y_k}-1)-\lambda\kappa t$ is a martingale \citep[Chapter~3]{conttankov2004}; this is why the
+drift in \eqref{eq:kou} carries $-\lambda\kappa$.  The same computation with $(\pE,\etaE{1},\etaE{2})$ gives
+$\E[e^{Z}]=1+\tfrac{\pE}{\etaE{1}-1}-\tfrac{1-\pE}{\etaE{2}+1}$, a positive number because $e^{Z}>0$, so
+$\kE=\ln\E[e^{Z}]$ in \eqref{eq:kE} is well defined and $\E[e^{Z-\kE}]=1$, which is \eqref{eq:mart}.
+
+\subsection{Proof of Proposition~\ref{prop:cf}}\label{app:cf}
+
+\emph{Exponential form of the price.}  Let $X_t=\mu t+\sigma W_t+\sum_{k\le N_t}Y_k$ with $\mu$ as in
+\eqref{eq:mu}.  By It\^o's formula for semimartingales with jumps \citep[Chapter~8]{conttankov2004},
+$\dd e^{X_t}=e^{X_{t^-}}\big[(\mu+\tfrac12\sigma^2)\,\dd t+\sigma\,\dd W_t
++\dd\big(\textstyle\sum_{k\le N_t}(e^{Y_k}-1)\big)\big]$,
+and $\mu+\tfrac12\sigma^2=r-q-\lambda\kappa$, so $S_0e^{X_t}$ solves \eqref{eq:kou}; the solution of this linear
+equation is unique, hence $S_t=S_0e^{X_t}$ for $t<\tE$.  At $\tE$ the price is multiplied by $e^{Z-\kE}$ and
+the same dynamics restart from $S_{\tE}$.  Therefore, for $\tE\in(0,T)$ and with the convention of
+Section~\ref{sec:model} for $\tE\notin(0,T)$,
+\begin{equation}\label{eq:rhoT}
+\ret_T=\ln\frac{S_T}{S_0}=\mu T+\sigma W_T+\sum_{k=1}^{N_T}Y_k+\big(Z-\kE\big)\ind{\tE\in(0,T)} .
+\end{equation}
+
+\emph{(i) and (v).}  The four summands in \eqref{eq:rhoT} are independent, so $\cf_{\ret_T}$ is the product of
+their characteristic functions: $e^{\ii\upsilon\mu T}$; $e^{-\sigma^2\upsilon^2T/2}$; conditioning on $N_T$,
+\[
+\E\big[e^{\ii\upsilon\sum_{k\le N_T}Y_k}\big]=\sum_{n\ge0}e^{-\lambda T}\frac{(\lambda T)^n}{n!}\cf_Y(\upsilon)^n
+=\exp\{\lambda T(\cf_Y(\upsilon)-1)\};
+\]
+and $e^{-\ii\upsilon\kE}\cf_Z(\upsilon)$.  This is \eqref{eq:cf}, in which
+$\tE$ does not appear except through the indicator; hence (v).  At $\upsilon=-\ii$, $\cf_Y(-\ii)=\E[e^{Y}]=1+\kappa$,
+so the exponent equals $T(\mu+\tfrac12\sigma^2+\lambda\kappa)=(r-q)T$, and $e^{-\kE}\cf_Z(-\ii)=e^{-\kE}\E[e^{Z}]=1$.
+The one-sided integrals $\int_0^\infty e^{\ii\upsilon y}p\eta_1e^{-\eta_1y}\,\dd y=p\eta_1/(\eta_1-\ii\upsilon)$ and
+$\int_{-\infty}^0e^{\ii\upsilon y}(1-p)\eta_2e^{\eta_2y}\,\dd y=(1-p)\eta_2/(\eta_2+\ii\upsilon)$ give \eqref{eq:cfY}.
+
+\emph{(ii).}  The cumulant generating function is
+$\ln\cf_{\ret_T}(\upsilon)=T\big[\ii\upsilon\mu-\tfrac12\sigma^2\upsilon^2+\lambda(\cf_Y(\upsilon)-1)\big]
+-\ii\upsilon\kE+\ln\cf_Z(\upsilon)$, and cumulants of independent summands add.  Expanding
+$\cf_Y(\upsilon)-1=\sum_{n\ge1}\E[Y^n](\ii\upsilon)^n/n!$ with
+$\E[Y^n]=\int_0^\infty y^np\eta_1e^{-\eta_1y}\,\dd y+\int_{-\infty}^0y^n(1-p)\eta_2e^{\eta_2y}\,\dd y
+=n!\big(p\eta_1^{-n}+(1-p)(-1)^n\eta_2^{-n}\big)$ gives the Kou cumulants $T(\mu+\lambda\E[Y])$,
+$T(\sigma^2+\lambda\E[Y^2])$ and $\lambda T\E[Y^n]$ for $n\ge3$, which are the first terms in
+\eqref{eq:cumulants}.  The random variable $Z-\kE$ is a single jump, not a compound Poisson sum, so its
+cumulants are those of $Z$ shifted in the first: $k_1=m_1-\kE$, and for $n\ge2$ the moment--cumulant relations
+$k_2=m_2-m_1^2$, $k_4=m_4-4m_3m_1-3m_2^2+12m_2m_1^2-6m_1^4$ with $m_n=\E[Z^n]$ computed as for $Y$.
+
+\emph{(iii).}  Let $\lambda=0$ and condition on $Z=z$.  By \eqref{eq:rhoT}, $\ret_T=(r-q-\tfrac12\sigma^2)T+\sigma W_T+z-\kE$,
+so $S_T$ has the Black--Scholes terminal law with spot $S_0e^{z-\kE}$, volatility $\sigma$ and maturity $T$, and
+$\E\big[e^{-rT}\payoff(S_T)\,\big|\,Z=z\big]=V^{\BS}(S_0e^{z-\kE},0)$.  Integrating against $f_E$ gives
+\eqref{eq:mixture}.  For $\lambda>0$ the conditional law is the Kou terminal law with the shifted spot.
+
+\emph{(iv).}  $\E[e^{-rT}(S_T-K)]=e^{-rT}\big(S_0\cf_{\ret_T}(-\ii)-K\big)=S_0e^{-qT}-Ke^{-rT}$ by (i), and
+$(s-K)^+-(K-s)^+=s-K$. \qed
+
+\subsection{The PIDE and the jump condition}\label{app:pide}
+
+For $V\in C^{2,1}$ the generator of the Kou process acting on functions of $S$ is
+$\Lop_SV=\tfrac12\sigma^2S^2V_{SS}+(r-q-\lambda\kappa)SV_S+\lambda\int_{\R}\big[V(Se^{y})-V(S)\big]f_Y(y)\,\dd y$,
+and the martingale property of $e^{-rt}V(S_t,t)$ on each interval without announcement gives
+$\partial_tV+\Lop_SV-rV=0$ \citep[Chapter~12]{conttankov2004}.  With $x=\ln S$, $\tau=T-t$ and
+$u(x,\tau)=V(e^{x},T-\tau)$ one has $SV_S=u_x$, $S^2V_{SS}=u_{xx}-u_x$ and $\partial_t=-\partial_\tau$, so
+\[
+\partial_\tau u=\tfrac12\sigma^2(u_{xx}-u_x)+(r-q-\lambda\kappa)u_x-ru+\lambda\int_{\R}u(x+y,\tau)f_Y(y)\,\dd y-\lambda u,
+\]
+which is \eqref{eq:pide} after collecting the $u_x$ and $u$ terms.  The jump condition: by the Markov
+property and \eqref{eq:ejump-dyn}, for a claim that is not exercised at the announcement,
+$V(S,\tE^-)=\E\big[V(S_{\tE},\tE)\,\big|\,S_{\tE^-}=S\big]=\int_{\R}V(Se^{z-\kE},\tE)f_E(z)\,\dd z$, no discount factor
+being involved; in $(x,\tau)$ this is $u(x,\tauE^+)=\int u(x+z-\kE,\tauE^-)f_E(z)\,\dd z$, and the substitution
+$y=z-\kE$ gives the second form in \eqref{eq:ejump}.  Finally $\Eop\mathbf 1=\int f_E=1$ and
+$\Eop e^{x}=e^{x}\int e^{z-\kE}f_E(z)\,\dd z=e^{x}$ by \eqref{eq:mart}.
+
+\subsection{Proof of Lemma~\ref{lem:convex}}\label{app:convex}
+
+Let $L_t=\ln(S_t/S_0)$ for $t\in[0,T]$, which by the argument that gives \eqref{eq:rhoT} equals
+$X_t+(Z-\kE)\ind{t\ge\tE}$ when $\tE\in(0,T)$ and $X_t$ otherwise.  The process $L$ has independent increments and
+does not depend on $S_0$, so if $S_t=S$ then $S_s=Se^{L_s-L_t}$ for $s\ge t$, and the increments $(L_s-L_t)_{s\ge t}$
+are independent of $\mathcal F_t$.  Information in $\mathcal F_t$ beyond $S_t$ is therefore independent of the future
+payoff and cannot raise the value, so the supremum in \eqref{eq:snell} over $(\mathcal F_t)$-stopping times equals the
+supremum over the stopping times of the filtration generated by the increments \citep[Chapter~I]{peskir2006}, and
+\eqref{eq:snell} can be written as
+\begin{equation}\label{eq:snell2}
+V(S,t)=\sup_{\stopt\in\mathcal T^{L}_{t,T}}\E\Big[e^{-r(\stopt-t)}\,\payoff\big(Se^{L_\stopt-L_t}\big)\Big],
+\end{equation}
+where $\mathcal T^{L}_{t,T}$ is the set of stopping times of the filtration generated by $(L_s-L_t)_{s\ge t}$ with
+values in $[t,T]$; this set does not depend on $S$.  Each expectation is finite: $\payoff(s)\le a+bs$ and
+$e^{-(r-q)s}e^{L_s}$ is a martingale, so $\E[e^{L_\stopt-L_t}]\le e^{\abs{r-q}T}$ for every
+$\stopt\in\mathcal T^{L}_{t,T}$.  For fixed $\stopt$ and on each path the map
+$S\mapsto e^{-r(\stopt-t)}\payoff\big(Se^{L_\stopt-L_t}\big)$ is convex, as the composition of the
+convex $\payoff$ with a linear map; expectation preserves convexity; and the supremum of a family of convex functions
+is convex.  Thus $V(\cdot,t)$ is convex.  The European value is the case $\stopt\equiv T$, and
+$C_E(S)=\E[V(Se^{Z-\kE},\tE)]$ is convex as a mixture of convex functions of $S$.
+\qed
+
+\subsection{Proof of Theorem~\ref{thm:noexercise}}\label{app:noexercise}
+
+Write $\tilde S=Se^{Z-\kE}$, so that $\E[\tilde S]=S$ by \eqref{eq:mart}.  \emph{(i).}  Stopping immediately is
+admissible in \eqref{eq:snell}, so $V(s,\tE)\ge\payoff(s)$ for every $s>0$, and therefore
+$C_E(S)=\E[V(\tilde S,\tE)]\ge\E[\payoff(\tilde S)]$.  Jensen's inequality for the convex $\payoff$ gives
+$\E[\payoff(\tilde S)]\ge\payoff(\E\tilde S)=\payoff(S)$.  Since $C_E\ge\payoff$, the maximum in \eqref{eq:contE} is
+$C_E$; this part holds for every law of $Z$.  For the strictness, let the law of $Z$ have full support, so that
+$\tilde S$ falls in every open subinterval of $(0,\infty)$ with positive probability; for $\DE(\pE,\etaE{1},\etaE{2})$
+with $0<\pE<1$ the density $f_E$ is positive on $\R$, so $\tilde S$ has a density that is positive on $(0,\infty)$.
+Let $\ell$ be a supporting line of $\payoff$ at $S$, so that $\payoff\ge\ell$ on $(0,\infty)$ and
+$\payoff(S)=\ell(S)$; then $\E[\payoff(\tilde S)]-\payoff(S)=\E[\payoff(\tilde S)-\ell(\tilde S)]$ because
+$\E[\ell(\tilde S)]=\ell(\E\tilde S)=\ell(S)$.  If $\payoff$ is not affine, $\payoff-\ell$ is a nonnegative continuous
+function that is not identically zero, so it is positive on some open interval, which $\tilde S$ hits with positive
+probability; hence $\E[\payoff(\tilde S)-\ell(\tilde S)]>0$.  For the put $(K-s)^+$ the supporting line at $S<K$ is
+$K-s$ and the two functions differ on $(K,\infty)$; at $S>K$ it is $0$ and they differ on $(0,K)$; at $S=K$ every
+supporting line has a slope in $[-1,0]$ and differs from the payoff on at least one side.  The call is symmetric.
+Since then $C_E(S)>\payoff(S)$ for every $S>0$, $\mathcal E_{\tE^-}=\emptyset$.  \emph{(ii).}  By
+Lemma~\ref{lem:convex} the function $V(\cdot,\tE)$ is convex, so Jensen's inequality gives
+$C_E(S)=\E[V(\tilde S,\tE)]\ge V(\E\tilde S,\tE)=V(S,\tE)$. \qed
+
+\subsection{Proof of Corollary~\ref{cor:boundary}}\label{app:collapse}
+
+\emph{Structure of $\mathcal E_t$.}  Fix $t<T$.  For $S\ge K$, $V(S,t)>0=(K-S)^+$ because $\sigma>0$ makes the put
+finish in the money with positive probability, so $\mathcal E_t\subset(0,K)$.  On $(0,K)$ the function $g(S)=V(S,t)-(K-S)$ is
+convex by Lemma~\ref{lem:convex}, nonnegative, and satisfies $0\le g(S)\le S$ because $V\le K$; hence
+$g(S)\to0$ as $S\downarrow0$.  If $g(S_1)=0$ for some $S_1\in(0,K)$, convexity gives
+$g(S)\le\tfrac{S_1-S}{S_1-\varepsilon}g(\varepsilon)+\tfrac{S-\varepsilon}{S_1-\varepsilon}g(S_1)\to0$ as
+$\varepsilon\downarrow0$ for every $S\in(0,S_1)$, so $g=0$ on $(0,S_1]$.  Therefore $\mathcal E_t$ is empty or an
+interval $(0,S^*(t)]$, closed at $S^*(t)$ by continuity of $g$.
+
+\emph{Collapse.}  Since $\mathcal E_t\subset(0,K)$, it suffices to consider $S\in(0,K)$.  Fix such an $S$ and
+$t<\tE$, and let $\Delta=\tE-t$.  The strategy ``hold until $\tE$ and exercise
+immediately after the announcement'' is admissible in \eqref{eq:snell} and gives
+\begin{equation}\label{eq:holdthrough}
+V(S,t)\ \ge\ e^{-r\Delta}\,\E\Big[\big(K-Se^{X_\Delta}e^{Z-\kE}\big)^+\Big],
+\end{equation}
+where $X_\Delta$ is the Kou log increment over $[t,\tE)$, independent of $Z$, with characteristic function
+$\exp\{\Delta[\ii\upsilon\mu-\tfrac12\sigma^2\upsilon^2+\lambda(\cf_Y(\upsilon)-1)]\}\to1$ as $\Delta\downarrow0$.
+Thus $X_\Delta\to0$ in distribution, $(X_\Delta,Z)\to(0,Z)$ in distribution, and since
+$(x,z)\mapsto(K-Se^{x+z-\kE})^+$ is bounded and continuous, the expectation in \eqref{eq:holdthrough}
+converges to $\E[(K-Se^{Z-\kE})^+]$.  Since $(K-s)^+=K-s+(s-K)^+$ and $\E[Se^{Z-\kE}]=S$,
+$\E[(K-Se^{Z-\kE})^+]=K-S+\E[(Se^{Z-\kE}-K)^+]>K-S$, the inequality being strict because $\pE>0$ makes $Z$
+unbounded above, so that $Se^{Z-\kE}>K$ with positive probability.  Hence
+$\liminf_{t\uparrow\tE}\big[V(S,t)-(K-S)\big]\ge\E[(K-Se^{Z-\kE})^+]-(K-S)>0$, so there is $\Delta(S)>0$ with
+$V(S,t)>K-S$ for all $t\in(\tE-\Delta(S),\tE)$.  For such $t$, $S\notin\mathcal E_t$, and by the interval
+structure $S^*(t)<S$.  Since $S\in(0,K)$ was arbitrary, $\limsup_{t\uparrow\tE}S^*(t)\le S$ for every $S\in(0,K)$,
+which is \eqref{eq:collapse}.  The same argument with $(s-K)^+$, with the bound $V\le S$ in place of $V\le K$,
+with $\pE<1$ in place of $\pE>0$ and with the uniform integrability of $Se^{X_\Delta+Z-\kE}$ in place of
+boundedness, shows that the American call with $q>0$ is not exercised shortly before the announcement. \qed
+
+The proof isolates the economics: holding through the announcement forgoes at most $K(1-e^{-r\Delta})$ of
+interest, which vanishes with $\Delta$, and gains the announcement optionality $\E[(K-Se^{Z-\kE})^+]-(K-S)$,
+which does not.  Nothing is said about how fast $S^*(t)$ falls; Figure~\ref{fig:boundary} shows the observed
+shape.
+
+\subsection{Proof of Proposition~\ref{prop:monotone}}\label{app:monotone}
+
+Let $0<\tE'<\tE<T$ and realize both models on one probability space with the same Kou process $X$ and the
+same announcement variable $Z$: model 1 has log price $L^{(1)}_t=X_t+(Z-\kE)\ind{t\ge\tE'}$ and model 2 has
+$L^{(2)}_t=X_t+(Z-\kE)\ind{t\ge\tE}$.  Let $\mathcal F^{(1)}_t=\sigma(X_s,s\le t)\vee\sigma(Z)$ for $t\ge\tE'$ and
+$\mathcal F^{(1)}_t=\sigma(X_s,s\le t)$ before, and define $\mathcal F^{(2)}$ likewise with $\tE$; then
+$\mathcal F^{(2)}_t\subset\mathcal F^{(1)}_t$ for all $t$, so every $\mathcal F^{(2)}$-stopping time is an
+$\mathcal F^{(1)}$-stopping time.  Write $V^{(1)}=V^{\tE'}$ and $V^{(2)}=V^{\tE}$ for the two value functions and
+$V^{X}$ for the American value in the Kou model without announcement.
+
+\emph{Step 1 (after $\tE$).}  For $t\ge\tE$ neither model has a pending announcement, so $V^{(1)}(\cdot,t)=V^{(2)}(\cdot,t)=V^{X}(\cdot,t)$;
+likewise $V^{(1)}(\cdot,t)=V^{X}(\cdot,t)$ for $t\ge\tE'$.
+
+\emph{Step 2 (at $\tE'$).}  In model 1 the announcement occurs at $\tE'$, and by Theorem~\ref{thm:noexercise}
+$V^{(1)}(S,\tE'^-)=\E[V^{X}(Se^{Z-\kE},\tE')]$.  In model 2 nothing happens at $\tE'$, and by \eqref{eq:snell2}
+\[
+V^{(2)}(S,\tE')=\sup_{\stopt\in\mathcal T^{(2)}}\E\big[e^{-r(\stopt-\tE')}\payoff(S^{(2)}_\stopt)\big],\qquad
+S^{(2)}_\stopt=Se^{X_\stopt-X_{\tE'}}e^{(Z-\kE)\ind{\stopt\ge\tE}},
+\]
+where $\mathcal T^{(2)}$ is the set of $\mathcal F^{(2)}$-stopping times with values in $[\tE',T]$.  Define
+$\hat S_\stopt=Se^{X_\stopt-X_{\tE'}}e^{Z-\kE}$, the price in a model in which the
+announcement has already happened at $\tE'$.  Fix $\stopt\in\mathcal T^{(2)}$.  On $\{\stopt\ge\tE\}$,
+$S^{(2)}_\stopt=\hat S_\stopt$.  On $\{\stopt<\tE\}$ the random variables $\stopt$ and $S^{(2)}_\stopt$ are measurable with
+respect to $\mathcal G=\sigma(X_s,s<\tE)$, because $\{\stopt<\tE\}=\bigcup_{s<\tE}\{\stopt\le s\}$ and
+$\{\stopt\le s\}\in\mathcal F^{(2)}_s=\sigma(X_u,u\le s)$ for $s<\tE$; and $Z$ is independent of $\mathcal G$.  Hence,
+conditioning on $\mathcal G$ and applying Jensen's inequality to the convex $\payoff$ with $\E[e^{Z-\kE}]=1$,
+\[
+\E\big[\payoff(\hat S_\stopt)\ind{\stopt<\tE}\,\big|\,\mathcal G\big]
+=\ind{\stopt<\tE}\int_{\R}\payoff\big(S^{(2)}_\stopt e^{z-\kE}\big)f_E(z)\,\dd z\ \ge\ \ind{\stopt<\tE}\,\payoff(S^{(2)}_\stopt).
+\]
+Multiplying by the $\mathcal G$-measurable discount factor and taking expectations,
+$\E[e^{-r(\stopt-\tE')}\payoff(\hat S_\stopt)]\ge\E[e^{-r(\stopt-\tE')}\payoff(S^{(2)}_\stopt)]$ for every
+$\stopt\in\mathcal T^{(2)}$.  Taking the supremum over $\mathcal T^{(2)}$ and then enlarging to the
+$\mathcal F^{(1)}$-stopping times,
+\[
+\begin{aligned}
+V^{(2)}(S,\tE')&\ \le\ \sup_{\stopt\in\mathcal T^{(2)}}\E\big[e^{-r(\stopt-\tE')}\payoff(\hat S_\stopt)\big]
+\ \le\ \sup_{\stopt\in\mathcal T^{(1)}}\E\big[e^{-r(\stopt-\tE')}\payoff(\hat S_\stopt)\big]\\
+&=\E\big[V^{X}(Se^{Z-\kE},\tE')\big]=V^{(1)}(S,\tE'^-),
+\end{aligned}
+\]
+where the last supremum is evaluated by conditioning on $Z$, which is $\mathcal F^{(1)}_{\tE'}$-measurable: given
+$Z$, it is the Kou American problem started at $Se^{Z-\kE}$.
+
+\emph{Step 3 (before $\tE'$).}  On $[t,\tE')$ both models follow the same Kou dynamics.  By the dynamic programming
+principle at the deterministic time $\tE'$ \citep[Chapter~I]{peskir2006},
+\[
+V(S,t)=\sup_{\stopt\in\mathcal T_{t,\tE'}}\E\Big[e^{-r(\stopt-t)}\payoff(S_\stopt)\ind{\stopt<\tE'}
++e^{-r(\tE'-t)}V\big(S_{\tE'^-},\tE'^-\big)\ind{\stopt=\tE'}\Big],
+\]
+for $V=V^{(1)}$ and for $V=V^{(2)}$, with the same $S$ on $[t,\tE')$ for both models and $V^{(2)}(\cdot,\tE'^-)=V^{(2)}(\cdot,\tE')$.  The right-hand
+side is monotone in the terminal function, and Step~2 gives $V^{(1)}(\cdot,\tE'^-)\ge V^{(2)}(\cdot,\tE'^-)$;
+hence $V^{(1)}(S,t)\ge V^{(2)}(S,t)$ for all $t<\tE'$ and in particular at $t=0$. \qed
+
+\subsection{Proof of Proposition~\ref{prop:mmatrix}}\label{app:mmatrix}
+
+From \eqref{eq:D} and \eqref{eq:A}, for $1\le i\le\Mx-1$,
+$a_{i,i\pm1}=-\tfrac{\dtau}{2}\big(\tfrac{\sigma^2}{2\dx^2}\pm\tfrac{\mu}{2\dx}\big)$ and
+$a_{ii}=1+\tfrac{\dtau}{2}\big(\tfrac{\sigma^2}{\dx^2}+r+\lambda\big)>0$.  Both off-diagonal entries are
+non-positive iff $\sigma^2/\dx^2\ge\abs{\mu}/\dx$, which is \eqref{eq:peclet}.  In that case
+$\sum_{j\ne i}\abs{a_{ij}}=\tfrac{\dtau}{2}\sigma^2/\dx^2$, so the row excess is $1+\tfrac{\dtau}{2}(r+\lambda)$;
+the boundary rows have excess $1$.  A matrix with positive diagonal and non-positive off-diagonal entries that is
+strictly diagonally dominant is a nonsingular M-matrix, and the inverse of a nonsingular M-matrix is entrywise
+nonnegative \citep[Chapter~6]{berman1979}. \qed
+
+\emph{Symmetrization for projected SOR.}  Let \eqref{eq:peclet} hold strictly, so that $a_{i,i+1}<0$ and
+$a_{i+1,i}<0$, and let $A_I$ be the interior block of $A$ (rows and columns $1,\dots,\Mx-1$; the Dirichlet values
+enter the right-hand side).  With $\Pi=\diag(\pi_i)$, $\pi_1=1$ and $\pi_{i+1}/\pi_i=(a_{i+1,i}/a_{i,i+1})^{1/2}$,
+the matrix $\Pi^{-1}A_I\Pi$ is symmetric, with the diagonal of $A$ and off-diagonal entries
+$-(a_{i,i+1}a_{i+1,i})^{1/2}$.  By the inequality of the arithmetic and geometric means the two off-diagonal moduli
+of a row sum to at most $\abs{a_{i,i-1}}+\abs{a_{i,i+1}}$, so $\Pi^{-1}A_I\Pi$ is strictly diagonally dominant with
+positive diagonal, hence positive definite.  Under $\mathbf V=\Pi\mathbf y$ the complementarity problem
+\eqref{eq:dlcp} becomes the one with matrix $\Pi^{-1}A_I\Pi$, right-hand side $\Pi^{-1}\mathbf b$ and obstacle
+$\Pi^{-1}\bm\payoff$, because dividing row $i$ by $\pi_i>0$ preserves the inequalities and divides the $i$-th product
+in the complementarity condition by $\pi_i^2$.  The iterates of \eqref{eq:psor} correspond in the same way: applied
+to the scaled problem, the update of node $i$ is that of the original problem divided by $\pi_i$, and the projection
+commutes with the positive scaling.  The theorem of \citet{cryer1971} for symmetric positive definite matrices
+therefore gives convergence of \eqref{eq:psor} for every $\sorw\in(0,2)$.
+
+\subsection{Hat-function weights: proof of Lemma~\ref{lem:weights}}\label{app:weights}
+
+\emph{Partial moments.}  With $\Phi_0(y)=\int_0^yf_Y$ and $\Phi_1(y)=\int_0^ysf_Y(s)\,\dd s$ (signed integrals),
+\begin{equation}\label{eq:Phi}
+\begin{aligned}
+\Phi_0(y)&=p\big(1-e^{-\eta_1y}\big),&\qquad \Phi_1(y)&=p\Big(\frac1{\eta_1}-\Big(y+\frac1{\eta_1}\Big)e^{-\eta_1y}\Big),&\qquad y\ge0,\\
+\Phi_0(y)&=-(1-p)\big(1-e^{\eta_2y}\big),&\qquad \Phi_1(y)&=(1-p)\Big(\frac1{\eta_2}+\Big(y-\frac1{\eta_2}\Big)e^{\eta_2y}\Big),&\qquad y<0,
+\end{aligned}
+\end{equation}
+by direct integration (integrate $ye^{\mp\eta y}$ by parts), and $G_0(a,b)=\Phi_0(b)-\Phi_0(a)$,
+$G_1(a,b)=\Phi_1(b)-\Phi_1(a)$.  For a shifted density $\tilde f(y)=f_E(y+\kE)$ the partial moments are
+$\tilde G_0(a,b)=G^{E}_0(a+\kE,b+\kE)$ and $\tilde G_1(a,b)=\int_{a+\kE}^{b+\kE}(s-\kE)f_E(s)\,\dd s
+=G^{E}_1(a+\kE,b+\kE)-\kE\,G^{E}_0(a+\kE,b+\kE)$, with $G^{E}_{0,1}$ built from \eqref{eq:Phi} with the
+announcement parameters.
+
+\emph{Half weights, \eqref{eq:halfhat}.}  On $[y_{k-1},y_k]$ the hat $\psi_k$ equals $(y-y_{k-1})/\dx$, so
+$w^{-}_k=\big(G_1(y_{k-1},y_k)-y_{k-1}G_0(y_{k-1},y_k)\big)/\dx$; on $[y_k,y_{k+1}]$ it equals $(y_{k+1}-y)/\dx$,
+giving $w^{+}_k$.
+
+\emph{(i) Mass and interpolation.}  The hats form a partition of unity, $\sum_k\psi_k\equiv1$, so
+$\sum_kw_k=\int f_Y=1$.  The piecewise-linear interpolant of a grid function is
+$I_h\mathbf V(x)=\sum_jV_j\psi_0(x-x_j)$, and $x_i+y-x_j=y-(j-i)\dx$, so
+$I_h\mathbf V(x_i+y)=\sum_jV_j\psi_{j-i}(y)$ and $\int I_h\mathbf V(x_i+y)f_Y(y)\,\dd y=\sum_jV_jw_{j-i}$.
+
+\emph{(ii) Geometric structure.}  For $k\ge1$ the support $[y_{k-1},y_{k+1}]$ of $\psi_k$ lies in $[0,\infty)$,
+where $f_Y(y)=p\eta_1e^{-\eta_1y}$.  Substituting $y=k\dx+s$,
+\[
+\begin{aligned}
+w_k&=p\eta_1e^{-\eta_1k\dx}\int_{-\dx}^{\dx}\Big(1-\frac{\abs s}{\dx}\Big)e^{-\eta_1s}\,\dd s
+=p\eta_1\rho_1^{\,k}\cdot\frac{2}{\dx}\int_0^{\dx}(\dx-s)\cosh(\eta_1s)\,\dd s\\
+&=p\eta_1\rho_1^{\,k}\cdot\frac{2(\cosh(\eta_1\dx)-1)}{\eta_1^2\dx}
+=\frac{4p\sinh^2(\eta_1\dx/2)}{\eta_1\dx}\,\rho_1^{\,k},
+\end{aligned}
+\]
+using $\int_0^h(h-s)\cosh(\eta s)\,\dd s=(\cosh(\eta h)-1)/\eta^2$ and $\cosh z-1=2\sinh^2(z/2)$.  The case
+$k\le-1$ is the mirror image with $(1-p,\eta_2)$.  The half weights have the same form with $\int_{-\dx}^{\dx}$
+replaced by $\int_{-\dx}^{0}$ or $\int_0^{\dx}$, which still factor as a constant times $\rho^{\abs k}$, so the
+ratios $w^{\pm}_k/w_k$ are constant on each side; this is what allows the recursion \eqref{eq:recursion} to
+absorb the edge columns by scaling $V_0$ and $V_{\Mx}$.  For $w_0$ the hat straddles the origin:
+$\int_0^{\dx}(1-y/\dx)\,\eta e^{-\eta y}\,\dd y=1-(1-e^{-\eta\dx})/(\eta\dx)$, applied with $(p,\eta_1)$ on the right
+and $(1-p,\eta_2)$ on the left, gives \eqref{eq:w0}.  As a check, the geometric sum
+$\sum_{k\ge1}w_k=A_1\rho_1/(1-\rho_1)=p(1-e^{-\eta_1\dx})/(\eta_1\dx)$, and adding the right half of $w_0$ gives
+exactly $p$; the left side gives $1-p$.
+
+\emph{(iii) Trapezoid mass.}  With $z=\eta\dx$, $\dx\,\eta\big(\tfrac12+\sum_{k\ge1}e^{-kz}\big)=z\big(\tfrac12+\tfrac{1}{e^{z}-1}\big)
+=\tfrac z2\coth\tfrac z2$, applied to each side with weights $p$ and $1-p$; and
+$\tfrac z2\coth\tfrac z2=1+\tfrac{z^2}{12}-\tfrac{z^4}{720}+\dots$ \qed
+
+\subsection{Tail integrals}\label{app:tails}
+
+For $a\le0$, $\int_{-\infty}^af_Y(y)\,\dd y=(1-p)e^{\eta_2a}$ and
+$\int_{-\infty}^ae^{y}f_Y(y)\,\dd y=(1-p)\eta_2\int_{-\infty}^ae^{(\eta_2+1)y}\,\dd y=(1-p)\eta_2e^{(\eta_2+1)a}/(\eta_2+1)$.
+With $a_i=x_0-x_i\le0$ and the lower far field $\mathsf A(\tau)-\mathsf B(\tau)e^{x}$ of the put,
+\[
+\begin{aligned}
+\int_{-\infty}^{a_i}\big(\mathsf A-\mathsf Be^{x_i+y}\big)f_Y(y)\,\dd y
+&=\mathsf A(1-p)e^{\eta_2a_i}-\mathsf Be^{x_i}(1-p)\frac{\eta_2}{\eta_2+1}e^{(\eta_2+1)a_i}\\
+&=(1-p)e^{\eta_2a_i}\Big(\mathsf A-\mathsf B\frac{\eta_2}{\eta_2+1}e^{x_0}\Big),
+\end{aligned}
+\]
+since $e^{x_i}e^{a_i}=e^{x_0}$; this is \eqref{eq:tails}.  The European put has $(\mathsf A,\mathsf B)=(Ke^{-r\tau},e^{-q\tau})$.
+The two branches of the American far field differ by
+$(K-e^{x})-(Ke^{-r\tau}-e^{x-q\tau})=K(1-e^{-r\tau})-e^{x}(1-e^{-q\tau})$, which is nonincreasing in $x$ and nonnegative
+exactly for $x\le x^*_\tau$ of Section~\ref{sec:jump}.  The solver switches to $(K,1)$ when $K-e^{x_0}$ exceeds
+$Ke^{-r\tau}-e^{x_0-q\tau}$, that is, when $x_0<x^*_\tau$, and the payoff branch then dominates on the whole lower
+tail; this is always the case for $q\le r$, $r>0$.  Otherwise the tail omits
+$\int_{-\infty}^{x^*_\tau-x_i}\big[K(1-e^{-r\tau})-e^{x_i+y}(1-e^{-q\tau})\big]f_Y(y)\,\dd y\le
+K(1-e^{-r\tau})(1-p)e^{\eta_2(x^*_\tau-x_i)}$.  For $b\ge0$, $\int_b^\infty f_Y=pe^{-\eta_1b}$ and
+$\int_b^\infty e^{y}f_Y(y)\,\dd y=p\eta_1e^{-(\eta_1-1)b}/(\eta_1-1)$, which converges because $\eta_1>1$; with
+$b_i=x_{\Mx}-x_i$ and the upper far field $\mathsf Be^{x}-\mathsf A$ of the call this gives
+$\mathrm{tail}^{\mathrm{call}}_i=pe^{-\eta_1b_i}\big(\mathsf B\tfrac{\eta_1}{\eta_1-1}e^{x_{\Mx}}-\mathsf A\big)$, with the
+same switch to $(K,1)$ for the American call when $e^{x_{\Mx}}-K$ exceeds the discounted forward, that is, when
+$x_{\Mx}>x^*_\tau$, which is then exact on the whole upper tail; otherwise, possible only for $q<r$, the tail omits
+the integral of the positive difference $e^{x_i+y}(1-e^{-q\tau})-K(1-e^{-r\tau})$ over $y>x^*_\tau-x_i$, which is at
+most $(1-e^{-q\tau})e^{x_i}p\eta_1e^{-(\eta_1-1)(x^*_\tau-x_i)}/(\eta_1-1)$.  The upper tail of the put and the
+lower tail of the call vanish because the far-field value is zero there.  For the announcement operator the same
+integrals are taken against the shifted density $f_E(\cdot+\kE)$, with the same switch: with $F_E$ the distribution
+function of $Z$ and $H_E(y)=\int_{-\infty}^{y}e^{s}f_E(s)\,\dd s$,
+\[
+\int_{-\infty}^{a}f_E(y+\kE)\,\dd y=F_E(a+\kE),\qquad
+\int_{-\infty}^{a}e^{y}f_E(y+\kE)\,\dd y=e^{-\kE}H_E(a+\kE),
+\]
+where $H_E(y)=(1-\pE)\etaE{2}e^{(\etaE{2}+1)y}/(\etaE{2}+1)$ for $y\le0$ and
+$H_E(y)=(1-\pE)\etaE{2}/(\etaE{2}+1)+\pE\etaE{1}\big(1-e^{-(\etaE{1}-1)y}\big)/(\etaE{1}-1)$ for $y>0$, and
+$H_E(\infty)=\E[e^{Z}]=e^{\kE}$; the upper tails use $1-F_E$ and $e^{-\kE}(H_E(\infty)-H_E)$.  The identity
+$\Eop^{h}e^{x}=e^{x}$ of Section~\ref{sec:astep} is the statement that the on-grid weights applied to $e^{x_j}$ plus
+these two tails reproduce $e^{-\kE}H_E(\infty)e^{x_i}=e^{x_i}$, up to the interpolation error of $e^{x}$.
+
+\subsection{Proof of Lemma~\ref{lem:cnab}}\label{app:cnab}
+
+Applying \eqref{eq:cnab} to the scalar model gives
+$(1+\tfrac\alpha2)v^{n+1}=(1-\tfrac\alpha2)v^{n}+\beta(\tfrac32v^{n}-\tfrac12v^{n-1})$, whose characteristic
+polynomial is \eqref{eq:amp}.  Write $\nu=\lambda\dtau$, so that $\alpha\ge\nu$ and $\abs\beta\le\nu$.
+
+\emph{Necessity.}  Take $a=0$ and $\theta=-1$: $\alpha=\nu$, $\beta=-\nu$, and \eqref{eq:amp} becomes
+$(1+\tfrac\nu2)z^2-(1-2\nu)z-\tfrac\nu2=0$, with the real roots
+$z_\pm=\big((1-2\nu)\pm\sqrt{5\nu^2-2\nu+1}\big)/(2+\nu)$.  Because $5\nu^2-2\nu+1-(1-2\nu)^2=\nu^2+2\nu>0$,
+$z_-<0<z_+$, so $\abs{z_-}=\big(2\nu-1+\sqrt{5\nu^2-2\nu+1}\big)/(2+\nu)$, and $\abs{z_-}\ge z_+$ if and only if
+$2\nu-1\ge1-2\nu$, i.e.\ $\nu\ge\tfrac12$.  The root $z_-$ satisfies $z_-<-1$ iff
+$2\nu-1+\sqrt{5\nu^2-2\nu+1}>2+\nu$, i.e.\ iff $\sqrt{5\nu^2-2\nu+1}>3-\nu$; for $\nu\ge3$ this holds, and for
+$\nu<3$ squaring gives $4\nu^2+4\nu-8>0$, i.e.\ $(\nu+2)(\nu-1)>0$, i.e.\ $\nu>1$.  At $\nu=1$, $z_-=-1$.  Hence
+for $\nu>1$ a root lies outside the closed disc, and the stated formula for $\abs{z_-}$, and the range
+$\nu\ge\tfrac12$ on which it is the larger modulus, follow.
+
+\emph{Sufficiency.}  Let $\nu<1$ and suppose $z=e^{\ii\omega}$ is a root of \eqref{eq:amp} for some $a\ge0$ and
+$\abs\theta\le1$.  Then $(1+\tfrac\alpha2)e^{2\ii\omega}-(1-\tfrac\alpha2)e^{\ii\omega}=\tfrac\beta2(3e^{\ii\omega}-1)$,
+and taking moduli, with $\gamma=\cos\omega$,
+\[
+\Big|\big(1+\tfrac\alpha2\big)e^{\ii\omega}-\big(1-\tfrac\alpha2\big)\Big|^2
+=2(1-\gamma)+\tfrac{\alpha^2}{2}(1+\gamma)
+\ \le\ \frac{\abs\beta^2}{4}\,\abs{3e^{\ii\omega}-1}^2=\frac{\abs\beta^2}{4}(10-6\gamma)\ \le\ \frac{\nu^2}{4}(10-6\gamma).
+\]
+Using $\alpha\ge\nu$ on the left,
+$2(1-\gamma)+\tfrac{\nu^2}{2}(1+\gamma)-\tfrac{\nu^2}{4}(10-6\gamma)=2(1-\gamma)(1-\nu^2)\le0$, which for
+$\nu<1$ forces $\gamma=1$, i.e.\ $z=1$.  Substituting $z=1$ into \eqref{eq:amp} gives $\alpha=\beta$, i.e.\
+$(a+\lambda)=\lambda\theta$, which with $a\ge0$ and $\abs\theta\le1$ forces $a=0$ and $\theta=1$: the neutral
+mode, whose other root is $\nu/(2+\nu)<1$.  So for $\nu<1$ a root can lie on the unit circle only at the
+single parameter point $(a,\theta)=(0,1)$.  Now let $R(a,\theta)$ be the larger root modulus, a continuous
+function on the connected set $\mathcal U=\{a\ge0,\ \abs\theta\le1\}$, and note that $R<1$ at $(a,\theta)=(1,0)$,
+where the roots are $(1-\tfrac\alpha2)/(1+\tfrac\alpha2)$ and $0$.  If $R>1$ somewhere on $\mathcal U$, a path in
+$\mathcal U\setminus\{(0,1)\}$ (which is connected, since $\mathcal U$ has nonempty interior in $\R\times\mathbb C$) from
+$(1,0)$ to that point would contain a point with $R=1$, i.e.\ a root on the unit circle away from $(0,1)$,
+contradicting the above.  Hence $R\le1$ on $\mathcal U$, with $R<1$ off the neutral mode.  For $\nu=1$ the roots
+are limits of roots with $\nu<1$, so $R\le1$ there as well.  This is the root-locus form of the Schur--Cohn
+criterion \citep{hundsdorfer2003}: the reduced polynomial of \eqref{eq:amp} is of degree one, and the
+argument above locates the only parameter at which its root reaches the unit circle. \qed

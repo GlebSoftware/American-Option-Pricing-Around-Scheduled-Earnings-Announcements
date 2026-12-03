@@ -1,0 +1,380 @@
+% 06_estimation.tex -- Section 6: estimation of the announcement law under P, of the background parameters and of
+% the announcement variance under Q, and the earnings variance premium.  Derivations, the Monte Carlo studies with
+% their tables, the predictive comparison in detail and the firm table are in Appendix C (sections/C_estimation.tex).
+% Every number is a macro written by a script: \Est... in tables/est_macros.tex (code/scripts/estimate_mc.py and
+% estimate_firms.py, loaded by main.tex) and tables/est_text_macros.tex (code/scripts/estimate_text.py, input
+% below); \Dat... in tables/data_macros.tex and \Ver... in tables/verif_macros.tex (loaded by main.tex).
+% Tables here: tables/est_moves.tex, est_premium.tex.  In Appendix C: est_delaw.tex, est_predictive.tex,
+% est_threshold.tex, est_mle.tex, est_twoexp.tex, est_firms.tex and figures fig_est_moves.pdf, fig_est_delaw.pdf,
+% fig_est_threshold.pdf, fig_est_premium.pdf.
+\InputIfFileExists{tables/est_text_macros}{}{}
+% \EstFloatAnywhere{file}: input a script-written table whose float is [t] only with placement [tbp], so that a
+% tall table cannot hold back the later floats.  The redefinition is local to the group.
+\providecommand{\EstFloatAnywhere}[1]{%
+  \begingroup
+  \let\EstOrigTable\table
+  \let\EstOrigEndTable\endtable
+  \renewenvironment{table}[1][]{\EstOrigTable[tbp]}{\EstOrigEndTable}%
+  \input{#1}%
+  \endgroup}
+\section{Estimation}\label{sec:estimation}
+
+The models of Section~\ref{sec:results} need three groups of inputs: the law of the announcement return under
+the physical measure $\Prob$, which DJ-hist and Kou-SEJ-P take from the firm's past announcements; the background
+parameters $(\sigma,\lambda,p,\eta_1,\eta_2)$ of \eqref{eq:kou}; and the announcement variance under $\Q$, which
+DJ-implied and Kou-SEJ-Q take from the option chain before the announcement.  This section states the estimator of
+each input, summarizes its accuracy at the sample sizes of the data, and reports the estimates on the 2020--2025
+primary sample of Section~\ref{sec:data-filters}, the events with at least one primary expiration, development and
+holdout together.  In-sample and out-of-sample refer here only to whether a law was
+fitted to the move on which it is evaluated.  The two announcement laws are different objects: the historical law
+describes the moves that occurred, the option-implied law the moves that option prices paid for, and the gap between
+them is a difference between two laws, not an error of the pricing model (Section~\ref{sec:est-premium}).
+Appendix~\ref{app:estimation} collects the derivations, the Monte Carlo studies, the predictive comparison in detail
+and the firm-level laws.
+
+\subsection{Announcement returns}\label{sec:est-moves}
+
+For announcement $i$ of a firm, let $x_i=\ln\bigl((S_{\mathrm{post},i}+D_i)/S_{\mathrm{pre},i}\bigr)$ be the split-
+and dividend-adjusted log move between the parity-implied spots of the pre-event and post-event snapshots
+(Section~\ref{sec:data-spot}).  Besides the announcement, the interval between the two snapshots contains $d_i$
+ordinary trading days (one day for \DatDiffOnePct\% of the events of the primary sample), so I write
+\begin{equation}\label{eq:move}
+x_i=Z_i+\varepsilon_i,\qquad \varepsilon_i\sim\mathcal N(0,v_i),\qquad v_i=\sigma_{\mathrm{HV},i}^2\,d_i/252,
+\end{equation}
+with $Z_i$ the announcement return and $\sigma_{\mathrm{HV},i}$ the trailing background volatility of
+Section~\ref{sec:est-background}.  The diffusion-corrected squared move and the historical announcement variance
+are
+\begin{equation}\label{eq:z2}
+z_i^2=x_i^2-v_i,\qquad \hat\sigma_J^2=\frac1n\sum_{i=1}^nz_i^2 .
+\end{equation}
+If $\varepsilon_i$ has mean zero and is independent of $Z_i$, then $\E[z_i^2]=\E[Z_i^2]$.  The notation is that of a
+square, but $z_i^2$ is negative whenever $x_i^2<v_i$; such values are averaged as they are and never floored.  Means
+of $z_i^2$ over events are the definition of realized announcement variance that every section of the paper uses.
+
+\input{tables/est_moves}
+
+Table~\ref{tab:est-moves} describes the \EstMovesNAll{} moves of the primary sample, by \EstMovesFirmsAll{} firms.  In Panel~A,
+\EstMovesUpAll\% of the moves were positive, the mean up move was \EstMovesMeanUpAll\% and the mean down move
+\EstMovesMeanDownAll\%, and the diffusion-corrected announcement volatility $\hat\sigma_J$ was \EstMovesSJcDev\% in
+the development sample and \EstMovesSJcHold\% in the holdout.  The diffusion term $v_i$ accounted for
+\EstMovesDiffShareDev\% of the mean squared move in the development sample, where the background volatility was
+higher (Section~\ref{sec:data-sample}), and for \EstMovesDiffShareHold\% in the holdout; without the correction, an
+estimator of the announcement variance would have attributed that share to the announcement.  Panel~B pools the shape
+across firms: the moves standardized by the root mean square of the other moves of the same firm had fat tails
+(\EstStdTailAll\% beyond three in absolute value, a fitted Student $t$ law with \EstStdNuAll{} degrees of freedom), more
+than the noise of the scale alone produces, and against a Gaussian the Laplace law gained \EstStdLapGainAll{} nats (natural-log units of the likelihood) per
+move (Appendix~\ref{app:est-pooled}).  Panel~C fits one law per firm.  The Akaike criterion picked the Gaussian for
+\EstFirmsAICGaussAll\% of the \EstFirmsAICAllN{} firms with at least twelve announcements in the primary sample and the
+double exponential for \EstFirmsAICDEAll\%; Section~\ref{sec:est-accuracy} compares these picks with those that each law
+would produce at the firms' own sample sizes; and the share
+of positive moves varied across firms by little more than binomial sampling noise around a common share of
+\EstSignPbarAll{} ($p$-value \EstSignDispPAll{} for homogeneity), so a firm's own share of up moves is mostly noise, which
+matters for the shape estimator below.
+
+The moves come from spots that passed the spot-consistency screen of Section~\ref{sec:data-spot}.  The screen removed
+one move, that of \DatScreenRemovedSym{} on \DatScreenRemovedDate, whose post-event spot was computed from another
+underlying's chain and gave a log move of \DatScreenRemovedMove; the move is neither an event nor a prior move of the
+firm's later announcements anywhere in this section or in Section~\ref{sec:results}.  As a second check, I flagged any
+remaining move larger than \EstScreenMult{} times the root mean square of the same firm's other moves in the primary sample, for
+the firms with at least \EstScreenMinMoves{} of them; none of the remaining moves exceeded that bound.
+
+\subsection{The announcement law under \texorpdfstring{$\Prob$}{P}}\label{sec:est-delaw}
+
+The announcement jump at a known date is that of \citet{dubinsky2006} and \citet{dubinsky2019}, and its
+double-exponential law on Kou dynamics that of \citet{leung2014} (Section~\ref{sec:model}).  The law
+$Z\sim\DE(\pE,\etaE{1},\etaE{2})$ of \eqref{eq:ejump-dyn} has
+\begin{equation}\label{eq:de-moments}
+\E Z=\frac{\pE}{\etaE{1}}-\frac{1-\pE}{\etaE{2}},\qquad
+\E Z^2=\frac{2\pE}{\etaE{1}^2}+\frac{2(1-\pE)}{\etaE{2}^2},\qquad
+\E\abs{Z}=\frac{\pE}{\etaE{1}}+\frac{1-\pE}{\etaE{2}}
+\end{equation}
+(Appendix~\ref{app:est-moments}): $\pE$ is the probability of an up move, and $1/\etaE{1}$ and $1/\etaE{2}$ are the
+mean sizes of the up and the down moves.  Given $n$ announcement returns $z_1,\dots,z_n$ observed without noise,
+$n_+$ of them positive and $n_-=n-n_+$ negative, the maximum-likelihood estimator is in closed form,
+\begin{equation}\label{eq:de-mle}
+\hat p_E=\frac{n_+}{n},\qquad \hat\eta_{1,E}=\frac{n_+}{\sum_{z_i>0}z_i},\qquad
+\hat\eta_{2,E}=\frac{n_-}{\sum_{z_i<0}\abs{z_i}} ,
+\end{equation}
+the sign split: the share of up moves and the reciprocals of the mean up and mean down moves.
+
+\paragraph{The estimator used in pricing.}  Observed moves contain the diffusion of \eqref{eq:move}, and
+\eqref{eq:de-mle} applied to them attributes that diffusion to the announcement.  Kou-SEJ-P therefore keeps the
+shape of the sign split and replaces its scale.  For an event with $n\ge\DatMinPast$ prior announcements of the same
+firm, with moves $x_1,\dots,x_n$ and diffusion-corrected second moment $s_z^2=n^{-1}\sum z_i^2>0$, let
+$\hat\mu_+$ and $\hat\mu_-$ be the mean up move and the mean absolute down move.  The announcement law of
+Kou-SEJ-P is
+\begin{equation}\label{eq:pricing-est}
+\begin{gathered}
+\hat p_E=\frac{n_+}{n},\qquad
+\hat\eta_{1,E}=\max\Big\{\frac{1}{c\,\hat\mu_+},\,\EstKPEtaOneFloor\Big\},\qquad
+\hat\eta_{2,E}=\max\Big\{\frac{1}{c\,\hat\mu_-},\,10^{\EstKPEtaTwoFloorExp}\Big\},\\
+c^2=\frac{s_z^2}{2\hat p_E\hat\mu_+^2+2(1-\hat p_E)\hat\mu_-^2-\big(\hat p_E\hat\mu_+-(1-\hat p_E)\hat\mu_-\big)^2},
+\end{gathered}
+\end{equation}
+so that the variance of the fitted law equals $s_z^2$ (Appendix~\ref{app:est-pricing}); when all prior moves have
+one sign it falls back to the symmetric law $\hat p_E=\tfrac12$, $\hat\mu_+=\hat\mu_-=n^{-1}\sum\abs{x_i}$.  The
+variance, rather than the second moment, is matched because option prices depend on the law of $Z$ only up to a
+shift: adding a constant to $Z$ adds the same constant to $\kE$ in \eqref{eq:kE}, so $Z-\kE$ in
+\eqref{eq:ejump-dyn} does not change (Lemma~\ref{lem:location}).  The mean of the fitted law is a by-product of the
+shape.  DJ-hist uses the announcement variance of the pre-registered design, the mean squared prior move
+$n^{-1}\sum x_i^2$, without the diffusion correction; on the events of the main study, $s_z^2$ had a median of
+\EstKPVarRatioAll{} times the DJ-hist variance.  When $s_z^2\le0$, which happened for \EstKPNonPosDev{} of the
+\EstKPHistNDev{} development events with at least \DatMinPast{} prior announcements and \EstKPNonPosHold{} of the
+\EstKPHistNHold{} holdout events, Kou-SEJ-P is not priced, while DJ-hist is (Appendix~\ref{app:est-pricing} describes
+the fitted laws).
+
+\emph{The estimator \eqref{eq:pricing-est} is a deviation from the pre-registered design}, which specified a
+maximum-likelihood fit of the double-exponential law.  The shape is the closed-form maximum-likelihood shape; the
+scale is a moment estimator corrected for the diffusion.  The estimator was written for the study of recent
+announcements, which was priced before the freeze (Section~\ref{sec:recent}), and frozen with the specification of the main study on the development
+sample, before any holdout quote was priced, for two reasons: it keeps the two studies on one estimator, and the
+development sample offers at most \EstNpastMaxDev{} prior announcements per event (median \EstNpastMedDev), too few for
+the per-firm likelihood with diffusion, which ended on a parameter bound for \EstFirmsMLBoundDev\% of the
+development firms even with eight moves.
+
+\subsection{Accuracy of the announcement-law estimators}\label{sec:est-accuracy}
+
+How much can one firm's history reveal about its announcement law?  The primary-sample events with at least
+\DatMinPast{} prior announcements had a median of \EstNpastMedDev{} of them in the development sample and
+\EstNpastMedHold{} in the holdout (at most \EstNpastMaxHold).  Appendix~\ref{app:est-accuracy} simulates samples of
+$n=8$, $12$, $20$ and $40$ announcement returns from a fixed double-exponential law whose standard deviation,
+\EstDesDeSd\%, is close to the pooled $\hat\sigma_J$ of Table~\ref{tab:est-moves} (Table~\ref{tab:est-delaw},
+Figure~\ref{fig:est-delaw}).  Three findings carry over to the pricing models.  First, the announcement variance, which
+is the input of DJ-hist and the scale of Kou-SEJ-P, is unbiased but imprecise: the standard deviation of
+$\hat\sigma_J^2$ was \EstDeSigJSdEight{} times the truth at $n=8$ and \EstDeSigJSdTwenty{} times at $n=20$, and the
+diffusion correction removes the upward bias that the ordinary days between the snapshots add to the mean squared move
+(+\EstDeContSigNaiveEight\% at $n=8$ without it, \EstDeContSigCorrEight\% with it).  Second, the rates of \eqref{eq:de-mle}
+have no finite mean and no finite variance at any $n$ (Appendix~\ref{app:est-mle}) and are imprecise (bias
+$+\EstDeEtaOneBiasCondEight\%$ conditional on at least two up moves and standard deviation \EstDeEtaOneSdCondEight{}
+times the truth conditional on at least three, at $n=8$), while the
+standard deviation implied by the fitted law is nearly unbiased (\EstDeSdBiasEight\%) and exact intervals for the rates
+have close to nominal coverage.  Third, the shape is not identified for a single firm: when the truth was double
+exponential, the Akaike criterion picked it in \EstAicDEtrueDEEight\% of the samples at $n=8$ and \EstAicDEtrueDETwenty\%
+at $n=20$, and when the truth was Gaussian it still picked the double exponential in \EstAicGtrueDEEight\% at $n=8$.
+Across the hundreds of firms of Table~\ref{tab:est-moves}, Panel~C, the picks do carry information.  A post-freeze
+simulation that gives every firm of the panel its own number of announcements and its own diffusion share (the row
+of Panel~C marked $\dagger$) shows what each law would produce: in the development sample, where every firm has eight
+announcements, the criterion would pick the double exponential for \EstFirmsSimDEtrueDEDev\% of the firms under a
+double-exponential law and \EstFirmsSimGtrueDEDev\% under a Gaussian one, against \EstFirmsAICOneDEDev\% observed, close
+to the double-exponential value; in the holdout (median \EstFirmsAICMedNHold{} announcements) the two laws would give
+\EstFirmsSimDEtrueDEHold\% and \EstFirmsSimGtrueDEHold\%, against \EstFirmsAICOneDEHold\% observed, below even the
+Gaussian value.  The development picks are thus compatible with a double-exponential law, while the longer holdout
+histories resemble a Gaussian law more than a double-exponential one, as does the predictive comparison below.
+
+\subsection{Alternative laws and out-of-sample prediction (exploratory)}\label{sec:est-predictive}
+
+A direct test of an announcement law is how well it predicts the next announcement of the same firm.  This comparison
+is a post-freeze exploratory analysis: the pre-registration names no predictive comparison of announcement laws, the
+comparison uses the holdout, and its results were computed after the specification freeze; no priced model depends on
+it.  For every primary-sample event with at least \DatMinPast{} prior announcements, I fitted each law on the firm's
+prior moves only, with information available at $d_{\mathrm{pre}}$, and evaluated its density $\hat f_{L,i}$ at the
+realized move:
+\begin{equation}\label{eq:logscore}
+\mathrm{LS}_L=\frac1N\sum_{i=1}^N\ln\hat f_{L,i}(x_i),\qquad
+\Delta_{L,i}=\ln\hat f_{L,i}(x_i)-\ln\hat f_{\mathrm G,i}(x_i),
+\end{equation}
+the mean log predictive score in nats per event and its difference against the Gaussian law $\mathrm G$ with the
+DJ-hist variance (positive values favor $L$; Table~\ref{tab:est-predictive} in Appendix~\ref{app:est-predictive-results}).
+Fat tails helped: the Student $t_4$ law improved on the Gaussian by \EstPredTfourDevDiff{} nats per event in the
+development sample and \EstPredTfourHoldDiff{} in the holdout, with intervals that exclude zero.  The firm's own
+double-exponential shape did not: the announcement law of Kou-SEJ-P scored \EstPredDEPDevVsGP{} [\EstPredDEPDevVsGPLo,
+\EstPredDEPDevVsGPHi] and \EstPredDEPHoldVsGP{} [\EstPredDEPHoldVsGPLo, \EstPredDEPHoldVsGPHi] nats against a Gaussian with
+the same corrected variance, a difference indistinguishable from zero, and the sign-split double exponential with the DJ-hist variance did
+worse than the Gaussian.  With a shape pooled across earlier events the same law improved on its firm-shape version by
+\EstPredDEPPoolDevVsDEP{} and \EstPredDEPPoolHoldVsDEP{} nats: the double-exponential shape helps when it is estimated
+from the cross-section rather than from one firm.  The pricing study keeps the frozen firm-shape estimator, since these
+comparisons include the holdout.  The option-implied Gaussian improved on the corrected historical Gaussian by
+\EstPredQGaussDevVsGP{} and \EstPredQGaussHoldVsGP{} nats, with intervals that exclude zero, but the corrected Gaussian
+itself scored below the uncorrected one.  Against the uncorrected Gaussian of DJ-hist the option-implied Gaussian gained
+\EstPredQGaussDevDiff{} [\EstPredQGaussDevDiffLo, \EstPredQGaussDevDiffHi] nats in the development sample and only
+\EstPredQGaussHoldDiff{} [\EstPredQGaussHoldDiffLo, \EstPredQGaussHoldDiffHi] in the holdout, and on the same holdout
+events it scored \EstPredQGaussHoldVsTfour{} [\EstPredQGaussHoldVsTfourLo, \EstPredQGaussHoldVsTfourHi] nats against the
+historical Student $t_4$ law.  The evidence that the options carry information about the coming announcement beyond the
+firm's past announcements, as \citet{dubinsky2019} find, therefore comes mainly from the development sample.  These
+comparisons concern the law of the move; the payoff clause of prediction P8 is evaluated in Section~\ref{sec:results}.
+
+\subsection{Background parameters}\label{sec:est-background}
+
+The background volatility $\sigma_{\mathrm{HV}}$ of an event is the zero-mean, time-weighted volatility of the firm's
+parity-implied spot returns over the trailing \DatHVWindow{} trading days before $d_{\mathrm{pre}}$, with every return
+that overlaps the window of a past announcement of the firm removed (Appendix~\ref{app:data-hv}); the window held a
+median of \DatHVMedianN{} returns.  If ordinary days contain jumps, $\sigma_{\mathrm{HV}}^2$ estimates the total
+variance $\sigma^2+\lambda\E[Y^2]$ of ordinary returns.  BS-HV, CRR-HV, DJ-hist and Kou-SEJ-P use it as their
+background volatility; DJ-implied and Kou-SEJ-Q take the background level from option prices.  All models set
+$\lambda=0$ in the background.
+
+Could the data identify a background jump intensity and its shape?  The two estimators of
+Appendix~\ref{app:est-background} say no.  A threshold rule that calls a day a jump when its absolute return exceeds the
+sample standard deviation flagged a share of \EstThGaussLamTwoFiveTwenty{} of the days of Gaussian returns without jumps
+at $n=2520$ and in the limit hands the pricer \EstThVarRatioInf{} times the true variance (Table~\ref{tab:est-threshold}):
+it measures the threshold, not the jumps.  Maximum likelihood of the Kou law \citep{ramezani2007} worked with ten years
+of daily returns but not at the sample sizes of a trailing window (at $n=80$ the 5--95\% range of $\hat\lambda$ was
+\EstMleLamLoEighty--\EstMleLamHiEighty{} per year against a truth of \EstDesKouLamYear; Table~\ref{tab:est-mle}), and on
+returns without jumps its median $\hat\lambda$ was the upper bound of the search region while the total volatility was
+recovered: in these experiments the data identify the total variance of ordinary returns, not its split into a
+diffusion and many small jumps.  The likelihood has a second, separate difficulty: as \citet{honore1998} shows for
+jump-diffusions, it can be unbounded, which makes unrestricted maximum likelihood inconsistent; for the Kou law it
+diverges as $\sigma\to0$, so the search region bounds $\sigma$ from below (Appendix~\ref{app:est-background}).  The
+parity-spot series is less informative still (until \DatRegMWFLast{} the snapshots came
+three times a week, and the window of $\sigma_{\mathrm{HV}}$ holds fewer returns than the smallest sample of
+Table~\ref{tab:est-mle}).  The models of the main study therefore set $\lambda=0$ in the background, as the
+pre-registered design prescribed before these experiments were run, and let $\sigma_{\mathrm{HV}}$ carry the identified
+total variance.  This does not assert that ordinary days have no jumps; it keeps the jump content of the model where its
+timing is known and its law can be estimated: in the announcement.
+
+\subsection{The announcement variance under \texorpdfstring{$\Q$}{Q}}\label{sec:est-q}
+
+Before the announcement, the at-the-money implied variance of an expiration that contains it mixes the background
+variance, which grows with the time to expiration, and the announcement variance, which does not.  With two such
+expirations $T_1<T_2$ and at-the-money implied volatilities $\mathrm{IV}_1$ and $\mathrm{IV}_2$, the decomposition of
+\citet{dubinsky2006} solves $\mathrm{IV}_j^2T_j=\sigma_{\mathrm{bg}}^2T_j+\sigma_J^2$, $j=1,2$:
+\begin{equation}\label{eq:twoexp}
+\hat\sigma_{\mathrm{bg}}^2=\frac{\mathrm{IV}_2^2T_2-\mathrm{IV}_1^2T_1}{T_2-T_1},\qquad
+\hat\sigma_J^{2,\Q}=T_1\mathrm{IV}_1^2-\hat\sigma_{\mathrm{bg}}^2T_1=\frac{T_1T_2}{T_2-T_1}\big(\mathrm{IV}_1^2-\mathrm{IV}_2^2\big).
+\end{equation}
+The relation is exact in the model of \citet{dubinsky2006}, Black--Scholes dynamics with a Gaussian announcement jump,
+because the compensated log price is then Gaussian with variance $\sigma_{\mathrm{bg}}^2T+\sigma_J^2$ and every
+strike has implied variance $\sigma_{\mathrm{bg}}^2+\sigma_J^2/T$.  In the data the two expirations are the two
+shortest that contain the announcement and have an at-the-money implied volatility at $d_{\mathrm{pre}}$, each
+implied volatility is the mean of the call and the put at the strike nearest the parity spot, and $T_j$ is measured
+in calendar time (Appendix~\ref{app:data-hv}; Section~\ref{sec:est-premium} repeats the decomposition on the trading
+clock).  The decomposition was available for \DatDJAvailKeptPct\% of the kept events.  A negative
+$\hat\sigma_J^{2,\Q}$, which arises when the shorter expiration's at-the-money implied volatility is below the longer
+one's, occurred for \EstPremAllNegShare\% of the \EstPremAllN{} primary-sample events with both $\hat\sigma_J^{2,\Q}$
+and $z^2$ (\EstPremTrAllNegShare\% on the trading clock); such
+values stay in the means of Section~\ref{sec:est-premium}, while DJ-implied is priced only when both parts of
+\eqref{eq:twoexp} are positive.  Quote noise leaves the decomposition unbiased but makes it noisy for small
+announcements and wide spreads: its standard error ranged from \EstTwoSETenFive\% of the truth for the largest
+announcement volatility and the tightest spread to \EstTwoSEFourTwenty\% for the smallest announcement volatility and
+the widest spread in the Monte Carlo study of Appendix~\ref{app:est-twoexp} (Table~\ref{tab:est-twoexp}).
+
+\paragraph{Kou-SEJ-Q.}  DJ-implied prices every option with \eqref{eq:twoexp} and a Gaussian announcement law.  A
+double-exponential law with the same variance gives a lower at-the-money implied volatility: in
+Table~\ref{tab:verif-sej-models} the scheduled double-exponential jump has an at-the-money implied volatility of
+\VerModIVAtmAShort{} where a Gaussian with the same total variance has \VerModSigmaCShort.  Putting the decomposition's
+variance into a fat-tailed law would therefore under-price at-the-money options.  Kou-SEJ-Q is instead calibrated to
+the at-the-money quotes of the same two expirations.  The shape $(\hat p_E,\hat\mu_+/\hat\mu_-)$ comes from
+\eqref{eq:pricing-est}, the announcement variance $V$ sets the scale as $s_z^2$ does there, and with
+$\mathrm{IV}^{\mathrm{mod}}_j(\bar\sigma,V)$ the mean of the Black--Scholes implied volatilities of the model's call
+and put at the at-the-money strike of expiration $j$ and $\mathrm{IV}^{\mathrm{mkt}}_j$ the same quantity for the
+market mids,
+\begin{equation}\label{eq:calib}
+(\hat{\bar\sigma},\hat V)=\argmin_{\bar\sigma>0,\ V>0}\ \sum_{j=1}^{2}\Big(\mathrm{IV}^{\mathrm{mod}}_j(\bar\sigma,V)
+-\mathrm{IV}^{\mathrm{mkt}}_j\Big)^2 ,
+\end{equation}
+by least squares in $(\ln\bar\sigma,\ln V)$, started from the decomposition's values where they are positive, with at
+most \EstCalMaxNfev{} evaluations; I call a calibration exact when both residuals are below $10^{\EstCalTolExp}$ in
+implied volatility.  The background $\bar\sigma$ is a calendar-clock volatility, converted to the trading clock of
+expiration $j$ as $\bar\sigma\bigl((\mathrm{DTE}_j/365)/T_j\bigr)^{1/2}$, so that DJ-implied, Kou-SEJ-Q and its
+pre-registered variant share the clock of the decomposition; this departs from the trading-time convention of the plan
+and is recorded as a deviation with the frozen specification.  When the firm's law is undefined, because the event has
+fewer than \DatMinPast{} prior announcements or $s_z^2\le0$, the shape is the pooled shape of the event's calendar
+quarter, estimated from at least \EstCalPoolMin{} standardized moves of events that settled before the quarter began
+(Appendix~\ref{app:est-predictive}); before \EstPoolFirst, when no such shape exists, it is the symmetric law
+$\pE=\tfrac12$, $\etaE{1}=\etaE{2}$.
+
+The calibration was exact for \EstCalExactPctDev\% of the \EstCalAttDev{} development events with a decomposition pair
+and for \EstCalExactPctHold\% of the \EstCalAttHold{} holdout events (99th percentile of the larger residual
+\EstCalResNinetyNineDev{} and \EstCalResNinetyNineHold{} volatility points).  Because firm histories were short, the shape
+of the development sample came from the firm for only \EstCalShapeFirmPctDev\% of the events (\EstCalShapePoolPctDev\%
+pooled, \EstCalShapeSymPctDev\% symmetric), against \EstCalShapeFirmPctHold\% in the holdout.  The calibrated announcement
+variance exceeded the decomposition's by a median factor of \EstCalJRatioAll{} (10th and 90th percentiles
+\EstCalJRatioLoAll{} and \EstCalJRatioHiAll), the at-the-money effect just described, while the background volatility
+barely moved (median ratio \EstCalBgRatioAll).  \emph{The calibration \eqref{eq:calib} is a deviation from the
+pre-registered design}, which took the announcement variance from the decomposition and the asymmetry from the
+pre-event skew; it is the specification of the recent-announcement study, frozen with the main study's specification
+on the development sample, and the literal variant is priced alongside.
+
+\paragraph{The pre-registered variant.}  Kou-SEJ-Q-prereg takes $V=\hat\sigma_J^{2,\Q}$ and $\hat\sigma_{\mathrm{bg}}$
+from \eqref{eq:twoexp} and a double-exponential law with mean zero, whose one free parameter $\pE$ matches the slope of
+the pre-event smile of the nearest expiration (equation \eqref{eq:prereg} of Appendix~\ref{app:est-prereg}).  No
+admissible $\pE$ matched that slope for \EstRegClippedPctDev\% of the development events and \EstRegClippedPctHold\% of
+the holdout events, mostly because the market's skew was steeper than that of the closest member of the family
+(Appendix~\ref{app:est-prereg}): the pre-event skew
+contains more than the asymmetry of a zero-mean announcement jump on a flat diffusion.
+
+\subsection{The earnings variance premium}\label{sec:est-premium}
+
+The ratio
+\begin{equation}\label{eq:premium}
+R=\frac{N^{-1}\sum_{i=1}^N\hat\sigma_{J,i}^{2,\Q}}{N^{-1}\sum_{i=1}^Nz_i^2},
+\end{equation}
+over the $N$ primary-sample events with both quantities defined, compares the announcement variance that the options
+paid for before the announcement with the variance realized across it.  If the two laws coincided and the background
+implied variance were the same at both expirations, as \eqref{eq:twoexp} assumes, $R$ would be one up to sampling
+error.  Under that assumption a ratio above one is an earnings variance risk premium, the compensation that sellers of
+announcement risk receive, as found by \citet{dubinsky2006} and \citet{barth2014} for earnings and by
+\citet{kelly2016} for political events.  \citet{gao2018}, by contrast, find positive average returns to at-the-money
+straddles bought three days before announcements, which would correspond to a ratio below one, and read them as
+underestimated uncertainty; \citet{leung2014} compare the risk-neutral and the historical double-exponential
+announcement laws in the same spirit.  Either way the ratio is a statement about two laws, not about option prices
+being wrong: a model that uses the historical law and is evaluated against market quotes measures the difference
+between the laws plus its own error.  Both means are pooled, so events with large announcements weigh more, and negative values of
+$\hat\sigma_{J,i}^{2,\Q}$ and $z_i^2$ are kept, which keeps both means unbiased.  The intervals are the 5th and 95th
+percentiles of 1,000 event-bootstrap draws (seed 20261014), each subsample bootstrapped on its own.
+
+\input{tables/est_premium}
+
+The ratio was \EstPremDev{} [\EstPremDevLo, \EstPremDevHi] in the development sample (\EstPremDevN{} events),
+\EstPremHold{} [\EstPremHoldLo, \EstPremHoldHi] in the holdout (\EstPremHoldN) and \EstPremAll{} [\EstPremAllLo,
+\EstPremAllHi] over all events (Table~\ref{tab:est-premium}, Panel~A); in standard-deviation units the option-implied
+announcement volatility exceeded the realized one by factors of \EstPremDevSdRatio, \EstPremHoldSdRatio{} and
+\EstPremAllSdRatio.  The premium rose with the VIX in the development sample, from \EstPremVixLowDev{} in the lowest
+tercile to \EstPremVixHighDev{} [\EstPremVixHighDevLo, \EstPremVixHighDevHi] in the highest, but hardly in the holdout
+(\EstPremVixLowHold, \EstPremVixMidHold{} and \EstPremVixHighHold, with overlapping intervals; Panel~B).
+Appendix~\ref{app:est-premium-detail} gives the premium by decile of the implied variance, by calendar year and by
+tercile (Figure~\ref{fig:est-premium}); in the holdout it fell with the firm's past move, from \EstPremPastLowHold{} in the
+lowest tercile to \EstPremPastHighHold{} in the highest.  These patterns bear on the first two clauses of prediction P8,
+whose verdict under the pre-registered failure rule is given in Section~\ref{sec:results}.
+
+\paragraph{Clock and term structure (post-freeze, exploratory).}  Two assumptions of \eqref{eq:twoexp} bear on $R$,
+and I checked both after the specification freeze; neither check was pre-registered
+(Table~\ref{tab:est-premium-ts} and Appendix~\ref{app:est-premium-ts}).  The first is the clock.  The
+decomposition counts maturities in calendar time, while the diffusion term of $z^2$ is on the trading clock.  With the
+maturities counted in NYSE trading days and the same total implied variances, the decomposition gave the smaller
+announcement variance for \EstPremTrBelowPct\% of the events, and $R$ fell to \EstPremTrDev{} [\EstPremTrDevLo,
+\EstPremTrDevHi] in the development sample and \EstPremTrHold{} [\EstPremTrHoldLo, \EstPremTrHoldHi] in the holdout
+(Table~\ref{tab:est-premium}, Panel~A), while the share of negative decompositions rose from \EstPremDevNegShare\% to
+\EstPremTrDevNegShare\% and from \EstPremHoldNegShare\% to \EstPremTrHoldNegShare\%.  These data do not show which
+clock option prices follow, so the two values bracket $R$ rather than correct it.  Announcements of the same week share
+market news; with intervals that resample announcement weeks, the holdout interval was [\EstPremWkHoldLo,
+\EstPremWkHoldHi] on the calendar clock and [\EstPremTrWkHoldLo, \EstPremTrWkHoldHi] on the trading clock.
+
+The second is the term structure: \eqref{eq:twoexp} counts as announcement variance any difference between the
+background implied variances of the two expirations.  Two placebos apply it where no announcement lies inside the
+pair: to the same two expirations at the post-event snapshot (placebo~1), and to two expirations of matched maturity
+\EstPlacBgLag{} trading days later that end before the firm's next announcement (placebo~2).  Under a flat background
+both would average zero.  Relative to the mean $z^2$ of the same events, placebo~1 averaged \EstPlacPostDev{} in the
+development sample and \EstPlacPostHold{} in the holdout, where it was positive for \EstPlacPostPosHold\% of the events,
+and placebo~2 averaged \EstPlacBgDev{} and \EstPlacBgHold.  Placebo~1 also contains the elevated volatility that follows
+an announcement, and neither placebo measures the background slope before it, so I do not subtract them from $R$; they
+show that the background term structure is not flat, by amounts of the order of the premium.  On the events of each
+placebo and on both clocks, $R-1$ exceeded the placebo in the development sample and fell short of it in the holdout.
+Placebo~1 also rose with the VIX in the development sample, by \EstPlacPostVixDiffDev{} from the lowest to the highest
+tercile against \EstPremVixDiffDev{} for $R$, so part of the rise of the premium with the VIX is a term-structure effect.
+$R$ is therefore an estimate that assumes a flat background term structure.  The development premium survives both
+checks; the holdout ratio is within clock and term-structure uncertainty of one.
+
+Panel~F compares both measures with the historical announcement variance of DJ-hist on the events with at least
+\DatMinPast{} prior announcements, all of them 2021 announcements in the development sample.  In the holdout the
+options priced more announcement variance than the history, a ratio of \EstImplOverHistHold, and the history
+under-predicted the realized variance (\EstHistOverRealHold).  In the development sample the order was reversed: the
+history, made mostly of 2020 moves, exceeded both the option-implied variance (ratio \EstImplOverHistDev) and the
+realized one (\EstHistOverRealDev).  The historical announcement variance therefore errs in both directions, by amounts
+of the order of the premium itself.  Panel~G compares expected absolute moves: the median realized absolute move was
+\EstAbsRealAll\%, the option-implied Gaussian expected absolute move \EstAbsImplGaussAll\%, the historical mean absolute
+move \EstAbsHistAll\% and the expected absolute move of the Kou-SEJ-P law \EstAbsHistPAll\%, lower because the corrected
+variance excludes the diffusion and because at a given standard deviation the symmetric double exponential expects a
+smaller absolute move than the Gaussian (Appendix~\ref{app:est-premium-detail}).
+
+\paragraph{Implications for the pricing study.}  The Kou-SEJ-P law is a noisy input whose double-exponential shape adds
+nothing to a Gaussian with the same variance in prediction; the background is a diffusion whose variance
+$\sigma_{\mathrm{HV}}^2$ is the identified total variance of ordinary returns; and Kou-SEJ-Q matches the at-the-money level
+of the two decomposition expirations exactly in most events, so that its comparison with DJ-implied measures the shape
+of the smile away from the money.  A model with the physical announcement law that is evaluated against market quotes
+inherits the difference between the two laws as a bias, which is not mispricing, whether it is a premium or partly the
+slope of the background term structure, and with the historical law it also inherits the error of the history, which
+Panel~F shows can have either sign.
+
+% keep the tables and figures of this section ahead of the next one
+\ifdefined\FloatBarrier\FloatBarrier\fi

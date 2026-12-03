@@ -1,0 +1,248 @@
+{
+  "note": "symbol A last quoted on a snapshot and symbol B first quoted on the next snapshot (>= 20 snapshots each), keeping only snapshots on which at most three symbols end and at most three start (the vendor changes its universe in blocks); coincidences remain possible, verify by security name / earnings continuity",
+  "n_candidates": 30,
+  "candidates": [
+    {
+      "old": "FRC",
+      "old_last": "2023-04-28",
+      "new": "NABL",
+      "new_first": "2023-05-01",
+      "old_name": "FIRST REPUBLIC BANK Common Stock",
+      "new_name": "N-able, Inc. Common Stock"
+    },
+    {
+      "old": "FRC",
+      "old_last": "2023-04-28",
+      "new": "CXT",
+      "new_first": "2023-05-01",
+      "old_name": "FIRST REPUBLIC BANK Common Stock",
+      "new_name": "Crane NXT, Co. Common Stock"
+    },
+    {
+      "old": "JEC",
+      "old_last": "2019-12-07",
+      "new": "ONTO",
+      "new_first": "2019-12-14",
+      "old_name": "Jacobs Engineering Group Inc. Common Stock",
+      "new_name": "Onto Innovation Inc. Common Stock"
+    },
+    {
+      "old": "BBT",
+      "old_last": "2019-12-07",
+      "new": "ONTO",
+      "new_first": "2019-12-14",
+      "old_name": "Beacon Financial Corporation Common stock",
+      "new_name": "Onto Innovation Inc. Common Stock"
+    },
+    {
+      "old": "FBC",
+      "old_last": "2022-11-30",
+      "new": "WT",
+      "new_first": "2022-12-02",
+      "old_name": "Flagstar Bancorp, Inc. Common Stock",
+      "new_name": "WisdomTree, Inc. Common Stock"
+    },
+    {
+      "old": "FBC",
+      "old_last": "2022-11-30",
+      "new": "GEN",
+      "new_first": "2022-12-02",
+      "old_name": "Flagstar Bancorp, Inc. Common Stock",
+      "new_name": "Gen Digital Inc. - Common Stock"
+    },
+    {
+      "old": "FBC",
+      "old_last": "2022-11-30",
+      "new": "RXO",
+      "new_first": "2022-12-02",
+      "old_name": "Flagstar Bancorp, Inc. Common Stock",
+      "new_name": "RXO, Inc. Common Stock"
+    },
+    {
+      "old": "NKTR",
+      "old_last": "2023-04-28",
+      "new": "NABL",
+      "new_first": "2023-05-01",
+      "old_name": "Nektar Therapeutics - Common Stock",
+      "new_name": "N-able, Inc. Common Stock"
+    },
+    {
+      "old": "NKTR",
+      "old_last": "2023-04-28",
+      "new": "CXT",
+      "new_first": "2023-05-01",
+      "old_name": "Nektar Therapeutics - Common Stock",
+      "new_name": "Crane NXT, Co. Common Stock"
+    },
+    {
+      "old": "WRI",
+      "old_last": "2021-08-02",
+      "new": "XHS",
+      "new_first": "2021-08-04",
+      "old_name": "Weingarten Realty Investors Common Stock",
+      "new_name": "State Street SPDR S&P Health Care Services ETF"
+    },
+    {
+      "old": "LB",
+      "old_last": "2021-08-02",
+      "new": "XHS",
+      "new_first": "2021-08-04",
+      "old_name": "LandBridge Company LLC Class A Shares Representing Limited Liability Company Interests",
+      "new_name": "State Street SPDR S&P Health Care Services ETF"
+    },
+    {
+      "old": "EXTN",
+      "old_last": "2021-03-31",
+      "new": "NXPI",
+      "new_first": "2021-04-02",
+      "old_name": "Exterran Corporation Common Stock",
+      "new_name": "NXP Semiconductors N.V. - Common Stock"
+    },
+    {
+      "old": "EXTN",
+      "old_last": "2021-03-31",
+      "new": "VCEL",
+      "new_first": "2021-04-02",
+      "old_name": "Exterran Corporation Common Stock",
+      "new_name": "Vericel Corporation - Common Stock"
+    },
+    {
+      "old": "EXTN",
+      "old_last": "2021-03-31",
+      "new": "NBIX",
+      "new_first": "2021-04-02",
+      "old_name": "Exterran Corporation Common Stock",
+      "new_name": "Neurocrine Biosciences, Inc. - Common Stock"
+    },
+    {
+      "old": "FBM",
+      "old_last": "2021-01-27",
+      "new": "AIRC",
+      "new_first": "2021-01-29",
+      "old_name": "Foundation Building Materials, Inc. Common Stock",
+      "new_name": "Apartment Income REIT Corp. Common Stock"
+    },
+    {
+      "old": "HMSY",
+      "old_last": "2021-03-31",
+      "new": "NXPI",
+      "new_first": "2021-04-02",
+      "old_name": "HMS Holdings Corp - Common Stock",
+      "new_name": "NXP Semiconductors N.V. - Common Stock"
+    },
+    {
+      "old": "HMSY",
+      "old_last": "2021-03-31",
+      "new": "VCEL",
+      "new_first": "2021-04-02",
+      "old_name": "HMS Holdings Corp - Common Stock",
+      "new_name": "Vericel Corporation - Common Stock"
+    },
+    {
+      "old": "HMSY",
+      "old_last": "2021-03-31",
+      "new": "NBIX",
+      "new_first": "2021-04-02",
+      "old_name": "HMS Holdings Corp - Common Stock",
+      "new_name": "Neurocrine Biosciences, Inc. - Common Stock"
+    },
+    {
+      "old": "VGR",
+      "old_last": "2024-10-07",
+      "new": "AMTM",
+      "new_first": "2024-10-08",
+      "old_name": "Vector Group Ltd. Common Stock",
+      "new_name": "Amentum Holdings, Inc. Common Stock"
+    },
+    {
+      "old": "TBK",
+      "old_last": "2022-11-30",
+      "new": "WT",
+      "new_first": "2022-12-02",
+      "old_name": "Triumph Bancorp, Inc. - Common Stock",
+      "new_name": "WisdomTree, Inc. Common Stock"
+    },
+    {
+      "old": "TBK",
+      "old_last": "2022-11-30",
+      "new": "GEN",
+      "new_first": "2022-12-02",
+      "old_name": "Triumph Bancorp, Inc. - Common Stock",
+      "new_name": "Gen Digital Inc. - Common Stock"
+    },
+    {
+      "old": "TBK",
+      "old_last": "2022-11-30",
+      "new": "RXO",
+      "new_first": "2022-12-02",
+      "old_name": "Triumph Bancorp, Inc. - Common Stock",
+      "new_name": "RXO, Inc. Common Stock"
+    },
+    {
+      "old": "SWAV",
+      "old_last": "2024-05-31",
+      "new": "IAC",
+      "new_first": "2024-06-03",
+      "old_name": "Shockwave Medical, Inc. - Common Stock",
+      "new_name": "IAC Inc. - Common Stock"
+    },
+    {
+      "old": "SWAV",
+      "old_last": "2024-05-31",
+      "new": "MARA",
+      "new_first": "2024-06-03",
+      "old_name": "Shockwave Medical, Inc. - Common Stock",
+      "new_name": "MARA Holdings, Inc. - Common Stock"
+    },
+    {
+      "old": "SWAV",
+      "old_last": "2024-05-31",
+      "new": "DOCN",
+      "new_first": "2024-06-03",
+      "old_name": "Shockwave Medical, Inc. - Common Stock",
+      "new_name": "DigitalOcean Holdings, Inc. Common Stock"
+    },
+    {
+      "old": "UFI",
+      "old_last": "2022-11-30",
+      "new": "WT",
+      "new_first": "2022-12-02",
+      "old_name": "Unifi, Inc. New Common Stock",
+      "new_name": "WisdomTree, Inc. Common Stock"
+    },
+    {
+      "old": "UFI",
+      "old_last": "2022-11-30",
+      "new": "GEN",
+      "new_first": "2022-12-02",
+      "old_name": "Unifi, Inc. New Common Stock",
+      "new_name": "Gen Digital Inc. - Common Stock"
+    },
+    {
+      "old": "UFI",
+      "old_last": "2022-11-30",
+      "new": "RXO",
+      "new_first": "2022-12-02",
+      "old_name": "Unifi, Inc. New Common Stock",
+      "new_name": "RXO, Inc. Common Stock"
+    },
+    {
+      "old": "STI",
+      "old_last": "2019-12-07",
+      "new": "ONTO",
+      "new_first": "2019-12-14",
+      "old_name": "Solidion Technology, Inc. - Common Stock",
+      "new_name": "Onto Innovation Inc. Common Stock"
+    },
+    {
+      "old": "BCEI",
+      "old_last": "2021-11-01",
+      "new": "FBRT",
+      "new_first": "2021-11-03",
+      "old_name": "Bonanza Creek Energy, Inc. Common Stock",
+      "new_name": "Franklin BSP Realty Trust, Inc. Common Stock"
+    }
+  ],
+  "symbols_ended_before_last_snapshot": 626,
+  "symbols_started_after_first_snapshot": 1610
+}

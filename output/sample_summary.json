@@ -1,0 +1,980 @@
+{
+  "generated_utc": "2026-10-15T19:21:21Z",
+  "parameters": {
+    "spread_max": 0.2,
+    "spread_core": 0.1,
+    "mid_min": 0.2,
+    "delta_range": [
+      0.15,
+      0.85
+    ],
+    "iv_range_open": [
+      0.05,
+      3.0
+    ],
+    "min_strikes_per_side": 2,
+    "iv_bracket": [
+      0.0001,
+      10.0
+    ],
+    "iv_method": "European Black-Scholes, vectorized bisection (kousej.data.implied_vol), 64 halvings",
+    "time_unit": "trading years (trading days / 252)",
+    "seed": 20261014,
+    "duckdb_settings": "kousej.data.duckdb_connect() defaults (no thread or memory setting in this script)"
+  },
+  "label_check": {
+    "pre": {
+      "events": 29127,
+      "label_not_a_snapshot": 0,
+      "effective_date_mismatch": 0,
+      "redundant_snapshot": 0,
+      "label_differs_from_effective_date": 106,
+      "partial_snapshot": 152
+    },
+    "post": {
+      "events": 29127,
+      "label_not_a_snapshot": 0,
+      "effective_date_mismatch": 0,
+      "redundant_snapshot": 0,
+      "label_differs_from_effective_date": 145,
+      "partial_snapshot": 152
+    }
+  },
+  "event_uniqueness": {
+    "event_id_unique": true,
+    "duplicated_firm_E": 0,
+    "duplicated_symbol_E": 0
+  },
+  "keys": {
+    "post": 30544,
+    "pre": 30544,
+    "wk": 1837
+  },
+  "pull": {
+    "chunks": {
+      "2020": {
+        "keys": 12346,
+        "rows": 281807,
+        "from_cache": true
+      },
+      "2021": {
+        "keys": 11839,
+        "rows": 326897,
+        "from_cache": true
+      },
+      "2022": {
+        "keys": 12396,
+        "rows": 323636,
+        "from_cache": true
+      },
+      "2023": {
+        "keys": 12700,
+        "rows": 334538,
+        "from_cache": true
+      },
+      "2024": {
+        "keys": 9892,
+        "rows": 269790,
+        "from_cache": true
+      },
+      "2025": {
+        "keys": 3752,
+        "rows": 83390,
+        "from_cache": true
+      }
+    },
+    "cached_rows_not_in_current_keys": 70,
+    "duplicated_contract_rows": 0,
+    "rows_by_leg": {
+      "post": 789230,
+      "pre": 792270,
+      "wk": 38488
+    }
+  },
+  "post": {
+    "quotes_pulled": 789230,
+    "post_only_contracts": 138928,
+    "post_quote_ok": 125849,
+    "post_keep": 105758,
+    "events_with_split_between_pre_post": 0
+  },
+  "weekly_settlement": {
+    "cells_failing_spot_screen": [
+      "FCPT 2021-02-19"
+    ],
+    "event_expirations_by_source": {
+      "parity_expiration_day": 1594,
+      "none": 141,
+      "parity_expiration_day_unvalidated": 79,
+      "parity_previous_trading_day": 23
+    },
+    "event_expirations_with_split_in_life": 0,
+    "event_expirations_without_quotes": 0,
+    "none_total": 141,
+    "none_no_snapshot_either_day": 103,
+    "none_by_year": {
+      "2020": 14,
+      "2021": 17,
+      "2022": 100,
+      "2023": 6,
+      "2024": 2,
+      "2025": 2
+    }
+  },
+  "funnel": {
+    "events": {
+      "cleaned": {
+        "dev": 13831,
+        "holdout": 22712,
+        "all": 36543
+      },
+      "matched": {
+        "dev": 11282,
+        "holdout": 17845,
+        "all": 29127
+      },
+      "spot_both": {
+        "dev": 10435,
+        "holdout": 16839,
+        "all": 27274
+      },
+      "parity_ok": {
+        "dev": 9335,
+        "holdout": 14517,
+        "all": 23852
+      },
+      "spot_screen_ok": {
+        "dev": 9334,
+        "holdout": 14517,
+        "all": 23851
+      },
+      "in_sample": {
+        "dev": 8407,
+        "holdout": 13197,
+        "all": 21604
+      },
+      "event_exp": {
+        "dev": 11874,
+        "holdout": 18670,
+        "all": 30544
+      },
+      "with_quotes": {
+        "dev": 8407,
+        "holdout": 13197,
+        "all": 21604
+      },
+      "with_kept": {
+        "dev": 3861,
+        "holdout": 6135,
+        "all": 9996
+      },
+      "event_exp_kept": {
+        "dev": 5289,
+        "holdout": 8608,
+        "all": 13897
+      },
+      "firms_kept": {
+        "dev": 1003,
+        "holdout": 1052,
+        "all": 1281
+      }
+    },
+    "quotes": {
+      "steps": {
+        "pulled": {
+          "quotes": {
+            "dev": 299894,
+            "holdout": 492376,
+            "all": 792270
+          },
+          "events": {
+            "dev": 8407,
+            "holdout": 13197,
+            "all": 21604
+          }
+        },
+        "f_bid": {
+          "quotes": {
+            "dev": 256632,
+            "holdout": 429701,
+            "all": 686333
+          },
+          "events": {
+            "dev": 8407,
+            "holdout": 13197,
+            "all": 21604
+          }
+        },
+        "f_ask": {
+          "quotes": {
+            "dev": 256630,
+            "holdout": 429339,
+            "all": 685969
+          },
+          "events": {
+            "dev": 8407,
+            "holdout": 13197,
+            "all": 21604
+          }
+        },
+        "f_spread": {
+          "quotes": {
+            "dev": 123179,
+            "holdout": 211607,
+            "all": 334786
+          },
+          "events": {
+            "dev": 7411,
+            "holdout": 11103,
+            "all": 18514
+          }
+        },
+        "f_mid": {
+          "quotes": {
+            "dev": 122723,
+            "holdout": 210552,
+            "all": 333275
+          },
+          "events": {
+            "dev": 7409,
+            "holdout": 11103,
+            "all": 18512
+          }
+        },
+        "f_ivcomp": {
+          "quotes": {
+            "dev": 111252,
+            "holdout": 195469,
+            "all": 306721
+          },
+          "events": {
+            "dev": 7254,
+            "holdout": 10962,
+            "all": 18216
+          }
+        },
+        "f_ivrange": {
+          "quotes": {
+            "dev": 110751,
+            "holdout": 195462,
+            "all": 306213
+          },
+          "events": {
+            "dev": 7191,
+            "holdout": 10962,
+            "all": 18153
+          }
+        },
+        "f_delta": {
+          "quotes": {
+            "dev": 62927,
+            "holdout": 107543,
+            "all": 170470
+          },
+          "events": {
+            "dev": 6468,
+            "holdout": 9567,
+            "all": 16035
+          }
+        },
+        "f_strikes": {
+          "quotes": {
+            "dev": 54840,
+            "holdout": 97129,
+            "all": 151969
+          },
+          "events": {
+            "dev": 3861,
+            "holdout": 6135,
+            "all": 9996
+          }
+        }
+      },
+      "memo": {
+        "core": {
+          "quotes": {
+            "dev": 25139,
+            "holdout": 53595,
+            "all": 78734
+          },
+          "events": {
+            "dev": 3393,
+            "holdout": 5615,
+            "all": 9008
+          }
+        },
+        "linked": {
+          "quotes": {
+            "dev": 42817,
+            "holdout": 77464,
+            "all": 120281
+          },
+          "events": {
+            "dev": 3822,
+            "holdout": 6091,
+            "all": 9913
+          }
+        },
+        "post_ok": {
+          "quotes": {
+            "dev": 22234,
+            "holdout": 39274,
+            "all": 61508
+          },
+          "events": {
+            "dev": 3451,
+            "holdout": 5470,
+            "all": 8921
+          }
+        },
+        "own_side": {
+          "quotes": {
+            "dev": 59085,
+            "holdout": 102600,
+            "all": 161685
+          },
+          "events": {
+            "dev": 5008,
+            "holdout": 7655,
+            "all": 12663
+          }
+        },
+        "below_lb_put": {
+          "quotes": {
+            "dev": 7022,
+            "holdout": 7851,
+            "all": 14873
+          }
+        },
+        "below_lb_call": {
+          "quotes": {
+            "dev": 4449,
+            "holdout": 7232,
+            "all": 11681
+          }
+        },
+        "below_lb_put_any": {
+          "quotes": {
+            "dev": 11269,
+            "holdout": 14571,
+            "all": 25840
+          }
+        },
+        "below_lb_call_any": {
+          "quotes": {
+            "dev": 6770,
+            "holdout": 11117,
+            "all": 17887
+          }
+        },
+        "above_ub_any": {
+          "quotes": {
+            "dev": 23,
+            "holdout": 0,
+            "all": 23
+          }
+        }
+      },
+      "fail_single_filter": {
+        "f_bid": {
+          "dev": 43262,
+          "holdout": 62675,
+          "all": 105937
+        },
+        "f_ask": {
+          "dev": 56,
+          "holdout": 593,
+          "all": 649
+        },
+        "f_spread": {
+          "dev": 176713,
+          "holdout": 280407,
+          "all": 457120
+        },
+        "f_mid": {
+          "dev": 21729,
+          "holdout": 35865,
+          "all": 57594
+        },
+        "f_ivcomp": {
+          "dev": 18116,
+          "holdout": 25919,
+          "all": 44035
+        },
+        "f_ivrange": {
+          "dev": 19909,
+          "holdout": 26036,
+          "all": 45945
+        },
+        "f_delta": {
+          "dev": 150823,
+          "holdout": 257258,
+          "all": 408081
+        },
+        "f_strikes": {
+          "dev": 129258,
+          "holdout": 198108,
+          "all": 327366
+        }
+      }
+    },
+    "weekly": {
+      "event_exp": {
+        "dev": 437,
+        "holdout": 1400,
+        "all": 1837
+      },
+      "pulled": {
+        "quotes": {
+          "dev": 8170,
+          "holdout": 30318,
+          "all": 38488
+        },
+        "events": {
+          "dev": 437,
+          "holdout": 1400,
+          "all": 1837
+        }
+      },
+      "kept": {
+        "quotes": {
+          "dev": 390,
+          "holdout": 1887,
+          "all": 2277
+        },
+        "events": {
+          "dev": 63,
+          "holdout": 275,
+          "all": 338
+        }
+      },
+      "kept_settled": {
+        "quotes": {
+          "dev": 379,
+          "holdout": 1768,
+          "all": 2147
+        },
+        "events": {
+          "dev": 61,
+          "holdout": 256,
+          "all": 317
+        }
+      },
+      "kept_core": {
+        "quotes": {
+          "dev": 145,
+          "holdout": 826,
+          "all": 971
+        }
+      }
+    }
+  },
+  "by_year": [
+    {
+      "label": "2020",
+      "events": 1883,
+      "firms": 837,
+      "kept_quotes": 27251,
+      "median_dte": 25.0,
+      "median_spread_pct": 10.810810810810807,
+      "median_atm_iv_pct": 50.42566774587869,
+      "median_straddle_pct": 9.825433879865136,
+      "median_abs_move_pct": 4.079785549883013
+    },
+    {
+      "label": "2021",
+      "events": 1978,
+      "firms": 812,
+      "kept_quotes": 27589,
+      "median_dte": 25.0,
+      "median_spread_pct": 10.256410256410248,
+      "median_atm_iv_pct": 41.9625279527943,
+      "median_straddle_pct": 8.295012389205105,
+      "median_abs_move_pct": 3.435041895759593
+    },
+    {
+      "label": "2022",
+      "events": 1783,
+      "firms": 733,
+      "kept_quotes": 29856,
+      "median_dte": 28.0,
+      "median_spread_pct": 9.52380952380953,
+      "median_atm_iv_pct": 48.28692432464108,
+      "median_straddle_pct": 9.482707012965431,
+      "median_abs_move_pct": 4.740234141142635
+    },
+    {
+      "label": "2023",
+      "events": 2029,
+      "firms": 760,
+      "kept_quotes": 31473,
+      "median_dte": 25.0,
+      "median_spread_pct": 8.695652173913032,
+      "median_atm_iv_pct": 40.95019415942971,
+      "median_straddle_pct": 7.6937566760360205,
+      "median_abs_move_pct": 4.415401078084754
+    },
+    {
+      "label": "2024",
+      "events": 1761,
+      "firms": 788,
+      "kept_quotes": 26290,
+      "median_dte": 23.0,
+      "median_spread_pct": 9.375000000000009,
+      "median_atm_iv_pct": 42.20761883878019,
+      "median_straddle_pct": 7.856831736597175,
+      "median_abs_move_pct": 4.794406449322303
+    },
+    {
+      "label": "2025",
+      "events": 562,
+      "firms": 527,
+      "kept_quotes": 9510,
+      "median_dte": 28.0,
+      "median_spread_pct": 10.053929494689354,
+      "median_atm_iv_pct": 46.372626781284154,
+      "median_straddle_pct": 8.759558342330976,
+      "median_abs_move_pct": 4.45068769268096
+    },
+    {
+      "label": "Development",
+      "events": 3861,
+      "firms": 1003,
+      "kept_quotes": 54840,
+      "median_dte": 25.0,
+      "median_spread_pct": 10.526315789473681,
+      "median_atm_iv_pct": 46.229396066951615,
+      "median_straddle_pct": 8.93222544966604,
+      "median_abs_move_pct": 3.767457808701554
+    },
+    {
+      "label": "Holdout",
+      "events": 6135,
+      "firms": 1052,
+      "kept_quotes": 97129,
+      "median_dte": 25.0,
+      "median_spread_pct": 9.230769230769232,
+      "median_atm_iv_pct": 43.76892180894592,
+      "median_straddle_pct": 8.289145003315449,
+      "median_abs_move_pct": 4.6176858718054925
+    },
+    {
+      "label": "All",
+      "events": 9996,
+      "firms": 1281,
+      "kept_quotes": 151969,
+      "median_dte": 25.0,
+      "median_spread_pct": 9.729729729729716,
+      "median_atm_iv_pct": 44.58525682969734,
+      "median_straddle_pct": 8.524644377637397,
+      "median_abs_move_pct": 4.256752733999665
+    }
+  ],
+  "kept_sample": {
+    "quotes": 151969,
+    "calls": 75498,
+    "puts": 76471,
+    "events": 9996,
+    "event_expirations": 13897,
+    "kept_quotes_per_event_median": 11.0,
+    "kept_quotes_per_event_expiration_median": 9.0,
+    "events_with_two_kept_expirations": 3866,
+    "by_delta_bin": {
+      "1": 27700,
+      "2": 63209,
+      "3": 61060
+    },
+    "by_dte_bin": {
+      "1": 9676,
+      "2": 112964,
+      "3": 29329
+    },
+    "by_when_kind": {
+      "AMC": 5095,
+      "BMO": 4901
+    },
+    "monthly_share_of_kept_pairs": 0.7231776642440815,
+    "logm_quantiles": {
+      "0.01": -0.19178995527690149,
+      "0.05": -0.13033212311789147,
+      "0.25": -0.05349904266799431,
+      "0.5": 0.0015930461373875173,
+      "0.75": 0.05666747853193106,
+      "0.95": 0.14025999907610104,
+      "0.99": 0.20879152050808775
+    },
+    "iv_quantiles": {
+      "0.01": 0.2036505112293814,
+      "0.25": 0.36117718944901844,
+      "0.5": 0.4694289225353113,
+      "0.75": 0.6119521504001422,
+      "0.99": 1.2280428048620848
+    },
+    "rel_spread_quantiles": {
+      "0.1": 0.04511278195488726,
+      "0.25": 0.06535947712418301,
+      "0.5": 0.09729729729729715,
+      "0.75": 0.13750000000000007,
+      "0.9": 0.17073170731707324
+    },
+    "mid_quantiles": {
+      "0.1": 1.175,
+      "0.25": 2.325,
+      "0.5": 5.199999999999999,
+      "0.75": 12.75,
+      "0.9": 27.5
+    },
+    "has_dividend_share": 0.23313965348196014,
+    "pre_partial_snapshot_events": 63,
+    "post_partial_snapshot_events": 46,
+    "when_imputed_events": 215,
+    "bid_iv_finite_share": 0.990787594838421,
+    "post_linked_share": 0.7914837894570603,
+    "post_quote_ok_share": 0.40474044048457253,
+    "post_keep_share": 0.3687462574604031,
+    "iv_change_median_kept_linked": -0.06705663370133691
+  },
+  "kept_composition_by_tercile": {
+    "tercile_price": {
+      "1": {
+        "events_primary": 6480,
+        "events_kept": 1892,
+        "kept_share": 0.2919753086419753
+      },
+      "2": {
+        "events_primary": 7245,
+        "events_kept": 3052,
+        "kept_share": 0.421256038647343
+      },
+      "3": {
+        "events_primary": 7879,
+        "events_kept": 5052,
+        "kept_share": 0.6411981215890341
+      }
+    },
+    "tercile_past_move": {
+      "1": {
+        "events_primary": 6003,
+        "events_kept": 2673,
+        "kept_share": 0.4452773613193403
+      },
+      "2": {
+        "events_primary": 7919,
+        "events_kept": 3873,
+        "kept_share": 0.48907690364945067
+      },
+      "3": {
+        "events_primary": 5905,
+        "events_kept": 2749,
+        "kept_share": 0.4655376799322608
+      }
+    },
+    "tercile_vix": {
+      "1": {
+        "events_primary": 8242,
+        "events_kept": 4095,
+        "kept_share": 0.4968454258675079
+      },
+      "2": {
+        "events_primary": 7975,
+        "events_kept": 3705,
+        "kept_share": 0.464576802507837
+      },
+      "3": {
+        "events_primary": 5387,
+        "events_kept": 2196,
+        "kept_share": 0.4076480415815853
+      }
+    },
+    "tercile_spread": {
+      "1": {
+        "events_primary": 7184,
+        "events_kept": 6457,
+        "kept_share": 0.8988028953229399
+      },
+      "2": {
+        "events_primary": 6271,
+        "events_kept": 3067,
+        "kept_share": 0.48907670228033806
+      },
+      "3": {
+        "events_primary": 8149,
+        "events_kept": 472,
+        "kept_share": 0.05792121732727942
+      }
+    }
+  },
+  "kept_composition_by_when": {
+    "AMC": {
+      "events_primary": 11863,
+      "events_kept": 5095
+    },
+    "BMO": {
+      "events_primary": 9741,
+      "events_kept": 4901
+    }
+  },
+  "coverage_consistency": {
+    "primary_pairs": 30544,
+    "pairs_with_quotes": 30544,
+    "pairs_without_quotes": 0,
+    "pairs_strike_count_equal": 30544,
+    "median_pulled_minus_coverage": 0.0
+  },
+  "vendor_comparison": {
+    "kept_pre": {
+      "n": 151969,
+      "n_vendor_missing": 0,
+      "pearson": 0.9788390446528812,
+      "spearman": 0.9796636116536135,
+      "median_abs_diff": 0.014812365008566808,
+      "median_diff_own_minus_vendor": -0.009719975384386792,
+      "p90_abs_diff": 0.04630457291504176,
+      "median_ratio_own_over_vendor": 0.9782720719393008,
+      "delta_n": 151969,
+      "delta_pearson": 0.9992127318737585,
+      "delta_median_abs_diff": 0.004466151399174778
+    },
+    "all_pre_with_own_iv": {
+      "n": 746885,
+      "n_vendor_missing": 1248,
+      "pearson": 0.5766945262943776,
+      "spearman": 0.7398996398249851,
+      "median_abs_diff": 0.03475955772382466,
+      "median_diff_own_minus_vendor": -0.0034524102211724306,
+      "p90_abs_diff": 0.3258603409830462,
+      "median_ratio_own_over_vendor": 0.9923690179182055,
+      "delta_n": 748133,
+      "delta_pearson": 0.9959550193074189,
+      "delta_median_abs_diff": 0.013235571299126891
+    },
+    "kept_pre_calendar_time": {
+      "n": 151969,
+      "pearson": 0.9812581969551561,
+      "median_abs_diff": 0.006231068195081013,
+      "median_diff_own_minus_vendor": 0.001457055995917056
+    }
+  },
+  "below_euro_lb_diagnostics": {
+    "calls": {
+      "n": 11681,
+      "median_logm": -0.30132229573424574,
+      "share_ask_at_or_above_bound": 0.9947778443626402,
+      "median_shortfall_over_half_spread": 0.12096982716469261,
+      "share_with_dividend_in_life": 0.048711582912421884,
+      "share_inside_delta_range_at_vendor_delta": 0.010615529492337985
+    },
+    "puts": {
+      "n": 14873,
+      "median_logm": 0.20846805488057368,
+      "share_ask_at_or_above_bound": 0.895448127479325,
+      "median_shortfall_over_half_spread": 0.22165526316189565,
+      "share_with_dividend_in_life": 0.6095609493713441,
+      "share_inside_delta_range_at_vendor_delta": 0.051368251193437776
+    }
+  },
+  "rows": {
+    "sample_quotes": 792270,
+    "sample_quotes_columns": 109,
+    "sample_weekly": 38488,
+    "sample_weekly_columns": 91
+  },
+  "rederivation": {
+    "seed": 20261014,
+    "events": [
+      {
+        "event_id": 17156,
+        "act_symbol": "MOH",
+        "E": "2021-10-27",
+        "when_kind": "AMC",
+        "date_label_pre": "2021-10-27",
+        "date_label_post": "2021-10-29",
+        "expirations": [
+          "2021-11-19"
+        ],
+        "raw_rows_pre": 36,
+        "raw_rows_post": 36,
+        "sample_rows": 36,
+        "contract_sets_equal": true,
+        "pre_rows_with_post_contract_raw": 36,
+        "post_linked_in_sample": 36,
+        "max_abs_mid_diff": 0.0,
+        "max_abs_iv_diff": 2.441380431150719e-13,
+        "max_abs_delta_diff": 6.775136007775018e-14,
+        "max_abs_iv_post_diff": 2.2909452113140105e-13,
+        "keep_agree": 36,
+        "keep_post_agree": 36,
+        "link_agree": 36,
+        "kept_sample": 4,
+        "kept_reference": 4,
+        "passed": true
+      },
+      {
+        "event_id": 19402,
+        "act_symbol": "OLLI",
+        "E": "2024-06-05",
+        "when_kind": "BMO",
+        "date_label_pre": "2024-06-03",
+        "date_label_post": "2024-06-05",
+        "expirations": [
+          "2024-06-21"
+        ],
+        "raw_rows_pre": 36,
+        "raw_rows_post": 36,
+        "sample_rows": 36,
+        "contract_sets_equal": true,
+        "pre_rows_with_post_contract_raw": 32,
+        "post_linked_in_sample": 32,
+        "max_abs_mid_diff": 0.0,
+        "max_abs_iv_diff": 1.6109336087311021e-13,
+        "max_abs_delta_diff": 1.0946799022804043e-13,
+        "max_abs_iv_post_diff": 2.32092123297889e-13,
+        "keep_agree": 36,
+        "keep_post_agree": 32,
+        "link_agree": 36,
+        "kept_sample": 11,
+        "kept_reference": 11,
+        "passed": true
+      },
+      {
+        "event_id": 22822,
+        "act_symbol": "SAIA",
+        "E": "2022-02-02",
+        "when_kind": "BMO",
+        "date_label_pre": "2022-01-31",
+        "date_label_post": "2022-02-02",
+        "expirations": [
+          "2022-02-18"
+        ],
+        "raw_rows_pre": 36,
+        "raw_rows_post": 38,
+        "sample_rows": 36,
+        "contract_sets_equal": true,
+        "pre_rows_with_post_contract_raw": 34,
+        "post_linked_in_sample": 34,
+        "max_abs_mid_diff": 0.0,
+        "max_abs_iv_diff": 2.0294876890147862e-13,
+        "max_abs_delta_diff": 7.938094626069869e-14,
+        "max_abs_iv_post_diff": 2.0894397323445446e-13,
+        "keep_agree": 36,
+        "keep_post_agree": 34,
+        "link_agree": 36,
+        "kept_sample": 9,
+        "kept_reference": 9,
+        "passed": true
+      }
+    ],
+    "all_passed": true,
+    "raw_source": "options database (identical to the cache)"
+  },
+  "uniqueness": {
+    "sample_quotes_duplicated_contracts": 0,
+    "sample_weekly_duplicated_contracts": 0,
+    "events_in_quotes_not_in_sample": 0,
+    "events_in_weekly_not_in_secondary": 0,
+    "firm_E_pairs_duplicated_in_quotes": 0,
+    "event_ids_with_two_symbols": 0
+  },
+  "figure": {
+    "events_per_quarter": {
+      "2020Q1": 509,
+      "2020Q2": 333,
+      "2020Q3": 494,
+      "2020Q4": 547,
+      "2021Q1": 455,
+      "2021Q2": 483,
+      "2021Q3": 515,
+      "2021Q4": 525,
+      "2022Q1": 350,
+      "2022Q2": 470,
+      "2022Q3": 467,
+      "2022Q4": 496,
+      "2023Q1": 482,
+      "2023Q2": 476,
+      "2023Q3": 560,
+      "2023Q4": 511,
+      "2024Q1": 531,
+      "2024Q2": 432,
+      "2024Q3": 218,
+      "2024Q4": 580,
+      "2025Q1": 511,
+      "2025Q2": 51
+    },
+    "kept_by_delta_dte_bin": {
+      "delta1_dte1": 1888,
+      "delta1_dte2": 20977,
+      "delta1_dte3": 4835,
+      "delta2_dte1": 4070,
+      "delta2_dte2": 47042,
+      "delta2_dte3": 12097,
+      "delta3_dte1": 3718,
+      "delta3_dte2": 44945,
+      "delta3_dte3": 12397
+    }
+  },
+  "macros": {
+    "SampEventsInSample": "21,604",
+    "SampEventsWithQuotes": "21,604",
+    "SampEventsKept": "9,996",
+    "SampEventsKeptDev": "3,861",
+    "SampEventsKeptHold": "6,135",
+    "SampFirmsKept": "1,281",
+    "SampFirmsKeptDev": "1,003",
+    "SampFirmsKeptHold": "1,052",
+    "SampEventExpPrimary": "30,544",
+    "SampEventExpKept": "13,897",
+    "SampQuotesPulled": "792,270",
+    "SampQuotesPulledPost": "789,230",
+    "SampQuotesKept": "151,969",
+    "SampQuotesKeptDev": "54,840",
+    "SampQuotesKeptHold": "97,129",
+    "SampQuotesKeptPct": "19.2",
+    "SampQuotesCore": "78,734",
+    "SampCallsKept": "75,498",
+    "SampPutsKept": "76,471",
+    "SampZeroBidPct": "13.4",
+    "SampBelowLBPuts": "14,873",
+    "SampBelowLBCalls": "11,681",
+    "SampKeptPerEvent": "11",
+    "SampKeptPerPair": "9",
+    "SampPostLinkedPct": "79.1",
+    "SampPostOkPct": "40.5",
+    "SampPostKeepPct": "36.9",
+    "SampVendorCorr": "0.979",
+    "SampVendorMedAbsDiff": "1.48",
+    "SampVendorMedDiff": "-0.97",
+    "SampVendorDeltaCorr": "0.999",
+    "SampMedianDTE": "25",
+    "SampMedianSpread": "9.7",
+    "SampMedianATMIV": "44.6",
+    "SampMedianStraddle": "8.5",
+    "SampMedianAbsMove": "4.3",
+    "SampWeeklyEventExp": "1,837",
+    "SampWeeklyQuotesPulled": "38,488",
+    "SampWeeklyQuotesKept": "2,277",
+    "SampWeeklyEventsKept": "338",
+    "SampWeeklySettledPct": "94.3",
+    "SampCheckEvents": "3",
+    "SampCheckMaxIVDiff": "$2\\times 10^{-13}$"
+  },
+  "runtime_s": 651.3,
+  "log": [
+    "loading inputs",
+    "  snapshot labels verified: {'pre': {'events': 29127, 'label_not_a_snapshot': 0, 'effective_date_mismatch': 0, 'redundant_snapshot': 0, 'label_differs_from_effective_date': 106, 'partial_snapshot': 152}, 'post': {'events': 29127, 'label_not_a_snapshot': 0, 'effective_date_mismatch': 0, 'redundant_snapshot': 0, 'label_differs_from_effective_date': 145, 'partial_snapshot': 152}}",
+    "pulling quotes: {'post': 30544, 'pre': 30544, 'wk': 1837} keys",
+    "  rows by leg: {'post': 789230, 'pre': 792270, 'wk': 38488} (0.2 min)",
+    "quote-level quantities and filters (pre-event, primary)",
+    "  792270 pre-event quotes, kept 151969 (4.4 min)",
+    "post-event quotes and the link",
+    "weekly (secondary) quotes and settlement",
+    "funnel, tables, figure",
+    "  vendor vol vs own IV (kept): corr 0.9788, median |diff| 0.0148; calendar-time own IV: median |diff| 0.0062",
+    "  wrote sample_quotes.parquet (792270 rows) and sample_weekly.parquet (38488 rows)",
+    "checks: re-derivation of random events from raw rows",
+    "  re-derivation event 17156 MOH 2021-10-27: rows 36 / raw 36, kept 4 / 4, max |dIV| 2.441380431150719e-13, passed True",
+    "  re-derivation event 19402 OLLI 2024-06-05: rows 36 / raw 36, kept 11 / 11, max |dIV| 1.6109336087311021e-13, passed True",
+    "  re-derivation event 22822 SAIA 2022-02-02: rows 36 / raw 36, kept 9 / 9, max |dIV| 2.0294876890147862e-13, passed True",
+    "  re-derivation raw chains: options database (identical to the cache)",
+    "  uniqueness: {'sample_quotes_duplicated_contracts': 0, 'sample_weekly_duplicated_contracts': 0, 'events_in_quotes_not_in_sample': 0, 'events_in_weekly_not_in_secondary': 0, 'firm_E_pairs_duplicated_in_quotes': 0, 'event_ids_with_two_symbols': 0}"
+  ]
+}

@@ -1,0 +1,79 @@
+estimate_mc.py  seed=20261013  fast=False  workers=3  python 3.14.3  numpy 2.4.2
+
+==============================================================================
+(b) characteristic-function MLE of the Kou density   [t = 0 s]
+==============================================================================
+  density self-checks: gauss_mass=1.000e+00, gauss_max_abs_err=1.350e-13, gauss_max_abs_logerr_core=1.182e-09, kou_mass=1.000e+00, kou_direct_vs_fft_max_rel_err=3.778e-05, gauss_interp_max_abs_logerr_core=4.596e-05
+  810 fits in the design (hash 0b4b0aeacbb4); 810 already in output/estimation_mc_chunks/mle_0b4b0aeacbb4.jsonl; 0 to run on 3 workers (NM maxiter 3000) ...
+  MLE study complete (0 new fits in 0 s)
+  Kou truth, n=80 (200 reps): sigma med 0.2596 [0.02,0.356] SE/t 0.153; lam med 134.9 [47.5,1.55e+03] SE/t 1.007; p med 0.5118 [0.0782,0.965] SE/t 0.543; eta1 med 35.51 [12.1,193] SE/t 0.709; eta2 med 22.44 [10.6,88.6] SE/t 0.499
+      jump variance share med 0.862 (truth 0.782); Hessian ok 0.84; start wins {'0': 53, '1': 65, '2': 40, '3': 42}; at lam bound 0.03
+  Kou truth, n=250 (200 reps): sigma med 0.2925 [0.243,0.336] SE/t 0.091; lam med 82 [46.8,179] SE/t 0.423; p med 0.4299 [0.159,0.725] SE/t 0.397; eta1 med 26.2 [13.3,62.1] SE/t 0.399; eta2 med 20.7 [12.3,32.9] SE/t 0.283
+      jump variance share med 0.792 (truth 0.782); Hessian ok 0.99; start wins {'0': 57, '1': 56, '2': 41, '3': 46}; at lam bound 0.00
+  Kou truth, n=1000 (200 reps): sigma med 0.298 [0.278,0.318] SE/t 0.045; lam med 75.45 [58,101] SE/t 0.183; p med 0.3981 [0.272,0.55] SE/t 0.206; eta1 med 25.18 [18.9,35.6] SE/t 0.199; eta2 med 19.85 [16.5,25.7] SE/t 0.136
+      jump variance share med 0.787 (truth 0.782); Hessian ok 1.00; start wins {'0': 53, '1': 55, '2': 42, '3': 50}; at lam bound 0.00
+  Kou truth, n=2520 (50 reps): sigma med 0.3006 [0.286,0.313] SE/t 0.03; lam med 76.9 [66.9,92.5] SE/t 0.12; p med 0.4096 [0.328,0.475] SE/t 0.131; eta1 med 25.68 [22.2,31] SE/t 0.126; eta2 med 20.17 [17.6,22.2] SE/t 0.088
+      jump variance share med 0.779 (truth 0.782); Hessian ok 1.00; start wins {'0': 13, '1': 10, '2': 12, '3': 15}; at lam bound 0.00
+  jump-free, n=250 (100 reps): lam med 2.52e+03 [144,2.52e+03]/yr; jump var share med 0.389 [0.035,0.996]; LR med 0.86 (<2: 0.74); at lam bound 0.78; total vol/true 1.0054
+  jump-free, n=2520 (50 reps): lam med 2.52e+03 [36.5,2.52e+03]/yr; jump var share med 0.124 [0.023,0.306]; LR med 0.41 (<2: 0.80); at lam bound 0.84; total vol/true 0.9988
+  profile (jump-free, n=2520): NLL(lam) - NLL_gauss, median over samples: 1:+0.05, 5:-0.01, 25:-0.20, 75.6:-0.40, 250:-0.56, 750:-0.64, 2520:-0.66
+
+==============================================================================
+(a) threshold estimator   [t = 0 s]
+==============================================================================
+  Gaussian-null limits: lam -> 0.3173/day, eta -> 32.78, variance ratio -> 2.476
+  gauss    n=   24: lam 0.340 [0.250,0.458]  eta1 35.1  eta2 34.9  sigma 0.307  var ratio 2.489
+  kou      n=   24: lam 0.213 [0.083,0.375]  eta1 19.4  eta2 16.4  sigma 0.591  var ratio 2.500
+  gauss    n=   80: lam 0.324 [0.263,0.375]  eta1 33.4  eta2 33.4  sigma 0.314  var ratio 2.476
+  kou      n=   80: lam 0.170 [0.100,0.263]  eta1 15.6  eta2 12.7  sigma 0.625  var ratio 2.337
+  gauss    n=  250: lam 0.320 [0.288,0.352]  eta1 33.0  eta2 33.0  sigma 0.316  var ratio 2.477
+  kou      n=  250: lam 0.155 [0.112,0.200]  eta1 14.3  eta2 11.4  sigma 0.640  var ratio 2.301
+  gauss    n= 2520: lam 0.318 [0.307,0.328]  eta1 32.8  eta2 32.8  sigma 0.317  var ratio 2.478
+  kou      n= 2520: lam 0.149 [0.136,0.163]  eta1 13.8  eta2 11.0  sigma 0.643  var ratio 2.252
+  announce n=80: lam 0.229 [0.113,0.338]  eta1 23.2  eta2 23.2  sigma 0.430  var ratio 2.285; events among flagged 0.29
+  figure n=80: true lam -> mean lam_hat: 0->0.323, 0.02->0.293, 0.05->0.254, 0.1->0.213, 0.3->0.168, 1->0.216, 3->0.266
+  figure n=2520: true lam -> mean lam_hat: 0->0.317, 0.02->0.275, 0.05->0.228, 0.1->0.183, 0.3->0.149, 1->0.206, 3->0.259
+
+==============================================================================
+(c) double-exponential announcement law   [t = 4 s]
+==============================================================================
+  clean n=  8: eta1 bias given n+>=2 +44.7% (exact +46.2%; median +9.6%), sd/truth given n+>=3 1.038 (exact 1.098); corrected: bias -0.6%, sd/truth 0.740 (exact 0.774); eta2 bias given n->=2 +34.5% (exact +35.6%); cover eta1 Wald 92.1% exact 89.6%, sdZ bias -0.2%, sigmaJ2 bias +0.3% (sd/truth 0.81), p degenerate 0.86%; n+<=1 6.4% (exact 6.3%), n+<=2 21.3% (exact 22.0%)
+  contaminated n=  8: eta1 bias given n+>=2 naive +20.7% corrected +40.4% (sd/truth given n+>=3 0.79 / 1.09); eta2 naive +20.2% corrected +40.9%; sdZ naive +8.8% corrected +0.5%; sigmaJ2 naive +11.9% corrected -0.3%; p bias +0.000; floored 1.2%
+  AIC n=  8: truth DE -> DE 22.3% Gauss 56.7% t4 20.9%;  truth Gaussian -> DE 7.2% Gauss 79.6% t4 13.3%
+  clean n= 12: eta1 bias given n+>=2 +26.8% (exact +27.7%; median +8.7%), sd/truth given n+>=3 0.718 (exact 0.807); corrected: bias -0.4%, sd/truth 0.556 (exact 0.606); eta2 bias given n->=2 +21.4% (exact +20.3%); cover eta1 Wald 92.4% exact 90.7%, sdZ bias -0.8%, sigmaJ2 bias -1.1% (sd/truth 0.66), p degenerate 0.06%; n+<=1 0.8% (exact 0.8%), n+<=2 4.5% (exact 4.2%)
+  contaminated n= 12: eta1 bias given n+>=2 naive +10.8% corrected +23.5% (sd/truth given n+>=3 0.63 / 0.77); eta2 naive +8.4% corrected +21.7%; sdZ naive +8.7% corrected +1.1%; sigmaJ2 naive +10.8% corrected -1.4%; p bias +0.004; floored 0.3%
+  AIC n= 12: truth DE -> DE 25.0% Gauss 48.0% t4 27.0%;  truth Gaussian -> DE 6.4% Gauss 79.6% t4 14.0%
+  clean n= 20: eta1 bias given n+>=2 +14.4% (exact +13.8%; median +5.3%), sd/truth given n+>=3 0.445 (exact 0.475); corrected: bias +0.5%, sd/truth 0.383 (exact 0.405); eta2 bias given n->=2 +10.7% (exact +10.6%); cover eta1 Wald 91.7% exact 90.4%, sdZ bias -0.4%, sigmaJ2 bias -0.4% (sd/truth 0.50), p degenerate 0.00%; n+<=1 0.0% (exact 0.0%), n+<=2 0.1% (exact 0.1%)
+  contaminated n= 20: eta1 bias given n+>=2 naive +0.6% corrected +9.1% (sd/truth given n+>=3 0.38 / 0.44); eta2 naive +0.5% corrected +9.4%; sdZ naive +9.4% corrected +2.4%; sigmaJ2 naive +11.9% corrected -0.3%; p bias +0.002; floored 0.0%
+  AIC n= 20: truth DE -> DE 31.7% Gauss 34.7% t4 33.6%;  truth Gaussian -> DE 5.1% Gauss 80.8% t4 14.1%
+  clean n= 40: eta1 bias given n+>=2 +5.4% (exact +6.1%; median +1.6%), sd/truth given n+>=3 0.268 (exact 0.272); corrected: bias -0.7%, sd/truth 0.252 (exact 0.255); eta2 bias given n->=2 +5.3% (exact +4.9%); cover eta1 Wald 90.4% exact 90.0%, sdZ bias +0.1%, sigmaJ2 bias -0.1% (sd/truth 0.36), p degenerate 0.00%; n+<=1 0.0% (exact 0.0%), n+<=2 0.0% (exact 0.0%)
+  contaminated n= 40: eta1 bias given n+>=2 naive -6.4% corrected +0.2% (sd/truth given n+>=3 0.22 / 0.25); eta2 naive -3.7% corrected +3.2%; sdZ naive +9.8% corrected +3.3%; sigmaJ2 naive +12.2% corrected -0.0%; p bias +0.003; floored 0.0%
+  AIC n= 40: truth DE -> DE 43.8% Gauss 19.0% t4 37.2%;  truth Gaussian -> DE 3.4% Gauss 85.2% t4 11.3%
+
+==============================================================================
+(d) two-expiry decomposition under quote noise   [t = 9 s]
+==============================================================================
+  sigma_J=0.04 spread=0.05: bias -0.1%  SE/truth 0.331 (linearized 0.331)  negative 0.0%  |  2 quotes: SE/truth 0.224 negative 0.0%;  sigma_J bias -0.06 vol pts
+  sigma_J=0.04 spread=0.10: bias -0.6%  SE/truth 0.655 (linearized 0.662)  negative 7.1%  |  2 quotes: SE/truth 0.444 negative 0.9%;  sigma_J bias -0.31 vol pts
+  sigma_J=0.04 spread=0.20: bias +0.7%  SE/truth 1.341 (linearized 1.324)  negative 23.7%  |  2 quotes: SE/truth 0.891 negative 13.6%;  sigma_J bias -0.44 vol pts
+  sigma_J=0.06 spread=0.05: bias +0.2%  SE/truth 0.184 (linearized 0.183)  negative 0.0%  |  2 quotes: SE/truth 0.126 negative 0.0%;  sigma_J bias -0.02 vol pts
+  sigma_J=0.06 spread=0.10: bias +0.8%  SE/truth 0.364 (linearized 0.365)  negative 0.0%  |  2 quotes: SE/truth 0.251 negative 0.0%;  sigma_J bias -0.09 vol pts
+  sigma_J=0.06 spread=0.20: bias +0.6%  SE/truth 0.737 (linearized 0.731)  negative 9.9%  |  2 quotes: SE/truth 0.496 negative 2.1%;  sigma_J bias -0.49 vol pts
+  sigma_J=0.08 spread=0.05: bias +0.1%  SE/truth 0.132 (linearized 0.131)  negative 0.0%  |  2 quotes: SE/truth 0.091 negative 0.0%;  sigma_J bias -0.01 vol pts
+  sigma_J=0.08 spread=0.10: bias +0.1%  SE/truth 0.263 (linearized 0.262)  negative 0.0%  |  2 quotes: SE/truth 0.178 negative 0.0%;  sigma_J bias -0.07 vol pts
+  sigma_J=0.08 spread=0.20: bias +1.8%  SE/truth 0.521 (linearized 0.524)  negative 1.7%  |  2 quotes: SE/truth 0.357 negative 0.0%;  sigma_J bias -0.29 vol pts
+  sigma_J=0.10 spread=0.05: bias +0.1%  SE/truth 0.107 (linearized 0.107)  negative 0.0%  |  2 quotes: SE/truth 0.074 negative 0.0%;  sigma_J bias -0.01 vol pts
+  sigma_J=0.10 spread=0.10: bias +0.5%  SE/truth 0.217 (linearized 0.214)  negative 0.0%  |  2 quotes: SE/truth 0.148 negative 0.0%;  sigma_J bias -0.03 vol pts
+  sigma_J=0.10 spread=0.20: bias +0.7%  SE/truth 0.431 (linearized 0.429)  negative 0.0%  |  2 quotes: SE/truth 0.295 negative 0.0%;  sigma_J bias -0.24 vol pts
+
+==============================================================================
+tables and figures   [t = 167 s]
+==============================================================================
+  wrote tables\est_threshold.tex
+  wrote tables\est_twoexp.tex
+  wrote tables\est_delaw.tex
+  wrote tables\est_mle.tex
+  saved figures/fig_est_threshold.pdf
+  saved figures/fig_est_delaw.pdf
+  wrote output\estimation_mc.json
+total runtime 169 s

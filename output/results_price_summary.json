@@ -1,0 +1,950 @@
+{
+  "generated_utc": "2026-10-15T18:49:12Z",
+  "spec_hash": "b5ed8104f847",
+  "complete": {
+    "dev": {
+      "chunks_expected": 39,
+      "chunks_present": 39,
+      "complete": true
+    },
+    "holdout": {
+      "chunks_expected": 62,
+      "chunks_present": 62,
+      "complete": true
+    }
+  },
+  "settings": {
+    "seed": 20261014,
+    "trading_days_per_year": 252.0,
+    "calendar_days_per_year": 365.0,
+    "min_past": 4,
+    "pool_min": 250,
+    "cos_terms": 4096,
+    "cos_truncation_L": 10.0,
+    "crr_steps": 500,
+    "crr_method": "control variate BS + (CRR_am - CRR_eu)",
+    "fd_grid": [
+      400,
+      200
+    ],
+    "fd_fraction": 0.1,
+    "fd_strata": "year x tercile_past_move (missing tercile = own stratum)",
+    "fd_selection": "per stratum the max(1, round(0.10 n)) events with the smallest U(0,1) draw of default_rng(seed).random(max_event_id + 1)[event_id]",
+    "fd_lcp": "Ikonen-Toivanen (kousej.fd default), Rannacher start, dense announcement operator",
+    "calib_tol": 0.0001,
+    "calib_max_nfev": 200,
+    "calib_targets": "ATM call and put IVs (strike_atm of atm_iv.parquet) of the two shortest expirations containing the event with ATM IV in (0.05, 3) (the decomposition pair of sample_events.py), mean of the valid call/put IVs, inverted at S_pre, r, q of the expiration, T trading years",
+    "calib_params": "log background sigma (calendar clock), log announcement variance",
+    "q_shape": "firm sign-split shape of recent_price.hist_law when it is defined; else the pooled shape of the event's calendar quarter (standardized prior moves x / hist_sigma_J of events with n_past >= 4 that settled before the quarter, >= 250 moves, estimate_firms.py rule); else symmetric",
+    "prereg_family": "zero-mean double exponential: p/eta1 = (1-p)/eta2, variance dj_sigma_J^2, one free parameter p",
+    "prereg_p_bounds": [
+      0.05,
+      0.95
+    ],
+    "prereg_eta1_min": 1.5,
+    "prereg_skew_rule": "near expiration = shortest kept expiration of the event; OTM kept quotes (calls with ln(K/F) >= 0, puts with ln(K/F) < 0), or all kept quotes of that expiration when the OTM ones have < 2 distinct strikes; OLS of IV on k = ln(K/F)/(sigma_ATM sqrt(T)) and k^2 (>= 4 quotes, k < 0 and k >= 0 both present, >= 3 distinct k) or on k alone (>= 2 distinct k); p solves slope_model(p) = slope_market on the same strikes and kinds (grid scan of 9 points, then Brent); no sign change -> the p closest to the market slope (bounded 1-D minimization around the best grid point, flag clipped); no slope -> p = 0.5 (flag no_skew)",
+    "t_E": "(lag_pre + 0.01)/252 trading years",
+    "iv_bracket": [
+      0.0001,
+      10.0
+    ],
+    "clocks": "sigma_hv per trading year over T; option-implied vols per calendar year over DTE/365, sigma_eff = sigma_cal sqrt((DTE/365)/T)",
+    "dj_implied_rule": "priced when dj_available and dj_sigma_bg2 > 0 and dj_sigma_J2 > 0 (events.parquet values)",
+    "kou_p_rule": "recent_price.hist_law on prior moves with z2 = x^2 - sigma_hv_prior^2 dd/252 (missing prior sigma_hv -> the current event's sigma_hv), recent_price.scaled_law (eta1 >= 1.5, eta2 >= 1e-3)",
+    "post_rule": "background diffusion only (see module docstring)",
+    "universe": "sample_quotes.parquet keep == True"
+  },
+  "models": [
+    "BS-HV",
+    "CRR-HV",
+    "BS-IVlong",
+    "Mkt-ATM",
+    "DJ-hist",
+    "DJ-implied",
+    "Kou-SEJ-P",
+    "Kou-SEJ-Q",
+    "Kou-SEJ-Q-prereg",
+    "Kou-SEJ-Q-Am"
+  ],
+  "input_checks": {
+    "dev": {
+      "kept_quotes_all": 151969,
+      "kept_events_all": 9996,
+      "fd_subsample": {
+        "events": 1000,
+        "by_stratum": {
+          "2020_t0": [
+            58,
+            575
+          ],
+          "2020_t1": [
+            46,
+            455
+          ],
+          "2020_t2": [
+            38,
+            376
+          ],
+          "2020_t3": [
+            48,
+            477
+          ],
+          "2021_t0": [
+            2,
+            23
+          ],
+          "2021_t1": [
+            60,
+            600
+          ],
+          "2021_t2": [
+            78,
+            776
+          ],
+          "2021_t3": [
+            58,
+            579
+          ],
+          "2022_t0": [
+            2,
+            25
+          ],
+          "2022_t1": [
+            54,
+            543
+          ],
+          "2022_t2": [
+            75,
+            753
+          ],
+          "2022_t3": [
+            46,
+            462
+          ],
+          "2023_t0": [
+            2,
+            21
+          ],
+          "2023_t1": [
+            53,
+            531
+          ],
+          "2023_t2": [
+            92,
+            915
+          ],
+          "2023_t3": [
+            56,
+            562
+          ],
+          "2024_t0": [
+            5,
+            47
+          ],
+          "2024_t1": [
+            42,
+            419
+          ],
+          "2024_t2": [
+            80,
+            799
+          ],
+          "2024_t3": [
+            50,
+            496
+          ],
+          "2025_t0": [
+            1,
+            10
+          ],
+          "2025_t1": [
+            12,
+            125
+          ],
+          "2025_t2": [
+            25,
+            254
+          ],
+          "2025_t3": [
+            17,
+            173
+          ]
+        }
+      },
+      "prior_moves_vs_events_past_moves": {
+        "events": 3861,
+        "mismatched_lists": 0,
+        "n_past_mismatch": 0
+      },
+      "pooled_shape_vs_event_laws": {
+        "events": 1368,
+        "max_abs_diff": 0.0
+      },
+      "decomposition_recomputed_vs_events": {
+        "events_with_pair": 3845,
+        "dj_available": 3845,
+        "max_abs_diff_J2": 0.0,
+        "pair_without_dj": 0,
+        "dj_without_pair": 0
+      },
+      "pair_q_T_vs_sample_expirations": {
+        "matched_rows": 6097,
+        "max_abs_diff_q": 0.0,
+        "max_abs_diff_T": 0.0
+      },
+      "load_seconds": 5.4
+    },
+    "holdout": {
+      "kept_quotes_all": 151969,
+      "kept_events_all": 9996,
+      "fd_subsample": {
+        "events": 1000,
+        "by_stratum": {
+          "2020_t0": [
+            58,
+            575
+          ],
+          "2020_t1": [
+            46,
+            455
+          ],
+          "2020_t2": [
+            38,
+            376
+          ],
+          "2020_t3": [
+            48,
+            477
+          ],
+          "2021_t0": [
+            2,
+            23
+          ],
+          "2021_t1": [
+            60,
+            600
+          ],
+          "2021_t2": [
+            78,
+            776
+          ],
+          "2021_t3": [
+            58,
+            579
+          ],
+          "2022_t0": [
+            2,
+            25
+          ],
+          "2022_t1": [
+            54,
+            543
+          ],
+          "2022_t2": [
+            75,
+            753
+          ],
+          "2022_t3": [
+            46,
+            462
+          ],
+          "2023_t0": [
+            2,
+            21
+          ],
+          "2023_t1": [
+            53,
+            531
+          ],
+          "2023_t2": [
+            92,
+            915
+          ],
+          "2023_t3": [
+            56,
+            562
+          ],
+          "2024_t0": [
+            5,
+            47
+          ],
+          "2024_t1": [
+            42,
+            419
+          ],
+          "2024_t2": [
+            80,
+            799
+          ],
+          "2024_t3": [
+            50,
+            496
+          ],
+          "2025_t0": [
+            1,
+            10
+          ],
+          "2025_t1": [
+            12,
+            125
+          ],
+          "2025_t2": [
+            25,
+            254
+          ],
+          "2025_t3": [
+            17,
+            173
+          ]
+        }
+      },
+      "prior_moves_vs_events_past_moves": {
+        "events": 6135,
+        "mismatched_lists": 0,
+        "n_past_mismatch": 0
+      },
+      "pooled_shape_vs_event_laws": {
+        "events": 5776,
+        "max_abs_diff": 0.0
+      },
+      "decomposition_recomputed_vs_events": {
+        "events_with_pair": 6132,
+        "dj_available": 6132,
+        "max_abs_diff_J2": 0.0,
+        "pair_without_dj": 0,
+        "dj_without_pair": 0
+      },
+      "pair_q_T_vs_sample_expirations": {
+        "matched_rows": 9835,
+        "max_abs_diff_q": 0.0,
+        "max_abs_diff_T": 0.0
+      },
+      "load_seconds": 7.3
+    }
+  },
+  "runs": [
+    {
+      "split": "dev",
+      "hash": "b5ed8104f847",
+      "chunks": 39,
+      "chunks_done": 39,
+      "complete": true,
+      "input_checks": {
+        "kept_quotes_all": 151969,
+        "kept_events_all": 9996,
+        "fd_subsample": {
+          "events": 1000,
+          "by_stratum": {
+            "2020_t0": [
+              58,
+              575
+            ],
+            "2020_t1": [
+              46,
+              455
+            ],
+            "2020_t2": [
+              38,
+              376
+            ],
+            "2020_t3": [
+              48,
+              477
+            ],
+            "2021_t0": [
+              2,
+              23
+            ],
+            "2021_t1": [
+              60,
+              600
+            ],
+            "2021_t2": [
+              78,
+              776
+            ],
+            "2021_t3": [
+              58,
+              579
+            ],
+            "2022_t0": [
+              2,
+              25
+            ],
+            "2022_t1": [
+              54,
+              543
+            ],
+            "2022_t2": [
+              75,
+              753
+            ],
+            "2022_t3": [
+              46,
+              462
+            ],
+            "2023_t0": [
+              2,
+              21
+            ],
+            "2023_t1": [
+              53,
+              531
+            ],
+            "2023_t2": [
+              92,
+              915
+            ],
+            "2023_t3": [
+              56,
+              562
+            ],
+            "2024_t0": [
+              5,
+              47
+            ],
+            "2024_t1": [
+              42,
+              419
+            ],
+            "2024_t2": [
+              80,
+              799
+            ],
+            "2024_t3": [
+              50,
+              496
+            ],
+            "2025_t0": [
+              1,
+              10
+            ],
+            "2025_t1": [
+              12,
+              125
+            ],
+            "2025_t2": [
+              25,
+              254
+            ],
+            "2025_t3": [
+              17,
+              173
+            ]
+          }
+        },
+        "prior_moves_vs_events_past_moves": {
+          "events": 3861,
+          "mismatched_lists": 0,
+          "n_past_mismatch": 0
+        },
+        "pooled_shape_vs_event_laws": {
+          "events": 1368,
+          "max_abs_diff": 0.0
+        },
+        "decomposition_recomputed_vs_events": {
+          "events_with_pair": 3845,
+          "dj_available": 3845,
+          "max_abs_diff_J2": 0.0,
+          "pair_without_dj": 0,
+          "dj_without_pair": 0
+        },
+        "pair_q_T_vs_sample_expirations": {
+          "matched_rows": 6097,
+          "max_abs_diff_q": 0.0,
+          "max_abs_diff_T": 0.0
+        },
+        "load_seconds": 5.4
+      },
+      "seconds_this_run": 359.8,
+      "compute_seconds_this_run": 2629.1,
+      "finished_utc": "2026-10-15T18:33:51Z"
+    },
+    {
+      "split": "holdout",
+      "hash": "b5ed8104f847",
+      "chunks": 62,
+      "chunks_done": 62,
+      "complete": true,
+      "input_checks": {
+        "kept_quotes_all": 151969,
+        "kept_events_all": 9996,
+        "fd_subsample": {
+          "events": 1000,
+          "by_stratum": {
+            "2020_t0": [
+              58,
+              575
+            ],
+            "2020_t1": [
+              46,
+              455
+            ],
+            "2020_t2": [
+              38,
+              376
+            ],
+            "2020_t3": [
+              48,
+              477
+            ],
+            "2021_t0": [
+              2,
+              23
+            ],
+            "2021_t1": [
+              60,
+              600
+            ],
+            "2021_t2": [
+              78,
+              776
+            ],
+            "2021_t3": [
+              58,
+              579
+            ],
+            "2022_t0": [
+              2,
+              25
+            ],
+            "2022_t1": [
+              54,
+              543
+            ],
+            "2022_t2": [
+              75,
+              753
+            ],
+            "2022_t3": [
+              46,
+              462
+            ],
+            "2023_t0": [
+              2,
+              21
+            ],
+            "2023_t1": [
+              53,
+              531
+            ],
+            "2023_t2": [
+              92,
+              915
+            ],
+            "2023_t3": [
+              56,
+              562
+            ],
+            "2024_t0": [
+              5,
+              47
+            ],
+            "2024_t1": [
+              42,
+              419
+            ],
+            "2024_t2": [
+              80,
+              799
+            ],
+            "2024_t3": [
+              50,
+              496
+            ],
+            "2025_t0": [
+              1,
+              10
+            ],
+            "2025_t1": [
+              12,
+              125
+            ],
+            "2025_t2": [
+              25,
+              254
+            ],
+            "2025_t3": [
+              17,
+              173
+            ]
+          }
+        },
+        "prior_moves_vs_events_past_moves": {
+          "events": 6135,
+          "mismatched_lists": 0,
+          "n_past_mismatch": 0
+        },
+        "pooled_shape_vs_event_laws": {
+          "events": 5776,
+          "max_abs_diff": 0.0
+        },
+        "decomposition_recomputed_vs_events": {
+          "events_with_pair": 6132,
+          "dj_available": 6132,
+          "max_abs_diff_J2": 0.0,
+          "pair_without_dj": 0,
+          "dj_without_pair": 0
+        },
+        "pair_q_T_vs_sample_expirations": {
+          "matched_rows": 9835,
+          "max_abs_diff_q": 0.0,
+          "max_abs_diff_T": 0.0
+        },
+        "load_seconds": 7.3
+      },
+      "seconds_this_run": 795.5,
+      "compute_seconds_this_run": 5368.5,
+      "finished_utc": "2026-10-15T18:47:20Z"
+    }
+  ],
+  "by_split": {
+    "dev": {
+      "events": 3861,
+      "quotes": 54840,
+      "post_linked": 42817,
+      "post_priced": 42817,
+      "keep_post": 19903,
+      "in_calib_quotes": 54492,
+      "skew_used_quotes": 17445,
+      "fd_sub_events": 388,
+      "fd_sub_quotes": 5418,
+      "fd_eep_quotes": 5410,
+      "fd_american_solved": 3191,
+      "compute_seconds": 2620.1677088998113,
+      "models": {
+        "BS-HV": {
+          "events_priced": 3839,
+          "quotes_priced": 54461,
+          "quotes_with_iv": 54461,
+          "post_priced": 42547,
+          "post_with_iv": 42542,
+          "status": {
+            "ok": 3839,
+            "no_sigma_hv": 22
+          }
+        },
+        "CRR-HV": {
+          "events_priced": 3839,
+          "quotes_priced": 54461,
+          "quotes_with_iv": 54461,
+          "post_priced": 42547,
+          "post_with_iv": 42544,
+          "status": {
+            "ok": 3839,
+            "no_sigma_hv": 22
+          }
+        },
+        "BS-IVlong": {
+          "events_priced": 3845,
+          "quotes_priced": 54723,
+          "quotes_with_iv": 54723,
+          "post_priced": 42724,
+          "post_with_iv": 42724,
+          "status": {
+            "ok": 3845,
+            "no_decomposition_pair": 16
+          }
+        },
+        "Mkt-ATM": {
+          "events_priced": 3861,
+          "quotes_priced": 54840,
+          "quotes_with_iv": 54840,
+          "post_priced": 42817,
+          "post_with_iv": 42817,
+          "status": {
+            "ok": 3861
+          }
+        },
+        "DJ-hist": {
+          "events_priced": 1644,
+          "quotes_priced": 22741,
+          "quotes_with_iv": 22741,
+          "post_priced": 18355,
+          "post_with_iv": 18354,
+          "status": {
+            "n_past_lt_4": 2195,
+            "ok": 1644,
+            "no_sigma_hv": 22
+          }
+        },
+        "DJ-implied": {
+          "events_priced": 3645,
+          "quotes_priced": 52447,
+          "quotes_with_iv": 52447,
+          "post_priced": 40849,
+          "post_with_iv": 40845,
+          "status": {
+            "ok": 3645,
+            "dj_sigma_J2_le_0": 191,
+            "no_decomposition_pair": 16,
+            "dj_sigma_bg2_le_0": 9
+          }
+        },
+        "Kou-SEJ-P": {
+          "events_priced": 1448,
+          "quotes_priced": 20096,
+          "quotes_with_iv": 20096,
+          "post_priced": 16075,
+          "post_with_iv": 16075,
+          "status": {
+            "n_past_lt_4": 2195,
+            "ok": 1448,
+            "var_P_le_0": 196,
+            "no_sigma_hv": 22
+          }
+        },
+        "Kou-SEJ-Q": {
+          "events_priced": 3845,
+          "quotes_priced": 54723,
+          "quotes_with_iv": 54722,
+          "post_priced": 42724,
+          "post_with_iv": 42641,
+          "status": {
+            "ok": 3650,
+            "ok_calib_not_exact": 195,
+            "no_decomposition_pair": 16
+          }
+        },
+        "Kou-SEJ-Q-prereg": {
+          "events_priced": 3645,
+          "quotes_priced": 52447,
+          "quotes_with_iv": 52447,
+          "post_priced": 40849,
+          "post_with_iv": 40845,
+          "status": {
+            "ok": 1931,
+            "ok_clipped": 1714,
+            "dj_sigma_J2_le_0": 191,
+            "no_decomposition_pair": 16,
+            "dj_sigma_bg2_le_0": 9
+          }
+        },
+        "Kou-SEJ-Q-Am": {
+          "events_priced": 387,
+          "quotes_priced": 5410,
+          "quotes_with_iv": 5410,
+          "post_priced": 4234,
+          "post_with_iv": 4228,
+          "status": {
+            "not_in_subsample": 3473,
+            "ok": 387,
+            "kou_q_not_priced": 1
+          }
+        }
+      },
+      "kou_q_calibration": {
+        "attempted": 3845,
+        "exact": 3650,
+        "max_abs_resid_quantiles": {
+          "0.5": 1.7428058995960782e-11,
+          "0.9": 6.53467712163902e-09,
+          "0.95": 0.00017816129941975752,
+          "0.99": 0.016188886517554724,
+          "1.0": 0.12423739398903211
+        },
+        "shape_source": {
+          "symmetric": 2109,
+          "firm": 1448,
+          "pooled": 304
+        }
+      },
+      "prereg_skew": {
+        "flag": {
+          "ok": 1931,
+          "clipped": 1714
+        },
+        "kind": {
+          "quad": 2320,
+          "lin": 1325
+        }
+      },
+      "event_errors": 0
+    },
+    "holdout": {
+      "events": 6135,
+      "quotes": 97129,
+      "post_linked": 77464,
+      "post_priced": 77464,
+      "keep_post": 36135,
+      "in_calib_quotes": 96380,
+      "skew_used_quotes": 30242,
+      "fd_sub_events": 612,
+      "fd_sub_quotes": 10224,
+      "fd_eep_quotes": 10224,
+      "fd_american_solved": 6569,
+      "compute_seconds": 5349.307059500803,
+      "models": {
+        "BS-HV": {
+          "events_priced": 6106,
+          "quotes_priced": 96637,
+          "quotes_with_iv": 96632,
+          "post_priced": 77068,
+          "post_with_iv": 77063,
+          "status": {
+            "ok": 6106,
+            "no_sigma_hv": 29
+          }
+        },
+        "CRR-HV": {
+          "events_priced": 6106,
+          "quotes_priced": 96637,
+          "quotes_with_iv": 96637,
+          "post_priced": 77068,
+          "post_with_iv": 77065,
+          "status": {
+            "ok": 6106,
+            "no_sigma_hv": 29
+          }
+        },
+        "BS-IVlong": {
+          "events_priced": 6132,
+          "quotes_priced": 97108,
+          "quotes_with_iv": 97108,
+          "post_priced": 77451,
+          "post_with_iv": 77450,
+          "status": {
+            "ok": 6132,
+            "no_decomposition_pair": 3
+          }
+        },
+        "Mkt-ATM": {
+          "events_priced": 6135,
+          "quotes_priced": 97129,
+          "quotes_with_iv": 97129,
+          "post_priced": 77464,
+          "post_with_iv": 77462,
+          "status": {
+            "ok": 6135
+          }
+        },
+        "DJ-hist": {
+          "events_priced": 5776,
+          "quotes_priced": 91173,
+          "quotes_with_iv": 91173,
+          "post_priced": 72762,
+          "post_with_iv": 72757,
+          "status": {
+            "ok": 5776,
+            "n_past_lt_4": 330,
+            "no_sigma_hv": 29
+          }
+        },
+        "DJ-implied": {
+          "events_priced": 6003,
+          "quotes_priced": 95706,
+          "quotes_with_iv": 95706,
+          "post_priced": 76335,
+          "post_with_iv": 76288,
+          "status": {
+            "ok": 6003,
+            "dj_sigma_J2_le_0": 100,
+            "dj_sigma_bg2_le_0": 29,
+            "no_decomposition_pair": 3
+          }
+        },
+        "Kou-SEJ-P": {
+          "events_priced": 5631,
+          "quotes_priced": 88873,
+          "quotes_with_iv": 88873,
+          "post_priced": 70843,
+          "post_with_iv": 70838,
+          "status": {
+            "ok": 5631,
+            "n_past_lt_4": 330,
+            "var_P_le_0": 145,
+            "no_sigma_hv": 29
+          }
+        },
+        "Kou-SEJ-Q": {
+          "events_priced": 6132,
+          "quotes_priced": 97108,
+          "quotes_with_iv": 97108,
+          "post_priced": 77451,
+          "post_with_iv": 77161,
+          "status": {
+            "ok": 5992,
+            "ok_calib_not_exact": 140,
+            "no_decomposition_pair": 3
+          }
+        },
+        "Kou-SEJ-Q-prereg": {
+          "events_priced": 6003,
+          "quotes_priced": 95706,
+          "quotes_with_iv": 95706,
+          "post_priced": 76335,
+          "post_with_iv": 76288,
+          "status": {
+            "ok": 3545,
+            "ok_clipped": 2458,
+            "dj_sigma_J2_le_0": 100,
+            "dj_sigma_bg2_le_0": 29,
+            "no_decomposition_pair": 3
+          }
+        },
+        "Kou-SEJ-Q-Am": {
+          "events_priced": 612,
+          "quotes_priced": 10224,
+          "quotes_with_iv": 10224,
+          "post_priced": 8090,
+          "post_with_iv": 8071,
+          "status": {
+            "not_in_subsample": 5523,
+            "ok": 612
+          }
+        }
+      },
+      "kou_q_calibration": {
+        "attempted": 6132,
+        "exact": 5992,
+        "max_abs_resid_quantiles": {
+          "0.5": 3.837805073736433e-11,
+          "0.9": 3.338145532216797e-09,
+          "0.95": 1.1371350164268705e-08,
+          "0.99": 0.007200030944453799,
+          "1.0": 0.2219473099850327
+        },
+        "shape_source": {
+          "firm": 5631,
+          "pooled": 504
+        }
+      },
+      "prereg_skew": {
+        "flag": {
+          "ok": 3545,
+          "clipped": 2458
+        },
+        "kind": {
+          "quad": 3920,
+          "lin": 2083
+        }
+      },
+      "event_errors": 0
+    }
+  },
+  "checks_file": "output/results_price_checks.json",
+  "spec_freeze": {
+    "frozen_utc": "2026-10-14T22:05:43Z",
+    "amendments": 10
+  },
+  "columns": {
+    "per_model": [
+      "P_<model>",
+      "IV_<model>",
+      "P_<model>_post",
+      "IV_<model>_post"
+    ],
+    "extra": [
+      "EEP_CRR",
+      "EEP_CRR_post",
+      "EEP_KouQ",
+      "FDam_KouQ",
+      "FDeu_KouQ",
+      "EEP_KouQ_post",
+      "in_calib",
+      "skew_used",
+      "fd_sub",
+      "post_priced"
+    ]
+  }
+}

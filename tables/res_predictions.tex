@@ -1,0 +1,95 @@
+% Written by code/scripts/results_analysis.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Pre-registered predictions P1--P4 (P5--P8 in Table~\ref{tab:res-predictions-b}; \texttt{output/preregistration.md}, written before any pricing error was computed), development and holdout separately. Estimates and verdicts use the pre-registered primary metric, the price error divided by the Black--Scholes vega at the quote's own IV (post-event: at $d_{\mathrm{post}}$); IV diff.\ repeats the point estimate and the verdict with the exact implied-volatility difference of the other tables, and Week-cl.\ the interval with announcement weeks resampled, two sensitivity checks (in italics where the verdict differs). Bold: overall verdict of the prediction. Pre-registered failure rule: a component fails if the point estimate has the opposite sign or the 90\% event-bootstrap interval excludes the predicted magnitude by more than its own width. $^{\ast}$Literal pre-registered variant Kou-SEJ-Q-prereg in place of the primary Kou-SEJ-Q (overall verdict in parentheses when it differs); $^{\dagger}$reported, not counted; inconcl.: inconclusive; too few: fewer than 30 events, not judged. Notes below Table~\ref{tab:res-predictions-b}.}
+\label{tab:res-predictions}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm}lllllllll}
+\toprule
+ &  & \multicolumn{4}{c}{Development 2021} & \multicolumn{4}{c}{Holdout 2022--2025} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Prediction and component & Pred. & Estimate [90\% CI] & Week-cl. & Verdict & IV diff. & Estimate [90\% CI] & Week-cl. & Verdict & IV diff. \\
+\midrule
+\textbf{P1} Event-jump models cut the pre-event RMSE vs BS-HV by $\ge$30\%; at $d_{\mathrm{post}}$ the reduction is within $\pm$5\% &  &  & fails & \textbf{fails} & \textbf{fails} &  & fails & \textbf{fails} & \textbf{fails} \\
+\quad pre: DJ-hist & $\ge$30 & 23.69 [20.91, 26.52] & [14.22, 31.08] & inconcl. & \emph{30.02 holds} & 38.94 [37.83, 40.14] & [35.34, 42.09] & holds & 42.85 holds \\
+\quad pre: DJ-impl. & $\ge$30 & 68.28 [66.81, 69.69] & [66.06, 70.48] & holds & 68.51 holds & 70.52 [69.69, 71.37] & [68.54, 72.31] & holds & 70.78 holds \\
+\quad pre: Kou-SEJ-P & $\ge$30 & 25.08 [22.77, 27.49] & [18.51, 30.03] & inconcl. & 29.94 inconcl. & 36.13 [35.07, 37.15] & [33.39, 38.61] & holds & 39.69 holds \\
+\quad pre: Kou-SEJ-Q & $\ge$30 & 66.26 [64.80, 67.82] & [64.00, 68.48] & holds & 67.27 holds & 69.08 [68.20, 69.93] & [67.14, 70.80] & holds & 70.18 holds \\
+\quad pre: Q-prereg$^{\ast}$ & $\ge$30 & 64.61 [63.19, 66.12] & [62.46, 66.93] & holds & 65.39 holds & 64.15 [63.25, 65.07] & [62.20, 65.99] & holds & 64.92 holds \\
+\quad post: DJ-hist & $\pm$5 & 0.00 [0.00, 0.00] & [0.00, 0.00] & holds & 0.00 holds & 0.00 [0.00, 0.00] & [0.00, 0.00] & holds & 0.00 holds \\
+\quad post: DJ-impl. & $\pm$5 & 34.08 [30.44, 37.76] & [27.64, 40.84] & fails & 32.86 fails & 25.35 [21.40, 29.07] & [20.33, 30.90] & fails & 22.42 fails \\
+\quad post: Kou-SEJ-P & $\pm$5 & 0.00 [0.00, 0.00] & [0.00, 0.00] & holds & 0.00 holds & 0.00 [0.00, 0.00] & [0.00, 0.00] & holds & 0.00 holds \\
+\quad post: Kou-SEJ-Q & $\pm$5 & 30.63 [26.72, 34.41] & [23.55, 37.96] & fails & 29.04 fails & 20.57 [16.37, 24.49] & [15.10, 26.62] \emph{inconcl.} & fails & 17.28 fails \\
+\quad post: Q-prereg$^{\ast}$ & $\pm$5 & 34.08 [30.44, 37.76] & [27.64, 40.84] & fails & 32.86 fails & 25.35 [21.40, 29.07] & [20.33, 30.90] & fails & 22.42 fails \\
+\addlinespace[3pt]
+\textbf{P2} The reduction is larger for $|\Delta|$ 0.15--0.35 than at the money, and in the top past-move tercile &  &  & fails & \textbf{fails} & \textbf{fails} &  & fails & \textbf{fails} & \textbf{fails} \\
+\quad wing $-$ ATM: DJ-hist & $>0$ & $-$4.4 [$-$6.9, $-$2.1] & [$-$7.7, $-$1.0] & fails & \emph{2.8 holds} & $-$4.5 [$-$5.2, $-$3.8] & [$-$5.2, $-$3.7] & fails & \emph{0.9 holds} \\
+\quad wing $-$ ATM: DJ-impl. & $>0$ & $-$6.3 [$-$7.2, $-$5.3] & [$-$7.3, $-$5.3] & fails & $-$4.9 fails & $-$7.1 [$-$7.6, $-$6.7] & [$-$8.0, $-$6.3] & fails & $-$5.4 fails \\
+\quad wing $-$ ATM: Kou-SEJ-P & $>0$ & $-$4.6 [$-$6.6, $-$2.6] & [$-$7.3, $-$1.8] & fails & \emph{1.0 holds} & $-$4.3 [$-$4.9, $-$3.6] & [$-$4.9, $-$3.6] & fails & \emph{0.6 holds} \\
+\quad wing $-$ ATM: Kou-SEJ-Q & $>0$ & $-$9.2 [$-$10.4, $-$8.0] & [$-$10.5, $-$8.0] & fails & $-$7.2 fails & $-$9.8 [$-$10.4, $-$9.2] & [$-$10.5, $-$9.1] & fails & $-$7.4 fails \\
+\quad wing $-$ ATM: Q-prereg$^{\ast}$ & $>0$ & 0.8 [$-$0.1, 1.6] & [$-$0.3, 1.8] & holds & 2.3 holds & 2.4 [1.9, 2.8] & [1.7, 3.0] & holds & 4.3 holds \\
+\quad past-move T3 $-$ T1: DJ-hist & $>0$ & $-$3.2 [$-$9.7, 3.6] & [$-$15.7, 6.7] & fails & \emph{4.2 holds} & 24.6 [22.3, 27.0] & [21.9, 27.3] & holds & 27.8 holds \\
+\quad past-move T3 $-$ T1: DJ-impl. & $>0$ & 16.9 [13.3, 20.8] & [13.1, 21.3] & holds & 18.4 holds & 25.5 [23.4, 27.5] & [22.7, 28.3] & holds & 28.1 holds \\
+\quad past-move T3 $-$ T1: Kou-SEJ-P & $>0$ & 12.2 [7.0, 17.6] & [1.6, 21.0] & holds & 18.4 holds & 28.7 [26.8, 30.6] & [26.5, 30.8] & holds & 31.9 holds \\
+\quad past-move T3 $-$ T1: Kou-SEJ-Q & $>0$ & 16.4 [12.6, 20.4] & [13.0, 20.6] & holds & 17.6 holds & 23.0 [20.9, 25.0] & [20.3, 25.7] & holds & 25.4 holds \\
+\quad past-move T3 $-$ T1: Q-prereg$^{\ast}$ & $>0$ & 14.3 [10.6, 18.1] & [10.3, 18.8] & holds & 15.7 holds & 20.9 [18.7, 23.1] & [18.3, 23.6] & holds & 23.8 holds \\
+\addlinespace[3pt]
+\textbf{P3} No model has a lower ATM RMSE than the same-expiry market IV (Mkt-ATM) &  &  & fails & \textbf{fails} & \textbf{fails} &  & holds & \textbf{holds} & \textbf{holds} \\
+\quad min over models: ATM RMSE $-$ Mkt-ATM (lowest: DJ-impl.) & $\ge0$ & $-$0.0003 [$-$0.0021, 0.0014] & [$-$0.0028, 0.0015] & fails & $-$0.0003 fails & 0.0088 [0.0050, 0.0136] & [0.0033, 0.0156] & holds & 0.0088 holds \\
+\quad the same, models other than DJ-impl.$^{\dagger}$ (lowest: Kou-SEJ-Q) & $\ge0$ & 0.1365 [0.1136, 0.1608] & [0.1180, 0.1539] & holds & 0.1364 holds & 0.1737 [0.1587, 0.1890] & [0.1531, 0.1973] & holds & 0.1726 holds \\
+\addlinespace[3pt]
+\textbf{P4} Residual errors are largest in the top VIX and top relative-spread terciles &  &  & fails & \textbf{fails} (lit.\ holds) & \textbf{fails} (lit.\ holds) &  & fails & \textbf{fails} (lit.\ holds) & \textbf{fails} (lit.\ holds) \\
+\quad Kou-SEJ-Q: VIX T3 $-$ max(T1, T2) & $>0$ & 1.80 [0.64, 2.94] & [1.21, 3.44] & holds & 1.84 holds & 0.81 [0.57, 1.05] & [0.49, 1.15] & holds & 0.75 holds \\
+\quad Kou-SEJ-Q: spread T3 $-$ max(T1, T2) & $>0$ & $-$0.53 [$-$1.65, 0.58] & [$-$1.64, 0.76] & fails & $-$0.33 fails & $-$0.002 [$-$0.422, 0.421] & [$-$0.435, 0.470] & fails & $-$0.14 fails \\
+\quad Q-prereg: VIX T3 $-$ max(T1, T2)$^{\ast}$ & $>0$ & 1.57 [0.68, 2.48] & [0.92, 3.94] & holds & 1.74 holds & 0.99 [0.73, 1.24] & [0.61, 1.40] & holds & 0.90 holds \\
+\quad Q-prereg: spread T3 $-$ max(T1, T2)$^{\ast}$ & $>0$ & 0.03 [$-$1.09, 1.13] & [$-$0.97, 1.26] & holds & 0.15 holds & 0.30 [$-$0.10, 0.72] & [$-$0.11, 0.73] & holds & 0.12 holds \\
+\bottomrule
+\end{tabular}}
+\end{table}
+\begin{table}[tbp]
+\centering
+\caption{Pre-registered predictions P5--P8, continued from Table~\ref{tab:res-predictions} (same conventions; same: the component uses no pricing error, so both metrics give it).}
+\label{tab:res-predictions-b}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.0cm}lllllllll}
+\toprule
+ &  & \multicolumn{4}{c}{Development 2021} & \multicolumn{4}{c}{Holdout 2022--2025} \\
+\cmidrule(lr){3-6}\cmidrule(lr){7-10}
+Prediction and component & Pred. & Estimate [90\% CI] & Week-cl. & Verdict & IV diff. & Estimate [90\% CI] & Week-cl. & Verdict & IV diff. \\
+\midrule
+\textbf{P5} Option-implied announcement variance beats historical (DJ-implied, Kou-SEJ-Q vs DJ-hist, Kou-SEJ-P) &  &  & holds & \textbf{holds} & \textbf{holds} &  & holds & \textbf{holds} & \textbf{holds} \\
+\quad DJ-impl. vs DJ-hist & $>0$ & 58.4 [56.2, 60.6] & [54.7, 62.5] & holds & 55.0 holds & 51.7 [50.0, 53.6] & [49.7, 53.7] & holds & 48.9 holds \\
+\quad Kou-SEJ-Q vs Kou-SEJ-P & $>0$ & 55.0 [52.7, 57.2] & [52.1, 58.2] & holds & 53.3 holds & 51.6 [49.9, 53.3] & [49.6, 53.5] & holds & 50.6 holds \\
+\quad Q-prereg vs Kou-SEJ-P$^{\ast}$ & $>0$ & 52.8 [50.4, 55.1] & [49.7, 56.5] & holds & 50.6 holds & 43.9 [41.9, 45.8] & [41.7, 46.1] & holds & 41.8 holds \\
+\addlinespace[3pt]
+\textbf{P6} The DE shape (Kou-SEJ-Q vs DJ-implied) helps more in the wings; $<$5\% at the money &  &  & fails & \textbf{fails} & \textbf{fails} &  & fails & \textbf{fails} & \textbf{fails} \\
+\quad gain vs DJ-impl., wing $-$ ATM: Kou-SEJ-Q & $>0$ & $-$11.8 [$-$16.7, $-$7.3] & [$-$16.4, $-$8.0] & fails & $-$10.5 fails & $-$10.1 [$-$11.8, $-$8.4] & [$-$13.3, $-$7.2] & fails & $-$8.6 fails \\
+\quad gain vs DJ-impl.\ at the money: Kou-SEJ-Q & $\pm$5 & $-$10.0 [$-$11.8, $-$8.2] & [$-$11.1, $-$8.7] \emph{fails} & inconcl. & $-$10.0 inconcl. & $-$10.4 [$-$11.4, $-$9.4] & [$-$11.8, $-$9.0] & fails & $-$10.3 fails \\
+\quad gain vs DJ-impl., wing $-$ ATM: Q-prereg$^{\ast}$ & $>0$ & 63.3 [56.1, 69.9] & [55.0, 70.3] & holds & 63.0 holds & 92.8 [88.8, 96.8] & [86.8, 98.3] & holds & 92.5 holds \\
+\quad gain vs DJ-impl.\ at the money: Q-prereg$^{\ast}$ & $\pm$5 & $-$80.2 [$-$87.3, $-$73.4] & [$-$89.5, $-$69.5] & fails & $-$80.6 fails & $-$116.7 [$-$121.4, $-$112.4] & [$-$122.8, $-$109.9] & fails & $-$117.3 fails \\
+\addlinespace[3pt]
+\textbf{P7} BS-HV under-prices in every $|\Delta|$ bin; DJ-implied under-prices the wings relative to the money &  &  & holds & \textbf{holds} & \textbf{holds} &  & holds & \textbf{holds} & \textbf{holds} \\
+\quad BS-HV bias, wing bin & $<0$ & $-$8.23 [$-$8.86, $-$7.63] & [$-$9.75, $-$6.83] & holds & $-$9.44 holds & $-$10.58 [$-$11.02, $-$10.10] & [$-$11.65, $-$9.42] & holds & $-$12.34 holds \\
+\quad BS-HV bias, ATM bin & $<0$ & $-$8.54 [$-$9.05, $-$8.05] & [$-$10.17, $-$7.05] & holds & $-$8.69 holds & $-$10.98 [$-$11.34, $-$10.62] & [$-$12.16, $-$9.73] & holds & $-$11.18 holds \\
+\quad BS-HV bias, deep bin & $<0$ & $-$9.41 [$-$9.87, $-$8.95] & [$-$10.78, $-$8.17] & holds & $-$11.70 holds & $-$11.61 [$-$11.96, $-$11.24] & [$-$12.61, $-$10.54] & holds & $-$14.57 holds \\
+\quad DJ-impl.\ bias, wing $-$ ATM & $<0$ & $-$0.84 [$-$0.94, $-$0.73] & [$-$0.96, $-$0.73] & holds & $-$0.87 holds & $-$0.83 [$-$0.88, $-$0.78] & [$-$0.94, $-$0.72] & holds & $-$0.87 holds \\
+\addlinespace[3pt]
+\textbf{P8} Implied announcement variance exceeds realized, more so in high VIX; Q fits mids, P forecasts payoffs &  &  & inconcl. & \textbf{inconcl.} & \textbf{inconcl.} &  & holds & \textbf{holds} & \textbf{holds} \\
+\quad premium ratio $-$ 1 & $>0$ & 0.70 [0.60, 0.82] & [0.50, 0.94] & holds & same & 0.14 [0.09, 0.19] & [0.08, 0.22] & holds & same \\
+\quad premium ratio, VIX T3 $-$ T1 & $>0$ & 1.02 [0.77, 1.29] & [0.55, 1.45] & holds & same & 0.07 [$-$0.06, 0.22] & [$-$0.14, 0.34] & holds & same \\
+\quad premium ratio $-$ 1, trading clock$^{\dagger}$ & $>0$ & 0.52 [0.42, 0.63] & [0.34, 0.72] & holds & same & 0.06 [0.01, 0.11] & [$-$0.01, 0.13] & holds & same \\
+\quad premium ratio, VIX T3 $-$ T1, trading clock$^{\dagger}$ & $>0$ & 0.88 [0.64, 1.13] & [0.46, 1.26] & holds & same & 0.02 [$-$0.10, 0.17] & [$-$0.16, 0.28] & holds & same \\
+\quad mids: Kou-SEJ-Q vs Kou-SEJ-P & $>0$ & 55.0 [52.7, 57.2] & [52.1, 58.2] & holds & 53.3 holds & 51.6 [49.9, 53.3] & [49.6, 53.5] & holds & 50.6 holds \\
+\quad mids: Q-prereg vs Kou-SEJ-P$^{\ast}$ & $>0$ & 52.8 [50.4, 55.1] & [49.7, 56.5] & holds & 50.6 holds & 43.9 [41.9, 45.8] & [41.7, 46.1] & holds & 41.8 holds \\
+\quad weekly payoffs: Kou-SEJ-P vs Kou-SEJ-Q & $>0$ & 3.0 [$-$0.8, 7.5] & [1.1, 8.5] & too few & same & 1.8 [0.7, 3.0] & [0.7, 3.2] & holds & same \\
+\quad weekly payoffs: Kou-SEJ-P vs Q-prereg$^{\ast}$ & $>0$ & $-$0.5 [$-$4.0, 2.6] & [$-$3.7, 2.8] & too few & same & 0.3 [$-$0.7, 1.2] & [$-$0.8, 1.3] & holds & same \\
+\quad post-event mids: Kou-SEJ-P vs Kou-SEJ-Q$^{\dagger}$ & $>0$ & $-$2.9 [$-$3.7, $-$2.1] & [$-$4.3, $-$1.7] & fails & same & $-$0.7 [$-$1.3, $-$0.2] & [$-$1.6, 0.0] & fails & same \\
+\bottomrule
+\end{tabular}}
+\par\smallskip
+\begin{minipage}{\linewidth}\footnotesize Notes to Tables~\ref{tab:res-predictions} and~\ref{tab:res-predictions-b}. Reductions and gains in percent (pp: percentage points), errors and their differences in vol.\ points, premium ratios unit-free. Operationalization of the failure rule: a component holds if the point estimate satisfies the prediction and is otherwise inconclusive; a prediction holds if every counted component holds and fails if any counted component fails; components with fewer than 30 events are not judged. These rules and the statistic of each prediction were coded after the headline RMSEs of both samples had been displayed; afterwards no model or setting of the specification changed, the re-pricing after the data correction (deviation~(viii) of Section~\ref{sec:res-design}) applied the frozen code to corrected inputs, and the re-pricings after later edits of non-numerical code reproduced every frozen price. The two P8 rows on the trading clock use the announcement variance of the same decomposition with maturities counted in trading days (Appendix~\ref{app:est-premium-ts}), a post-freeze exploratory addition that is reported and not counted; no verdict depends on them. Week-cl.: 90\% interval from a bootstrap that resamples announcement weeks (Monday-dated week of the announcement, the clusters of the Diebold--Mariano tests; 48 development and 167 holdout weeks) instead of events, a post-freeze sensitivity check, not pre-registered. Its column gives the interval and, in italics, the verdict the failure rule gives with it where that differs (in the row of a prediction, the overall verdict); every reported verdict uses the pre-registered event bootstrap. P3: DJ-implied equals Mkt-ATM inside the calibration expirations, so its difference rests on the out-of-calibration at-the-money quotes of 4 (development) and 48 (holdout) events; the minimum of 30 events counts the events of the component's sample, every event with at-the-money quotes. The primary Kou-SEJ-Q (shape from the firm's history, ATM calibration) is a deviation from the pre-registration recorded in \texttt{output/spec\_freeze.json}. In 2,800 of the 6,893 common-sample events (41\%; development 545 of 1,386, holdout 2,255 of 5,507) the zero-mean double-exponential family of Kou-SEJ-Q-prereg cannot match the market's skew slope, and $p$ is set to the value whose slope is closest. P4 is judged on the residuals of the primary Kou-SEJ-Q (Kou-SEJ-Q-prereg for the literal variant); the verdict depends on that choice: the spread component is positive in both samples for BS-HV, CRR-HV, DJ-hist, Kou-SEJ-P, Kou-SEJ-Q-prereg, negative in both for Kou-SEJ-Q and of mixed sign for BS-IVlong, Mkt-ATM, DJ-implied (all nine models in \texttt{output/results\_summary.json}). Common sample and conventions as in Table~\ref{tab:res-errors}.\end{minipage}
+\end{table}

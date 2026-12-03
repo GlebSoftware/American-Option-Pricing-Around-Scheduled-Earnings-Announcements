@@ -1,0 +1,63 @@
+% Written by code/scripts/results_analysis.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Tests of equal predictive accuracy on the common sample of Table~\ref{tab:res-errors}. The loss of an event is the mean squared IV error of its quotes; $\bar d<0$ favors the first model. Diebold--Mariano $t$ \citep{dieboldmariano1995}: mean differential over its standard error clustered by announcement week; $^{\dagger}$ marks $|t|>3$, the hurdle of \citet{harveyliuzhu2016}. Giacomini--White \citep{giacominiwhite2006}: conditional test with instruments (1, VIX at $d_{\mathrm{pre}}$, mean differential of the previous announcement week), $\chi^2_3$ $p$-value. $^{\ddagger}$ marks a Holm-adjusted $p$-value below 0.05, the adjustment of the plan over the comparisons of a panel within a split (adjusted values in \texttt{output/results\_summary.json}). Panel C repeats Panel A with the pre-registered vega-scaled loss. The Mincer--Zarnowitz slopes of Mkt-ATM, DJ-implied and Kou-SEJ-Q are close to one largely by construction, since these models are fitted to the at-the-money level of the expirations of most quotes. Common sample and conventions as in Table~\ref{tab:res-errors}.}
+\label{tab:res-tests}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Development 2021} & \multicolumn{3}{c}{Holdout 2022--2025} & \multicolumn{3}{c}{All 2021--2025} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Comparison & $\bar d$ / $a$ & $t_{\mathrm{DM}}$ / $b$ & $p_{\mathrm{GW}}$ / $R^2$ & $\bar d$ / $a$ & $t_{\mathrm{DM}}$ / $b$ & $p_{\mathrm{GW}}$ / $R^2$ & $\bar d$ / $a$ & $t_{\mathrm{DM}}$ / $b$ & $p_{\mathrm{GW}}$ / $R^2$ \\
+\midrule
+\multicolumn{10}{l}{\emph{A. Loss differential $d=L_{\mathrm{model}}-L_{\mathrm{bench}}$ (vol.\ points$^2$), Diebold--Mariano $t$ (announcement-week clusters) and Giacomini--White $p$}} \\
+CRR-HV vs BS-HV & $-$27.06 & $-$5.94$^{\dagger}$$^{\ddagger}$ & 0.005 & $-$48.00 & $-$17.99$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$43.79 & $-$17.78$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+BS-IVlong vs BS-HV & $-$192.45 & $-$5.76$^{\dagger}$$^{\ddagger}$ & 0.001 & $-$358.25 & $-$4.66$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$324.91 & $-$5.21$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Mkt-ATM vs BS-HV & $-$236.29 & $-$6.37$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$439.63 & $-$5.69$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$398.74 & $-$6.32$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+DJ-hist vs BS-HV & $-$102.07 & $-$3.96$^{\dagger}$$^{\ddagger}$ & 0.012 & $-$230.09 & $-$11.27$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$204.35 & $-$11.60$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+DJ-impl. vs BS-HV & $-$236.29 & $-$6.37$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$439.56 & $-$5.69$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$398.69 & $-$6.32$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Kou-SEJ-P vs BS-HV & $-$106.93 & $-$5.13$^{\dagger}$$^{\ddagger}$ & 0.004 & $-$217.58 & $-$11.84$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$195.33 & $-$12.45$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Kou-SEJ-Q vs BS-HV & $-$235.56 & $-$6.42$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$440.15 & $-$5.70$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$399.01 & $-$6.33$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Q-prereg vs BS-HV & $-$233.69 & $-$6.46$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$428.31 & $-$5.55$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$389.18 & $-$6.18$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Kou-SEJ-Q vs DJ-impl. & 0.73 & 0.99 & 0.350 & $-$0.59 & $-$0.97 & 0.247 & $-$0.33 & $-$0.64 & 0.105 \\
+Kou-SEJ-Q vs Mkt-ATM & 0.73 & 0.98 & 0.351 & $-$0.52 & $-$0.84 & 0.228 & $-$0.27 & $-$0.53 & 0.092 \\
+Kou-SEJ-Q vs Kou-SEJ-P & $-$128.63 & $-$4.89$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$222.57 & $-$2.80$^{\ddagger}$ & 0.004 & $-$203.68 & $-$3.18$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+DJ-impl. vs DJ-hist & $-$134.23 & $-$4.70$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$209.47 & $-$2.61$^{\ddagger}$ & 0.009 & $-$194.34 & $-$3.01$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Kou-SEJ-Q vs BS-IVlong & $-$43.11 & $-$9.50$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$81.90 & $-$11.23$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$74.10 & $-$12.19$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Q-prereg vs DJ-impl. & 2.60 & 1.36 & 0.543 & 11.25 & 13.97$^{\dagger}$$^{\ddagger}$ & 0.000 & 9.51 & 11.43$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Q-prereg vs Kou-SEJ-Q & 1.87 & 1.15 & 0.462 & 11.84 & 12.17$^{\dagger}$$^{\ddagger}$ & 0.000 & 9.83 & 10.69$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Kou-SEJ-Q vs DJ-impl. ($|\Delta|<0.35$) & 3.91 & 4.47$^{\dagger}$$^{\ddagger}$ & 0.007 & 4.68 & 8.68$^{\dagger}$$^{\ddagger}$ & 0.000 & 4.54 & 9.65$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Kou-SEJ-Q vs DJ-impl. (out of calib.) & $-$1.68 & -- & -- & $-$1.16 & $-$1.14 & 0.500 & $-$1.20 & $-$1.26 & 0.426 \\
+\midrule
+\multicolumn{10}{l}{\emph{B. Mincer--Zarnowitz regression of the market IV on the model IV (quote level, vol.\ points): intercept, slope, $R^2$}} \\
+BS-HV & 24.65 & 0.607 & 0.536 & 35.16 & 0.406 & 0.215 & 33.21 & 0.444 & 0.261 \\
+CRR-HV & 23.86 & 0.621 & 0.565 & 33.92 & 0.429 & 0.241 & 32.02 & 0.466 & 0.289 \\
+BS-IVlong & 2.36 & 1.063 & 0.854 & 3.00 & 1.075 & 0.804 & 2.85 & 1.074 & 0.813 \\
+Mkt-ATM & 1.73 & 0.996 & 0.914 & 2.35 & 0.982 & 0.909 & 2.24 & 0.985 & 0.910 \\
+DJ-hist & 18.88 & 0.574 & 0.665 & 26.34 & 0.489 & 0.384 & 24.90 & 0.506 & 0.429 \\
+DJ-implied & 1.75 & 0.995 & 0.914 & 2.35 & 0.982 & 0.909 & 2.24 & 0.984 & 0.910 \\
+Kou-SEJ-P & 20.05 & 0.584 & 0.646 & 27.54 & 0.486 & 0.366 & 26.07 & 0.506 & 0.411 \\
+Kou-SEJ-Q & 2.28 & 0.975 & 0.907 & 2.85 & 0.960 & 0.907 & 2.76 & 0.962 & 0.907 \\
+Kou-SEJ-Q-prereg & 2.80 & 0.999 & 0.917 & 1.46 & 1.052 & 0.908 & 1.71 & 1.043 & 0.910 \\
+\midrule
+\multicolumn{10}{l}{\emph{C. Panel A with the pre-registered vega-scaled loss (squared price error over the BS vega at the quote's own IV): $\bar d$, $t_{\mathrm{DM}}$, $p_{\mathrm{GW}}$}} \\
+CRR-HV vs BS-HV & $-$10.03 & $-$5.09$^{\dagger}$$^{\ddagger}$ & 0.005 & $-$16.52 & $-$19.63$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$15.21 & $-$18.45$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+BS-IVlong vs BS-HV & $-$152.52 & $-$5.34$^{\dagger}$$^{\ddagger}$ & 0.001 & $-$320.65 & $-$3.62$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$286.85 & $-$4.01$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Mkt-ATM vs BS-HV & $-$187.09 & $-$5.96$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$386.27 & $-$4.38$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$346.22 & $-$4.83$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+DJ-hist vs BS-HV & $-$46.77 & $-$2.17 & 0.054 & $-$157.71 & $-$10.39$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$135.40 & $-$10.13$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+DJ-impl. vs BS-HV & $-$187.10 & $-$5.96$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$386.21 & $-$4.37$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$346.17 & $-$4.83$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Kou-SEJ-P vs BS-HV & $-$58.53 & $-$3.58$^{\dagger}$$^{\ddagger}$ & 0.024 & $-$149.37 & $-$11.34$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$131.10 & $-$11.48$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Kou-SEJ-Q vs BS-HV & $-$184.54 & $-$5.92$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$384.06 & $-$4.35$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$343.94 & $-$4.80$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Q-prereg vs BS-HV & $-$183.24 & $-$5.92$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$376.22 & $-$4.26$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$337.42 & $-$4.72$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Kou-SEJ-Q vs DJ-impl. & 2.56 & 4.07$^{\dagger}$$^{\ddagger}$ & 0.003 & 2.14 & 6.08$^{\dagger}$$^{\ddagger}$ & 0.000 & 2.23 & 7.26$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Kou-SEJ-Q vs Mkt-ATM & 2.55 & 4.07$^{\dagger}$$^{\ddagger}$ & 0.004 & 2.21 & 6.01$^{\dagger}$$^{\ddagger}$ & 0.000 & 2.28 & 7.17$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Kou-SEJ-Q vs Kou-SEJ-P & $-$126.01 & $-$4.76$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$234.69 & $-$2.57$^{\ddagger}$ & 0.017 & $-$212.84 & $-$2.90$^{\ddagger}$ & 0.001 \\
+DJ-impl. vs DJ-hist & $-$140.33 & $-$4.77$^{\dagger}$$^{\ddagger}$ & 0.001 & $-$228.50 & $-$2.49$^{\ddagger}$ & 0.023 & $-$210.77 & $-$2.85$^{\ddagger}$ & 0.001 \\
+Kou-SEJ-Q vs BS-IVlong & $-$32.02 & $-$8.77$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$63.41 & $-$10.56$^{\dagger}$$^{\ddagger}$ & 0.000 & $-$57.10 & $-$11.43$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Q-prereg vs DJ-impl. & 3.86 & 5.27$^{\dagger}$$^{\ddagger}$ & 0.004 & 9.99 & 15.48$^{\dagger}$$^{\ddagger}$ & 0.000 & 8.75 & 15.12$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+Q-prereg vs Kou-SEJ-Q & 1.30 & 1.37 & 0.287 & 7.84 & 12.27$^{\dagger}$$^{\ddagger}$ & 0.000 & 6.53 & 11.32$^{\dagger}$$^{\ddagger}$ & 0.000 \\
+\bottomrule
+\end{tabular}}
+\end{table}

@@ -1,0 +1,122 @@
+\pdfoutput=1
+% main.tex -- master document.  Build: latexmk -pdf main.tex  (pdflatex + bibtex, natbib author-year)
+% Only packages present in the author's TinyTeX are loaded; optional ones are loaded if available.
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,bm}
+\usepackage{graphicx,booktabs,siunitx,caption,subcaption,xcolor}
+\usepackage{url}
+\Urlmuskip=0mu plus 1mu\relax  % let long URLs stretch at their break points (bibliography lines)
+\IfFileExists{mathtools.sty}{\usepackage{mathtools}}{}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\IfFileExists{enumitem.sty}{\usepackage{enumitem}}{}
+\IfFileExists{multirow.sty}{\usepackage{multirow}}{}
+\IfFileExists{threeparttable.sty}{\usepackage{threeparttable}}{}
+\IfFileExists{placeins.sty}{\usepackage{placeins}}{}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,allcolors=blue!60!black,pdfusetitle]{hyperref}
+\IfFileExists{cleveref.sty}{\usepackage[capitalise,noabbrev]{cleveref}}{%
+  % fallback: \cref prints "Section/Table/..." + \ref is left to the author; provide a bare \ref alias
+  \providecommand{\cref}[1]{\ref{#1}}\providecommand{\Cref}[1]{\ref{#1}}}
+\sisetup{group-separator={,},group-minimum-digits=4,detect-all}
+\graphicspath{{figures/}}
+
+% ---------- float placement: allow large floats at the top of a text page and keep a float page for floats that
+% fill most of it, so that a half-page table or figure is set next to the text that cites it, not on a page of its own
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.08}
+\renewcommand{\floatpagefraction}{0.75}
+
+% ---------- algorithm float (no algorithm2e needed): \begin{algorithm}[t] \caption{..}\label{alg:..} ... \end{algorithm}
+\DeclareCaptionType[fileext=loa,placement=tbp,within=none]{algorithm}[Algorithm][List of Algorithms]
+\newenvironment{algorithmic}{\begin{list}{}{\setlength{\leftmargin}{1.5em}\setlength{\itemsep}{0.15em}\setlength{\parsep}{0pt}}\small\ttfamily}{\end{list}}
+\newcommand{\algline}[1]{\item[\textrm{\arabic{algcount}}:]\stepcounter{algcount}\textrm{#1}}
+\newcounter{algcount}
+\newcommand{\algreset}{\setcounter{algcount}{1}}
+
+% ---------- theorem-like environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{assumption}[theorem]{Assumption}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\input{sections/notation}
+\InputIfFileExists{tables/recent_macros}{}{}
+\InputIfFileExists{tables/est_macros}{}{}
+\InputIfFileExists{tables/results_macros}{}{}
+\InputIfFileExists{tables/data_macros}{}{}
+\InputIfFileExists{tables/sample_macros}{}{}   % \providecommand: the second input in sections/07_data.tex is harmless
+\InputIfFileExists{tables/verif_macros}{}{}
+\InputIfFileExists{tables/amcal_macros}{}{}
+\InputIfFileExists{tables/front_macros}{}{}
+
+\title{American Option Pricing Around Scheduled Earnings Announcements: A Kou Jump-Diffusion with an Event Jump,
+       an IMEX Finite-Difference Solver, and Evidence from 2020--2025 Equity Option Chains}
+\author{Gleb Alikhver\thanks{School of Law, University of Georgia.
+        Email: \texttt{gleb@alikhver.com}.  Code:
+        \url{https://github.com/GlebSoftware/American-Option-Pricing-Around-Scheduled-Earnings-Announcements};
+        data: see the data and code availability statement at the end.}}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\input{sections/00_abstract}
+
+\noindent\textbf{Keywords:} American options; jump-diffusion; Kou model; earnings announcements;
+IMEX time stepping; linear complementarity problem; finite differences.\\
+\textbf{MSC2020:} 91G20, 91G60, 65M06, 65M12, 45K05.\quad \textbf{JEL:} C63, G13, C58.
+
+\input{sections/01_introduction}
+\input{sections/02_model}
+\input{sections/03_pricing}
+\input{sections/04_method}
+\input{sections/05_verification}
+\input{sections/06_estimation}
+\input{sections/07_data}
+\input{sections/08_results}
+\input{sections/09_discussion}
+\input{sections/10_conclusion}
+
+\section*{Acknowledgments}
+I thank Malcolm Wardlaw (Terry College of Business, University of Georgia), in whose derivatives course this work
+became a master's project, for his guidance and advice throughout, and Steven Malliaris (Terry College of Business,
+University of Georgia) for reading an earlier draft and for suggesting the empirical validation design of
+Sections~\ref{sec:data} and~\ref{sec:results}.
+
+\section*{Funding}
+This research received no external funding.
+
+\section*{Disclaimer}
+This article is academic research and does not constitute investment advice or a recommendation to buy or sell any
+security.  The paper evaluates pricing errors against end-of-day quotes; it reports no trading strategy, and the
+historical comparisons it reports are not indicative of future performance.
+
+\section*{Data and code availability}
+\input{sections/availability}
+
+\bibliographystyle{abbrvnat}
+\bibliography{refs}
+
+\appendix
+\input{sections/A_proofs}
+\input{sections/B_numerics}
+\input{sections/C_estimation}
+\input{sections/D_data}
+\input{sections/E_exante}
+\input{sections/F_results}
+
+\end{document}

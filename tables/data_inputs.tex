@@ -1,0 +1,33 @@
+% Written by code/scripts/data_sample_tables.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Event-level inputs at $d_{\mathrm{pre}}$ for the announcements with at least one kept quote.  $\sigma_{\mathrm{HV}}$ is the background volatility from the firm's parity-implied spot returns over the trailing 120 trading days, excluding returns that overlap a past announcement (Appendix~\ref{app:data-hv}).  The two-expiry decomposition uses the ATM implied volatilities of the two shortest expirations that contain the announcement.  Past announcements are the firm's earlier matched announcements whose post-event snapshot precedes $d_{\mathrm{pre}}$ and whose realized move is defined (spot within tolerance on both dates); the historical announcement variance needs at least 4.}
+\label{tab:data-inputs}
+\small
+\setlength{\tabcolsep}{6pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Dev. & Holdout & All \\
+\midrule
+Events & 3,861 & 6,135 & 9,996 \\
+Firms & 1,003 & 1,052 & 1,281 \\
+After market close (\%) & 51.8 & 50.5 & 51.0 \\
+Timing missing, treated as after close (\%) & 3.0 & 1.6 & 2.2 \\
+$d_{\mathrm{pre}}=T_{\mathrm{pre}}$ (\%) & 57.1 & 64.0 & 61.3 \\
+$d_{\mathrm{post}}=T_{\mathrm{post}}$ (\%) & 45.1 & 54.5 & 50.9 \\
+Median spot $S_{\mathrm{pre}}$ (USD) & 83.07 & 96.25 & 90.45 \\
+Median 1-month rate at $d_{\mathrm{pre}}$ (\%) & 0.07 & 4.67 & 2.20 \\
+Median VIX at $d_{\mathrm{pre}}$ & 21.17 & 18.84 & 19.15 \\
+Ex-dividend date in a kept option's life (\%) & 25.0 & 29.3 & 27.6 \\
+$\sigma_{\mathrm{HV}}$ available (\%) & 99.4 & 99.5 & 99.5 \\
+\quad median $\sigma_{\mathrm{HV}}$ (\%) & 36.3 & 30.4 & 32.1 \\
+\quad median returns in the window & 60 & 64 & 63 \\
+\quad median returns excluded around past announcements & 4 & 5 & 4 \\
+Two-expiry decomposition available (\%) & 99.6 & 100.0 & 99.8 \\
+\quad negative implied announcement variance (\% of available) & 5.0 & 1.6 & 2.9 \\
+At least 4 past announcements (\%) & 42.6 & 94.1 & 74.2 \\
+\quad median number of past announcements & 3 & 12 & 8 \\
+\bottomrule
+\end{tabular}}
+\end{table}

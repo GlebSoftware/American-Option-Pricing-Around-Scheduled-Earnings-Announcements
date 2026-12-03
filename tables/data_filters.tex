@@ -1,0 +1,48 @@
+% Written by code/scripts/data_sample_tables.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Quote filters in detail.  Panel~A counts the pre-event quotes of the primary expirations that fail each filter whatever the others do (the cumulative counts are in Table~\ref{tab:sample-funnel}).  Panel~B describes the quotes whose mid lies at or below the European lower bound (discounted intrinsic value with the dividend yield), for which no European implied volatility exists.  Panel~C links each kept quote to the same contract at $d_{\mathrm{post}}$.  Panel~D is the secondary sample; the settlement spot uses the tolerance rule of Table~\ref{tab:data-parity-rule}.  Settlement spot by source, in (event, weekly expiration) pairs: parity spot on the expiration day 1,594; parity spot one trading day earlier 23; expiration-day spot failing the tolerance rule 79; none 141.}
+\label{tab:data-filters}
+\small
+\setlength{\tabcolsep}{5pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+ & Dev. & Holdout & All \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{A. Pre-event quotes failing each filter (each filter on its own)}} \\
+Pulled quotes (all strikes, calls and puts) & 299,894 & 492,376 & 792,270 \\
+\quad bid $>0$ & 43,262 & 62,675 & 105,937 \\
+\quad ask $>$ bid & 56 & 593 & 649 \\
+\quad relative spread $\leq 20\%$ & 176,713 & 280,407 & 457,120 \\
+\quad mid $\geq \$0.20$ & 21,729 & 35,865 & 57,594 \\
+\quad mid inside the European no-arbitrage bounds & 18,116 & 25,919 & 44,035 \\
+\quad implied volatility in $(0.05, 3)$ & 19,909 & 26,036 & 45,945 \\
+\quad $0.15\leq\abs{\Delta_{\mathrm{BS}}}\leq 0.85$ at own IV & 150,823 & 257,258 & 408,081 \\
+\quad $\geq 2$ strikes per side and expiration & 129,258 & 198,108 & 327,366 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{B. European bounds, pulled quotes}} \\
+Mid at or below the European lower bound, puts & 11,269 & 14,571 & 25,840 \\
+Mid at or below the European lower bound, calls & 6,770 & 11,117 & 17,887 \\
+Mid at or above the upper bound & 23 & 0 & 23 \\
+\multicolumn{4}{@{}l}{\quad after the first four filters (puts / calls):} \\
+\quad quotes & \multicolumn{3}{r}{14,873 / 11,681} \\
+\quad median $\ln(K/S)$ & \multicolumn{3}{r}{$0.21$ / $-0.30$} \\
+\quad median shortfall below the bound / half-spread & \multicolumn{3}{r}{0.22 / 0.12} \\
+\quad ask at or above the bound (\%) & \multicolumn{3}{r}{89.5 / 99.5} \\
+\quad ex-dividend date in the option's life (\%) & \multicolumn{3}{r}{61.0 / 4.9} \\
+\quad inside the delta range at the vendor's delta (\%) & \multicolumn{3}{r}{5.1 / 1.1} \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{C. Kept pre-event quotes at $d_{\mathrm{post}}$}} \\
+Kept quotes & 54,840 & 97,129 & 151,969 \\
+\quad same contract quoted at $d_{\mathrm{post}}$ & 42,817 & 77,464 & 120,281 \\
+\quad post-event quote passes the quote filters & 22,234 & 39,274 & 61,508 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{D. Earnings-week weeklies}} \\
+Quotes pulled & 8,170 & 30,318 & 38,488 \\
+\quad kept & 390 & 1,887 & 2,277 \\
+\quad kept, relative spread $\leq 10\%$ & 145 & 826 & 971 \\
+\quad kept, validated settlement spot & 379 & 1,768 & 2,147 \\
+\bottomrule
+\end{tabular}}
+\end{table}

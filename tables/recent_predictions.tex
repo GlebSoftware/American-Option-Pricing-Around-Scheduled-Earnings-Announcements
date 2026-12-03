@@ -1,0 +1,22 @@
+% Written by code/scripts/recent_price.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Pre-registered predictions (output/preregistration.md, written before any pricing error was computed) evaluated on the out-of-sample expiration of the recent sample, with a simpler reading than Tables~\ref{tab:res-predictions} and~\ref{tab:res-predictions-b}: no intervals, and a prediction holds only if every stated component holds. RMSE in implied-volatility points, event averages unless stated; reductions relative to BS-HV. P2a, P2b, P4 and P6 are judged on Kou-SEJ-Q only (P2 of the main study on four models); the P2b terciles are those of the historical announcement s.d.\ of the recent events. P4: Kou-SEJ-Q RMSE pooled over the quotes of each tercile, with VIX terciles of the recent events and relative-spread terciles of the recent quotes (the main study uses event averages and cut points of its development sample). P6: gain $1-\overline{\mathrm{RMSE}}_{\text{Kou-SEJ-Q}}/\overline{\mathrm{RMSE}}_{\text{DJ-implied}}$.}
+\label{tab:recent-predictions}
+\footnotesize
+\begin{tabular}{l>{\raggedright\arraybackslash}p{4.6cm}>{\raggedright\arraybackslash}p{7.0cm}l}
+\toprule
+ & Prediction & Measured & Verdict \\
+\midrule
+P1 & Event-jump models cut pre-event RMSE vs BS-HV by $\ge30\%$ & DJ-hist 32\%; DJ-implied 75\%; Kou-SEJ-P 31\%; Kou-SEJ-Q 75\% (post-event leg not priced) & holds \\
+P2a & Reduction larger in the wings than at the money & Kou-SEJ-Q wing 79\%, ATM 81\% & fails \\
+P2b & Reduction larger for high past-move firms & top tercile 70\%, bottom 77\% & fails \\
+P3 & No model beats Mkt-ATM at the money & Mkt-ATM 1.20 vs best other 1.61 & holds \\
+P4 & Residuals largest in top VIX and top spread terciles & VIX 3.48/3.29/3.23; spread 2.60/3.39/3.91 (Kou-SEJ-Q RMSE by tercile) & fails \\
+P5 & Implied announcement variance beats historical & DJ 2.97 vs 8.08; Kou 3.00 vs 8.18 & holds \\
+P6 & DE shape helps mainly in the wings; $<5\%$ at the money & gain $1-$RMSE ratio, wing $-$5.6\%, ATM $-$11.2\% (Kou-SEJ-Q vs DJ-implied; negative: Kou-SEJ-Q worse) & fails \\
+P7 & BS-HV under-prices; DJ under-prices wings relative to ATM & BS-HV bias $-$7.4/$-$7.1/$-$9.2; DJ wing$-$ATM $-$0.5 (vol points) & holds \\
+P8 & Implied announcement sd exceeds realized; more so in high VIX; P forecasts moves better & ratio 1.01 [0.88, 1.16]; VIX low/high 0.77/1.29; MAE P 4.3 vs Q 4.3 & fails \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,46 @@
+{
+ "recorded": "2026-10-15T15:34:29-04:00",
+ "python": "3.14.3",
+ "executable": "python.exe",
+ "packages": {
+  "numpy": {
+   "version": "2.4.2",
+   "installed": "2026-02-26T13:21:57-05:00"
+  },
+  "scipy": {
+   "version": "1.17.1",
+   "installed": "2026-02-26T13:23:36-05:00"
+  },
+  "matplotlib": {
+   "version": "3.10.8",
+   "installed": "2026-03-17T11:44:54-04:00"
+  }
+ },
+ "os": {
+  "system": "Windows",
+  "release": "11",
+  "version": "10.0.26200"
+ },
+ "logical_processors": 12,
+ "memory_GiB": 15.828,
+ "fast": {
+  "verify_core.py": {
+   "mode": "fast",
+   "numpy": "2.4.2",
+   "python": "3.14.3",
+   "workers": 6,
+   "total_runtime_s": 501.6,
+   "wall_s": 508.1,
+   "log_first_line": "verify_core.py -- FAST run; numpy 2.4.2, python 3.14.3; workers=6"
+  },
+  "verify_scheduled.py": {
+   "mode": "fast",
+   "numpy": "2.4.2",
+   "python": "3.14.3",
+   "workers": 6,
+   "total_runtime_s": 319.8,
+   "wall_s": 327.4,
+   "log_first_line": "verify_scheduled.py -- FAST run; numpy 2.4.2, python 3.14.3; workers=6"
+  }
+ }
+}

@@ -1,0 +1,35 @@
+% Written by code/scripts/frontmatter_macros.py -- do not edit by hand.  Input once, by main.tex.
+% Values quoted by sections/00_abstract.tex, 01_introduction.tex, 09_discussion.tex and 10_conclusion.tex;
+% source of each value in the comment of its line (output/results_summary.json generated 2026-10-15T22:47:26Z).
+\newcommand{\FrFirmsKept}{1,281}% sample_summary.json funnel.events.firms_kept.all
+\newcommand{\FrFirmsKeptDev}{1,003}% sample_summary.json funnel.events.firms_kept.dev
+\newcommand{\FrFirmsKeptHold}{1,052}% sample_summary.json funnel.events.firms_kept.holdout
+\newcommand{\FrNpastMedHold}{11}% estimation_text.json histories.holdout.npast_median
+\newcommand{\FrNpastMaxAll}{21}% estimation_text.json histories.all.npast_max
+\newcommand{\FrNpredWords}{eight}% number of predictions in results_summary.json predictions.dev.overall
+\newcommand{\FrPredHoldBoth}{P5 and P7}% predictions.<split>.overall: holds in dev and holdout
+\newcommand{\FrNHoldBothWords}{two}% len of the list above (holds in dev and holdout)
+\newcommand{\FrPredHoldOnly}{P3 and P8}% predictions.<split>.overall: holds in the holdout, not in dev
+\newcommand{\FrNHoldOnlyWords}{two}% len of the list above (holds in the holdout, not in dev)
+\newcommand{\FrPredFailBoth}{P1, P2, P4 and P6}% predictions.<split>.overall: fails in dev and holdout
+\newcommand{\FrNFailBothWords}{four}% len of the list above (fails in dev and holdout)
+\newcommand{\FrMnyInner}{0.6}% settings.moneyness_bins[5]
+\newcommand{\FrMnyOuter}{1.0}% settings.moneyness_bins[6]
+\newcommand{\FrMktFlatLowDev}{3.27}% fig_moneyness.dev.by_moneyness, lower bin centered at -0.8: minus mean error of DJ-implied (market minus flat level)
+\newcommand{\FrMktFlatHighDev}{$-$0.27}% fig_moneyness.dev.by_moneyness, upper bin centered at 0.8: minus mean error of DJ-implied (market minus flat level)
+\newcommand{\FrQFlatLowDev}{0.39}% fig_moneyness.dev.by_moneyness, lower bin centered at -0.8: mean error of Kou-SEJ-Q minus that of DJ-implied (model minus flat level)
+\newcommand{\FrQFlatHighDev}{0.91}% fig_moneyness.dev.by_moneyness, upper bin centered at 0.8: mean error of Kou-SEJ-Q minus that of DJ-implied (model minus flat level)
+\newcommand{\FrMktFlatLowHold}{4.17}% fig_moneyness.holdout.by_moneyness, lower bin centered at -0.8: minus mean error of DJ-implied (market minus flat level)
+\newcommand{\FrMktFlatHighHold}{$-$1.23}% fig_moneyness.holdout.by_moneyness, upper bin centered at 0.8: minus mean error of DJ-implied (market minus flat level)
+\newcommand{\FrQFlatLowHold}{0.63}% fig_moneyness.holdout.by_moneyness, lower bin centered at -0.8: mean error of Kou-SEJ-Q minus that of DJ-implied (model minus flat level)
+\newcommand{\FrQFlatHighHold}{1.39}% fig_moneyness.holdout.by_moneyness, upper bin centered at 0.8: mean error of Kou-SEJ-Q minus that of DJ-implied (model minus flat level)
+\newcommand{\FrDTEGapBSHVDev}{17.2}% cuts.dev.dte: rmse.BS-HV.pt of row 5--15 minus that of row 31--45
+\newcommand{\FrDTEGapDJhistDev}{7.0}% cuts.dev.dte: rmse.DJ-hist.pt of row 5--15 minus that of row 31--45
+\newcommand{\FrDTEGapKouPDev}{6.4}% cuts.dev.dte: rmse.Kou-SEJ-P.pt of row 5--15 minus that of row 31--45
+\newcommand{\FrDTEGapKouQDev}{2.1}% cuts.dev.dte: rmse.Kou-SEJ-Q.pt of row 5--15 minus that of row 31--45
+\newcommand{\FrDTEGapBSHVHold}{16.9}% cuts.holdout.dte: rmse.BS-HV.pt of row 5--15 minus that of row 31--45
+\newcommand{\FrDTEGapDJhistHold}{4.1}% cuts.holdout.dte: rmse.DJ-hist.pt of row 5--15 minus that of row 31--45
+\newcommand{\FrDTEGapKouPHold}{5.3}% cuts.holdout.dte: rmse.Kou-SEJ-P.pt of row 5--15 minus that of row 31--45
+\newcommand{\FrDTEGapKouQHold}{0.8}% cuts.holdout.dte: rmse.Kou-SEJ-Q.pt of row 5--15 minus that of row 31--45
+\newcommand{\FrSejLadRatioMin}{3.7}% min of VerSejLadRatioC, D, E (tables/verif_macros.tex), one decimal
+\newcommand{\FrSejLadRatioMax}{3.8}% max of VerSejLadRatioC, D, E (tables/verif_macros.tex), one decimal

@@ -1,0 +1,75 @@
+estimate_firms.py  bootstrap seed=20261014  python 3.14.3  numpy 2.4.2  pandas 3.0.1
+
+==============================================================================
+data   [t = 0 s]
+==============================================================================
+  events.parquet: 29,127 matched events, 23,851 with a finite move, 21,604 in the primary sample
+  decomposition recomputed from dj_iv_* and dj_dte_*: calendar clock max |diff| against dj_sigma_J2 3.3e-16; trading clock defined for 27,839 of 27,839 events
+  data screen (|x| > 20 x leave-one-out firm RMS): 0 flagged: 
+
+==============================================================================
+prior sets   [t = 1 s]
+==============================================================================
+  prior sets: 165,021 prior moves for 16,702 events; mismatches against events.parquet: count 0, moves 0; 0 prior moves flagged by the data screen, in the prior sets of 0 events
+  RMS of all prior moves vs events.hist_sigma_J over 16,702 events: max abs diff 5.55e-17
+
+==============================================================================
+(b) predictive comparison of announcement laws   [t = 6 s]
+==============================================================================
+  predictive targets: 15,018; 0 have a flagged move in their prior set (dropped from it), of these fewer than 4 prior moves remain for 0
+  pricing-estimator re-computation check on 400 events: max |d eta1| 0.00e+00, |d eta2| 0.00e+00, |d p| 0.00e+00 -> ok
+  sqrt(s2) vs events.hist_sigma_J on the 15,018 events without a flagged prior move: max abs diff 0.00e+00; 0 evaluated events use a screened prior set
+  pooled shapes for 17/18 quarters (first usable 2021-04-01); nu 3.14-4.55, p 0.428-0.518, mu/md 0.877-0.969
+  pooled shapes (screened sensitivity) for 17/18 quarters (first usable 2021-04-01); nu 3.14-4.55, p 0.428-0.518, mu/md 0.877-0.969
+  pooled shapes, screened sensitivity: max |diff| of p, mean up, mean down 2.22e-16, of nu 1.24e-07
+  predictive [dev] n=2622: G 1.293 (+0.000 [+0.000,+0.000], cov 90.6%); T4 1.363 (+0.070 [+0.046,+0.100], cov 88.1%); LAP 1.360 (+0.067 [+0.043,+0.094], cov 90.2%); DE 0.904 (-0.389 [-0.638,-0.213], cov 83.8%); GP 1.232 (-0.061 [-0.084,-0.039], cov 87.2%); DEP 1.191 (-0.102 [-0.143,-0.062], cov 82.7%); TPOOL 1.379 (+0.069 [+0.038,+0.108], cov 87.4%); DEPOOL 1.379 (+0.069 [+0.040,+0.102], cov 90.7%); DEPPOOL 1.347 (+0.037 [+0.009,+0.069], cov 87.1%); QG 1.347 (+0.080 [+0.044,+0.120], cov 92.1%); QDE 1.176 (-0.091 [-0.240,+0.012], cov 86.5%)
+  predictive [holdout] n=11553: G 1.061 (+0.000 [+0.000,+0.000], cov 84.8%); T4 1.120 (+0.059 [+0.041,+0.080], cov 81.7%); LAP 1.116 (+0.055 [+0.038,+0.073], cov 84.4%); DE 0.175 (-0.886 [-2.363,-0.127], cov 79.9%); GP 0.972 (-0.089 [-0.119,-0.063], cov 82.8%); DEP 0.965 (-0.096 [-0.115,-0.077], cov 78.9%); TPOOL 1.117 (+0.056 [+0.038,+0.076], cov 81.5%); DEPOOL 1.116 (+0.055 [+0.038,+0.074], cov 84.4%); DEPPOOL 1.086 (+0.025 [+0.010,+0.041], cov 82.1%); QG 1.090 (+0.038 [-0.009,+0.075], cov 89.9%); QDE 1.039 (-0.014 [-0.038,+0.013], cov 85.4%)
+  predictive [all] n=14175: G 1.104 (+0.000 [+0.000,+0.000], cov 85.8%); T4 1.165 (+0.061 [+0.045,+0.078], cov 82.9%); LAP 1.161 (+0.057 [+0.042,+0.073], cov 85.5%); DE 0.310 (-0.794 [-1.997,-0.159], cov 80.6%); GP 1.020 (-0.084 [-0.107,-0.064], cov 83.6%); DEP 1.007 (-0.097 [-0.116,-0.078], cov 79.6%); TPOOL 1.159 (+0.058 [+0.042,+0.076], cov 82.5%); DEPOOL 1.158 (+0.057 [+0.042,+0.074], cov 85.5%); DEPPOOL 1.128 (+0.027 [+0.014,+0.042], cov 82.9%); QG 1.137 (+0.045 [+0.007,+0.075], cov 90.3%); QDE 1.064 (-0.028 [-0.063,+0.002], cov 85.6%)
+
+==============================================================================
+(c) earnings variance premium   [t = 94 s]
+==============================================================================
+  placebo 1 (same pair at d_post): 20,022 of 21,235 events; placebo 2 (matched pair 20 trading days later, before the next announcement): 15,872 (snapshot lag median 20, max 23 trading days)
+  trading clock: dev 1.518 [1.421, 1.626]; holdout 1.057 [1.010, 1.105]; all 1.197 [1.153, 1.244]; trading below calendar for 87.2% of events; median gap 28 calendar / 19 trading days
+  week clusters: calendar dev [1.499, 1.939] (99 weeks); calendar holdout [1.077, 1.215] (169 weeks); calendar all [1.232, 1.417] (268 weeks); trading dev [1.340, 1.720] (99 weeks); trading holdout [0.993, 1.126] (169 weeks); trading all [1.124, 1.290] (268 weeks)
+  placebo post: dev cal 0.483 [0.432, 0.537] tr 0.381 [0.331, 0.432] positive 59.5% (n=7,882); holdout cal 0.372 [0.345, 0.400] tr 0.319 [0.293, 0.346] positive 73.4% (n=12,140); all cal 0.406 [0.379, 0.432] tr 0.338 [0.312, 0.364] positive 68.0% (n=20,022)
+  placebo bg: dev cal 0.414 [0.337, 0.493] tr 0.304 [0.233, 0.380] positive 53.8% (n=6,568); holdout cal 0.295 [0.269, 0.323] tr 0.238 [0.213, 0.264] positive 63.0% (n=9,304); all cal 0.334 [0.304, 0.365] tr 0.259 [0.230, 0.289] positive 59.2% (n=15,872)
+  premium ratio: dev 1.703 [1.597, 1.820] (n=8226); holdout 1.143 [1.093, 1.194] (n=13009); all 1.314 [1.266, 1.362] (n=21235)
+  by VIX tercile (all): T1 1.130 [1.066, 1.200]; T2 1.291 [1.221, 1.365]; T3 1.613 [1.497, 1.738]
+  by year: 2020 1.884 [1.723, 2.056]; 2021 1.466 [1.323, 1.610]; 2022 1.144 [1.052, 1.238]; 2023 1.048 [0.971, 1.133]; 2024 1.224 [1.136, 1.320]; 2025 1.230 [1.088, 1.401]
+  alternative (separate means): dev 1.6954, holdout 1.1496, all 1.3159
+  panel F historical: dev n=2997 impl/hist 0.902 [0.855, 0.947] hist/real 1.499 [1.340, 1.672]; holdout n=11933 impl/hist 1.299 [1.271, 1.329] hist/real 0.884 [0.852, 0.918]; all n=14930 impl/hist 1.216 [1.189, 1.243] hist/real 0.966 [0.929, 1.003]
+  panel F historical_screened: dev n=2997 impl/hist 0.902 [0.855, 0.947] hist/real 1.499 [1.340, 1.672]; holdout n=11933 impl/hist 1.299 [1.271, 1.329] hist/real 0.884 [0.852, 0.918]; all n=14930 impl/hist 1.216 [1.189, 1.243] hist/real 0.966 [0.929, 1.003]
+
+==============================================================================
+(a, d) firm laws and the pooled distribution   [t = 170 s]
+==============================================================================
+  firm laws [dev]: 1218 firms with n >= 4; DE-with-diffusion MLE for 264; 64 of 7,654 moves take the firm's median sigma_hv
+  firm laws [holdout]: 1406 firms with n >= 4; DE-with-diffusion MLE for 296; 121 of 12,618 moves take the firm's median sigma_hv
+  firm laws [all]: 1603 firms with n >= 4; DE-with-diffusion MLE for 1017; 237 of 20,989 moves take the firm's median sigma_hv
+  firm-matched AIC simulation [dev] (264 firms, median n 8, median diffusion share 23.2%): truth DE -> 12.7/70.0/17.2; truth Gaussian -> 7.2/79.8/13.0; observed 11.7/70.8/17.4
+  pooled [dev] n=8407: up 50.2%, mean up 5.26%, down 5.48%, RMS 7.71%, corrected sJ 6.96%, diffusion share 18.8%; standardized ex. kurtosis 4.82, t nu 3.68; AIC picks {'DE': 0.11742424242424243, 'Gaussian': 0.7083333333333334, 't4': 0.17424242424242425}
+  firm-matched AIC simulation [holdout] (296 firms, median n 12, median diffusion share 7.6%): truth DE -> 18.0/55.6/26.5; truth Gaussian -> 6.3/79.9/13.8; observed 4.1/77.0/18.9
+  pooled [holdout] n=13197: up 51.0%, mean up 5.76%, down 6.38%, RMS 8.57%, corrected sJ 8.26%, diffusion share 7.1%; standardized ex. kurtosis 3.76, t nu 5.94; AIC picks {'DE': 0.04054054054054054, 'Gaussian': 0.7702702702702703, 't4': 0.1891891891891892}
+  firm-matched AIC simulation [all] (1017 firms, median n 16, median diffusion share 12.5%): truth DE -> 17.3/54.3/28.5; truth Gaussian -> 5.7/80.4/13.9; observed 10.8/65.8/23.4
+  pooled [all] n=21604: up 50.7%, mean up 5.57%, down 6.03%, RMS 8.25%, corrected sJ 7.78%, diffusion share 11.0%; standardized ex. kurtosis 3.38, t nu 5.28; AIC picks {'DE': 0.10816125860373647, 'Gaussian': 0.6578171091445427, 't4': 0.23402163225172073}
+  firm table: TRV, FITB, VMI, MEDP, AON, CB, PLD, CBRE, TFC, HON, ORLY, EFX, CMC, IQV, BKR, DECK, DG, CINF, ODFL, MOH
+
+==============================================================================
+outputs   [t = 351 s]
+==============================================================================
+  wrote data/derived/premium_events.parquet (21,235 rows: the events of the premium ratio with sigma_J^2 on both clocks and the placebo variances)
+  wrote data/derived/firm_laws.parquet (4,227 rows), data/derived/event_laws.parquet (15,018 rows)
+  wrote tables/est_moves.tex
+  wrote tables/est_firms.tex
+  wrote tables/est_predictive.tex
+  wrote tables/est_premium.tex
+  wrote tables/est_premium_ts.tex
+  saved figures/fig_est_moves.pdf
+  fig_est_premium (a), dev: 1 decile(s) with a non-positive mean omitted (log axes): decile 1: mean sJ2_Q -0.00412, mean z2 0.00205
+  fig_est_premium (a), holdout: 1 decile(s) with a non-positive mean omitted (log axes): decile 1: mean sJ2_Q -0.00443, mean z2 0.00469
+  saved figures/fig_est_premium.pdf
+  wrote tables/est_macros.tex (1171 macros; Monte Carlo part included)
+  macro clash check against notation.tex, main.tex and tables/*macros*.tex: none
+  wrote output/estimation_firms.json
+total runtime 353 s

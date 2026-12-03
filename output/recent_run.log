@@ -1,0 +1,268 @@
+[2026-10-13T19:09:12Z] STEP 2: ex-ante snapshot chains for upcoming announcements
+[2026-10-13T19:09:14Z]   TSLA: event 2026-10-21 (After market close); snapshot 2026-10-12; 182 quotes, 4 expirations
+[2026-10-13T19:09:38Z]   NVDA: event 2026-11-18 (None); snapshot 2026-10-12; 176 quotes, 4 expirations
+[2026-10-13T19:09:40Z]   META: event 2026-11-04 (None); snapshot 2026-10-12; 192 quotes, 4 expirations
+[2026-10-13T19:09:42Z]   NFLX: event 2026-10-20 (After market close); snapshot 2026-10-12; 168 quotes, 4 expirations
+[2026-10-13T19:09:43Z]   AMD: event 2026-11-03 (After market close); snapshot 2026-10-12; 190 quotes, 4 expirations
+[2026-10-13T19:09:45Z]   AMZN: event 2026-10-29 (None); snapshot 2026-10-12; 184 quotes, 4 expirations
+[2026-10-13T19:10:00Z]   GOOGL: event 2026-10-28 (After market close); snapshot 2026-10-12; 184 quotes, 4 expirations
+[2026-10-13T19:10:03Z]   MSFT: event 2026-10-28 (After market close); snapshot 2026-10-12; 196 quotes, 4 expirations
+[2026-10-13T19:10:09Z]   AAPL: event 2026-11-02 (After market close); snapshot 2026-10-12; 198 quotes, 4 expirations
+[2026-10-13T19:10:22Z]   PLTR: event 2026-11-02 (None); snapshot 2026-10-12; 176 quotes, 4 expirations
+[2026-10-13T19:10:38Z]   COIN: event 2026-10-29 (None); snapshot 2026-10-12; 172 quotes, 4 expirations
+[2026-10-13T19:10:49Z]   SMCI: event 2026-11-03 (None); snapshot 2026-10-12; 172 quotes, 4 expirations
+[2026-10-13T19:10:56Z]   INTC: event 2026-10-29 (After market close); snapshot 2026-10-12; 176 quotes, 4 expirations
+[2026-10-13T19:11:07Z]   UBER: event 2026-11-04 (Before market open); snapshot 2026-10-12; 170 quotes, 4 expirations
+[2026-10-13T19:11:18Z]   HOOD: event 2026-10-27 (After market close); snapshot 2026-10-12; 188 quotes, 4 expirations
+[2026-10-13T19:11:20Z]   DIS: event 2026-11-12 (None); snapshot 2026-10-12; 184 quotes, 4 expirations
+[2026-10-13T19:11:23Z]   BA: event 2026-10-27 (Before market open); snapshot 2026-10-12; 170 quotes, 4 expirations
+[2026-10-13T19:11:25Z]   PYPL: event 2026-10-27 (Before market open); snapshot 2026-10-12; 166 quotes, 4 expirations
+[2026-10-13T19:11:33Z]   ROKU: event 2026-10-29 (None); snapshot 2026-10-12; 172 quotes, 4 expirations
+[2026-10-13T19:11:35Z]   CVNA: event 2026-10-28 (After market close); snapshot 2026-10-12; 176 quotes, 4 expirations
+[2026-10-13T19:11:44Z]   MRNA: event 2026-11-05 (None); snapshot 2026-10-12; 178 quotes, 4 expirations
+[2026-10-13T19:11:47Z]   ABNB: event 2026-11-05 (After market close); snapshot 2026-10-12; 166 quotes, 4 expirations
+[2026-10-13T19:11:55Z]   NOW: event 2026-10-28 (After market close); snapshot 2026-10-12; 196 quotes, 4 expirations
+[2026-10-13T19:12:09Z]   TTD: event 2026-11-05 (None); snapshot 2026-10-12; 98 quotes, 4 expirations
+[2026-10-13T19:12:09Z] STEP 4: volatility_history for upcoming symbols from 2026-09-01
+[2026-10-13T19:12:10Z]   TSLA: 29 rows (2026-09-01..2026-10-12) in 1.5s
+[2026-10-13T19:12:11Z]   NVDA: 29 rows (2026-09-01..2026-10-12) in 1.5s
+[2026-10-13T19:12:18Z]   META: 29 rows (2026-09-01..2026-10-12) in 6.4s
+[2026-10-13T19:12:22Z]   NFLX: 29 rows (2026-09-01..2026-10-12) in 4.5s
+[2026-10-13T19:12:25Z]   AMD: 29 rows (2026-09-01..2026-10-12) in 2.8s
+[2026-10-13T19:12:28Z]   AMZN: 29 rows (2026-09-01..2026-10-12) in 2.8s
+[2026-10-13T19:12:29Z]   GOOGL: 29 rows (2026-09-01..2026-10-12) in 1.5s
+[2026-10-13T19:12:33Z]   MSFT: 29 rows (2026-09-01..2026-10-12) in 3.9s
+[2026-10-13T19:12:38Z]   AAPL: 29 rows (2026-09-01..2026-10-12) in 4.8s
+[2026-10-13T19:12:42Z]   PLTR: 29 rows (2026-09-01..2026-10-12) in 3.9s
+[2026-10-13T19:12:44Z]   COIN: 29 rows (2026-09-01..2026-10-12) in 1.7s
+[2026-10-13T19:12:47Z]   SMCI: 29 rows (2026-09-01..2026-10-12) in 3.0s
+[2026-10-13T19:12:48Z]   INTC: 28 rows (2026-09-01..2026-10-12) in 1.6s
+[2026-10-13T19:12:52Z]   UBER: 29 rows (2026-09-01..2026-10-12) in 3.5s
+[2026-10-13T19:12:54Z]   HOOD: 29 rows (2026-09-01..2026-10-12) in 1.6s
+[2026-10-13T19:13:09Z]   DIS: 29 rows (2026-09-01..2026-10-12) in 15.9s
+[2026-10-13T19:13:11Z]   BA: 29 rows (2026-09-01..2026-10-12) in 1.7s
+[2026-10-13T19:13:13Z]   PYPL: 29 rows (2026-09-01..2026-10-12) in 1.5s
+[2026-10-13T19:13:24Z]   ROKU: 29 rows (2026-09-01..2026-10-12) in 11.0s
+[2026-10-13T19:13:33Z]   CVNA: 29 rows (2026-09-01..2026-10-12) in 9.7s
+[2026-10-13T19:13:38Z]   MRNA: 29 rows (2026-09-01..2026-10-12) in 4.4s
+[2026-10-13T19:13:44Z]   ABNB: 29 rows (2026-09-01..2026-10-12) in 6.2s
+[2026-10-13T19:13:48Z]   NOW: 29 rows (2026-09-01..2026-10-12) in 4.3s
+[2026-10-13T19:13:55Z]   TTD: 29 rows (2026-09-01..2026-10-12) in 7.3s
+[2026-10-13T19:13:58Z]   rates.us_treasury: 382 rows (2025-04-01..2026-10-09)
+[2026-10-13T19:13:58Z] STEP 3: recent events (pre/post chains)
+[2026-10-13T19:14:00Z]   [1/176] TSLA E=2025-07-23 AMC: pre=2025-07-23 (138) post=2025-07-24 (138) status=ok  [calls=50 cached=0 failed=0]
+[2026-10-13T19:14:03Z]   [2/176] TSLA E=2025-10-22 AMC: pre=2025-10-22 (160) post=2025-10-23 (160) status=ok  [calls=51 cached=0 failed=0]
+[2026-10-13T19:14:05Z]   [3/176] TSLA E=2026-01-28 AMC: pre=2026-01-28 (204) post=2026-01-29 (208) status=ok  [calls=52 cached=0 failed=0]
+[2026-10-13T19:14:08Z]   [4/176] TSLA E=2026-04-22 AMC: pre=2026-04-22 (198) post=2026-04-23 (192) status=ok  [calls=53 cached=0 failed=0]
+[2026-10-13T19:14:10Z]   [5/176] TSLA E=2026-07-22 AMC: pre=2026-07-22 (208) post=2026-07-23 (196) status=ok  [calls=54 cached=0 failed=0]
+[2026-10-13T19:14:13Z]   [6/176] NVDA E=2025-05-28 AMC: pre=2025-05-28 (118) post=2025-05-29 (122) status=ok  [calls=55 cached=0 failed=0]
+[2026-10-13T19:14:15Z]   [7/176] NVDA E=2025-08-27 AMC: pre=2025-08-27 (126) post=2025-08-28 (122) status=ok  [calls=56 cached=0 failed=0]
+[2026-10-13T19:14:17Z]   [8/176] NVDA E=2025-11-19 AMC: pre=2025-11-19 (194) post=2025-11-20 (196) status=ok  [calls=57 cached=0 failed=0]
+[2026-10-13T19:14:29Z]   [9/176] NVDA E=2026-02-25 AMC: pre=2026-02-25 (160) post=2026-02-26 (158) status=ok  [calls=58 cached=0 failed=0]
+[2026-10-13T19:14:31Z]   [10/176] NVDA E=2026-05-20 AMC: pre=2026-05-20 (186) post=2026-05-21 (190) status=ok  [calls=59 cached=0 failed=0]
+[2026-10-13T19:14:38Z]   [11/176] NVDA E=2026-08-26 AMC: pre=2026-08-26 (176) post=2026-08-27 (184) status=ok  [calls=60 cached=0 failed=0]
+[2026-10-13T19:14:46Z]   [12/176] META E=2025-07-30 AMC: pre=2025-07-30 (138) post=2025-07-31 (138) status=ok  [calls=61 cached=0 failed=0]
+[2026-10-13T19:14:48Z]   [13/176] META E=2025-10-29 AMC: pre=2025-10-29 (162) post=2025-10-30 (162) status=ok  [calls=62 cached=0 failed=0]
+[2026-10-13T19:14:51Z]   [14/176] META E=2026-01-28 AMC: pre=2026-01-28 (208) post=2026-01-29 (174) status=ok  [calls=63 cached=0 failed=0]
+[2026-10-13T19:14:53Z]   [15/176] META E=2026-04-29 AMC: pre=2026-04-29 (214) post=2026-04-30 (192) status=ok  [calls=64 cached=0 failed=0]
+[2026-10-13T19:14:56Z]   [16/176] META E=2026-07-29 AMC: pre=2026-07-29 (214) post=2026-07-30 (194) status=ok  [calls=65 cached=0 failed=0]
+[2026-10-13T19:15:29Z]   [17/176] NFLX E=2025-07-17 AMC: pre=2025-07-17 (138) post=2025-07-18 (138) status=ok  [calls=66 cached=0 failed=0]
+[2026-10-13T19:15:36Z]   [18/176] NFLX E=2025-10-21 AMC: pre=2025-10-21 (156) post=2025-10-22 (156) status=ok  [calls=67 cached=0 failed=0]
+[2026-10-13T19:16:14Z]   [19/176] NFLX E=2026-01-20 AMC: pre=2026-01-20 (200) post=2026-01-21 (196) status=ok  [calls=68 cached=0 failed=0]
+[2026-10-13T19:16:29Z]   [20/176] NFLX E=2026-04-16 AMC: pre=2026-04-16 (212) post=2026-04-17 (210) status=ok  [calls=69 cached=0 failed=0]
+[2026-10-13T19:16:34Z]   [21/176] NFLX E=2026-07-16 AMC: pre=2026-07-16 (190) post=2026-07-17 (174) status=ok  [calls=70 cached=0 failed=0]
+[2026-10-13T19:16:37Z]   [22/176] AMD E=2025-05-06 AMC: pre=2025-05-06 (116) post=2025-05-07 (114) status=ok  [calls=71 cached=0 failed=0]
+[2026-10-13T19:16:42Z]   [23/176] AMD E=2025-08-05 AMC: pre=2025-08-05 (128) post=2025-08-06 (128) status=ok  [calls=72 cached=0 failed=0]
+[2026-10-13T19:16:47Z]   [24/176] AMD E=2025-11-04 AMC: pre=2025-11-04 (130) post=2025-11-05 (130) status=ok  [calls=73 cached=0 failed=0]
+[2026-10-13T19:16:57Z]   [25/176] AMD E=2026-02-03 AMC: pre=2026-02-03 (128) post=2026-02-04 (120) status=ok  [calls=74 cached=0 failed=0]
+[2026-10-13T19:16:59Z]   [26/176] AMD E=2026-05-05 AMC: pre=2026-05-05 (144) post=2026-05-06 (140) status=ok  [calls=75 cached=0 failed=0]
+[2026-10-13T19:17:08Z]   [27/176] AMD E=2026-08-04 AMC: pre=2026-08-04 (154) post=2026-08-05 (152) status=ok  [calls=76 cached=0 failed=0]
+[2026-10-13T19:17:10Z]   [28/176] AMZN E=2025-05-01 AMC: pre=2025-05-01 (130) post=2025-05-02 (130) status=ok  [calls=77 cached=0 failed=0]
+[2026-10-13T19:17:20Z]   [29/176] AMZN E=2025-07-31 AMC: pre=2025-07-31 (138) post=2025-08-01 (130) status=ok  [calls=78 cached=0 failed=0]
+[2026-10-13T19:17:26Z]   [30/176] AMZN E=2025-10-30 AMC: pre=2025-10-30 (140) post=2025-10-31 (146) status=ok  [calls=79 cached=0 failed=0]
+[2026-10-13T19:17:34Z]   [31/176] AMZN E=2026-02-05 AMC: pre=2026-02-05 (182) post=2026-02-06 (172) status=ok  [calls=80 cached=0 failed=0]
+[2026-10-13T19:17:38Z]   [32/176] AMZN E=2026-04-29 AMC: pre=2026-04-29 (190) post=2026-04-30 (192) status=ok  [calls=81 cached=0 failed=0]
+[2026-10-13T19:17:42Z]   [33/176] AMZN E=2026-07-30 AMC: pre=2026-07-30 (192) post=2026-07-31 (190) status=ok  [calls=82 cached=0 failed=0]
+[2026-10-13T19:17:45Z]   [34/176] GOOGL E=2025-07-23 AMC: pre=2025-07-23 (130) post=2025-07-24 (126) status=ok  [calls=83 cached=0 failed=0]
+[2026-10-13T19:17:47Z]   [35/176] GOOGL E=2025-10-29 AMC: pre=2025-10-29 (146) post=2025-10-30 (150) status=ok  [calls=84 cached=0 failed=0]
+[2026-10-13T19:17:51Z]   [36/176] GOOGL E=2026-02-04 AMC: pre=2026-02-04 (138) post=2026-02-05 (150) status=ok  [calls=85 cached=0 failed=0]
+[2026-10-13T19:17:55Z]   [37/176] GOOGL E=2026-04-29 AMC: pre=2026-04-29 (200) post=2026-04-30 (176) status=ok  [calls=86 cached=0 failed=0]
+[2026-10-13T19:17:58Z]   [38/176] GOOGL E=2026-07-22 AMC: pre=2026-07-22 (202) post=2026-07-23 (186) status=ok  [calls=87 cached=0 failed=0]
+[2026-10-13T19:18:01Z]   [39/176] MSFT E=2025-07-30 AMC: pre=2025-07-30 (138) post=2025-07-31 (134) status=ok  [calls=88 cached=0 failed=0]
+[2026-10-13T19:18:04Z]   [40/176] MSFT E=2025-10-29 AMC: pre=2025-10-29 (154) post=2025-10-30 (158) status=ok  [calls=89 cached=0 failed=0]
+[2026-10-13T19:18:06Z]   [41/176] MSFT E=2026-01-28 AMC: pre=2026-01-28 (202) post=2026-01-29 (180) status=ok  [calls=90 cached=0 failed=0]
+[2026-10-13T19:18:09Z]   [42/176] MSFT E=2026-04-29 AMC: pre=2026-04-29 (202) post=2026-04-30 (190) status=ok  [calls=91 cached=0 failed=0]
+[2026-10-13T19:18:12Z]   [43/176] MSFT E=2026-07-29 AMC: pre=2026-07-29 (202) post=2026-07-30 (186) status=ok  [calls=92 cached=0 failed=0]
+[2026-10-13T19:18:15Z]   [44/176] AAPL E=2025-05-01 AMC: pre=2025-05-01 (134) post=2025-05-02 (130) status=ok  [calls=93 cached=0 failed=0]
+[2026-10-13T19:18:17Z]   [45/176] AAPL E=2025-07-31 AMC: pre=2025-07-31 (134) post=2025-08-01 (134) status=ok  [calls=94 cached=0 failed=0]
+[2026-10-13T19:18:21Z]   [46/176] AAPL E=2025-10-30 AMC: pre=2025-10-30 (146) post=2025-10-31 (146) status=ok  [calls=95 cached=0 failed=0]
+[2026-10-13T19:18:24Z]   [47/176] AAPL E=2026-01-29 AMC: pre=2026-01-29 (190) post=2026-01-30 (192) status=ok  [calls=96 cached=0 failed=0]
+[2026-10-13T19:18:31Z]   [48/176] AAPL E=2026-04-30 AMC: pre=2026-04-30 (192) post=2026-05-04 (192) status=ok  [calls=98 cached=0 failed=0]
+[2026-10-13T19:18:36Z]   [49/176] AAPL E=2026-07-30 AMC: pre=2026-07-30 (186) post=2026-07-31 (198) status=ok  [calls=99 cached=0 failed=0]
+[2026-10-13T19:18:38Z]   [50/176] PLTR E=2025-05-05 AMC: pre=2025-05-05 (122) post=2025-05-06 (124) status=ok  [calls=100 cached=0 failed=0]
+[2026-10-13T19:18:41Z]   [51/176] PLTR E=2025-08-04 AMC: pre=2025-08-04 (128) post=2025-08-05 (128) status=ok  [calls=101 cached=0 failed=0]
+[2026-10-13T19:18:46Z]   [52/176] PLTR E=2025-11-03 AMC: pre=2025-11-03 (128) post=2025-11-04 (124) status=ok  [calls=102 cached=0 failed=0]
+[2026-10-13T19:18:49Z]   [53/176] PLTR E=2026-02-02 AMC: pre=2026-02-02 (148) post=2026-02-03 (120) status=ok  [calls=103 cached=0 failed=0]
+[2026-10-13T19:18:57Z]   [54/176] PLTR E=2026-05-04 AMC: pre=2026-05-04 (192) post=2026-05-06 (138) status=ok  [calls=105 cached=0 failed=0]
+[2026-10-13T19:18:59Z]   [55/176] PLTR E=2026-08-03 AMC: pre=2026-08-03 (184) post=2026-08-04 (114) status=ok  [calls=106 cached=0 failed=0]
+[2026-10-13T19:19:33Z]   [56/176] COIN E=2025-05-08 AMC: pre=None (0) post=None (0) status=no_snapshot  [calls=113 cached=0 failed=0]
+[2026-10-13T19:19:36Z]   [57/176] COIN E=2025-07-31 AMC: pre=2025-07-31 (132) post=2025-08-01 (120) status=ok  [calls=114 cached=0 failed=0]
+[2026-10-13T19:19:41Z]   [58/176] COIN E=2025-10-30 AMC: pre=2025-10-30 (138) post=2025-10-31 (140) status=ok  [calls=115 cached=0 failed=0]
+[2026-10-13T19:19:46Z]   [59/176] COIN E=2026-02-12 AMC: pre=2026-02-12 (142) post=2026-02-13 (154) status=ok  [calls=116 cached=0 failed=0]
+[2026-10-13T19:19:51Z]   [60/176] COIN E=2026-05-07 AMC: pre=2026-05-07 (164) post=2026-05-08 (170) status=ok  [calls=117 cached=0 failed=0]
+[2026-10-13T19:19:55Z]   [61/176] COIN E=2026-07-30 AMC: pre=2026-07-30 (166) post=2026-07-31 (178) status=ok  [calls=118 cached=0 failed=0]
+[2026-10-13T19:19:57Z]   [62/176] AVGO E=2025-06-05 AMC: pre=2025-06-05 (136) post=2025-06-06 (138) status=ok  [calls=119 cached=0 failed=0]
+[2026-10-13T19:20:00Z]   [63/176] AVGO E=2025-09-04 AMC: pre=2025-09-04 (146) post=2025-09-05 (144) status=ok  [calls=120 cached=0 failed=0]
+[2026-10-13T19:20:03Z]   [64/176] AVGO E=2025-12-11 AMC: pre=2025-12-11 (198) post=2025-12-12 (202) status=ok  [calls=121 cached=0 failed=0]
+[2026-10-13T19:20:10Z]   [65/176] AVGO E=2026-03-04 AMC: pre=2026-03-04 (138) post=2026-03-05 (182) status=ok  [calls=122 cached=0 failed=0]
+[2026-10-13T19:20:13Z]   [66/176] AVGO E=2026-06-03 AMC: pre=2026-06-03 (152) post=2026-06-04 (148) status=ok  [calls=123 cached=0 failed=0]
+[2026-10-13T19:20:16Z]   [67/176] AVGO E=2026-09-02 AMC: pre=2026-09-02 (128) post=2026-09-03 (178) status=ok  [calls=124 cached=0 failed=0]
+[2026-10-13T19:20:21Z]   [68/176] SMCI E=2025-05-06 AMC: pre=2025-05-06 (122) post=2025-05-07 (118) status=ok  [calls=125 cached=0 failed=0]
+[2026-10-13T19:20:24Z]   [69/176] SMCI E=2025-08-05 AMC: pre=2025-08-05 (114) post=2025-08-06 (114) status=ok  [calls=126 cached=0 failed=0]
+[2026-10-13T19:20:28Z]   [70/176] SMCI E=2025-11-04 AMC: pre=2025-11-04 (124) post=2025-11-05 (116) status=ok  [calls=127 cached=0 failed=0]
+[2026-10-13T19:20:33Z]   [71/176] SMCI E=2026-02-03 AMC: pre=2026-02-03 (114) post=2026-02-04 (122) status=ok  [calls=128 cached=0 failed=0]
+[2026-10-13T19:20:35Z]   [72/176] SMCI E=2026-05-05 AMC: pre=2026-05-05 (126) post=2026-05-06 (110) status=ok  [calls=129 cached=0 failed=0]
+[2026-10-13T19:20:40Z]   [73/176] SMCI E=2026-08-11 AMC: pre=2026-08-11 (120) post=2026-08-12 (106) status=ok  [calls=130 cached=0 failed=0]
+[2026-10-13T19:20:42Z]   [74/176] MU E=2025-06-25 AMC: pre=2025-06-25 (118) post=2025-06-26 (118) status=ok  [calls=131 cached=0 failed=0]
+[2026-10-13T19:20:44Z]   [75/176] MU E=2025-09-23 AMC: pre=2025-09-23 (130) post=2025-09-24 (132) status=ok  [calls=132 cached=0 failed=0]
+[2026-10-13T19:21:05Z]   [76/176] MU E=2025-12-17 AMC: pre=2025-12-17 (158) post=2025-12-18 (160) status=ok  [calls=133 cached=0 failed=0]
+[2026-10-13T19:21:43Z]   [77/176] MU E=2026-03-18 AMC: pre=2026-03-18 (194) post=2026-03-19 (194) status=ok  [calls=134 cached=0 failed=0]
+[2026-10-13T19:21:46Z]   [78/176] MU E=2026-06-24 AMC: pre=2026-06-24 (216) post=2026-06-25 (194) status=ok  [calls=135 cached=0 failed=0]
+[2026-10-13T19:21:49Z]   [79/176] MU E=2026-09-30 AMC: pre=2026-09-30 (162) post=2026-10-01 (162) status=ok  [calls=136 cached=0 failed=0]
+[2026-10-13T19:21:51Z]   [80/176] INTC E=2025-07-24 AMC: pre=2025-07-24 (116) post=2025-07-25 (112) status=ok  [calls=137 cached=0 failed=0]
+[2026-10-13T19:22:05Z]   [81/176] INTC E=2025-10-23 AMC: pre=2025-10-23 (140) post=2025-10-24 (144) status=ok  [calls=138 cached=0 failed=0]
+[2026-10-13T19:22:07Z]   [82/176] INTC E=2026-01-22 AMC: pre=2026-01-22 (162) post=2026-01-23 (180) status=ok  [calls=139 cached=0 failed=0]
+[2026-10-13T19:22:10Z]   [83/176] INTC E=2026-04-23 AMC: pre=2026-04-23 (172) post=2026-04-24 (162) status=ok  [calls=140 cached=0 failed=0]
+[2026-10-13T19:22:13Z]   [84/176] INTC E=2026-07-23 AMC: pre=2026-07-23 (190) post=2026-07-24 (180) status=ok  [calls=141 cached=0 failed=0]
+[2026-10-13T19:22:15Z]   [85/176] UBER E=2025-05-07 BMO: pre=2025-05-06 (116) post=2025-05-07 (120) status=ok  [calls=142 cached=0 failed=0]
+[2026-10-13T19:22:18Z]   [86/176] UBER E=2025-08-06 BMO: pre=2025-08-05 (122) post=2025-08-06 (126) status=ok  [calls=143 cached=0 failed=0]
+[2026-10-13T19:22:20Z]   [87/176] UBER E=2025-11-04 BMO: pre=2025-11-03 (138) post=2025-11-04 (138) status=ok  [calls=144 cached=0 failed=0]
+[2026-10-13T19:22:25Z]   [88/176] UBER E=2026-02-04 BMO: pre=2026-02-03 (124) post=2026-02-04 (118) status=ok  [calls=145 cached=0 failed=0]
+[2026-10-13T19:22:28Z]   [89/176] UBER E=2026-05-06 BMO: pre=2026-05-05 (130) post=2026-05-06 (132) status=ok  [calls=146 cached=0 failed=0]
+[2026-10-13T19:22:31Z]   [90/176] UBER E=2026-08-05 BMO: pre=2026-08-04 (130) post=2026-08-05 (126) status=ok  [calls=147 cached=0 failed=0]
+[2026-10-13T19:22:33Z]   [91/176] CRWD E=2025-06-03 AMC: pre=2025-06-03 (132) post=2025-06-04 (134) status=ok  [calls=148 cached=0 failed=0]
+[2026-10-13T19:22:36Z]   [92/176] CRWD E=2025-08-27 AMC: pre=2025-08-27 (148) post=2025-08-28 (150) status=ok  [calls=149 cached=0 failed=0]
+[2026-10-13T19:22:38Z]   [93/176] CRWD E=2025-12-02 AMC: pre=2025-12-02 (154) post=2025-12-03 (156) status=ok  [calls=150 cached=0 failed=0]
+[2026-10-13T19:22:41Z]   [94/176] CRWD E=2026-03-03 AMC: pre=2026-03-03 (146) post=2026-03-04 (148) status=ok  [calls=151 cached=0 failed=0]
+[2026-10-13T19:22:44Z]   [95/176] CRWD E=2026-06-03 AMC: pre=2026-06-03 (156) post=2026-06-04 (158) status=ok  [calls=152 cached=0 failed=0]
+[2026-10-13T19:22:46Z]   [96/176] CRWD E=2026-08-26 AMC: pre=2026-08-26 (178) post=2026-08-27 (176) status=ok  [calls=153 cached=0 failed=0]
+[2026-10-13T19:22:58Z]   [97/176] HOOD E=2025-07-30 AMC: pre=None (0) post=None (0) status=no_snapshot  [calls=160 cached=0 failed=0]
+[2026-10-13T19:23:02Z]   [98/176] HOOD E=2025-11-05 AMC: pre=2025-11-05 (136) post=2025-11-06 (132) status=ok  [calls=161 cached=0 failed=0]
+[2026-10-13T19:23:05Z]   [99/176] HOOD E=2026-02-10 AMC: pre=2026-02-10 (170) post=2026-02-11 (162) status=ok  [calls=162 cached=0 failed=0]
+[2026-10-13T19:23:08Z]   [100/176] HOOD E=2026-04-28 AMC: pre=2026-04-28 (162) post=2026-04-29 (144) status=ok  [calls=163 cached=0 failed=0]
+[2026-10-13T19:23:11Z]   [101/176] HOOD E=2026-07-29 AMC: pre=2026-07-29 (136) post=2026-07-30 (158) status=ok  [calls=164 cached=0 failed=0]
+[2026-10-13T19:23:13Z]   [102/176] LULU E=2025-06-05 AMC: pre=2025-06-05 (132) post=2025-06-06 (138) status=ok  [calls=165 cached=0 failed=0]
+[2026-10-13T19:23:23Z]   [103/176] LULU E=2025-09-04 AMC: pre=2025-09-04 (136) post=2025-09-05 (112) status=ok  [calls=166 cached=0 failed=0]
+[2026-10-13T19:23:26Z]   [104/176] LULU E=2025-12-11 AMC: pre=2025-12-11 (170) post=2025-12-12 (176) status=ok  [calls=167 cached=0 failed=0]
+[2026-10-13T19:23:32Z]   [105/176] LULU E=2026-03-17 AMC: pre=2026-03-17 (154) post=2026-03-18 (162) status=ok  [calls=168 cached=0 failed=0]
+[2026-10-13T19:23:37Z]   [106/176] LULU E=2026-06-04 AMC: pre=2026-06-04 (110) post=2026-06-05 (134) status=ok  [calls=169 cached=0 failed=0]
+[2026-10-13T19:23:41Z]   [107/176] LULU E=2026-09-03 AMC: pre=2026-09-03 (168) post=2026-09-04 (132) status=ok  [calls=170 cached=0 failed=0]
+[2026-10-13T19:23:45Z]   [108/176] DIS E=2025-05-07 BMO: pre=2025-05-06 (112) post=2025-05-07 (106) status=ok  [calls=171 cached=0 failed=0]
+[2026-10-13T19:23:48Z]   [109/176] DIS E=2025-08-06 BMO: pre=2025-08-05 (112) post=2025-08-06 (118) status=ok  [calls=172 cached=0 failed=0]
+[2026-10-13T19:23:51Z]   [110/176] DIS E=2025-11-13 BMO: pre=2025-11-12 (182) post=2025-11-13 (186) status=ok  [calls=173 cached=0 failed=0]
+[2026-10-13T19:23:55Z]   [111/176] DIS E=2026-02-02 BMO: pre=2026-01-30 (184) post=2026-02-02 (178) status=ok  [calls=174 cached=0 failed=0]
+[2026-10-13T19:23:58Z]   [112/176] DIS E=2026-05-06 BMO: pre=2026-05-05 (134) post=2026-05-06 (132) status=ok  [calls=175 cached=0 failed=0]
+[2026-10-13T19:24:03Z]   [113/176] DIS E=2026-08-05 BMO: pre=2026-08-04 (128) post=2026-08-05 (124) status=ok  [calls=176 cached=0 failed=0]
+[2026-10-13T19:24:08Z]   [114/176] BA E=2025-07-29 BMO: pre=2025-07-28 (134) post=2025-07-29 (134) status=ok  [calls=177 cached=0 failed=0]
+[2026-10-13T19:24:12Z]   [115/176] BA E=2025-10-29 BMO: pre=2025-10-28 (140) post=2025-10-29 (140) status=ok  [calls=178 cached=0 failed=0]
+[2026-10-13T19:24:15Z]   [116/176] BA E=2026-01-27 BMO: pre=2026-01-26 (200) post=2026-01-27 (192) status=ok  [calls=179 cached=0 failed=0]
+[2026-10-13T19:24:18Z]   [117/176] BA E=2026-04-22 BMO: pre=2026-04-21 (184) post=2026-04-22 (184) status=ok  [calls=180 cached=0 failed=0]
+[2026-10-13T19:24:21Z]   [118/176] BA E=2026-07-28 BMO: pre=2026-07-27 (192) post=2026-07-28 (184) status=ok  [calls=181 cached=0 failed=0]
+[2026-10-13T19:24:24Z]   [119/176] ORCL E=2025-06-11 AMC: pre=2025-06-11 (126) post=2025-06-12 (122) status=ok  [calls=182 cached=0 failed=0]
+[2026-10-13T19:24:30Z]   [120/176] ORCL E=2025-09-09 AMC: pre=2025-09-09 (144) post=2025-09-10 (138) status=ok  [calls=183 cached=0 failed=0]
+[2026-10-13T19:24:33Z]   [121/176] ORCL E=2025-12-10 AMC: pre=2025-12-10 (140) post=2025-12-11 (174) status=ok  [calls=184 cached=0 failed=0]
+[2026-10-13T19:24:39Z]   [122/176] ORCL E=2026-03-10 AMC: pre=2026-03-10 (148) post=2026-03-11 (154) status=ok  [calls=185 cached=0 failed=0]
+[2026-10-13T19:24:45Z]   [123/176] ORCL E=2026-06-10 AMC: pre=2026-06-10 (146) post=2026-06-11 (148) status=ok  [calls=186 cached=0 failed=0]
+[2026-10-13T19:24:50Z]   [124/176] ORCL E=2026-09-10 AMC: pre=2026-09-10 (180) post=2026-09-11 (204) status=ok  [calls=187 cached=0 failed=0]
+[2026-10-13T19:24:55Z]   [125/176] CRM E=2025-05-28 AMC: pre=2025-05-28 (124) post=2025-05-29 (124) status=ok  [calls=188 cached=0 failed=0]
+[2026-10-13T19:24:58Z]   [126/176] CRM E=2025-09-03 AMC: pre=2025-09-03 (126) post=2025-09-04 (144) status=ok  [calls=189 cached=0 failed=0]
+[2026-10-13T19:25:07Z]   [127/176] CRM E=2025-12-03 AMC: pre=2025-12-03 (130) post=2025-12-04 (124) status=ok  [calls=190 cached=0 failed=0]
+[2026-10-13T19:25:16Z]   [128/176] CRM E=2026-02-25 AMC: pre=2026-02-25 (164) post=2026-02-26 (168) status=ok  [calls=191 cached=0 failed=0]
+[2026-10-13T19:25:19Z]   [129/176] CRM E=2026-05-27 AMC: pre=2026-05-27 (166) post=2026-05-28 (160) status=ok  [calls=192 cached=0 failed=0]
+[2026-10-13T19:25:26Z]   [130/176] CRM E=2026-08-26 AMC: pre=2026-08-26 (170) post=2026-08-27 (130) status=ok  [calls=193 cached=0 failed=0]
+[2026-10-13T19:25:29Z]   [131/176] ADBE E=2025-06-12 AMC: pre=2025-06-12 (126) post=2025-06-13 (138) status=ok  [calls=194 cached=0 failed=0]
+[2026-10-13T19:25:34Z]   [132/176] ADBE E=2025-09-11 AMC: pre=2025-09-11 (146) post=2025-09-12 (154) status=ok  [calls=195 cached=0 failed=0]
+[2026-10-13T19:25:37Z]   [133/176] ADBE E=2025-12-10 AMC: pre=2025-12-10 (150) post=2025-12-11 (196) status=ok  [calls=196 cached=0 failed=0]
+[2026-10-13T19:25:40Z]   [134/176] ADBE E=2026-03-12 AMC: pre=2026-03-12 (192) post=2026-03-13 (192) status=ok  [calls=197 cached=0 failed=0]
+[2026-10-13T19:25:44Z]   [135/176] ADBE E=2026-06-11 AMC: pre=2026-06-11 (182) post=2026-06-12 (178) status=ok  [calls=198 cached=0 failed=0]
+[2026-10-13T19:25:52Z]   [136/176] ADBE E=2026-09-10 AMC: pre=2026-09-10 (190) post=2026-09-11 (192) status=ok  [calls=199 cached=0 failed=0]
+[2026-10-13T19:25:55Z]   [137/176] PYPL E=2025-07-29 BMO: pre=2025-07-28 (122) post=2025-07-29 (120) status=ok  [calls=200 cached=0 failed=0]
+[2026-10-13T19:26:00Z]   [138/176] PYPL E=2025-10-28 BMO: pre=2025-10-27 (134) post=2025-10-28 (134) status=ok  [calls=201 cached=0 failed=0]
+[2026-10-13T19:26:03Z]   [139/176] PYPL E=2026-02-03 BMO: pre=2026-02-02 (158) post=2026-02-03 (70) status=ok  [calls=202 cached=0 failed=0]
+[2026-10-13T19:26:07Z]   [140/176] PYPL E=2026-05-05 BMO: pre=2026-05-04 (122) post=2026-05-05 (118) status=ok  [calls=203 cached=0 failed=0]
+[2026-10-13T19:26:12Z]   [141/176] PYPL E=2026-07-28 BMO: pre=2026-07-27 (166) post=2026-07-28 (170) status=ok  [calls=204 cached=0 failed=0]
+[2026-10-13T19:27:14Z]   [142/176] ROKU E=2025-05-01 AMC: pre=None (0) post=None (0) status=no_snapshot  [calls=211 cached=0 failed=0]
+[2026-10-13T19:27:33Z]   [143/176] ROKU E=2025-07-31 AMC: pre=None (0) post=None (0) status=no_snapshot  [calls=218 cached=0 failed=0]
+[2026-10-13T19:27:53Z]   [144/176] ROKU E=2025-10-30 AMC: pre=None (0) post=None (0) status=no_snapshot  [calls=225 cached=0 failed=0]
+[2026-10-13T19:28:13Z]   [145/176] ROKU E=2026-02-12 AMC: pre=None (0) post=None (0) status=no_snapshot  [calls=232 cached=0 failed=0]
+[2026-10-13T19:28:36Z]   [146/176] ROKU E=2026-04-30 AMC: pre=None (0) post=None (0) status=no_snapshot  [calls=239 cached=0 failed=0]
+[2026-10-13T19:28:41Z]   [147/176] ROKU E=2026-08-06 AMC: pre=2026-08-06 (162) post=2026-08-07 (186) status=ok  [calls=240 cached=0 failed=0]
+[2026-10-13T19:29:17Z]   [148/176] CVNA E=2025-05-07 AMC: pre=None (0) post=None (0) status=no_snapshot  [calls=247 cached=0 failed=0]
+[2026-10-13T19:29:55Z]   [149/176] CVNA E=2025-07-30 AMC: pre=None (0) post=None (0) status=no_snapshot  [calls=254 cached=0 failed=0]
+[2026-10-13T19:30:40Z]   [150/176] CVNA E=2025-10-29 AMC: pre=None (0) post=None (0) status=no_snapshot  [calls=261 cached=0 failed=0]
+[2026-10-13T19:30:43Z]   [151/176] CVNA E=2026-02-18 AMC: pre=2026-02-18 (178) post=2026-02-19 (174) status=ok  [calls=262 cached=0 failed=0]
+[2026-10-13T19:30:54Z]   [152/176] CVNA E=2026-04-29 AMC: pre=2026-04-29 (196) post=2026-04-30 (182) status=ok  [calls=263 cached=0 failed=0]
+[2026-10-13T19:30:57Z]   [153/176] CVNA E=2026-07-29 AMC: pre=2026-07-29 (182) post=2026-07-30 (168) status=ok  [calls=264 cached=0 failed=0]
+[2026-10-13T19:31:16Z]   [154/176] MRNA E=2025-05-01 BMO: pre=2025-04-30 (82) post=2025-05-01 (84) status=ok  [calls=265 cached=0 failed=0]
+[2026-10-13T19:31:21Z]   [155/176] MRNA E=2025-08-01 BMO: pre=2025-07-31 (106) post=2025-08-01 (98) status=ok  [calls=266 cached=0 failed=0]
+[2026-10-13T19:31:24Z]   [156/176] MRNA E=2025-11-06 BMO: pre=2025-11-05 (96) post=2025-11-06 (104) status=ok  [calls=267 cached=0 failed=0]
+[2026-10-13T19:31:47Z]   [157/176] MRNA E=2026-02-13 BMO: pre=2026-02-11 (178) post=2026-02-13 (174) status=ok  [calls=269 cached=0 failed=0]
+[2026-10-13T19:32:24Z]   [158/176] MRNA E=2026-05-01 BMO: pre=2026-04-30 (168) post=2026-05-04 (118) status=ok  [calls=271 cached=0 failed=0]
+[2026-10-13T19:32:27Z]   [159/176] MRNA E=2026-07-31 BMO: pre=2026-07-30 (150) post=2026-07-31 (158) status=ok  [calls=272 cached=0 failed=0]
+[2026-10-13T19:32:35Z]   [160/176] ABNB E=2025-05-01 AMC: pre=2025-05-01 (114) post=2025-05-02 (112) status=ok  [calls=273 cached=0 failed=0]
+[2026-10-13T19:32:40Z]   [161/176] ABNB E=2025-08-06 AMC: pre=2025-08-06 (116) post=2025-08-07 (104) status=ok  [calls=274 cached=0 failed=0]
+[2026-10-13T19:33:12Z]   [162/176] ABNB E=2025-11-06 AMC: pre=2025-11-06 (138) post=2025-11-07 (152) status=ok  [calls=275 cached=0 failed=0]
+[2026-10-13T19:33:43Z]   [163/176] ABNB E=2026-02-12 AMC: pre=2026-02-12 (184) post=2026-02-13 (190) status=ok  [calls=276 cached=0 failed=0]
+[2026-10-13T19:33:53Z]   [164/176] ABNB E=2026-05-07 AMC: pre=2026-05-07 (176) post=2026-05-08 (192) status=ok  [calls=277 cached=0 failed=0]
+[2026-10-13T19:34:07Z]   [165/176] ABNB E=2026-08-06 AMC: pre=2026-08-06 (166) post=2026-08-07 (130) status=ok  [calls=278 cached=0 failed=0]
+[2026-10-13T19:34:19Z]   [166/176] NOW E=2025-07-23 AMC: pre=2025-07-23 (138) post=2025-07-24 (138) status=ok  [calls=279 cached=0 failed=0]
+[2026-10-13T19:34:28Z]   [167/176] NOW E=2025-10-29 AMC: pre=2025-10-29 (160) post=2025-10-30 (160) status=ok  [calls=280 cached=0 failed=0]
+[2026-10-13T19:34:38Z]   [168/176] NOW E=2026-01-28 AMC: pre=2026-01-28 (158) post=2026-01-29 (142) status=ok  [calls=281 cached=0 failed=0]
+[2026-10-13T19:34:42Z]   [169/176] NOW E=2026-04-22 AMC: pre=2026-04-22 (200) post=2026-04-23 (146) status=ok  [calls=282 cached=0 failed=0]
+[2026-10-13T19:34:48Z]   [170/176] NOW E=2026-07-22 AMC: pre=2026-07-22 (186) post=2026-07-23 (170) status=ok  [calls=283 cached=0 failed=0]
+[2026-10-13T19:36:20Z]   [171/176] TTD E=2025-05-08 AMC: pre=None (0) post=None (0) status=no_snapshot  [calls=290 cached=0 failed=0]
+[2026-10-13T19:36:23Z]   [172/176] TTD E=2025-08-07 AMC: pre=2025-08-07 (116) post=2025-08-08 (44) status=ok  [calls=291 cached=0 failed=0]
+[2026-10-13T19:36:39Z]   [173/176] TTD E=2025-11-06 AMC: pre=2025-11-06 (128) post=2025-11-07 (130) status=ok  [calls=292 cached=0 failed=0]
+[2026-10-13T19:36:50Z]   [174/176] TTD E=2026-02-25 AMC: pre=2026-02-25 (120) post=2026-02-26 (118) status=ok  [calls=293 cached=0 failed=0]
+[2026-10-13T19:37:09Z]   [175/176] TTD E=2026-05-07 AMC: pre=2026-05-07 (142) post=2026-05-08 (146) status=ok  [calls=294 cached=0 failed=0]
+[2026-10-13T19:37:26Z]   [176/176] TTD E=2026-08-06 AMC: pre=2026-08-06 (120) post=2026-08-07 (86) status=ok  [calls=295 cached=0 failed=0]
+[2026-10-13T19:37:26Z] STEP 4: volatility_history for universe from 2025-04-01
+[2026-10-13T19:37:38Z]   TSLA: 394 rows (2025-04-01..2026-10-12) in 12.0s
+[2026-10-13T19:37:45Z]   NVDA: 393 rows (2025-04-01..2026-10-12) in 7.6s
+[2026-10-13T19:37:50Z]   META: 392 rows (2025-04-01..2026-10-12) in 5.0s
+[2026-10-13T19:37:54Z]   NFLX: 392 rows (2025-04-01..2026-10-12) in 3.2s
+[2026-10-13T19:38:03Z]   AMD: 394 rows (2025-04-01..2026-10-12) in 9.4s
+[2026-10-13T19:38:05Z]   AMZN: 394 rows (2025-04-01..2026-10-12) in 1.9s
+[2026-10-13T19:38:11Z]   GOOGL: 394 rows (2025-04-01..2026-10-12) in 5.8s
+[2026-10-13T19:38:22Z]   MSFT: 392 rows (2025-04-01..2026-10-12) in 11.5s
+[2026-10-13T19:38:41Z]   AAPL: 394 rows (2025-04-01..2026-10-12) in 19.0s
+[2026-10-13T19:38:57Z]   PLTR: 394 rows (2025-04-01..2026-10-12) in 15.5s
+[2026-10-13T19:39:13Z]   COIN: 350 rows (2025-06-02..2026-10-12) in 16.5s
+[2026-10-13T19:39:31Z]   AVGO: 394 rows (2025-04-01..2026-10-12) in 17.5s
+[2026-10-13T19:39:44Z]   SMCI: 394 rows (2025-04-01..2026-10-12) in 13.1s
+[2026-10-13T19:39:56Z]   MU: 393 rows (2025-04-01..2026-10-12) in 12.4s
+[2026-10-13T19:40:51Z]   retry 1/4 after 2s -- status=Error: query error: context deadline exceeded
+[2026-10-13T19:40:56Z]   INTC: 393 rows (2025-04-01..2026-10-12) in 59.7s
+[2026-10-13T19:40:58Z]   UBER: 394 rows (2025-04-01..2026-10-12) in 2.2s
+[2026-10-13T19:41:00Z]   CRWD: 394 rows (2025-04-01..2026-10-12) in 2.2s
+[2026-10-13T19:41:02Z]   HOOD: 264 rows (2025-10-01..2026-10-12) in 2.0s
+[2026-10-13T19:41:43Z]   LULU: 393 rows (2025-04-01..2026-10-12) in 40.2s
+[2026-10-13T19:41:50Z]   DIS: 394 rows (2025-04-01..2026-10-12) in 7.3s
+[2026-10-13T19:41:52Z]   BA: 393 rows (2025-04-01..2026-10-12) in 2.0s
+[2026-10-13T19:41:56Z]   ORCL: 394 rows (2025-04-01..2026-10-12) in 4.0s
+[2026-10-13T19:41:58Z]   CRM: 394 rows (2025-04-01..2026-10-12) in 2.5s
+[2026-10-13T19:42:01Z]   ADBE: 394 rows (2025-04-01..2026-10-12) in 2.8s
+[2026-10-13T19:42:07Z]   PYPL: 394 rows (2025-04-01..2026-10-12) in 6.2s
+[2026-10-13T19:42:18Z]   ROKU: 73 rows (2026-07-01..2026-10-12) in 10.7s
+[2026-10-13T19:43:13Z]   retry 1/4 after 2s -- status=Error: query error: context deadline exceeded
+[2026-10-13T19:44:09Z]   retry 2/4 after 4s -- status=Error: query error: context deadline exceeded
+[2026-10-13T19:44:17Z]   CVNA: 198 rows (2026-01-01..2026-10-12) in 118.6s
+[2026-10-13T19:44:22Z]   MRNA: 392 rows (2025-04-01..2026-10-12) in 5.6s
+[2026-10-13T19:45:17Z]   retry 1/4 after 2s -- status=Error: query error: context deadline exceeded
+[2026-10-13T19:45:21Z]   ABNB: 392 rows (2025-04-01..2026-10-12) in 58.2s
+[2026-10-13T19:45:25Z]   NOW: 393 rows (2025-04-01..2026-10-12) in 4.1s
+[2026-10-13T19:46:19Z]   retry 1/4 after 2s -- status=Error: query error: context deadline exceeded
+[2026-10-13T19:47:15Z]   retry 2/4 after 4s -- status=Error: query error: context deadline exceeded
+[2026-10-13T19:47:22Z]   TTD: 306 rows (2025-08-01..2026-10-12) in 116.9s
+[2026-10-13T19:47:22Z] done in 38.2 min; network calls 332, cached 0, failed 0, network time 31.1 min
+exit 0

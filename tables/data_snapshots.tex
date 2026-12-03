@@ -1,0 +1,31 @@
+% Written by code/scripts/data_sample_tables.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Snapshot calendar of the option-quote database: cadence regimes, the treatment of labels that are not trading days, and the anomalies found.  A snapshot is identified by its label (the database's \texttt{date} column); a label that is not an NYSE trading day carries the closing quotes of the previous trading day (its effective date).  Bit identity is tested on a fingerprint of all quote fields of the 20 most-quoted symbols.  Counts are snapshot labels unless stated otherwise.}
+\label{tab:data-snapshots}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.30\linewidth}r>{\raggedright\arraybackslash}p{0.56\linewidth}@{}}
+\toprule
+Item & $n$ & Dates and rule \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{A. Cadence regimes (snapshot labels)}} \\
+Weekly, Saturday-dated & 48 & 2019-02-09 to 2019-12-28 \\
+Monday, Wednesday, Friday & 717 & 2020-01-04 to 2024-08-30 \\
+Every trading day & 162 & 2024-09-02 to 2025-04-22 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{B. Labels that are not NYSE trading days}} \\
+All such labels & 90 & effective date = previous NYSE trading day \\
+\quad dropped as redundant & 32 & the effective date already has a snapshot: 2019-05-11, 2020-01-20, 2020-05-25, 2020-09-07, 2021-01-18, 2021-02-15, 2021-05-31, 2021-07-05, 2021-09-06, 2022-01-17, 2022-06-20, 2022-07-04, 2022-09-05, 2022-12-26, 2023-01-02, 2023-02-20, 2023-05-29, 2023-06-19, 2023-09-04, 2023-12-25, 2024-01-01, 2024-01-15, 2024-02-19, 2024-05-27, 2024-09-02, 2024-11-28, 2024-12-25, 2025-01-01, 2025-01-09, 2025-01-20, 2025-02-17, 2025-04-18 \\
+\quad kept, Saturday-dated & 46 & the Friday chain (2019 regime and 2020-01-04) \\
+\quad kept, other & 12 & 2019-06-30 $\to$ 2019-06-28; 2020-04-10 $\to$ 2020-04-09; 2020-07-03 $\to$ 2020-07-02; 2020-12-25 $\to$ 2020-12-24; 2021-01-01 $\to$ 2020-12-31; 2021-04-02 $\to$ 2021-04-01; 2021-12-24 $\to$ 2021-12-23; 2022-02-21 $\to$ 2022-02-18; 2022-04-15 $\to$ 2022-04-14; 2023-04-07 $\to$ 2023-04-06; 2024-03-29 $\to$ 2024-03-28; 2024-06-19 $\to$ 2024-06-18 \\
+\midrule
+\multicolumn{3}{@{}l}{\emph{C. Other anomalies}} \\
+Bit-identical to the previous snapshot (20 most-quoted symbols) & 25 & 25 of them are among the redundant labels \\
+Partial snapshots & 10 & symbols $<0.6\times$ trailing median of the previous 10: 2020-06-08 (175 symbols, A--BEN); 2021-05-19 (796 symbols, A--MPC); 2021-05-26 (888 symbols, A--MPC); 2021-05-27 (624 symbols, MPW--ZYXI); 2021-06-14 (889 symbols, A--MPC); 2021-06-15 (625 symbols, MPC--ZYXI); 2023-07-03 (397 symbols, AA--ZI); 2023-11-01 (398 symbols, AA--ZI); 2023-11-08 (714 symbols, A--JBGS); 2024-12-26 (679 symbols, DOCS--ZWS) \\
+Rows with expiration before the label & 120,209 & on 10 non-trading-day or copied labels; excluded (DTE $\geq 1$ from the effective date) \\
+Rows expiring on the label date & 1,212,298 & excluded (DTE $\geq 1$ from the effective date) \\
+Longest gap between effective snapshots & 10 & trading days, 2024-07-29 to 2024-08-12 \\
+\bottomrule
+\end{tabular}
+\end{table}

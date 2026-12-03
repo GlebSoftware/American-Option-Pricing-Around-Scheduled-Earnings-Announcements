@@ -1,0 +1,34 @@
+% Written by code/scripts/recent_price.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Pre-event pricing errors for recent announcements of 28 large firms with large past announcement moves (May 2025 to October 2026). Panel A: 3,184 quotes of the third-shortest expiration in 141 events, which no calibrated model uses; Mkt-ATM uses its ATM implied volatility, and so does BS-IVlong in the events whose chain has only three expirations, where the longest quoted expiration is the third. Panel B: 6,729 quotes of the two shortest expirations, whose ATM implied volatilities Mkt-ATM, DJ-implied and Kou-SEJ-Q fit by construction. Common sample in which every model is defined. Errors are model minus market, in implied-volatility points (RMSE pooled over quotes and averaged over per-event RMSEs; bias = mean signed error), in dollars (MAE), relative to the mid for mids of at least \$1 (MAPE), and the share of model prices inside the bid--ask spread.}
+\label{tab:recent-errors}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Model & RMSE (pooled) & RMSE (event avg.) & Bias & MAE (\$) & MAPE (\%) & Inside (\%) \\
+\midrule
+\multicolumn{7}{l}{\emph{A. Third expiration (out of sample except for Mkt-ATM, and for BS-IVlong in chains with three expirations)}} \\
+BS-HV & 13.48 & 11.93 & $-$7.86 & 4.078 & 22.7 & 14.2 \\
+BS-IVlong & 2.96 & 2.83 & $-$1.43 & 0.645 & 3.5 & 64.0 \\
+Mkt-ATM & 2.41 & 2.40 & $-$0.55 & 0.459 & 2.6 & 73.1 \\
+DJ-hist & 10.10 & 8.08 & $-$0.95 & 3.049 & 16.2 & 22.5 \\
+DJ-implied & 3.21 & 2.97 & $-$0.90 & 0.576 & 3.8 & 62.8 \\
+Kou-SEJ-P & 10.20 & 8.18 & $-$1.30 & 2.993 & 16.2 & 23.8 \\
+Kou-SEJ-Q & 3.34 & 3.00 & $-$0.79 & 0.575 & 3.9 & 63.3 \\
+Kou-SEJ-Q-Am & 3.15 & 2.83 & $-$0.28 & 0.554 & 3.8 & 65.4 \\
+\midrule
+\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, DJ-implied and Kou-SEJ-Q)}} \\
+BS-HV &  & 18.90 & $-$15.96 &  &  & 9.6 \\
+BS-IVlong &  & 10.50 & $-$9.37 &  &  & 17.8 \\
+Mkt-ATM &  & 2.75 & $-$0.66 &  &  & 78.1 \\
+DJ-hist &  & 10.07 & $-$1.98 &  &  & 22.1 \\
+DJ-implied &  & 2.71 & $-$0.63 &  &  & 78.3 \\
+Kou-SEJ-P &  & 10.41 & $-$3.05 &  &  & 20.8 \\
+Kou-SEJ-Q &  & 3.00 & $-$0.10 &  &  & 73.4 \\
+Kou-SEJ-Q-Am &  & 2.99 & 0.26 &  &  & 72.9 \\
+\bottomrule
+\end{tabular}}
+\par\smallskip\begin{minipage}{0.95\linewidth}\footnotesize BS-HV: vendor 30-day historical volatility at the pre-event close; BS-IVlong: ATM IV of the longest quoted expiration; Mkt-ATM: ATM IV of the quote's own expiration; DJ: Black--Scholes with announcement variance (historical or two-expiry implied); Kou-SEJ-P/Q: scheduled double-exponential announcement jump with historical (P) or option-implied (Q) variance; -Am: American (finite-difference early-exercise premium added to puts).\end{minipage}
+\end{table}

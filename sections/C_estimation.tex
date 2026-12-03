@@ -1,0 +1,649 @@
+% C_estimation.tex -- Appendix C: derivations behind the estimators of Section 6, the definitions of the predictive
+% laws, standard errors, the threshold rule's large-sample limits, the Monte Carlo designs and the firm table.
+% Every number is a macro written by a script: \Est... in tables/est_macros.tex (code/scripts/estimate_mc.py and
+% estimate_firms.py) and tables/est_text_macros.tex (code/scripts/estimate_text.py, input by
+% sections/06_estimation.tex).  Tables tables/est_delaw.tex, est_threshold.tex, est_mle.tex, est_twoexp.tex and
+% est_firms.tex and figures figures/fig_est_delaw.pdf and fig_est_threshold.pdf are placed here; the Monte Carlo
+% studies of Appendices C.3, C.7 and C.9 were moved here from Section 6 with their discussion.
+% \EstFloatAnywhere is defined in sections/06_estimation.tex; the same definition is repeated here so that this file
+% also compiles on its own.
+\providecommand{\EstFloatAnywhere}[1]{%
+  \begingroup
+  \let\EstOrigTable\table
+  \let\EstOrigEndTable\endtable
+  \renewenvironment{table}[1][]{\EstOrigTable[tbp]}{\EstOrigEndTable}%
+  \input{#1}%
+  \endgroup}
+\section{Estimation: derivations, Monte Carlo studies and definitions}\label{app:estimation}
+
+This appendix supports Section~\ref{sec:estimation}: it gives the derivations behind the estimators, the three Monte
+Carlo studies that Section~\ref{sec:estimation} summarizes (the announcement-law estimators, the background jump
+parameters and the two-expiry decomposition under quote noise), the definitions of the predictive laws, the designs
+and the firm-level laws.  Throughout it, $Z\sim\DE(p,\eta_1,\eta_2)$ denotes an announcement return with the density
+$f_E$ of \eqref{eq:fY}; the subscript $E$ of Section~\ref{sec:model} is dropped when no confusion with the background
+jump law can arise.
+
+\subsection{Moments of the double-exponential law}\label{app:est-moments}
+
+For $-\eta_2<u<\eta_1$ the moment generating function is
+\begin{equation}\label{eq:de-mgf}
+\E\big[e^{uZ}\big]=\frac{p\,\eta_1}{\eta_1-u}+\frac{(1-p)\,\eta_2}{\eta_2+u},
+\end{equation}
+so $\kE=\ln\E[e^{Z}]$ of \eqref{eq:kE} is finite exactly when $\eta_1>1$, and the moments are
+$m_n=\E[Z^n]=n!\,\bigl(p\,\eta_1^{-n}+(1-p)(-1)^n\eta_2^{-n}\bigr)$, as in Proposition~\ref{prop:cf}(ii).  The first two
+give \eqref{eq:de-moments} and
+\begin{equation}\label{eq:de-var}
+\Var Z=\frac{2p}{\eta_1^2}+\frac{2(1-p)}{\eta_2^2}-\Big(\frac{p}{\eta_1}-\frac{1-p}{\eta_2}\Big)^2
+=\frac{p(2-p)}{\eta_1^2}+\frac{(1-p)(1+p)}{\eta_2^2}+\frac{2p(1-p)}{\eta_1\eta_2} .
+\end{equation}
+Conditional on its sign, $Z$ is exponential: $\Prob(Z>z\mid Z>0)=e^{-\eta_1z}$ and $\Prob(Z<-z\mid Z<0)=e^{-\eta_2z}$ for
+$z\ge0$, so $\E\abs Z=p/\eta_1+(1-p)/\eta_2$.  In the symmetric case $p=\tfrac12$, $\eta_1=\eta_2=\eta$, the law is
+Laplace with $\Var Z=2/\eta^2$, $\E\abs Z=1/\eta=\mathrm{sd}(Z)/\sqrt2$ and excess kurtosis $m_4/m_2^2-3=3$; a
+Gaussian with the same standard deviation has $\E\abs Z=\mathrm{sd}(Z)\sqrt{2/\pi}$, which is larger.
+
+\begin{lemma}[Location]\label{lem:location}
+Let $c\in\R$ and $Z'=Z+c$.  Then $\ln\E[e^{Z'}]=\kE+c$, hence $Z'-\ln\E[e^{Z'}]=Z-\kE$, and every price of the Kou-SEJ
+model is the same under $Z'$ as under $Z$.
+\end{lemma}
+
+\begin{proof}
+$\E[e^{Z'}]=e^{c}\E[e^{Z}]$.  The announcement enters the dynamics \eqref{eq:ejump-dyn}, the jump condition
+\eqref{eq:ejump} and the characteristic function \eqref{eq:cf} only through the law of $Z-\kE$.
+\end{proof}
+
+Lemma~\ref{lem:location} is why the estimators of Section~\ref{sec:estimation} match the variance of the announcement
+law rather than its second moment: only the centered law enters a price, and a constant in the announcement return
+is absorbed by the compensator.
+
+\subsection{The closed-form estimator and its small-sample law}\label{app:est-mle}
+
+For $n$ independent draws $z_1,\dots,z_n$ of $Z$, with $n_+$ positive, $n_-=n-n_+$ negative, $S_+=\sum_{z_i>0}z_i$
+and $S_-=\sum_{z_i<0}\abs{z_i}$, the log-likelihood is
+\begin{equation}\label{eq:de-loglik}
+\loglik(p,\eta_1,\eta_2)=n_+\ln p+n_-\ln(1-p)+n_+\ln\eta_1-\eta_1S_++n_-\ln\eta_2-\eta_2S_- .
+\end{equation}
+It separates into three one-parameter problems, whose maximizers are \eqref{eq:de-mle}; $(n_+,S_+,S_-)$ is sufficient.
+Given $n_+=k\ge1$, $S_+$ is a sum of $k$ independent exponential variables with rate $\eta_1$, a gamma variable with
+shape $k$ and rate $\eta_1$, and $\E[S_+^{-j}]=\eta_1^{\,j}\,\Gamma(k-j)/\Gamma(k)$ for $j<k$.  Hence, for the
+maximum-likelihood rate $\hat\eta_1=k/S_+$ and the corrected rate $\tilde\eta_1=(k-1)/S_+$,
+\begin{equation}\label{eq:rate-moments}
+\begin{aligned}
+\E[\hat\eta_1\mid k]&=\eta_1\frac{k}{k-1}\ (k\ge2),\qquad &
+\Var(\hat\eta_1\mid k)&=\eta_1^2\frac{k^2}{(k-1)^2(k-2)}\ (k\ge3),\\
+\E[\tilde\eta_1\mid k]&=\eta_1\ (k\ge2),&
+\Var(\tilde\eta_1\mid k)&=\frac{\eta_1^2}{k-2}\ (k\ge3),
+\end{aligned}
+\end{equation}
+and the same with $\eta_2$, $S_-$ and $n_-$.  For $k=1$, $\E[S_+^{-1}]=\int_0^\infty s^{-1}\eta_1e^{-\eta_1s}\,\dd s=\infty$,
+and for $k=2$, $\E[S_+^{-2}]=\infty$.  Since $n_+$ is binomial with $\Prob(n_+=1)=np(1-p)^{n-1}>0$, neither rate
+estimator has a finite unconditional mean or variance at any $n$, Monte Carlo averages over all samples do not
+converge, and the relative bias in \eqref{eq:rate-moments} is $1/(k-1)$ conditional on $k$.  Table~\ref{tab:est-delaw}
+therefore reports means conditional on $n_\pm\ge2$ and standard deviations conditional on $n_\pm\ge3$, together with
+the exact conditional values, which mix \eqref{eq:rate-moments} over the binomial probabilities
+$b_k=\binom nk p^k(1-p)^{n-k}$; for example
+\begin{equation}\label{eq:exact-bias}
+\E\Big[\frac{\hat\eta_1}{\eta_1}-1\ \Big|\ n_+\ge2\Big]=\frac{\sum_{k\ge2}b_k/(k-1)}{\sum_{k\ge2}b_k},\qquad
+\E\Big[\frac{\hat\eta_1^2}{\eta_1^2}\ \Big|\ n_+\ge3\Big]=\frac{\sum_{k\ge3}b_k\,k^2/((k-1)(k-2))}{\sum_{k\ge3}b_k} ,
+\end{equation}
+which, with the analogous conditional first moment given $n_+\ge3$, give the exact bias
+$+\EstDeEtaOneBiasExactEight\%$ and the exact standard deviation of \EstDeEtaOneSdExactEight{} times the truth at $n=8$
+quoted in Appendix~\ref{app:est-accuracy}.  The fourth moment of $\hat\eta_1$ is finite only for
+$k\ge5$, so the Monte Carlo standard deviation is itself imprecise at $n=8$.
+
+Two interval estimators follow.  The Wald interval $\hat\eta_1\pm1.645\,\hat\eta_1/\sqrt{n_+}$ uses the Fisher
+information $n_+/\eta_1^2$ of \eqref{eq:de-loglik}.  The exact interval uses the pivot $2\eta_1S_+\sim\chi^2_{2k}$:
+\begin{equation}\label{eq:exact-ci}
+\Big[\frac{\chi^2_{2k}(0.05)}{2S_+},\ \frac{\chi^2_{2k}(0.95)}{2S_+}\Big]
+\end{equation}
+covers $\eta_1$ with probability exactly $0.90$ given $n_+=k$, and hence unconditionally.  For $p$ the table uses the
+Clopper--Pearson interval from the quantiles of the beta law.  When the observed move contains diffusion, $x=Z+\varepsilon$,
+the sum of the positive observed moves has a density that is positive near zero, and the same moments are infinite.
+
+\subsection{Accuracy of the announcement-law estimators}\label{app:est-accuracy}
+
+Table~\ref{tab:est-delaw} simulates samples of $n=8$, $12$, $20$ and $40$ announcement returns from the fixed law
+$\DE(\EstDesDeP,\EstDesDeEtaOne,\EstDesDeEtaTwo)$, whose mean moves are \EstDesDeUp\% up and \EstDesDeDown\% down
+and whose standard deviation is \EstDesDeSd\%, close to the pooled $\hat\sigma_J$ of Table~\ref{tab:est-moves};
+Figure~\ref{fig:est-delaw} extends the bias and the coverage to a finer grid of $n$ (design in
+Appendix~\ref{app:est-designs}).  Six findings matter for the pricing models.
+
+\EstFloatAnywhere{tables/est_delaw}
+
+First, the announcement variance, which is the input of DJ-hist and the scale of Kou-SEJ-P, is unbiased but
+imprecise: in Panel~A the standard deviation of $\hat\sigma_J^2$ was \EstDeSigJSdEight{} times the truth at $n=8$,
+\EstDeSigJSdTwenty{} times at $n=20$ and \EstDeSigJSdForty{} times at $n=40$.  At the history lengths of the sample,
+the announcement variance of a single firm is known only to within a large fraction of its own size.
+
+Second, the rates of \eqref{eq:de-mle} have no finite mean and no finite variance at any $n$, because $n_+=1$ and
+$n_+=2$ have positive probability and, given $n_+=k$, $\sum_{z_i>0}z_i$ has a gamma law whose reciprocal has an infinite
+mean for $k=1$ and an infinite variance for $k\le2$ (Appendix~\ref{app:est-mle}).  Monte Carlo means over all samples
+therefore change from seed to seed, and the table reports moments conditional on $n_\pm\ge2$ (means) and $n_\pm\ge3$
+(standard deviations), with the exact conditional values.  Conditional on $n_+\ge2$, the bias of $\hat\eta_{1,E}$ was
+$+\EstDeEtaOneBiasCondEight\%$ at $n=8$ (exactly $+\EstDeEtaOneBiasExactEight\%$), $+\EstDeEtaOneBiasCondTwelve\%$
+at $n=12$ and $+\EstDeEtaOneBiasCondTwenty\%$ at $n=20$: a firm's mean up move is estimated without bias, its
+reciprocal is not.  The median bias, which needs no conditioning, was smaller, $+\EstDeEtaOneBiasMedEight\%$ at
+$n=8$.  The corrected rate $(n_+-1)/\sum_{z_i>0}z_i$ of Panel~B removes the conditional bias
+($\EstDeEtaOneBiasUCondEight\%$ at $n=8$) at the price of a median bias of $\EstDeEtaOneBiasUMedEight\%$.
+
+Third, the rates are imprecise: conditional on $n_+\ge3$, the standard deviation of $\hat\eta_{1,E}$ was
+\EstDeEtaOneSdCondEight{} times the truth at $n=8$ (exactly \EstDeEtaOneSdExactEight), \EstDeEtaOneSdCondTwelve{} at
+$n=12$ and \EstDeEtaOneSdCondTwenty{} at $n=20$.  Exact intervals from the gamma law covered the true rate in
+\EstDeCovExactEight\% to \EstDeCovExactTwelve\% of the samples at $n=8$ and $12$, and Wald intervals in
+\EstDeCovWaldEight\% and \EstDeCovWaldTwelve\%, so the stated uncertainty is accurate even where it is large.
+
+Fourth, the standard deviation implied by the fitted law is nearly unbiased (relative bias \EstDeSdBiasEight\% at
+$n=8$), because it depends on the mean moves $1/\hat\eta_{1,E}$ and $1/\hat\eta_{2,E}$, which are sample means, rather
+than on the rates.
+
+Fifth, diffusion noise matters for the scale and can be removed.  In Panels~C and~D each move contains
+\EstDesContK{} trading days of diffusion at \EstDesContSigmaD\% per day, which adds \EstDeNoiseShare\% to the second
+moment.  The mean squared move was then biased by +\EstDeContSigNaiveEight\% at $n=8$ and +\EstDeContSigNaiveTwenty\%
+at $n=20$, and the correction removed the bias (\EstDeContSigCorrEight\% and \EstDeContSigCorrTwenty\%).  For the rates the noise
+partly offset the small-sample bias (conditional bias +\EstDeContEtaOneNaiveCondEight\% at $n=8$, against
++\EstDeEtaOneBiasCondEight\% without noise), and the correction, which rescales both rates, brought it back
+(+\EstDeContEtaOneCorrCondEight\%).  The correction of Panel~D matches the second moment of the fitted law to the mean
+squared move less the diffusion variance; the pricing estimator \eqref{eq:pricing-est} matches the variance of the
+fitted law to $s_z^2$ and uses the diffusion of each move, a close analog.
+
+Sixth, the shape is not identified for a single firm.  When the truth was double exponential, the Akaike criterion
+picked the double exponential in \EstAicDEtrueDEEight\% of the samples at $n=8$, \EstAicDEtrueDETwenty\% at $n=20$ and
+\EstAicDEtrueDEForty\% at $n=40$, and the Gaussian in \EstAicDEtrueGaussEight\% at $n=8$; when the truth was Gaussian
+with the same standard deviation, it picked the Gaussian in \EstAicGtrueGaussEight\% of the samples at $n=8$ and the
+double exponential in \EstAicGtrueDEEight\% (\EstAicGtrueDETwelve\% at $n=12$).  The shares of picks across many firms
+are informative, but the samples of this table carry no diffusion, while the per-firm fits of
+Table~\ref{tab:est-moves}, Panel~C, are to raw moves.  The row of that panel marked $\dagger$ therefore repeats the
+selection with each firm's own number of announcements and its own diffusion share (Appendix~\ref{app:est-pooled}).
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_est_delaw.pdf}
+\caption{Accuracy of the double-exponential announcement-law estimators against the number $n$ of announcement
+returns (the law of Table~\ref{tab:est-delaw}, without diffusion noise).  (a)~Relative bias: means of the rate
+estimators conditional on $n_\pm\ge2$ (markers) with the exact conditional values (lines), the median of
+$\hat\eta_{1,E}$, the bias-corrected rate $\tilde\eta_{1,E}=(n_+-1)/\sum_{z_i>0}z_i$, the standard deviation implied
+by the fitted law and the mean squared return $\hat\sigma_J^2$.  (b)~Coverage of nominal 90\% intervals: Wald and
+exact gamma intervals for the rates, Wald and Clopper--Pearson intervals for $\pE$.}
+\label{fig:est-delaw}
+\end{figure}
+
+\subsection{The pricing estimator}\label{app:est-pricing}
+
+Let a double-exponential law have up-move probability $p$ and rates $\eta_1=1/(c\mu_+)$ and $\eta_2=1/(c\mu_-)$ for
+mean moves $\mu_\pm>0$ and a scale $c>0$.  By \eqref{eq:de-moments} and \eqref{eq:de-var},
+\begin{equation}\label{eq:scale}
+\begin{gathered}
+\E Z=c\big(p\mu_+-(1-p)\mu_-\big),\qquad \E Z^2=2c^2\big(p\mu_+^2+(1-p)\mu_-^2\big),\\
+\Var Z=c^2\Big(2p\mu_+^2+2(1-p)\mu_-^2-\big(p\mu_+-(1-p)\mu_-\big)^2\Big).
+\end{gathered}
+\end{equation}
+With $(p,\mu_+,\mu_-)$ the sign split of the raw moves, $c=1$ is the maximum-likelihood law of \eqref{eq:de-mle}, and
+setting $\Var Z=s_z^2$ gives the scale of \eqref{eq:pricing-est}: the estimator rescales both rates of the
+maximum-likelihood law by a common factor.  Under \eqref{eq:move}, $\E[z_i^2]=\E[Z_i^2]$, so $s_z^2$ is an unbiased
+estimator of the announcement second moment for a firm whose announcement law does not change; matching the variance of
+the fitted law to it overstates the variance by $(\E Z)^2$, which is negligible when the mean announcement return is
+small relative to its standard deviation, as in Table~\ref{tab:est-moves}.  The floor $\eta_1\ge\EstKPEtaOneFloor$
+keeps $\E[e^{Z}]$ finite, as \eqref{eq:de-mgf} requires, and the floor on $\eta_2$ is a numerical guard.  The
+second-moment correction of Table~\ref{tab:est-delaw}, Panel~D, multiplies both maximum-likelihood rates by
+$\bigl(m_2/(m_2-k\sigma_d^2)\bigr)^{1/2}$, with $m_2$ the mean squared observed move and $k\sigma_d^2$ the diffusion
+variance of the design, which multiplies the second moment of the fitted law by $(m_2-k\sigma_d^2)/m_2$.  On the
+\EstKPPricedAll{} events of the main study that Kou-SEJ-P priced, the fitted laws had a median $\hat p_E$ of \EstKPMedPAll,
+median rates of \EstKPMedEtaOneAll{} and \EstKPMedEtaTwoAll{} and a median announcement standard deviation of
+\EstKPMedSdAll\%; \EstKPDegenAll{} of them had a rate above \EstDegenRate, the near-degenerate case of
+Appendix~\ref{app:est-predictive-results}.
+
+\subsection{The double-exponential law with diffusion}\label{app:est-conv}
+
+Let $X=Z+\varepsilon$ with $\varepsilon\sim\mathcal N(0,v)$ independent of $Z$.  Completing the square in
+$\int_0^\infty\eta_1e^{-\eta_1y}\,\varphi_v(x-y)\,\dd y$, with $\varphi_v$ the $\mathcal N(0,v)$ density, and in its
+mirror image gives the density and the distribution function
+\begin{equation}\label{eq:de-conv}
+\begin{aligned}
+f_X(x)&=p\,\eta_1\,e^{\eta_1^2v/2-\eta_1x}\,\Phi\Big(\frac{x-\eta_1v}{\sqrt v}\Big)
++(1-p)\,\eta_2\,e^{\eta_2^2v/2+\eta_2x}\,\Phi\Big(\frac{-x-\eta_2v}{\sqrt v}\Big),\\
+F_X(x)&=\Phi\Big(\frac{x}{\sqrt v}\Big)-p\,e^{\eta_1^2v/2-\eta_1x}\,\Phi\Big(\frac{x-\eta_1v}{\sqrt v}\Big)
++(1-p)\,e^{\eta_2^2v/2+\eta_2x}\,\Phi\Big(\frac{-x-\eta_2v}{\sqrt v}\Big),
+\end{aligned}
+\end{equation}
+which reduce to the double-exponential density and distribution function as $v\to0$.  Equation \eqref{eq:de-conv}
+serves three purposes.  First, it is the exact likelihood $\sum_i\ln f_{X}(x_i;p,\eta_1,\eta_2,v_i)$ of the moves
+\eqref{eq:move}, with each move's own diffusion variance; maximized over the parameters, it gives the per-firm law
+``with diffusion'' of Tables~\ref{tab:est-moves} and~\ref{tab:est-firms}.  Without bounds this likelihood has a
+degenerate ridge on samples that the diffusion alone explains ($p\to1$ and $\eta_2\to0$: a down jump of vanishing
+probability and unbounded size), so the fit is confined to the region stated in the notes of
+Table~\ref{tab:est-moves} and computed by the adaptive simplex method \citep{neldermead1965,lagarias1998} from the
+pricing-estimator start; fits that end on the boundary of the region are flagged and left out of the medians.
+Second, it is the predictive density of the Kou-SEJ-P announcement law, convolved with the diffusion of the event
+being predicted.  Third, its distribution function gives the probability integral transform behind the coverage
+columns of Table~\ref{tab:est-predictive}.  The Akaike comparisons use $\mathrm{AIC}=2k-2\loglik$ with $k=3$ for the
+double exponential (closed-form estimator), $k=2$ for the Gaussian and $k=2$ for the Student $t_4$ (location and scale).
+
+\subsection{Predictive laws}\label{app:est-predictive}
+
+For a target event $i$, the prior set $P_i$ holds the $n_i\ge\DatMinPast$ earlier announcements of the same firm with a
+finite move whose post-event snapshot is not later than the pre-event snapshot of $i$; an announcement whose spot
+fails the spot-consistency screen of Section~\ref{sec:data-spot} has no finite move, and the firm-level data screen
+of Section~\ref{sec:est-moves} flags none of the other moves.  Let $s_i^2=n_i^{-1}\sum_{j\in P_i}x_j^2$ be the mean squared prior move
+(the DJ-hist variance), $s_{z,i}^2=n_i^{-1}\sum_{j\in P_i}z_j^2$ the corrected one, where a prior event without
+$\sigma_{\mathrm{HV}}$ takes the target's $\sigma_{\mathrm{HV}}$ (known at $d_{\mathrm{pre}}$), and
+$v_i=\sigma_{\mathrm{HV},i}^2d_i/252$ the target's own diffusion variance.  The laws of Table~\ref{tab:est-predictive}
+are, with location zero throughout:
+\begin{itemize}
+\item Gaussian: $\mathcal N(0,s_i^2)$.  Student $t_4$: four degrees of freedom and variance $s_i^2$ (scale
+      $s_i/\sqrt2$).  Laplace: variance $s_i^2$ (scale $s_i/\sqrt2$).  Sign-split $\DE$: the firm's sign split rescaled
+      by \eqref{eq:scale} to variance $s_i^2$.
+\item Gaussian, corrected: $\mathcal N(0,s_{z,i}^2+v_i)$.  $\DE$-P: the Kou-SEJ-P law \eqref{eq:pricing-est}
+      convolved with $\mathcal N(0,v_i)$ by \eqref{eq:de-conv}; both require $s_{z,i}^2>0$.
+\item Pooled shapes.  For the calendar quarter $q$ of the target, the standardized moves $u_j=x_j/\sigma_{J,j}^{\mathrm{hist}}$
+      of all matched events with at least \DatMinPast{} prior announcements whose post-event snapshot precedes the
+      start of $q$ (at least \EstCalPoolMin{} of them) give a sign split $(\hat p_q,\hat\mu_{+,q},\hat\mu_{-,q})$ and the
+      maximum-likelihood degree of freedom $\hat\nu_q$ of a Student $t$ law with location zero and free scale.
+      $t_{\hat\nu}$: degree of freedom $\hat\nu_q$ and variance $s_i^2$.  $\DE$, pooled shape: the pooled sign split
+      rescaled to variance $s_i^2$.  $\DE$-P, pooled shape: rescaled to $s_{z,i}^2$ and convolved with
+      $\mathcal N(0,v_i)$.  This is the rule by which Kou-SEJ-Q takes a pooled shape (Section~\ref{sec:est-q}).
+\item Option-implied: with $\hat\sigma_J^{2,\Q}>0$ and $\hat\sigma_{\mathrm{bg}}^2$ from \eqref{eq:twoexp} at the
+      target's $d_{\mathrm{pre}}$, the Gaussian $\mathcal N\bigl(0,\hat\sigma_J^{2,\Q}+\hat\sigma_{\mathrm{bg}}^2d_i/252\bigr)$,
+      and the firm's sign split rescaled to variance $\hat\sigma_J^{2,\Q}$ and convolved with
+      $\mathcal N(0,\hat\sigma_{\mathrm{bg}}^2d_i/252)$.
+\end{itemize}
+Each group of laws is compared on the events where all of its laws are defined, which is why the counts of
+Table~\ref{tab:est-predictive} differ across groups.  The score and the differences are \eqref{eq:logscore}; the
+coverage is the share of events with $\hat F_{L,i}(x_i)\in[0.05,0.95]$.  A sign-split rate above \EstDegenRate, a mean
+jump below a tenth of a percent, marks the near-degenerate fits discussed in Appendix~\ref{app:est-predictive-results}.
+
+\subsection{Out-of-sample prediction: the scores (exploratory)}\label{app:est-predictive-results}
+
+Table~\ref{tab:est-predictive} reports, for the laws defined above, $\mathrm{LS}_L$ of \eqref{eq:logscore}, the mean of
+$\Delta_{L,i}$ with a 90\% event-bootstrap interval, its median, the share of events with $\Delta_{L,i}>0$ and the
+coverage of the central 90\% predictive interval.  Like Section~\ref{sec:est-predictive}, this is a post-freeze
+exploratory analysis: the pre-registration names no predictive comparison of announcement laws, the comparison uses the
+holdout, and its results were computed after the specification freeze; no priced model depends on it.
+
+\input{tables/est_predictive}
+
+Fat tails helped.  The Student $t_4$ law improved on the Gaussian by \EstPredTfourDevDiff{} nats per event in the
+development sample and \EstPredTfourHoldDiff{} in the holdout, and the Laplace law by \EstPredLapDevDiff{} and
+\EstPredLapHoldDiff, with intervals that exclude zero.  The sign-split double exponential with the firm's own shape did
+worse than the Gaussian: its mean difference was \EstPredDEDevDiff{} and \EstPredDEHoldDiff, its median difference
+\EstPredDEDevMedDiff{} and \EstPredDEHoldMedDiff.  The means are dominated by a few near-degenerate fits.  When a
+firm's history has a single small move on one side, the fitted mean jump on that side is close to zero: in the
+holdout, \EstPredDEDegenNHold{} events had a rate above \EstDegenRate{} (the largest \EstPredDEDegenMaxRateHold), the
+worst of them contributed \EstPredDEWorstShareHold{} to the mean difference, and without these events the mean
+difference was \EstPredDEDiffNoDegenHold.  Even then the firm's own asymmetry cost more than the exponential tails
+gained, as the homogeneity of the up share in Section~\ref{sec:est-moves} leads one to expect.
+
+The announcement law of Kou-SEJ-P scored \EstPredDEPDevDiff{} and \EstPredDEPHoldDiff{} against the Gaussian, and
+\EstPredDEPDevVsGP{} [\EstPredDEPDevVsGPLo, \EstPredDEPDevVsGPHi] and \EstPredDEPHoldVsGP{}
+[\EstPredDEPHoldVsGPLo, \EstPredDEPHoldVsGPHi] against the Gaussian with the same corrected variance: with the
+firm's own shape, the double exponential added nothing distinguishable from zero to a Gaussian.  Both corrected laws lost to the
+uncorrected Gaussian on average (mean differences of \EstPredGaussPDevDiff{} and \EstPredGaussPHoldDiff{} for the
+corrected Gaussian), although the corrected Gaussian scored higher for most events (\EstPredGaussPDevBetter\% and
+\EstPredGaussPHoldBetter\%).  The correction shrinks the predictive law of firms with small past moves, sometimes to a
+fraction of its uncorrected width (Appendix~\ref{app:est-firms}), and the log score punishes a law that is too narrow
+for the event at hand far more than one that is too wide; the 90\% intervals of the Kou-SEJ-P law covered only
+\EstPredDEPDevCov\% and \EstPredDEPHoldCov\% of the realized moves.  With a pooled shape the same law improved on its
+firm-shape version by \EstPredDEPPoolDevVsDEP{} [\EstPredDEPPoolDevVsDEPLo, \EstPredDEPPoolDevVsDEPHi] and
+\EstPredDEPPoolHoldVsDEP{} [\EstPredDEPPoolHoldVsDEPLo, \EstPredDEPPoolHoldVsDEPHi] nats and on the corrected Gaussian by
+\EstPredDEPPoolDevVsGP{} and \EstPredDEPPoolHoldVsGP.  The pooled Student degree of freedom ranged from
+\EstPoolNuMin{} to \EstPoolNuMax{} over the \EstPoolQuarters{} quarters from \EstPoolFirst.  The double-exponential shape
+helps when its asymmetry and tail ratio are estimated from the cross-section rather than from one firm.  The pricing
+study keeps the frozen firm-shape estimator: these comparisons include the holdout, and changing the pricing law in
+response to them would tune the model on the holdout.
+
+The option-implied Gaussian improved on the historical Gaussian by \EstPredQGaussDevDiff{} nats in the development
+sample and \EstPredQGaussHoldDiff{} in the holdout, where the interval [\EstPredQGaussHoldDiffLo,
+\EstPredQGaussHoldDiffHi] contains zero, and on the corrected Gaussian by \EstPredQGaussDevVsGP{} and
+\EstPredQGaussHoldVsGP, with intervals that exclude zero; its 90\% intervals covered \EstPredQGaussDevCov\% and
+\EstPredQGaussHoldCov\% of the realized moves, in the holdout the closest to nominal of all laws.  The option-implied
+variance exceeded the realized one on average (Section~\ref{sec:est-premium}), yet it measured the size of the coming
+move better than the firm's corrected history, and a law that is somewhat too wide costs little log score.  The
+option-implied double exponential with the firm's shape scored below the option-implied Gaussian
+(\EstPredQDEDevDiff{} and \EstPredQDEHoldDiff{} against the historical Gaussian), as the firm-shape laws did among the
+historical ones.
+
+\subsection{Background jump parameters: the threshold rule and maximum likelihood}\label{app:est-background}
+
+Section~\ref{sec:est-background} asks whether the data could identify a background jump intensity and its shape.  Two
+estimators answer it; the designs are in Appendix~\ref{app:est-designs}.
+
+\EstFloatAnywhere{tables/est_threshold}
+
+The first is a threshold rule: a day is a jump when its absolute return exceeds the sample standard deviation;
+$\hat\lambda$ is the share of such days, $\hat p$, $\hat\eta_1$ and $\hat\eta_2$ come from the flagged returns, and
+$\hat\sigma$ from all returns (Table~\ref{tab:est-threshold}).  On Gaussian returns without jumps, the rule flagged
+a share of \EstThGaussLamTwoFiveTwenty{} of the days at $n=2520$, the large-sample limit $2(1-\Phi(1))=\EstThLamInf$,
+one ``jump'' every \EstThJumpEvery{} days, with a mean flagged size of \EstThEZ{} daily standard deviations whatever
+the data (Appendix~\ref{app:est-threshold}).  Since $\hat\sigma$ already contains all the variance, the jump component
+is counted twice, and the pricer is handed \EstThVarRatioInf{} times the true variance.  On Kou returns with
+$\lambda=\EstDesKouLamDay$ per day the rule reported $\hat\lambda=\EstThKouLamTwoFiveTwenty$ and
+$\hat\sigma=\EstThKouSigmaTwoFiveTwenty$, which is the total volatility \EstThKouTotalVol{} and not the diffusion
+coefficient \EstDesKouSigma; over a grid of true intensities the reported intensity was not even monotone in the truth
+(Figure~\ref{fig:est-threshold}).  With \EstDesAnnEvents{} announcement days among \EstDesAnnGauss{} ordinary days and
+no Poisson jumps, it reported $\hat\lambda=\EstThAnnLam$ per day, and only \EstThAnnEventShare\% of the flagged days
+were announcement days.  A threshold fixed at a multiple of the standard deviation measures the threshold, not the
+jumps; a threshold that separates jumps from the diffusion must shrink with the sampling interval
+\citep{mancini2009}, and the tests of \citet{aitsahalia2004}, \citet{bnshephard2006}, \citet{leemykland2008} and
+\citet{aitsahaliajacod2009} likewise rely on high-frequency sampling.
+
+\EstFloatAnywhere{tables/est_mle}
+
+The second is maximum likelihood, the approach of \citet{ramezani2007}.  The density of a daily Kou return is the FFT
+inversion of the characteristic function \eqref{eq:cf} without the announcement factor on a fixed grid of
+\EstMleNfft{} points, and the likelihood is maximized over $(\sigma,\lambda,p,\eta_1,\eta_2)$ and a drift from four
+starting points (Table~\ref{tab:est-mle}).  With ten years of daily returns, $n=2520$, the estimator worked: the median
+$\hat\lambda$ was \EstMleLamMedTwoFiveTwenty{} per year against a truth of \EstDesKouLamYear, with a 5--95\% range of
+\EstMleLamLoTwoFiveTwenty--\EstMleLamHiTwoFiveTwenty.  At the sample sizes of a trailing window it did not.  At $n=250$
+the range was \EstMleLamLoTwoFifty--\EstMleLamHiTwoFifty, and at $n=80$ \EstMleLamLoEighty--\EstMleLamHiEighty, with a
+Monte Carlo standard deviation of \EstMleLamMCsdEighty{} times the truth; $\hat\sigma$ sat at its lower bound in
+\EstMleAtSigmaBoundEighty\% of the samples of 80 returns, and the Hessian was invertible in only \EstMleHessOKEighty\%.
+Panel~B fits the Kou model to returns without jumps.  The median $\hat\lambda$ was the upper bound of the search region,
+\EstRidgeLamMedTwoFifty{} per year, at both sample sizes, and $\hat\lambda$ lay on that bound in
+\EstRidgeAtBoundTwoFifty\% of the samples of 250 returns and \EstRidgeAtBoundTwoFiveTwenty\% of those of 2,520.  The total
+volatility was nevertheless recovered (median ratio to the truth \EstRidgeTotVolTwoFifty{} and
+\EstRidgeTotVolTwoFiveTwenty), and the likelihood-ratio statistic against the Gaussian had a median of
+\EstRidgeLRTwoFifty{} and \EstRidgeLRTwoFiveTwenty.  The profile likelihood in $\lambda$ was flat, with a median range of
+\EstProfileRange{} log-likelihood units over the grid of intensities in the table notes.  In these experiments the data
+identify the total variance of ordinary returns; they do not identify its split into a diffusion and many small jumps.
+This flat ridge is a finding of the Monte Carlo study above.  It is distinct from the problem that \citet{honore1998}
+analyzes, that the likelihood of a jump-diffusion can be unbounded, so that unrestricted maximum likelihood is
+inconsistent.  For the Kou law the likelihood diverges as $\sigma\to0$ with the drift placed at one of the returns,
+since a return without a jump then has a density without bound, and the search region therefore bounds $\sigma$ from
+below (table notes); $\hat\sigma$ ended on that bound in \EstMleAtSigmaBoundEighty\% of the samples of 80 returns.
+
+\subsection{The two-expiry decomposition under quote noise}\label{app:est-twoexp}
+
+\EstFloatAnywhere{tables/est_twoexp}
+
+Table~\ref{tab:est-twoexp} measures the effect of quote noise on \eqref{eq:twoexp}, with two at-the-money
+expirations of \EstDesTwoTOne{} and \EstDesTwoTTwo{} trading days, a background volatility of \EstDesTwoSigma{} and a
+mid error uniform on plus or minus half the relative spread.  Without noise the decomposition recovered $\sigma_J^2$
+to rounding error.  With noise it remained unbiased (relative bias between \EstTwoBiasFourTen\% and
+\EstTwoBiasEightTwenty\%), but its standard error ranged from \EstTwoSETenFive\% of the truth for the largest
+announcement volatility and the tightest spread to \EstTwoSEFourTwenty\% for the smallest announcement volatility and
+the widest spread, where \EstTwoNegFourTwenty\% of the estimates were negative.  The delta method of
+Appendix~\ref{app:est-se} explains the pattern: the standard error is proportional to the spread and to
+$T_1T_2/(T_2-T_1)$ and, relative to $\sigma_J^2$, roughly inversely proportional to the announcement variance; it
+reproduced every Monte Carlo standard error of the table to within \EstLinMaxDiff\% with one quote per expiration and
+\EstLinMaxDiffTwo\% with two.  Averaging the call and the put about halves the variance of the quote error
+(\EstTwoSEFourFive\% against \EstTwoSETwoFourFive\% in the first row).  The option-implied announcement variance of a
+single event is therefore noisy for firms with small announcements and wide spreads, and precise for firms with large
+announcements and tight spreads; averages over many events, as in Section~\ref{sec:est-premium}, are unbiased either
+way.
+
+\subsection{The earnings variance premium in detail}\label{app:est-premium-detail}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_est_premium.pdf}
+\caption{The earnings variance premium.  (a)~Option-implied against realized announcement volatility by decile of
+$\hat\sigma_J^{2,\Q}$ (deciles of the pooled sample; within each decile and sample, the square roots of the mean
+implied variance and of the mean $z^2$; the lowest decile, whose mean implied variance is negative, is not shown on the
+log axes).  (b)~The ratio \eqref{eq:premium} with 90\% event-bootstrap intervals by VIX tercile at $d_{\mathrm{pre}}$,
+for the development and the holdout samples (Table~\ref{tab:est-premium}, Panel~B), and by calendar year (Panel~E).}
+\label{fig:est-premium}
+\end{figure}
+
+Figure~\ref{fig:est-premium} shows the premium ratio \eqref{eq:premium} of Table~\ref{tab:est-premium} by VIX tercile
+and calendar year (panel~b) and the two announcement volatilities by decile of the implied variance (panel~a).  Across
+deciles the realized variance was above the implied one in the lowest decile shown and well below it in the highest.
+Part of this pattern is mechanical: sorting on a noisy estimate exaggerates its spread across the sorted groups, and the
+decomposition is noisy for small announcements (Table~\ref{tab:est-twoexp}).  By calendar year the ratio was largest in
+2020 (\EstPremYearTwenty) and smallest in 2023 (\EstPremYearTwentyThree{} [\EstPremYearTwentyThreeLo,
+\EstPremYearTwentyThreeHi], an interval that contains one).  In the holdout it fell with the firm's past move, from
+\EstPremPastLowHold{} in the lowest tercile to \EstPremPastHighHold{} in the highest, and was \EstPremPriceHighHold{} in the
+highest price tercile (Panels~C and~D).  In Panel~G of Table~\ref{tab:est-premium} the expected absolute move of the
+Kou-SEJ-P law is lower than the other measures for two reasons: the corrected variance excludes the diffusion, and at a
+given standard deviation the symmetric double exponential expects an absolute move of $1/\sqrt2$ times it, against
+$\sqrt{2/\pi}$ times it for the Gaussian (Appendix~\ref{app:est-moments}).  The at-the-money straddle, at
+\EstAbsStraddleAll\% of the spot, also prices the diffusion to expiration.
+
+\subsection{Clock and term structure of the premium ratio (exploratory)}\label{app:est-premium-ts}
+
+Table~\ref{tab:est-premium-ts} collects the checks of the ratio \eqref{eq:premium} that Section~\ref{sec:est-premium}
+summarizes.  They are post-freeze exploratory analyses: none was pre-registered, and the priced models use the
+calendar-clock decomposition of Table~\ref{tab:est-premium}.
+
+\EstFloatAnywhere{tables/est_premium_ts}
+
+\paragraph{Clock.}  The decomposition \eqref{eq:twoexp} can be written
+$\hat\sigma_J^{2,\Q}=w_1-(w_2-w_1)\,T_1/(T_2-T_1)$ with the total implied variances
+$w_j=\mathrm{IV}_j^2\,\mathrm{DTE}_j/365$, which do not depend on the clock, so the clock enters only through the
+ratio $T_1/(T_2-T_1)$.  On the calendar clock $T_j=\mathrm{DTE}_j/365$; on the trading clock $T_j$ is the number of
+NYSE trading days from $d_{\mathrm{pre}}$ to expiration $j$ over 252, the trading-year maturity of the pricing
+(Section~\ref{sec:data-filters}).  The life of the shorter expiration starts on a weekday and usually holds
+proportionally fewer weekend days than the interval between the two expirations, which is \EstPremGapCal{} calendar but
+\EstPremGapTr{} trading days for the median pair, so the trading clock raised $T_1/(T_2-T_1)$ for
+\EstPremTrRatioUpPct\% of the pairs; when $w_2>w_1$ that assigns more of the shorter expiration's variance to the
+background.  The trading-clock variance was the smaller one for \EstPremTrBelowPct\% of the events.  The denominator of \eqref{eq:premium} does not change: its diffusion term
+$\sigma_{\mathrm{HV}}^2d/252$ is on the trading clock already, and $d$ is one trading day for \DatDiffOnePct\% of the
+events of the primary sample.  Which clock the market's implied variances follow is not observed in these data, so the
+two ratios bracket $R$ rather than correct it.
+
+\paragraph{Announcement weeks.}  Announcements of the same week share market news, and the event bootstrap of
+Appendix~\ref{app:est-se} treats them as independent.  The week-clustered intervals of Panel~A resample the
+announcement weeks, the clusters of the pre-registered tests of Section~\ref{sec:results} (\EstPremWkDevWeeks{} weeks in
+the development sample and \EstPremWkHoldWeeks{} in the holdout).  They are wider than the event-bootstrap intervals, and
+on the trading clock the holdout interval, [\EstPremTrWkHoldLo, \EstPremTrWkHoldHi], contains one.
+
+\paragraph{Placebos.}  The decomposition is exact only when the background implied variance is the same at both
+expirations; any difference is counted as announcement variance.  The placebos apply \eqref{eq:twoexp} to pairs of
+expirations that contain no announcement, where under a flat background it would average zero.  Placebo~1 takes the
+event's own two expirations at the post-event snapshot (\EstPlacPostNDev{} development and \EstPlacPostNHold{} holdout
+events with both implied volatilities); it also contains the elevated volatility that follows an announcement, which the
+shorter expiration prices before the announcement but the one-day $z^2$ does not.  Placebo~2 takes, at the first
+option snapshot at least \EstPlacBgLag{} trading days after the post-event snapshot, the two expirations closest in
+calendar maturity to those of the event's pair (within \EstPlacBgTol{} days each) among those that end before the
+firm's next announcement (\EstPlacBgNDev{} and \EstPlacBgNHold{} events).  Relative to the mean $z^2$ of the same
+events, placebo~1 averaged \EstPlacPostDev{} [\EstPlacPostDevLo, \EstPlacPostDevHi] and \EstPlacPostHold{}
+[\EstPlacPostHoldLo, \EstPlacPostHoldHi] on the calendar clock and \EstPlacPostTrDev{} and \EstPlacPostTrHold{} on the
+trading clock, and placebo~2 \EstPlacBgDev{} and \EstPlacBgHold{} (\EstPlacBgTrDev{} and \EstPlacBgTrHold); placebo~1 was
+positive for \EstPlacPostPosHold\% of the holdout events.  Neither placebo measures the background slope before the
+announcement: the first adds the post-announcement volatility, the second describes a later stretch of the firm's
+options.  I therefore do not subtract either from $R$.  On the events of each placebo, $R-1$ exceeded the placebo
+on both clocks in the development sample (for placebo~1, $R$ was \EstPlacPostRDev{} on the calendar and
+\EstPlacPostTrRDev{} on the trading clock) and fell short of it in the holdout (\EstPlacPostRHold{} and
+\EstPlacPostTrRHold).  In the development sample placebo~1 rose across the VIX terciles, from \EstPlacPostVixLowDev{}
+to \EstPlacPostVixMidDev{} and \EstPlacPostVixHighDev, a top-minus-bottom difference of \EstPlacPostVixDiffDev{}
+[\EstPlacPostVixDiffDevLo, \EstPlacPostVixDiffDevHi] against \EstPremVixDiffDev{} [\EstPremVixDiffDevLo,
+\EstPremVixDiffDevHi] for $R$ itself.  The slope that the decomposition attributes to an announcement is therefore larger
+when the VIX is high even without one, and part of the rise of the premium with the VIX can come from that slope.
+
+\subsection{The pre-registered variant of Kou-SEJ-Q}\label{app:est-prereg}
+
+Kou-SEJ-Q-prereg (Section~\ref{sec:est-q}) takes $V=\hat\sigma_J^{2,\Q}$ and $\hat\sigma_{\mathrm{bg}}$ from
+\eqref{eq:twoexp} and a double-exponential law with mean zero, which leaves one free parameter:
+\begin{equation}\label{eq:prereg}
+\begin{gathered}
+\frac{\pE}{\etaE{1}}=\frac{1-\pE}{\etaE{2}}=m,\qquad V=\frac{2m^2}{\pE(1-\pE)},\\
+\text{so that}\qquad m=\sqrt{V\pE(1-\pE)/2},\qquad \etaE{1}=\frac{\pE}{m},\qquad \etaE{2}=\frac{1-\pE}{m} .
+\end{gathered}
+\end{equation}
+A value $\pE>\tfrac12$ makes up moves more frequent and smaller and down moves rarer and larger, a negative skew.  The
+parameter $\pE$ is chosen so that the model's slope of implied volatility in standardized moneyness
+$k=\ln(K/F)/(\sigma_{\mathrm{ATM}}\sqrt T)$, fitted by least squares on $k$ and $k^2$ (on $k$ alone when there are
+few strikes) over the out-of-the-money kept quotes of the nearest expiration, equals the market's.  The range is
+$\max\{\EstRegPLo,\,c/(1+c)\}\le\pE\le\EstRegPHi$ with $c=\EstRegEtaMin^2V/2$, which keeps $\etaE{1}\ge\EstRegEtaMin$.
+When no $\pE$ in the range matches the market's slope, the closest is used and the fit is flagged as clipped.  That
+happened for \EstRegClippedPctDev\% of the development events and \EstRegClippedPctHold\% of the holdout events, and in
+\EstRegSteepPctAll\% of the clipped fits the market's skew was steeper than that of the closest member of the family:
+the pre-event skew contains more than the asymmetry of a zero-mean announcement jump on a flat diffusion, presumably
+the skew of the background itself.  The median fitted $\pE$ was \EstRegMedPAll, against a median historical share of
+up moves of \EstKPMedPAll{} in the Kou-SEJ-P laws.
+
+\subsection{Standard errors and intervals}\label{app:est-se}
+
+\paragraph{Maximum likelihood of the Kou law.}  The asymptotic standard errors of Table~\ref{tab:est-mle} are the
+square roots of the diagonal of the inverse numerical Hessian of the negative log-likelihood in the natural
+parameters; the Hessian is not computed when an estimate lies on the boundary of the search region.  In small samples
+they understate the sampling variability badly: at $n=80$ the median asymptotic standard error of $\hat\lambda$ was
+\EstMleLamSEEighty{} times the truth, while the Monte Carlo standard deviation was \EstMleLamMCsdEighty{} times the
+truth; at $n=2520$ the two were \EstMleLamSETwoFiveTwenty{} and \EstMleLamMCsdTwoFiveTwenty.
+
+\paragraph{Two-expiry decomposition.}  Write \eqref{eq:twoexp} as $\hat\sigma_J^{2,\Q}=A(\mathrm{IV}_1^2-\mathrm{IV}_2^2)$
+with $A=T_1T_2/(T_2-T_1)$.  A relative error $\epsilon_j$ in the mid of expiration $j$ moves its implied volatility by
+$\delta\mathrm{IV}_j\approx(P_j/\mathcal V_j)\,\epsilon_j$, with $P_j$ the option price and $\mathcal V_j$ its
+Black--Scholes vega; at the money $P_j/\mathcal V_j\approx\mathrm{IV}_j$.  With $\epsilon_1$ and $\epsilon_2$ independent
+and uniform on $[-s/2,s/2]$, so that $\Var\epsilon_j=s^2/12$,
+\begin{equation}\label{eq:twoexp-se}
+\mathrm{SE}\big(\hat\sigma_J^{2,\Q}\big)\approx2A\,\frac{s}{\sqrt{12}}\Big(\sum_{j=1}^2\mathrm{IV}_j^2\,
+\frac{P_j^2}{\mathcal V_j^2}\Big)^{1/2}\approx2A\,\frac{s}{\sqrt{12}}\big(\mathrm{IV}_1^4+\mathrm{IV}_2^4\big)^{1/2}.
+\end{equation}
+When the implied volatilities of the call and the put are averaged, each with its own error, $P_j^2$ is replaced by
+$(C_j^2+P_j^2)/4$, which roughly halves the variance.  In the first row of Table~\ref{tab:est-twoexp},
+\eqref{eq:twoexp-se} gives \EstLinSEFourFive\% of the truth against \EstLinMCFourFive\% in the Monte Carlo study with one
+quote, and \EstLinSETwoFourFive\% against \EstTwoSETwoFourFive\% with two; over the twelve cells of the table the largest
+relative discrepancy was \EstLinMaxDiff\% with one quote and \EstLinMaxDiffTwo\% with two.  The normal approximation
+$\Prob(\hat\sigma_J^{2,\Q}<0)\approx\Phi\bigl(-\sigma_J^2/\mathrm{SE}\bigr)$ also tracks the share of negative estimates
+(\EstLinNegLin\% against \EstLinNegMC\% in the cell where the two differ most).
+
+\paragraph{Event bootstrap.}  For a ratio of pooled means $R=\sum_ia_i/\sum_ib_i$, such as \eqref{eq:premium}, draw
+$b=1,\dots,1000$ assigns the events, ordered by their identifier, the multiplicities $w^{(b)}$ of a multinomial draw with
+$N$ trials and equal probabilities (generator seed 20261014), and $R^{(b)}=\sum_iw_i^{(b)}a_i/\sum_iw_i^{(b)}b_i$; the
+90\% interval is formed by the 5th and 95th percentiles of the draws.  Every subsample (period, tercile, year) is
+bootstrapped on its own.  The intervals for the mean score differences of Table~\ref{tab:est-predictive} are formed the
+same way from the paired per-event differences.  The draws treat events as independent; announcements of the same week
+share market news, and the clustered tests of Section~\ref{sec:results} allow for that dependence.
+Section~\ref{sec:res-design}, the Week-cl.\ columns of Tables~\ref{tab:res-errors}, \ref{tab:res-mc}
+and~\ref{tab:res-predictions}--\ref{tab:res-predictions-b} and the week-clustered rows of Table~\ref{tab:res-premium}
+give intervals that resample announcement weeks, those of the predictions a median of \ResWkWidthRatioHold{} times as
+wide in the holdout.  For the ratios of
+Table~\ref{tab:est-premium-ts}, Panel~A, the draws resample announcement weeks instead: the weeks, sorted by date,
+receive the multinomial multiplicities of a draw with $G$ trials and equal probabilities over the $G$ weeks (same seed),
+and every event the multiplicity of its week.
+
+\subsection{The threshold rule}\label{app:est-threshold}
+
+For Gaussian daily returns $r\sim\mathcal N(0,\sigma_d^2)$ without jumps, the rule of Table~\ref{tab:est-threshold}
+flags $\abs r>\hat\sigma_d$, and $\hat\sigma_d\to\sigma_d$.  With $X$ standard normal, the share of flagged days, the
+mean flagged size and the variance handed to the pricer converge to
+\begin{equation}\label{eq:threshold-limits}
+\begin{gathered}
+\hat\lambda\to2\bigl(1-\Phi(1)\bigr),\qquad
+\frac1{\hat\eta}\to\sigma_d\,\E\big[\abs X\,\big|\,\abs X>1\big]=\sigma_d\,\frac{\varphi(1)}{1-\Phi(1)},\\
+\frac{\hat\sigma_d^2+2\hat\lambda/\hat\eta^2}{\sigma_d^2}\to1+4\bigl(1-\Phi(1)\bigr)\Big(\frac{\varphi(1)}{1-\Phi(1)}\Big)^2,
+\end{gathered}
+\end{equation}
+with $\varphi$ the standard normal density and $\hat p\to\tfrac12$: the limits are $\hat\lambda\to\EstThLamInf$ per day
+(\EstThLamInfYear{} per year), a mean flagged size of \EstThEZ{} daily standard deviations, $\hat\eta\to\EstThEtaInf$
+for a daily standard deviation of \EstDesThSd\%, and a variance ratio of \EstThVarRatioInf{} (a volatility ratio of
+\EstThVolRatioInf).  None of these depends on the data beyond $\sigma_d$: the rule returns a jump component for every
+continuous law.  Figure~\ref{fig:est-threshold} shows its output when the data do contain Kou jumps.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_est_threshold.pdf}
+\caption{The threshold rule of Table~\ref{tab:est-threshold} on daily returns simulated from the Kou law of design~(ii)
+with the jump intensity varied over a grid, for $n=80$ and $n=2520$ returns.  (a)~Reported intensity (mean and
+5--95\% band) against the true intensity; the dotted line is the truth.  (b)~Total daily variance handed to the pricer
+over the true variance.}
+\label{fig:est-threshold}
+\end{figure}
+
+\subsection{Monte Carlo designs}\label{app:est-designs}
+
+The four Monte Carlo studies of this appendix were run with fixed seeds by the script
+\path{code/scripts/estimate_mc.py}, which records the seeds with every result in \path{output/estimation_mc.json}; the
+designs were fixed before any simulation was run.
+
+\emph{Threshold rule} (Table~\ref{tab:est-threshold}, Figure~\ref{fig:est-threshold}): \EstThReps{} replications of
+$n=24$, $80$, $250$ and $2520$ daily returns from (i) a Gaussian law with a daily standard deviation of \EstDesThSd\%;
+(ii) the Kou law with $\sigma=\EstDesKouSigma$, $\lambda=\EstDesKouLamDay$ per day (\EstDesKouLamYear{} per year),
+$p=\EstDesKouP$, $\eta_1=\EstDesKouEtaOne$ and $\eta_2=\EstDesKouEtaTwo$; and (iii) \EstDesAnnGauss{} Gaussian days with
+the standard deviation of (i) plus \EstDesAnnEvents{} announcement days carrying an additional symmetric
+double-exponential jump with a standard deviation of \EstDesAnnSd\%, without Poisson jumps.
+
+\emph{Maximum likelihood of the Kou law} (Table~\ref{tab:est-mle}): \EstMleRepsEighty, \EstMleRepsTwoFifty,
+\EstMleRepsThousand{} and \EstMleRepsTwoFiveTwenty{} replications of $n=80$, $250$, $1000$ and $2520$ daily returns from
+design~(ii), with a drift that sets the mean log return to zero.  The density of a daily return is the FFT inversion of
+the characteristic function \eqref{eq:cf} without the announcement factor, with a free daily drift, on a fixed grid of
+\EstMleNfft{} points with spacing $\EstDesMleGridSpacing\times10^{-4}$, the log density being interpolated linearly at
+the observations; at seven test points the FFT density agreed with direct numerical inversion to a relative error of
+$\EstDesMleDensErr\times10^{-5}$.  The parameters are $(\ln\sigma,\ln\lambda,\mathrm{logit}\,p,\ln(\eta_1-1),\ln\eta_2)$
+and the drift; each fit runs the adaptive simplex method (at most \EstDesMleMaxiter{} iterations) followed by BFGS from
+four starting points (the threshold estimate, few large jumps, moderate jumps, many small jumps) and keeps the best end
+point, inside the search region stated in the notes of the table.  Panel~B repeats the fit on Gaussian returns without
+jumps, with the volatility of (i), and the profile likelihood fixes $\lambda$ on the grid of the table notes and
+re-optimizes the other parameters on ten jump-free samples of 2,520 returns.
+
+\emph{Announcement law} (Table~\ref{tab:est-delaw}, Figure~\ref{fig:est-delaw}): \EstDeReps{} replications of
+$n=8$, $12$, $20$ and $40$ announcement returns (a finer grid for the figure) from
+$\DE(\EstDesDeP,\EstDesDeEtaOne,\EstDesDeEtaTwo)$.  In Panels~C and~D each observed move adds a
+$\mathcal N(0,k\sigma_d^2)$ diffusion with $k=\EstDesContK$ trading days and $\sigma_d=\EstDesContSigmaD\%$ per day.  The
+model-selection panel fits the double exponential (closed form), the Gaussian (location and scale) and the Student $t_4$
+(location and scale) to the same samples, and to samples from a Gaussian truth with the standard deviation of the
+double exponential.
+
+\emph{Two-expiry decomposition} (Table~\ref{tab:est-twoexp}): \EstTwoReps{} replications per cell.  Two at-the-money
+expirations of \EstDesTwoTOne{} and \EstDesTwoTTwo{} trading days, a background volatility of \EstDesTwoSigma{} and an
+interest rate of \EstDesTwoRate; the true implied variances are $\sigma_{\mathrm{bg}}^2+\sigma_J^2/T_j$, the observed
+mid of each expiration is the true price times $1+\epsilon_j$ with $\epsilon_j$ uniform on plus or minus half the
+relative spread, independently across expirations and, in the two-quote columns, across the call and the put, and the
+implied volatility is inverted from the noisy mid.
+
+\subsection{The pooled shape and the per-firm laws of the announcement moves}\label{app:est-pooled}
+
+Panel~B of Table~\ref{tab:est-moves} pools the shape across firms by dividing each move by the root mean square of the
+other moves of the same firm in the same sample.  The standardized moves had fat tails: \EstStdTailAll\% of them exceeded
+three in absolute value, several times the Gaussian share shown in the panel, and a Student $t$ law fitted by maximum
+likelihood had \EstStdNuAll{} degrees of freedom.  Part of this tail weight is the noise of the scale.  A Gaussian move
+divided by the root mean square of $m$ other Gaussian moves has a Student $t$ law with $m$ degrees of freedom, and every
+firm of the panel has at least eight events, so the noise of the scale alone would produce at least seven degrees of
+freedom.  The fitted value lies below that bound: the moves have fat tails of their own, or the announcement variance of
+a firm changes over time, which has the same effect on the pooled law.  Against a Gaussian with the same mean and
+variance, the Laplace law gained \EstStdLapGainAll{} nats per move, the Student $t$ law \EstStdTGainAll, the double
+exponential with the pooled sign split \EstStdDEGainAll{} and the double exponential with diffusion \EstStdDENGainAll{}
+(Figure~\ref{fig:est-moves}, panel~a).  The pooled law was slightly negatively skewed (skewness \EstStdSkewAll), with mean
+up moves \EstStdUpDownAll{} times as large as mean down moves.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_est_moves.pdf}
+\caption{Announcement moves, 2020--2025 (primary-sample events).  (a)~Density of the standardized moves
+$u=x/\mathrm{RMS}_{f,-i}$ of Table~\ref{tab:est-moves}, Panel~B (all events), on a log scale, with the Gaussian,
+Laplace, Student $t$ and sign-split double-exponential laws fitted to them.  (b)~Share of positive moves of the firms
+with at least twelve events, against its distribution under a common probability of an up move (binomial
+simulation with the firms' event counts and the pooled share).}
+\label{fig:est-moves}
+\end{figure}
+
+Panel~C fits one law per firm, for the firms with at least twelve announcements in the primary sample (eight in the
+development sample, which has at most eight per firm).  The Akaike criterion picked the Gaussian for
+\EstFirmsAICGaussAll\% of the \EstFirmsAICAllN{} firms, the double exponential for \EstFirmsAICDEAll\% and the Student
+$t_4$ for \EstFirmsAICTAll\%.  For one firm the pick says little about the true shape: when the truth is double
+exponential, the criterion picks it in only \EstAicDEtrueDETwenty\% of the samples of twenty moves
+(Appendix~\ref{app:est-accuracy}).  Across firms the shares can be compared with those a known law would produce.  The
+row of Panel~C marked $\dagger$ draws, for every firm of the panel, \EstFirmsSimReps{} samples of the firm's own number
+of moves from the double-exponential law of Table~\ref{tab:est-delaw}, or from a Gaussian law with mean zero and the
+same standard deviation, each move with Gaussian diffusion noise that gives the firm's own diffusion share of the mean
+squared move (median \EstFirmsSimDiffShareDev\% in the development and \EstFirmsSimDiffShareHold\% in the holdout
+sample), applies the same criterion and reports the share of double-exponential picks; this simulation was added after
+the specification freeze.  In the development
+sample a double-exponential law would give \EstFirmsSimDEtrueDEDev\% double-exponential, \EstFirmsSimDEtrueGaussDev\%
+Gaussian and \EstFirmsSimDEtrueTDev\% $t_4$ picks and a Gaussian law \EstFirmsSimGtrueDEDev\%, \EstFirmsSimGtrueGaussDev\%
+and \EstFirmsSimGtrueTDev\%, against \EstFirmsAICOneDEDev\%, \EstFirmsAICOneGaussDev\% and \EstFirmsAICOneTDev\% observed,
+close to the double-exponential values.
+In the holdout the two laws would give \EstFirmsSimDEtrueDEHold\%, \EstFirmsSimDEtrueGaussHold\% and
+\EstFirmsSimDEtrueTHold\% and \EstFirmsSimGtrueDEHold\%, \EstFirmsSimGtrueGaussHold\% and \EstFirmsSimGtrueTHold\%,
+against \EstFirmsAICOneDEHold\%, \EstFirmsAICOneGaussHold\% and \EstFirmsAICOneTHold\% observed: with twelve or more
+announcements per firm, the picks resemble those of a Gaussian law more than those of a double-exponential one.  The share
+of positive moves varied across firms by little more than binomial sampling noise around a common share of
+\EstSignPbarAll: the ratio of the cross-firm variance of the share to its binomial variance was \EstSignDispAll{}
+($p$-value \EstSignDispPAll{} for homogeneity), and \EstSignDispDev{} in the development sample ($p$-value
+\EstSignDispPDev; Figure~\ref{fig:est-moves}, panel~b).  The maximum-likelihood fit of the double exponential with
+diffusion ended on a parameter bound for \EstFirmsMLBoundDev\% of the development firms and \EstFirmsMLBoundHold\% of the
+holdout firms.
+
+\subsection{Firm-level laws}\label{app:est-firms}
+
+Table~\ref{tab:est-firms} reports the announcement laws of the twenty firms with the most announcements in the primary
+sample.
+Across all firms with the maximum-likelihood fit, the standard deviations implied by the pricing estimator and by the
+fit with diffusion had a correlation of \EstFirmsSdCorrAll, so the two estimators agree on the scale.  In the table
+they differ most for FITB, whose moves are small relative to the diffusion between the snapshots: its corrected
+announcement volatility is well below the root mean square of its raw moves, and the two estimators treat the
+diffusion differently (a variance correction against an explicit convolution).  The last column is the firm's own
+premium ratio \eqref{eq:premium}.  For firms with small announcement moves the mean of $z_i^2$ is close to zero and the
+ratio is unstable, which is one reason Section~\ref{sec:est-premium} reports pooled ratios.
+
+\input{tables/est_firms}
+
+\ifdefined\FloatBarrier\FloatBarrier\fi

@@ -1,0 +1,68 @@
+% Written by code/scripts/estimate_firms.py -- do not edit by hand
+\begin{table}[tbp]
+\centering
+\caption{The earnings variance premium: option-implied over realized announcement variance, 2020--2025.}
+\label{tab:est-premium}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrlrlrl}
+\toprule
+ & \multicolumn{2}{c}{Development 2020--2021} & \multicolumn{2}{c}{Holdout 2022--2025} & \multicolumn{2}{c}{All} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+ & $n$ & ratio [90\% CI] & $n$ & ratio [90\% CI] & $n$ & ratio [90\% CI] \\
+\midrule
+\multicolumn{7}{l}{\emph{A. Ratio $\overline{\sigma_J^{2,Q}}/\overline{z^2}$, all events of the sample}} \\
+all events & 8,226 & 1.70 [1.60, 1.82] & 13,009 & 1.14 [1.09, 1.19] & 21,235 & 1.31 [1.27, 1.36] \\
+\quad trading clock$^{\dagger}$ & 8,226 & 1.52 [1.42, 1.63] & 13,009 & 1.06 [1.01, 1.11] & 21,235 & 1.20 [1.15, 1.24] \\
+\addlinespace[1pt]
+\multicolumn{7}{l}{\emph{B. By VIX tercile at the pre-event snapshot}} \\
+low & 2,747 & 1.14 [1.01, 1.31] & 5,347 & 1.13 [1.05, 1.20] & 8,094 & 1.13 [1.07, 1.20] \\
+middle & 2,748 & 1.79 [1.63, 1.96] & 5,107 & 1.13 [1.06, 1.22] & 7,855 & 1.29 [1.22, 1.36] \\
+high & 2,731 & 2.16 [1.96, 2.39] & 2,555 & 1.19 [1.08, 1.32] & 5,286 & 1.61 [1.50, 1.74] \\
+\addlinespace[1pt]
+\multicolumn{7}{l}{\emph{C. By tercile of the firm's mean absolute past move}} \\
+low & 2,291 & 2.10 [1.81, 2.40] & 3,653 & 1.39 [1.27, 1.54] & 5,944 & 1.65 [1.52, 1.80] \\
+middle & 2,301 & 1.73 [1.48, 2.02] & 5,565 & 1.25 [1.18, 1.34] & 7,866 & 1.35 [1.27, 1.44] \\
+high & 2,301 & 1.78 [1.64, 1.93] & 3,581 & 1.04 [0.97, 1.10] & 5,882 & 1.22 [1.15, 1.28] \\
+\addlinespace[1pt]
+\multicolumn{7}{l}{\emph{D. By tercile of the share price}} \\
+low & 2,706 & 1.71 [1.54, 1.90] & 3,605 & 1.21 [1.11, 1.32] & 6,311 & 1.38 [1.30, 1.48] \\
+middle & 2,747 & 2.02 [1.85, 2.21] & 4,369 & 1.22 [1.14, 1.31] & 7,116 & 1.44 [1.36, 1.53] \\
+high & 2,773 & 1.36 [1.22, 1.51] & 5,035 & 0.98 [0.93, 1.05] & 7,808 & 1.08 [1.02, 1.13] \\
+\addlinespace[1pt]
+\multicolumn{7}{l}{\emph{E. By calendar year}} \\
+2020 & 4,154 & 1.88 [1.72, 2.06] &  &  & 4,154 & 1.88 [1.72, 2.06] \\
+2021 & 4,072 & 1.47 [1.32, 1.61] &  &  & 4,072 & 1.47 [1.32, 1.61] \\
+2022 &  &  & 4,125 & 1.14 [1.05, 1.24] & 4,125 & 1.14 [1.05, 1.24] \\
+2023 &  &  & 4,207 & 1.05 [0.97, 1.13] & 4,207 & 1.05 [0.97, 1.13] \\
+2024 &  &  & 3,492 & 1.22 [1.14, 1.32] & 3,492 & 1.22 [1.14, 1.32] \\
+2025 (to 22 Apr.) &  &  & 1,185 & 1.23 [1.09, 1.40] & 1,185 & 1.23 [1.09, 1.40] \\
+\addlinespace[1pt]
+\multicolumn{7}{l}{\emph{F. Option-implied versus historical (events with $n_{\mathrm{past}}\ge4$)}} \\
+$\overline{\sigma_J^{2,Q}}/\overline{\sigma_J^{2,\mathrm{hist}}}$ & 2,997 & 0.90 [0.86, 0.95] & 11,933 & 1.30 [1.27, 1.33] & 14,930 & 1.22 [1.19, 1.24] \\
+$\overline{\sigma_J^{2,\mathrm{hist}}}/\overline{z^2}$ & 2,997 & 1.50 [1.34, 1.67] & 11,933 & 0.88 [0.85, 0.92] & 14,930 & 0.97 [0.93, 1.00] \\
+$\overline{\sigma_J^{2,Q}}/\overline{z^2}$ & 2,997 & 1.35 [1.21, 1.51] & 11,933 & 1.15 [1.10, 1.20] & 14,930 & 1.18 [1.13, 1.22] \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\par\noindent\emph{G. Expected absolute announcement move}\par\smallskip
+\begin{tabular}{lrrr}
+\toprule
+Median (\%) & Development 2020--2021 & Holdout 2022--2025 & All \\
+\midrule
+events & 2,603 & 11,483 & 14,086 \\
+realized $|x|$ & 3.35 & 4.40 & 4.21 \\
+ATM straddle / spot, nearest expiration & 7.80 & 8.01 & 7.97 \\
+option-implied $\E|Z|$, Gaussian: $\sigma_J^{Q}\sqrt{2/\pi}$ & 4.86 & 5.54 & 5.40 \\
+option-implied $\E|Z|$, firm $\DE$ shape & 4.54 & 5.12 & 5.02 \\
+historical mean $|x|$ of prior moves & 5.24 & 4.97 & 5.01 \\
+historical $\E|Z|$, Kou-SEJ-P law & 3.74 & 3.94 & 3.91 \\
+median of implied / historical (ratio) & 0.88 & 1.07 & 1.04 \\
+share with implied $>$ historical (\%) & 38.9 & 57.2 & 53.8 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}\footnotesize
+Ratio of the mean option-implied announcement variance $\sigma_J^{2,Q}$ (two-expiry decomposition at the pre-event snapshot, negative values kept) to the mean diffusion-corrected realized second moment $z^2=x^2-\sigma_{\mathrm{HV}}^2d/252$, over primary-sample events with both defined; under a flat background term structure a ratio above one is an earnings variance risk premium (a statement about the risk-neutral and physical announcement laws, not about mispricing).  The maturities of the decomposition are in calendar time, as in the priced models; $^{\dagger}$the trading-clock row counts them in NYSE trading days over 252 with the same total variances $\mathrm{IV}_j^2\,\mathrm{DTE}_j/365$ (post-freeze, exploratory; by VIX tercile, with week-clustered intervals and with two placebo decompositions in Table~\ref{tab:est-premium-ts}).  90\% intervals: 5th and 95th percentiles of 1,000 event-bootstrap draws (seed 20261014), each subsample bootstrapped on its own.  Terciles use the cut points of the development sample.  Data screens: the primary sample leaves out the events whose parity-implied spot fails the spot-consistency screen of Section~\ref{sec:data-spot}; of the remaining moves of firms with at least 8 primary-sample moves, none is larger than 20 times the root mean square of the same firm's other primary-sample moves.  F: $\sigma_J^{2,\mathrm{hist}}$ is the mean squared prior announcement move (DJ-hist), over every prior move as in the pricing models.  G: medians over events where every measure is defined; the straddle measure includes the diffusion to expiration.  Written by \texttt{code/scripts/estimate\_firms.py}; numbers in \texttt{output/estimation\_firms.json}.
+\end{minipage}
+\end{table}

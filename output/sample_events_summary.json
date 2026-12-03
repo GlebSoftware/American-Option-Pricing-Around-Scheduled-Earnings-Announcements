@@ -1,0 +1,867 @@
+{
+  "generated_utc": "2026-10-15T18:56:18Z",
+  "parameters": {
+    "window": [
+      "2020-01-22",
+      "2025-04-22"
+    ],
+    "dev_end": "2021-12-31",
+    "cluster_days": 30,
+    "max_lag_tdays": 3,
+    "dte_min": 5,
+    "dte_max": 45,
+    "weekly_max_days_after_E": 7,
+    "hv_window_tdays": 120,
+    "hv_max_gap_tdays": 10,
+    "event_pad_tdays": 1,
+    "min_past_for_dj_hist": 4,
+    "projection_step_days": 91
+  },
+  "splits_deduplicated_rows_dropped": 28,
+  "option_symbols_in_database": 2183,
+  "calendar_funnel": {
+    "calendar_rows": 95112,
+    "calendar_symbols": 6875,
+    "rows_option_symbols": 38363,
+    "option_symbols_with_rows": 2088,
+    "rows_weekend_dropped": 14,
+    "rows_in_window_before_collapse": 36801,
+    "clusters_total": 38091,
+    "clusters_with_more_than_one_row": 57,
+    "clusters_where_chosen_not_last": 0,
+    "events_in_window": 36543,
+    "events_symbols": 2085,
+    "events_when_imputed": 2590,
+    "events_bmo": 15917,
+    "events_amc": 20626,
+    "events_duplicated_across_tickers": 0,
+    "events_dropped_as_cross_ticker_duplicates": 0,
+    "events_after_duplicate_removal": 36543,
+    "events_in_2024_07_29_gap": 1032,
+    "events_in_2024_07_29_gap_unmatched": 1005,
+    "events_matched": 29127,
+    "events_unmatched_by_reason": {
+      "no snapshot within 3 trading days on either side": 6554,
+      "no post-event snapshot": 554,
+      "no pre-event snapshot": 308
+    }
+  },
+  "renames_accepted": [
+    {
+      "old": "FB",
+      "new": "META",
+      "note": "Meta Platforms, ticker change 2022-06-09",
+      "old_last_snapshot": "2022-06-08",
+      "new_first_snapshot": "2022-07-01",
+      "firm_effective_date": "2022-06-09"
+    },
+    {
+      "old": "JEC",
+      "new": "J",
+      "note": "Jacobs Engineering -> Jacobs Solutions, 2019-12-10",
+      "old_last_snapshot": "2019-12-06",
+      "new_first_snapshot": "2020-01-03",
+      "firm_effective_date": "2019-12-07"
+    },
+    {
+      "old": "ANTM",
+      "new": "ELV",
+      "note": "Anthem -> Elevance Health, 2022-06-28",
+      "old_last_snapshot": "2022-06-27",
+      "new_first_snapshot": "2022-08-01",
+      "firm_effective_date": "2022-06-28"
+    },
+    {
+      "old": "CTL",
+      "new": "LUMN",
+      "note": "CenturyLink -> Lumen Technologies, 2020-09-18",
+      "old_last_snapshot": "2020-09-16",
+      "new_first_snapshot": "2020-10-02",
+      "firm_effective_date": "2020-09-17"
+    },
+    {
+      "old": "WLTW",
+      "new": "WTW",
+      "note": "Willis Towers Watson, 2022-01-05",
+      "old_last_snapshot": "2022-01-07",
+      "new_first_snapshot": "2022-02-02",
+      "firm_effective_date": "2022-01-08"
+    },
+    {
+      "old": "FBHS",
+      "new": "FBIN",
+      "note": "Fortune Brands Home & Security -> Fortune Brands Innovations, 2022-12-15",
+      "old_last_snapshot": "2022-12-14",
+      "new_first_snapshot": "2023-01-04",
+      "firm_effective_date": "2022-12-15"
+    },
+    {
+      "old": "TBK",
+      "new": "TFIN",
+      "note": "Triumph Bancorp -> Triumph Financial, 2022-12-01",
+      "old_last_snapshot": "2022-11-30",
+      "new_first_snapshot": "2023-01-04",
+      "firm_effective_date": "2022-12-01"
+    },
+    {
+      "old": "PKI",
+      "new": "RVTY",
+      "note": "PerkinElmer -> Revvity, 2023-05-16 (vendor gap 2023-05..2023-11)",
+      "old_last_snapshot": "2023-05-15",
+      "new_first_snapshot": "2023-11-09",
+      "firm_effective_date": "2023-05-16"
+    },
+    {
+      "old": "ABC",
+      "new": "COR",
+      "note": "AmerisourceBergen -> Cencora, 2023-08-30 (COR re-used: CoreSite until 2021-12)",
+      "old_last_snapshot": "2023-08-28",
+      "new_first_snapshot": "2019-05-24",
+      "firm_effective_date": "2023-08-29"
+    },
+    {
+      "old": "FISV",
+      "new": "FI",
+      "note": "Fiserv, 2023-06-06 (vendor gap 2023-06..2023-11)",
+      "old_last_snapshot": "2023-06-02",
+      "new_first_snapshot": "2023-11-08",
+      "firm_effective_date": "2023-06-03"
+    },
+    {
+      "old": "FLT",
+      "new": "CPAY",
+      "note": "FleetCor -> Corpay, 2024-03-25",
+      "old_last_snapshot": "2024-03-22",
+      "new_first_snapshot": "2024-04-01",
+      "firm_effective_date": "2024-03-23"
+    },
+    {
+      "old": "GPS",
+      "new": "GAP",
+      "note": "Gap Inc., 2024-08-22",
+      "old_last_snapshot": "2024-08-21",
+      "new_first_snapshot": "2024-09-04",
+      "firm_effective_date": "2024-08-22"
+    },
+    {
+      "old": "VIAC",
+      "new": "PARA",
+      "note": "ViacomCBS -> Paramount Global, 2022-02-16",
+      "old_last_snapshot": "2022-02-16",
+      "new_first_snapshot": "2022-03-02",
+      "firm_effective_date": "2022-02-17"
+    },
+    {
+      "old": "BLL",
+      "new": "BALL",
+      "note": "Ball Corporation, 2022-05",
+      "old_last_snapshot": "2022-05-09",
+      "new_first_snapshot": "2022-06-01",
+      "firm_effective_date": "2022-05-10"
+    },
+    {
+      "old": "RE",
+      "new": "EG",
+      "note": "Everest Re -> Everest Group, 2023-07",
+      "old_last_snapshot": "2023-07-07",
+      "new_first_snapshot": "2023-11-08",
+      "firm_effective_date": "2023-07-08"
+    },
+    {
+      "old": "CDAY",
+      "new": "DAY",
+      "note": "Ceridian -> Dayforce, 2024-02-01",
+      "old_last_snapshot": "2024-01-31",
+      "new_first_snapshot": "2024-03-01",
+      "firm_effective_date": "2024-02-01"
+    },
+    {
+      "old": "PEAK",
+      "new": "DOC",
+      "note": "Healthpeak (acquirer, 77%) took the DOC ticker 2024-03-04 (DOC re-used: Physicians Realty before)",
+      "old_last_snapshot": "2024-03-01",
+      "new_first_snapshot": "2020-06-01",
+      "firm_effective_date": "2024-03-02"
+    },
+    {
+      "old": "HCP",
+      "new": "PEAK",
+      "note": "HCP Inc. -> Healthpeak, 2019-10-30",
+      "old_last_snapshot": "2019-11-01",
+      "new_first_snapshot": "2019-12-06",
+      "firm_effective_date": "2019-11-02"
+    },
+    {
+      "old": "NLOK",
+      "new": "GEN",
+      "note": "NortonLifeLock -> Gen Digital, 2022-11-08",
+      "old_last_snapshot": "2022-11-07",
+      "new_first_snapshot": "2022-12-02",
+      "firm_effective_date": "2022-11-08"
+    },
+    {
+      "old": "SYMC",
+      "new": "NLOK",
+      "note": "Symantec -> NortonLifeLock, 2019-11-05",
+      "old_last_snapshot": "2019-11-01",
+      "new_first_snapshot": "2019-12-06",
+      "firm_effective_date": "2019-11-02"
+    },
+    {
+      "old": "CREE",
+      "new": "WOLF",
+      "note": "Cree -> Wolfspeed, 2021-10-04",
+      "old_last_snapshot": "2021-10-01",
+      "new_first_snapshot": "2021-11-01",
+      "firm_effective_date": "2021-10-02"
+    },
+    {
+      "old": "AAXN",
+      "new": "AXON",
+      "note": "Axon Enterprise ticker change, 2021-01",
+      "old_last_snapshot": "2021-01-25",
+      "new_first_snapshot": "2021-02-01",
+      "firm_effective_date": "2021-01-26"
+    },
+    {
+      "old": "HFC",
+      "new": "DINO",
+      "note": "HollyFrontier -> HF Sinclair (holding company, 73%), 2022-03-14",
+      "old_last_snapshot": "2022-03-14",
+      "new_first_snapshot": "2022-04-01",
+      "firm_effective_date": "2022-03-15"
+    },
+    {
+      "old": "BHGE",
+      "new": "BKR",
+      "note": "Baker Hughes, 2019-10-18",
+      "old_last_snapshot": "2019-10-11",
+      "new_first_snapshot": "2019-11-08",
+      "firm_effective_date": "2019-10-12"
+    },
+    {
+      "old": "MLHR",
+      "new": "MLKN",
+      "note": "Herman Miller -> MillerKnoll, 2021-11-01",
+      "old_last_snapshot": "2021-10-29",
+      "new_first_snapshot": "2021-11-01",
+      "firm_effective_date": "2021-10-30"
+    },
+    {
+      "old": "RCII",
+      "new": "UPBD",
+      "note": "Rent-A-Center -> Upbound Group, 2023-02-27",
+      "old_last_snapshot": "2023-02-24",
+      "new_first_snapshot": "2023-03-01",
+      "firm_effective_date": "2023-02-25"
+    },
+    {
+      "old": "NYCB",
+      "new": "FLG",
+      "note": "New York Community Bancorp -> Flagstar Financial, 2024-10-28",
+      "old_last_snapshot": "2024-10-25",
+      "new_first_snapshot": "2024-11-04",
+      "firm_effective_date": "2024-10-26"
+    },
+    {
+      "old": "PNM",
+      "new": "TXNM",
+      "note": "PNM Resources -> TXNM Energy, 2024-08-12",
+      "old_last_snapshot": "2024-07-29",
+      "new_first_snapshot": "2024-08-12",
+      "firm_effective_date": "2024-07-30"
+    },
+    {
+      "old": "BCOR",
+      "new": "AVTA",
+      "note": "Blucora -> Avantax, 2023-01-26",
+      "old_last_snapshot": "2023-01-25",
+      "new_first_snapshot": "2023-02-01",
+      "firm_effective_date": "2023-01-26"
+    },
+    {
+      "old": "CRY",
+      "new": "AORT",
+      "note": "CryoLife -> Artivion, 2022-01-24",
+      "old_last_snapshot": "2022-01-21",
+      "new_first_snapshot": "2022-02-02",
+      "firm_effective_date": "2022-01-22"
+    },
+    {
+      "old": "WTR",
+      "new": "WTRG",
+      "note": "Aqua America -> Essential Utilities, 2020-02-03",
+      "old_last_snapshot": "2020-01-31",
+      "new_first_snapshot": "2020-03-02",
+      "firm_effective_date": "2020-02-01"
+    },
+    {
+      "old": "SGMS",
+      "new": "LNW",
+      "note": "Scientific Games -> Light & Wonder, 2022-04-28",
+      "old_last_snapshot": "2022-04-27",
+      "new_first_snapshot": "2022-06-01",
+      "firm_effective_date": "2022-04-28"
+    },
+    {
+      "old": "CTRP",
+      "new": "TCOM",
+      "note": "Ctrip -> Trip.com, 2019-11-05",
+      "old_last_snapshot": "2019-11-01",
+      "new_first_snapshot": "2019-12-06",
+      "firm_effective_date": "2019-11-02"
+    },
+    {
+      "old": "IRET",
+      "new": "CSR",
+      "note": "Investors Real Estate Trust -> Centerspace, 2020-12",
+      "old_last_snapshot": "2020-12-18",
+      "new_first_snapshot": "2020-12-31",
+      "firm_effective_date": "2020-12-19"
+    },
+    {
+      "old": "INT",
+      "new": "WKC",
+      "note": "World Fuel Services -> World Kinect, 2023-06 (vendor gap 2023-06..2023-11)",
+      "old_last_snapshot": "2023-06-14",
+      "new_first_snapshot": "2023-11-09",
+      "firm_effective_date": "2023-06-15"
+    },
+    {
+      "old": "ETH",
+      "new": "ETD",
+      "note": "Ethan Allen ticker change, 2021-08",
+      "old_last_snapshot": "2021-08-13",
+      "new_first_snapshot": "2021-09-01",
+      "firm_effective_date": "2021-08-14"
+    },
+    {
+      "old": "ADS",
+      "new": "BFH",
+      "note": "Alliance Data Systems -> Bread Financial, 2022-03-23",
+      "old_last_snapshot": "2022-04-01",
+      "new_first_snapshot": "2022-05-02",
+      "firm_effective_date": "2022-04-02"
+    },
+    {
+      "old": "WYND",
+      "new": "TNL",
+      "note": "Wyndham Destinations -> Travel + Leisure, 2021-02-18",
+      "old_last_snapshot": "2021-02-12",
+      "new_first_snapshot": "2021-03-01",
+      "firm_effective_date": "2021-02-13"
+    }
+  ],
+  "renames_rejected": [
+    {
+      "old": "ROLL",
+      "new": "RBC",
+      "note": "RBC Bearings ticker change ROLL -> RBC, 2021-11-01 (RBC re-used: Regal Beloit before)",
+      "reason": "ticker not in the options database"
+    }
+  ],
+  "renames_excluded_by_design": [
+    {
+      "old": "LB",
+      "new": "BBWI",
+      "reason": "spin-off of Victoria's Secret on the renaming day"
+    },
+    {
+      "old": "UTX",
+      "new": "RTX",
+      "reason": "spin-offs of Carrier and Otis plus merger with Raytheon"
+    },
+    {
+      "old": "RTN",
+      "new": "RTX",
+      "reason": "merger"
+    },
+    {
+      "old": "DISCA",
+      "new": "WBD",
+      "reason": "merger, Discovery holders 29%"
+    },
+    {
+      "old": "MYL",
+      "new": "VTRS",
+      "reason": "merger with Upjohn, Mylan holders 43%"
+    },
+    {
+      "old": "BCEI",
+      "new": "CIVI",
+      "reason": "merger of near-equals"
+    },
+    {
+      "old": "BBT",
+      "new": "TFC",
+      "reason": "merger of near-equals"
+    },
+    {
+      "old": "COG",
+      "new": "CTRA",
+      "reason": "merger of near-equals"
+    },
+    {
+      "old": "IR",
+      "new": "TT",
+      "reason": "spin-off; the IR ticker passed to Gardner Denver"
+    },
+    {
+      "old": "ARNC",
+      "new": "HWM",
+      "reason": "spin-off of the new Arconic"
+    },
+    {
+      "old": "AAN",
+      "new": "PRG",
+      "reason": "spin-off of the new Aaron's"
+    },
+    {
+      "old": "DISH",
+      "new": "SATS",
+      "reason": "merger"
+    },
+    {
+      "old": "WRK",
+      "new": "SW",
+      "reason": "merger"
+    },
+    {
+      "old": "VIAB",
+      "new": "VIAC",
+      "reason": "merger"
+    },
+    {
+      "old": "INFO",
+      "new": "SPGI",
+      "reason": "merger"
+    },
+    {
+      "old": "RBC",
+      "new": "RRX",
+      "reason": "merger, Regal holders 61%"
+    },
+    {
+      "old": "TOT",
+      "new": "TTE",
+      "reason": "new ticker not in the database"
+    },
+    {
+      "old": "RDS.A",
+      "new": "SHEL",
+      "reason": "new ticker not in the database"
+    },
+    {
+      "old": "SNE",
+      "new": "SONY",
+      "reason": "new ticker not in the database"
+    },
+    {
+      "old": "SQ",
+      "new": "XYZ",
+      "reason": "neither ticker in the database"
+    }
+  ],
+  "reuse_splits": {
+    "COR": "2023-08-29",
+    "DOC": "2024-03-02",
+    "IR": "2020-03-02",
+    "ARNC": "2020-04-01",
+    "AAN": "2020-12-01",
+    "RBC": "2021-11-01",
+    "CHK": "2021-02-10",
+    "VAL": "2021-05-01"
+  },
+  "spot_screen": {
+    "rule": "a parity spot fails when it lies more than a factor 3 above both the previous and the next parity spot of the same ticker (within one firm identity) or more than that factor below both: min(|ln(S/S_prev)|, |ln(S/S_next)|) > ln 3 with log ratios of the same sign; the first and last spot of a series are not tested",
+    "factor": 3.0,
+    "log_threshold": 1.0986122886681098,
+    "spots": 1248307,
+    "spots_tested": 1243993,
+    "spots_failing": 3,
+    "stat_quantiles": {
+      "0.5": 0.00030019253492020607,
+      "0.9": 0.02103585186283141,
+      "0.99": 0.05869307064612893,
+      "0.999": 0.1261070098619854,
+      "0.9999": 0.2683024729432336
+    },
+    "stat_counts_above": {
+      "0.1": 2488,
+      "0.2": 292,
+      "0.3": 99,
+      "0.5": 16,
+      "0.693147": 5,
+      "1.09861": 3,
+      "1.5": 1
+    },
+    "largest_passing_stat": 0.929468006909942,
+    "largest_passing_factor": 2.533161194839227,
+    "smallest_failing_stat": 1.333924300616997,
+    "smallest_failing_factor": 3.7959104908792445,
+    "largest_passing_spots": [
+      {
+        "symbol": "GNW",
+        "date": "2021-09-20",
+        "S": 1.3549321923938786,
+        "S_prev": 3.4648043880634325,
+        "S_next": 3.4322616514106112,
+        "stat": 0.929468006909942,
+        "n_pairs_valid": 2,
+        "dispersion": 0.3099719390708515
+      },
+      {
+        "symbol": "OAS",
+        "date": "2020-04-22",
+        "S": 0.31239274739550604,
+        "S_prev": 1.5843930353070186,
+        "S_next": 0.6249568505563657,
+        "stat": 0.6934214063106617,
+        "n_pairs_valid": 2,
+        "dispersion": 0.07979858198215398
+      },
+      {
+        "symbol": "LL",
+        "date": "2020-03-16",
+        "S": 2.6479456276396727,
+        "S_prev": 6.061772237840166,
+        "S_next": 4.999892604387448,
+        "stat": 0.6356323285856645,
+        "n_pairs_valid": 3,
+        "dispersion": 0.43414378057024394
+      },
+      {
+        "symbol": "GES",
+        "date": "2020-03-18",
+        "S": 3.8123520572264695,
+        "S_prev": 7.2998082218051925,
+        "S_next": 6.9748158932356255,
+        "stat": 0.6040595956053333,
+        "n_pairs_valid": 2,
+        "dispersion": 0.006566255108692028
+      },
+      {
+        "symbol": "BBBY",
+        "date": "2023-02-06",
+        "S": 4.8823640727059505,
+        "S_prev": 2.6905833580010925,
+        "S_next": 2.2199202362945205,
+        "stat": 0.5958715118765145,
+        "n_pairs_valid": 8,
+        "dispersion": 0.013455402798779981
+      }
+    ],
+    "failing_spots": [
+      {
+        "symbol": "FCPT",
+        "firm_id": "FCPT",
+        "date": "2021-02-19",
+        "S": 107.8725835894492,
+        "S_prev": 28.1993835692437,
+        "date_prev": "2021-02-17",
+        "S_next": 28.09943493731231,
+        "date_next": "2021-02-22",
+        "stat": 1.3416506305964266,
+        "n_pairs_valid": 8,
+        "dispersion": 0.758515659266443,
+        "strikes_atm": [
+          25.0,
+          110.0
+        ],
+        "expiration_used": "2021-03-19",
+        "same_spot_symbols": ""
+      },
+      {
+        "symbol": "SR",
+        "firm_id": "SR",
+        "date": "2021-02-05",
+        "S": 388.0570849426879,
+        "S_prev": 61.84746853892532,
+        "date_prev": "2021-02-03",
+        "S_next": 64.39679458904763,
+        "date_next": "2021-02-08",
+        "stat": 1.7960885965326576,
+        "n_pairs_valid": 19,
+        "dispersion": 5.1677186688020044e-05,
+        "strikes_atm": [
+          380.0,
+          395.0
+        ],
+        "expiration_used": "2021-02-19",
+        "same_spot_symbols": "SPY"
+      },
+      {
+        "symbol": "SSD",
+        "firm_id": "SSD",
+        "date": "2021-03-03",
+        "S": 381.29415456538976,
+        "S_prev": 100.44866850300015,
+        "date_prev": "2021-03-01",
+        "S_next": 99.99854247693445,
+        "date_next": "2021-03-05",
+        "stat": 1.333924300616997,
+        "n_pairs_valid": 20,
+        "dispersion": 3.873614269248362e-05,
+        "strikes_atm": [
+          374.0,
+          389.0
+        ],
+        "expiration_used": "2021-03-17",
+        "same_spot_symbols": "SPY"
+      }
+    ],
+    "reverting_runs_2_to_5_snapshots": [],
+    "events_failing": [
+      {
+        "event_id": 9855,
+        "symbol": "FCPT",
+        "E": "2021-02-17",
+        "d_pre": "2021-02-17",
+        "d_post": "2021-02-19",
+        "side": "post",
+        "S_pre": 28.1993835692437,
+        "S_post": 107.8725835894492,
+        "stat_pre": 0.0,
+        "stat_post": 1.3416506305964266,
+        "parity_ok": false,
+        "is_dev": true
+      },
+      {
+        "event_id": 24202,
+        "symbol": "SR",
+        "E": "2021-02-04",
+        "d_pre": "2021-02-03",
+        "d_post": "2021-02-05",
+        "side": "post",
+        "S_pre": 61.84746853892532,
+        "S_post": 388.0570849426879,
+        "stat_pre": 0.0,
+        "stat_post": 1.7960885965326576,
+        "parity_ok": true,
+        "is_dev": true
+      }
+    ],
+    "events_failing_n": 2,
+    "events_failing_with_parity_ok": 1,
+    "sigma_hv_changed": [
+      {
+        "event_id": 24299,
+        "symbol": "SSD",
+        "E": "2021-04-26",
+        "sigma_hv": 0.2543164468386784,
+        "sigma_hv_without_screen": 3.2635444639025306,
+        "n_returns": 34,
+        "n_returns_without_screen": 35
+      },
+      {
+        "event_id": 24300,
+        "symbol": "SSD",
+        "E": "2021-07-26",
+        "sigma_hv": 0.20300381446274046,
+        "sigma_hv_without_screen": 3.4929725931201947,
+        "n_returns": 34,
+        "n_returns_without_screen": 35
+      }
+    ],
+    "events_removed_from_primary_sample": [
+      {
+        "event_id": 24202,
+        "symbol": "SR",
+        "E": "2021-02-04"
+      }
+    ]
+  },
+  "parity": {
+    "matched_events": 29127,
+    "with_spot_both": 27274,
+    "ok_adjusted_rule": 23852,
+    "ok_plain_1pct_rule": 15479,
+    "ok_adjusted_not_plain": 8373,
+    "ok_plain_not_adjusted": 0,
+    "median_half_spread_atm_pre": 0.40416666666666673,
+    "median_tol_over_S_pre": 0.013174039987953684
+  },
+  "dj": {
+    "available": 27839,
+    "negative_sigma_J2": 2113
+  },
+  "hv_series_rows": 1037728,
+  "hv_series_rows_failing_screen": 2,
+  "hv": {
+    "available": 28213,
+    "median_sigma_hv": 0.3282454075332022,
+    "median_n_returns": 54.0,
+    "events_with_projected_windows": 2000,
+    "events_window_before_calendar_start": 2768
+  },
+  "tercile_cuts_dev": {
+    "tercile_price": {
+      "q1": 36.612335616798646,
+      "q2": 89.14476043546769,
+      "n_dev": 8407
+    },
+    "tercile_past_move": {
+      "q1": 0.037019051177516596,
+      "q2": 0.06514022334525633,
+      "n_dev": 6930
+    },
+    "tercile_vix": {
+      "q1": 17.97,
+      "q2": 24.52,
+      "n_dev": 8407
+    },
+    "tercile_spread": {
+      "q1": 0.171990171990172,
+      "q2": 0.318181818181818,
+      "n_dev": 8407
+    }
+  },
+  "funnel": {
+    "cleaned_events": {
+      "all": 36543,
+      "dev": 13831,
+      "holdout": 22712
+    },
+    "matched": {
+      "all": 29127,
+      "dev": 11282,
+      "holdout": 17845
+    },
+    "spot_both": {
+      "all": 27274,
+      "dev": 10435,
+      "holdout": 16839
+    },
+    "parity_ok": {
+      "all": 23852,
+      "dev": 9335,
+      "holdout": 14517
+    },
+    "parity_ok_plain": {
+      "all": 15479,
+      "dev": 6077,
+      "holdout": 9402
+    },
+    "spot_screen_ok": {
+      "all": 23851,
+      "dev": 9334,
+      "holdout": 14517
+    },
+    "kept_expiration": {
+      "all": 21604,
+      "dev": 8407,
+      "holdout": 13197
+    },
+    "secondary_sample_events": {
+      "all": 1837,
+      "dev": 437,
+      "holdout": 1400
+    },
+    "firms_in_sample": {
+      "all": 1918,
+      "dev": 1577,
+      "holdout": 1702
+    },
+    "primary_event_expirations": 37658,
+    "secondary_event_expirations": 2120
+  },
+  "parity_sensitivity_by_price_tercile": {
+    "1": {
+      "n": 6480,
+      "would_fail_plain_1pct": 3736,
+      "S_range": [
+        0.5499137035952308,
+        36.612335616798646
+      ]
+    },
+    "2": {
+      "n": 7245,
+      "would_fail_plain_1pct": 3314,
+      "S_range": [
+        36.61450882508848,
+        89.14476043546769
+      ]
+    },
+    "3": {
+      "n": 7879,
+      "would_fail_plain_1pct": 1173,
+      "S_range": [
+        89.14825344260169,
+        5020.813292724741
+      ]
+    },
+    "all": {
+      "n": 21604,
+      "would_fail_plain_1pct": 8223
+    }
+  },
+  "parity_sensitivity": {
+    "events_pass_adjusted_fail_plain": 8373,
+    "events_pass_plain_fail_adjusted": 0,
+    "in_sample_under_plain_rule": 13381,
+    "in_sample_under_adjusted_rule": 21604
+  },
+  "lags": {
+    "lag_pre_counts": {
+      "0.0": 13292,
+      "1.0": 8034,
+      "2.0": 202,
+      "3.0": 76
+    },
+    "lag_post_counts": {
+      "0.0": 10851,
+      "1.0": 10350,
+      "2.0": 329,
+      "3.0": 74
+    },
+    "diffusion_days_counts": {
+      "0.0": 2919,
+      "1.0": 17806,
+      "2.0": 560,
+      "3.0": 311,
+      "4.0": 4,
+      "5.0": 3,
+      "6.0": 1
+    }
+  },
+  "flags_in_sample": {
+    "when_imputed": 917,
+    "E_not_trading_day": 20,
+    "pre_partial_snapshot": 121,
+    "post_partial_snapshot": 96,
+    "split_between_pre_post": 0,
+    "dividend_between_pre_post": 185,
+    "dj_available": 21528,
+    "dj_negative": 1610,
+    "sigma_hv_available": 21309,
+    "hist_sigma_J_available": 15018,
+    "n_past_ge4": 15018
+  },
+  "rows": {
+    "events": 29127,
+    "sample_expirations": 39778,
+    "calendar_clean": 36543,
+    "spot_screen_failing_spots": 3
+  },
+  "runtime_s": 270.3,
+  "log": [
+    "loading inputs",
+    "cleaning the calendar",
+    "  95112 rows -> 38363 option-symbol rows -> 36543 cleaned events in the window (2085 symbols)",
+    "spot-consistency screen of the parity-spot series",
+    "  1,243,993 of 1,248,307 parity spots tested; 3 fail (factor 3); largest passing statistic 0.929, smallest failing 1.333924300616997: FCPT 2021-02-19 S=107.87 (prev 28.20, next 28.10; same spot as no other symbol); SR 2021-02-05 S=388.06 (prev 61.85, next 64.40; same spot as SPY); SSD 2021-03-03 S=381.29 (prev 100.45, next 100.00; same spot as SPY)",
+    "  renames accepted 38, rejected 1; firms 2060",
+    "matching d_pre / d_post",
+    "  matched 29127 of 36543; unmatched reasons: {'no snapshot within 3 trading days on either side': 6554, 'no post-event snapshot': 554, 'no pre-event snapshot': 308}",
+    "parity spots and exact ATM half-spreads",
+    "    ATM half-spreads of 55,538 keys from the cache atm_half_spread.parquet",
+    "  matched events with a failing spot: 2 (1 of them pass the tolerance rule): FCPT 2021-02-17; SR 2021-02-04",
+    "  parity ok (adjusted) 23852, plain 1% 15479",
+    "expirations",
+    "Dubinsky-Johannes two-expiry decomposition",
+    "realized moves",
+    "background HV from the firm's parity-spot series",
+    "  sigma_hv changed by the screen for 2 events: SSD 2021-04-26 3.264 -> 0.254; SSD 2021-07-26 3.493 -> 0.203",
+    "past announcement moves"
+  ]
+}

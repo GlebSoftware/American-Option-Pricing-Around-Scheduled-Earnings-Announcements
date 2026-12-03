@@ -1,0 +1,49 @@
+% Written by code/scripts/estimate_firms.py -- do not edit by hand
+\begin{table}[tbp]
+\centering
+\caption{Out-of-sample predictive comparison of announcement laws: log scores of the realized announcement move (post-freeze, exploratory).}
+\label{tab:est-predictive}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrlrrr}
+\toprule
+Law & $n$ & score & $\Delta$ vs Gaussian [90\% CI] & median $\Delta$ & better (\%) & coverage (\%) \\
+\midrule
+\multicolumn{7}{l}{\emph{A. Development 2020--2021}} \\
+\multicolumn{7}{l}{\quad\textit{laws fitted on the firm's prior moves}} \\
+Gaussian & 2,622 & 1.293 & 0 & 0 & -- & 90.6 \\
+Student $t_4$ & 2,622 & 1.363 & +0.070 [+0.046, +0.100] & +0.118 & 61.2 & 88.1 \\
+Laplace & 2,622 & 1.360 & +0.067 [+0.043, +0.094] & +0.011 & 50.7 & 90.2 \\
+$\DE$, sign split & 2,622 & 0.904 & $-$0.389 [$-$0.638, $-$0.213] & $-$0.021 & 48.6 & 83.8 \\
+Gaussian, corrected & 2,622 & 1.232 & $-$0.061 [$-$0.084, $-$0.039] & +0.023 & 69.7 & 87.2 \\
+$\DE$-P (Kou-SEJ-P law) & 2,622 & 1.191 & $-$0.102 [$-$0.143, $-$0.062] & +0.120 & 58.1 & 82.7 \\
+\multicolumn{7}{l}{\quad\textit{pooled shape, firm scale}} \\
+$t_{\hat\nu}$, pooled $\nu$ & 2,230 & 1.379 & +0.069 [+0.038, +0.108] & +0.143 & 60.1 & 87.4 \\
+$\DE$, pooled shape & 2,230 & 1.379 & +0.069 [+0.040, +0.102] & +0.020 & 51.0 & 90.7 \\
+$\DE$-P, pooled shape & 2,230 & 1.347 & +0.037 [+0.009, +0.069] & +0.095 & 57.6 & 87.1 \\
+\multicolumn{7}{l}{\quad\textit{option-implied (risk-neutral reference)}} \\
+Option-implied Gaussian & 2,407 & 1.347 & +0.080 [+0.044, +0.120] & +0.010 & 52.6 & 92.1 \\
+Option-implied $\DE$ & 2,407 & 1.176 & $-$0.091 [$-$0.240, +0.012] & +0.041 & 53.6 & 86.5 \\
+\addlinespace[3pt]
+\multicolumn{7}{l}{\emph{B. Holdout 2022--2025}} \\
+\multicolumn{7}{l}{\quad\textit{laws fitted on the firm's prior moves}} \\
+Gaussian & 11,553 & 1.061 & 0 & 0 & -- & 84.8 \\
+Student $t_4$ & 11,553 & 1.120 & +0.059 [+0.041, +0.080] & +0.017 & 51.5 & 81.7 \\
+Laplace & 11,553 & 1.116 & +0.055 [+0.038, +0.073] & $-$0.095 & 42.0 & 84.4 \\
+$\DE$, sign split & 11,553 & 0.175 & $-$0.886 [$-$2.363, $-$0.127] & $-$0.108 & 41.7 & 79.9 \\
+Gaussian, corrected & 11,553 & 0.972 & $-$0.089 [$-$0.119, $-$0.063] & +0.007 & 60.1 & 82.8 \\
+$\DE$-P (Kou-SEJ-P law) & 11,553 & 0.965 & $-$0.096 [$-$0.115, $-$0.077] & $-$0.016 & 48.4 & 78.9 \\
+\multicolumn{7}{l}{\quad\textit{pooled shape, firm scale}} \\
+$t_{\hat\nu}$, pooled $\nu$ & 11,553 & 1.117 & +0.056 [+0.038, +0.076] & +0.016 & 51.3 & 81.5 \\
+$\DE$, pooled shape & 11,553 & 1.116 & +0.055 [+0.038, +0.074] & $-$0.100 & 41.8 & 84.4 \\
+$\DE$-P, pooled shape & 11,553 & 1.086 & +0.025 [+0.010, +0.041] & $-$0.029 & 46.6 & 82.1 \\
+\multicolumn{7}{l}{\quad\textit{option-implied (risk-neutral reference)}} \\
+Option-implied Gaussian & 10,875 & 1.090 & +0.038 [$-$0.009, +0.075] & $-$0.019 & 44.8 & 89.9 \\
+Option-implied $\DE$ & 10,875 & 1.039 & $-$0.014 [$-$0.038, +0.013] & $-$0.067 & 44.1 & 85.4 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}\footnotesize
+Post-freeze, exploratory: this comparison was not pre-registered, includes the holdout and was computed after the specification freeze; the pricing models do not use it.  Score: mean log predictive density of the realized announcement move (nats per event) for primary-sample events with at least 4 prior announcements of the same firm; every law uses information available at the pre-event snapshot only.  $\Delta$: per-event log score minus that of the Gaussian law on the same events (positive: better than Gaussian), mean with the 5th and 95th percentiles of 1,000 event-bootstrap draws, median, and the share of events with a positive difference.  Coverage: share of realized moves inside the central 90\% predictive interval (nominal 90).  Firm-history laws: $s^2$ is the mean squared prior move (the DJ-hist variance), shared by the Gaussian, Student $t_4$, Laplace and sign-split $\DE$ laws; ``corrected'' laws use the diffusion-corrected prior second moment $\overline{z^2}$ for the announcement and add the event's own diffusion $\sigma_{\mathrm{HV}}^2d/252$; $\DE$-P is the announcement law of Kou-SEJ-P (pricing estimator, Table~\ref{tab:est-moves}).  Pooled shape: the degree of freedom $\hat\nu$, or $\hat p_E$ and the ratio of mean up to mean down move, estimated from the moves of events settled before the quarter, each standardized by its own historical $\sigma_J$ (at least 250 moves).  Option-implied: $\sigma_J^2$ from the two-expiry decomposition at the pre-event snapshot (events with $\sigma_J^2>0$) and the decomposition's background variance for the diffusion.  The mean difference of the sign-split $\DE$ law is not a typical loss: it is pulled down by a few near-degenerate fits, in which the prior moves on one side are few and small, so that the fitted mean jump on that side is close to zero: in A, 11 events have a sign-split rate above 1,000 (11 of them with a single prior move on that side; largest rate $1.3\times10^{4}$), the worst event (ASTE, 2021-08-04) scores 338 nats below the Gaussian and contributes $-0.129$ to the mean difference, and without the 11 events the mean difference is $-0.218$ against a median of $-0.021$; in B, 4 events have a sign-split rate above 1,000 (4 of them with a single prior move on that side; largest rate $3.4\times10^{5}$), the worst event (TNDM, 2023-08-03) scores 8,546 nats below the Gaussian and contributes $-0.740$ to the mean difference, and without the 4 events the mean difference is $-0.136$ against a median of $-0.108$.  Written by \texttt{code/scripts/estimate\_firms.py}; numbers in \texttt{output/estimation\_firms.json}.
+\end{minipage}
+\end{table}

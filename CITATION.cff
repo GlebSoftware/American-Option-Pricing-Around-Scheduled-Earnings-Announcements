@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this code or its results, please cite the paper (preferred-citation) and this repository."
+type: software
+title: "American Option Pricing Around Scheduled Earnings Announcements: code, data pipeline and paper sources"
+version: "0.1.0"
+date-released: "2026-10-15"
+license: MIT
+authors:
+  - family-names: "Alikhver"
+    given-names: "Gleb"
+    affiliation: "School of Law, University of Georgia"
+repository-code: "https://github.com/GlebSoftware/American-Option-Pricing-Around-Scheduled-Earnings-Announcements"
+url: "https://github.com/GlebSoftware/American-Option-Pricing-Around-Scheduled-Earnings-Announcements"
+abstract: >-
+  Python package kousej (Kou jump-diffusion with a scheduled earnings jump: COS and IMEX-CNAB finite-difference
+  pricing of European and American options), the scripts that write every table, figure and quoted number of the
+  paper from frozen raw data, the pre-registration and specification-freeze records, and the LaTeX sources.
+keywords:
+  - option pricing
+  - American options
+  - jump-diffusion
+  - Kou model
+  - earnings announcements
+  - finite differences
+  - IMEX time stepping
+preferred-citation:
+  type: article
+  status: preprint
+  title: "American Option Pricing Around Scheduled Earnings Announcements: A Kou Jump-Diffusion with an Event Jump, an IMEX Finite-Difference Solver, and Evidence from 2020-2025 Equity Option Chains"
+  authors:
+    - family-names: "Alikhver"
+      given-names: "Gleb"
+      affiliation: "School of Law, University of Georgia"
+  year: 2026
+  url: "https://github.com/GlebSoftware/American-Option-Pricing-Around-Scheduled-Earnings-Announcements"
+  notes: "Preprint; the arXiv identifier will be added when the paper is posted."

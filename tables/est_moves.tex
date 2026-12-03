@@ -1,0 +1,44 @@
+% Written by code/scripts/estimate_firms.py -- do not edit by hand
+\begin{table}[tbp]
+\centering
+\caption{Announcement moves, 2020--2025: pooled distribution and per-firm double-exponential laws.}
+\label{tab:est-moves}
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrr}
+\toprule
+ & Development 2020--2021 & Holdout 2022--2025 & All \\
+\midrule
+\multicolumn{4}{l}{\emph{A. Pooled announcement moves (primary-sample events)}} \\
+events / firms & 8,407 / 1,577 & 13,197 / 1,702 & 21,604 / 1,918 \\
+share of positive moves (\%) & 50.2 & 51.0 & 50.7 \\
+mean up move / mean down move (\%) & 5.26 / 5.48 & 5.76 / 6.38 & 5.57 / 6.03 \\
+mean $|x|$ / RMS of $x$ (\%) & 5.37 / 7.71 & 6.07 / 8.57 & 5.79 / 8.25 \\
+diffusion-corrected $\sigma_J=(\overline{z^2})^{1/2}$ (\%) & 6.96 & 8.26 & 7.78 \\
+diffusion share of $\overline{x^2}$ (\%) & 18.8 & 7.1 & 11.0 \\
+\addlinespace[3pt]
+\multicolumn{4}{l}{\emph{B. Standardized moves $u=x/\mathrm{RMS}_{f,-i}$ (firms with at least 8 events)}} \\
+events / firms & 2,144 / 268 & 10,192 / 978 & 19,397 / 1,308 \\
+99th percentile of $|u|$ (Gaussian 2.58) & 4.31 & 3.51 & 3.46 \\
+share $|u|>3$ / $|u|>5$ (\%; Gauss.\ 0.27 / 0.00) & 3.26 / 0.37 & 1.84 / 0.22 & 1.78 / 0.21 \\
+log-lik.\ per event minus Gaussian: Laplace & +0.072 & +0.016 & +0.027 \\
+\quad Student $t_{\hat\nu}$ ($\hat\nu$) & +0.075 (3.7) & +0.034 (5.9) & +0.040 (5.3) \\
+\quad $\DE$, sign split & +0.072 & +0.017 & +0.027 \\
+\quad $\DE$ with diffusion, MLE & +0.107 & +0.035 & +0.045 \\
+mean up / mean down move of $u$ & 0.948 & 0.981 & 0.965 \\
+\addlinespace[3pt]
+\multicolumn{4}{l}{\emph{C. Per-firm laws}} \\
+firms (minimum number of events) & 264 (8) & 296 (12) & 1,017 (12) \\
+AIC picks $\DE$ / Gaussian / $t_4$ (\%) & 12 / 71 / 17 & 4 / 77 / 19 & 11 / 66 / 23 \\
+\quad $\DE$ picks if truth $\DE$ / Gaussian (\%)$^{\dagger}$ & 13 / 7 & 18 / 6 & 17 / 6 \\
+median $\hat\eta_{1,E}$ / $\hat\eta_{2,E}$, pricing estimator & 30.9 / 29.1 & 23.7 / 24.7 & 24.3 / 23.6 \\
+median $\hat\eta_{1,E}$ / $\hat\eta_{2,E}$, MLE with diffusion & 31.5 / 24.6 & 21.6 / 21.7 & 22.2 / 21.5 \\
+MLE on a parameter bound (\%) & 12.9 & 0.3 & 0.8 \\
+sign share: dispersion ratio ($p$-value) & 1.18 (0.02) & 1.04 (0.29) & 1.06 (0.10) \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.97\linewidth}\footnotesize
+$x$ is the realized announcement log move between the pre- and post-event snapshots (parity-implied spots, split and dividend adjusted); $z^2=x^2-\sigma_{\mathrm{HV}}^2\,d/252$ removes the diffusion of the $d$ non-announcement trading days between the snapshots, with $\sigma_{\mathrm{HV}}$ the trailing background volatility.  Missing $\sigma_{\mathrm{HV}}$: in A the diffusion-corrected $\sigma_J$ and the diffusion share use only the moves with $\sigma_{\mathrm{HV}}$ (129 / 166 / 295 moves lack it in the three columns); in C a missing $\sigma_{\mathrm{HV}}$ (64 / 121 / 237 moves) takes the median $\sigma_{\mathrm{HV}}$ of the firm's other events in the same sample, which is admissible for these descriptive full-sample fits (the predictive comparison of Table~\ref{tab:est-predictive} uses the current event's $\sigma_{\mathrm{HV}}$ instead).  B: each move divided by the root mean square of the other moves of its firm in the same sample; log-likelihood differences against a Gaussian with free mean and variance; the Student $t$ and Laplace laws have location zero.  C: The pricing estimator takes the sign split of the raw moves ($\hat p_E$, mean up and mean down move) and rescales both rates so that the variance of the law equals $\overline{z^2}$, with $\etaE{1}\ge1.5$; the MLE maximizes the exact likelihood of $Z+\mathcal N(0,\sigma_{\mathrm{HV}}^2d/252)$, $Z\sim\DE(\pE,\etaE{1},\etaE{2})$.  Per-firm MLE and AIC for firms with at least 12 events (8 in the development sample, which has at most eight per firm); the MLE keeps $\pE\in[0.01,0.99]$ and each mean jump below 5 times the RMS of the firm's moves, and both median-rate rows use the firms whose MLE is interior; AIC $=2k-2\loglik$ with $k=3$ ($\DE$, closed-form MLE), 2 (Gaussian), 2 ($t_4$, location and scale), as in Table~\ref{tab:est-delaw}.  $^{\dagger}$Post-freeze: share of $\DE$ picks if every firm had the law of Table~\ref{tab:est-delaw} or a Gaussian law with its standard deviation, given its own $n$ and diffusion share (100 samples per firm).  The dispersion ratio is the cross-firm variance of the share of positive moves over its binomial sampling variance under a common share, with the $p$-value of the $\chi^2$ homogeneity test.  Written by \texttt{code/scripts/estimate\_firms.py}; numbers in \texttt{output/estimation\_firms.json}.
+\end{minipage}
+\end{table}

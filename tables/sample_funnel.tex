@@ -1,0 +1,53 @@
+% Written by code/scripts/sample_quotes.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Construction of the main sample (announcements 2020-01-22 to 2025-04-22). Panel~A follows announcements from the cleaned earnings calendar to the primary sample; a primary expiration has $5\le$ DTE $\le 45$ at $d_{\mathrm{pre}}$ and is quoted at both $d_{\mathrm{pre}}$ and $d_{\mathrm{post}}$. Panel~B applies the quote filters cumulatively, in the order listed, to every pre-event quote of the primary expirations; each row gives the quotes and the events with at least one quote left after that filter; the strikes rule requires at least two strikes on each of the call and the put side of an (event, expiration) pair. Implied volatilities and deltas are European Black--Scholes values at the parity-implied spot, the 1-month Treasury rate and $T$ in trading years. Panel~C is the secondary sample of earnings-week weeklies quoted only before the announcement. Development: 2020--2021; holdout: 2022 to 22 April 2025.}
+\label{tab:sample-funnel}
+\small
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Quotes} & \multicolumn{3}{c}{Events} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+ & Dev. & Holdout & All & Dev. & Holdout & All \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{A. Announcements}} \\
+Cleaned announcements in the window & & & & 13,831 & 22,712 & 36,543 \\
+Matched to a pre- and a post-event snapshot & & & & 11,282 & 17,845 & 29,127 \\
+Parity spot on both dates & & & & 10,435 & 16,839 & 27,274 \\
+Parity spot within tolerance on both dates & & & & 9,335 & 14,517 & 23,852 \\
+\quad and consistent with the neighboring snapshots & & & & 9,334 & 14,517 & 23,851 \\
+With $\ge 1$ primary expiration & & & & 8,407 & 13,197 & 21,604 \\
+\quad primary (event, expiration) pairs & & & & 11,874 & 18,670 & 30,544 \\
+With $\ge 1$ quote in the database at $d_{\mathrm{pre}}$ & & & & 8,407 & 13,197 & 21,604 \\
+With $\ge 1$ kept quote & & & & 3,861 & 6,135 & 9,996 \\
+\quad (event, expiration) pairs with $\ge 1$ kept quote & & & & 5,289 & 8,608 & 13,897 \\
+\quad firms with $\ge 1$ kept quote & & & & 1,003 & 1,052 & 1,281 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{B. Pre-event quotes of the primary expirations (cumulative filters)}} \\
+All strikes, calls and puts & 299,894 & 492,376 & 792,270 & 8,407 & 13,197 & 21,604 \\
+\quad bid $>0$ & 256,632 & 429,701 & 686,333 & 8,407 & 13,197 & 21,604 \\
+\quad ask $>$ bid & 256,630 & 429,339 & 685,969 & 8,407 & 13,197 & 21,604 \\
+\quad relative spread $\le 20\%$ & 123,179 & 211,607 & 334,786 & 7,411 & 11,103 & 18,514 \\
+\quad mid $\ge \$0.20$ & 122,723 & 210,552 & 333,275 & 7,409 & 11,103 & 18,512 \\
+\quad mid inside European no-arbitrage bounds & 111,252 & 195,469 & 306,721 & 7,254 & 10,962 & 18,216 \\
+\quad implied volatility in $(0.05, 3)$ & 110,751 & 195,462 & 306,213 & 7,191 & 10,962 & 18,153 \\
+\quad $0.15\le\abs{\Delta_{\mathrm{BS}}}\le 0.85$ at own IV & 62,927 & 107,543 & 170,470 & 6,468 & 9,567 & 16,035 \\
+\quad $\ge 2$ strikes per side and expiration = \textbf{kept} & 54,840 & 97,129 & 151,969 & 3,861 & 6,135 & 9,996 \\
+\addlinespace
+Memo: kept, relative spread $\le 10\%$ (core) & 25,139 & 53,595 & 78,734 & 3,393 & 5,615 & 9,008 \\
+Memo: kept, same contract quoted at $d_{\mathrm{post}}$ & 42,817 & 77,464 & 120,281 & 3,822 & 6,091 & 9,913 \\
+Memo: kept, post-event quote passes filters & 22,234 & 39,274 & 61,508 & 3,451 & 5,470 & 8,921 \\
+Memo: strikes rule on the own side only & 59,085 & 102,600 & 161,685 & 5,008 & 7,655 & 12,663 \\
+Memo: mid $\le$ European lower bound, puts & 7,022 & 7,851 & 14,873 & & & \\
+Memo: mid $\le$ European lower bound, calls & 4,449 & 7,232 & 11,681 & & & \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{C. Earnings-week weeklies (pre-event quotes, settlement payoff)}} \\
+(Event, weekly expiration) pairs & & & & 437 & 1,400 & 1,837 \\
+Quotes, all strikes & 8,170 & 30,318 & 38,488 & 437 & 1,400 & 1,837 \\
+\quad kept (same filters as Panel~B) & 390 & 1,887 & 2,277 & 63 & 275 & 338 \\
+\quad kept, with a validated settlement spot & 379 & 1,768 & 2,147 & 61 & 256 & 317 \\
+\bottomrule
+\end{tabular}}
+\end{table}

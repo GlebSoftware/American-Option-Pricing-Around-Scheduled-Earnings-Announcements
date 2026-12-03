@@ -1,0 +1,198 @@
+% 03_pricing.tex -- Section 3: the pricing problem (PIDE, jump condition, LCP, exercise around the
+% announcement).  Proofs are in Appendix A unless they are short.  No number in this file is a result.
+\section{Pricing problem}\label{sec:pricing}
+
+This section states the American pricing problem with the announcement as a jump condition, and proves that a put
+or call is not exercised at the instant before a compensated announcement whose law has full support.
+
+\subsection{Coordinates, PIDE and jump condition}
+
+Let $V(S,t)$ be the option value.  I work in the log price $x=\ln S$ and in time to maturity $\tau=T-t$,
+and write $u(x,\tau)=V(e^{x},T-\tau)$, $\tauE=T-\tE$, and $\payoff$ for the payoff as a function of $S$,
+so that $u(x,0)=\payoff(e^{x})$.  Away from the announcement, $u$ solves the partial integro-differential
+equation
+\begin{equation}\label{eq:pide}
+\begin{aligned}
+\partial_\tau u&=\Lop u,\qquad \tau\ne\tauE,\\
+\Lop u&=\tfrac12\sigma^2\,\partial_{xx}u+\big(r-q-\lambda\kappa-\tfrac12\sigma^2\big)\partial_x u
+-(r+\lambda)\,u+\lambda\int_{\R}u(x+y,\tau)\,f_Y(y)\,\dd y .
+\end{aligned}
+\end{equation}
+Equation \eqref{eq:pide} is the backward equation of the Kou process written in $(x,\tau)$
+\citep[Chapter~12]{conttankov2004}: the substitutions $SV_S=u_x$ and $S^2V_{SS}=u_{xx}-u_x$ produce the
+$-\tfrac12\sigma^2$ in the drift coefficient, and the term $-\lambda u$ that comes with the integral is
+grouped with the discounting.  Two features matter for the discretization.  First, the integral is a
+\emph{correlation}, $\int u(x+y)f_Y(y)\,\dd y$: an up-jump $y>0$ reads the value at a higher log price.
+Second, the drift coefficient is $\mu$ of \eqref{eq:mu}: the compensator $\lambda\kappa$ and the It\^o correction
+$\tfrac12\sigma^2$ both enter it.
+
+The announcement enters as a condition linking the solution on the two sides of $\tauE$.  By the tower
+property and \eqref{eq:ejump-dyn}, no discounting takes place across the announcement and
+$V(S,\tE^-)=\E[V(Se^{Z-\kE},\tE)]$ for a European claim; in $(x,\tau)$,
+\begin{equation}\label{eq:ejump}
+\begin{aligned}
+u(x,\tauE^{+})&=\big(\Eop u(\cdot,\tauE^{-})\big)(x),\\
+(\Eop w)(x)&=\int_{\R}w\big(x+z-\kE\big)\,f_E(z)\,\dd z=\int_{\R}w(x+y)\,f_E(y+\kE)\,\dd y .
+\end{aligned}
+\end{equation}
+The operator $\Eop$ is a correlation with the \emph{shifted} density $f_E(\cdot+\kE)$; $\Eop\mathbf 1=1$ and
+$\Eop e^{x}=e^{x}$ by \eqref{eq:mart}.  For an American option the holder may exercise immediately before
+the announcement, and the condition becomes $u(x,\tauE^+)=\max\{\payoff(e^{x}),(\Eop u(\cdot,\tauE^-))(x)\}$;
+Theorem~\ref{thm:noexercise} shows that for convex $\payoff$ the maximum is the continuation value
+$(\Eop u(\cdot,\tauE^-))(x)$.  If $\tauE\notin(0,T)$ the condition is not applied and the problem is that of
+\citet{kou2002}.
+
+\subsection{The American problem}
+
+For $t\in[0,T]$ and $S>0$ the American value is the optimal-stopping value
+\begin{equation}\label{eq:snell}
+V(S,t)=\sup_{\stopt\in\mathcal T_{t,T}}\E\big[e^{-r(\stopt-t)}\payoff(S_\stopt)\,\big|\,S_t=S\big],
+\end{equation}
+the supremum running over the set $\mathcal T_{t,T}$ of $(\mathcal F_t)$-stopping times with values in $[t,T]$; with
+the right-continuous convention the holder who stops at $\tE$ receives $\payoff(S_{\tE})$ with the
+post-announcement price.  In $(x,\tau)$
+the value solves the linear complementarity problem
+\begin{equation}\label{eq:lcp}
+\partial_\tau u-\Lop u\ \ge\ 0,\qquad u\ \ge\ \payoff(e^{x}),\qquad
+\big(\partial_\tau u-\Lop u\big)\big(u-\payoff(e^{x})\big)=0\qquad\text{on }\R\times\big((0,T]\setminus\{\tauE\}\big),
+\end{equation}
+together with the announcement condition \eqref{eq:ejump} with the maximum.  Away from the announcement this
+is the variational-inequality characterization of the American price for jump-diffusions
+\citep{pham1997}, the analog of \citet{jaillet1990} for diffusions; the condition at $\tauE$ is the
+dynamic-programming step across a deterministic time, the link between the two complementarity problems of
+\citet[eqs.~(6.2)--(6.4)]{leung2014}.  In calendar time \eqref{eq:lcp} reads
+\begin{equation}\label{eq:lcp-cal}
+\partial_t V+\Lop_S V-rV\ \le\ 0,\qquad V\ \ge\ \payoff,\qquad(\partial_tV+\Lop_SV-rV)(V-\payoff)=0,
+\end{equation}
+with $\Lop_S$ the generator of the Kou process in $S$ (Appendix~\ref{app:pide}), so that the operator $\Lop$ of
+\eqref{eq:pide} is $\Lop_S-r$ written in $(x,\tau)$.  The direction of the inequality can be checked inside the
+exercise region of a put, where $V=K-S$ and $\partial_tV=0$; there
+\[
+\partial_tV+\Lop_SV-rV=qS-rK+\lambda\int_{\R}\big[V(Se^{y})-(K-Se^{y})\big]f_Y(y)\,\dd y .
+\]
+The integral is nonnegative because $V\ge\payoff$; it vanishes for $\lambda=0$, and it tends to zero as $S\to0$,
+because only up-jumps beyond the exercise boundary contribute and $V(s)-(K-s)\le s$.  For $q=0$ and $r>0$ the
+expression is therefore $-rK<0$ without jumps and negative for small $S$ with them.  The inequality written the
+other way around would exclude every small $S$ from the exercise region, which for a put is an interval $(0,S^*]$
+(Corollary~\ref{cor:boundary}), and so would empty it.
+
+In the far field the option behaves like its payoff or its discounted forward.  For the put,
+\begin{equation}\label{eq:bc}
+u(x,\tau)\to Ke^{-r\tau}-e^{x-q\tau}\ \ (x\to-\infty),\qquad u(x,\tau)\to0\ \ (x\to+\infty),
+\end{equation}
+with $Ke^{-r\tau}-e^{x-q\tau}$ replaced by $\max\{Ke^{-r\tau}-e^{x-q\tau},K-e^{x}\}$ for the American put.  For the
+call the roles of the two ends are exchanged: the far field is zero on the left and, on the right,
+$e^{x-q\tau}-Ke^{-r\tau}$ for the European call and $\max\{e^{x-q\tau}-Ke^{-r\tau},e^{x}-K\}$ for the American
+call.
+
+\begin{remark}[Localization]\label{rem:localization}
+The computation takes place on $[x_c-L,x_c+L]$ with Dirichlet data from \eqref{eq:bc}.  For L\'evy models whose
+L\'evy measure has exponential tails, as \eqref{eq:fY} and $f_E$ have, \citet{cont2005} show that the error from this
+truncation decays exponentially in $L$.  Unlike a pure diffusion, the PIDE also needs the solution \emph{outside} the
+computational domain, because the integral in \eqref{eq:pide} reaches beyond any finite interval;
+Section~\ref{sec:method} supplies it by the far-field forms \eqref{eq:bc} integrated in closed form against the tails
+of $f_Y$ and $f_E$.
+\end{remark}
+
+\subsection{Exercise around the announcement}\label{sec:exercise}
+
+Exercise ``just before'' the announcement is the dynamic-programming step that the numerical scheme implements.
+With $V(\cdot,\tE)=V(\cdot,\tE^+)$ the American value immediately after the announcement, define the continuation value
+across the announcement and the pre-announcement value by
+\begin{equation}\label{eq:contE}
+C_E(S)=\E\big[V\big(Se^{Z-\kE},\tE\big)\big],\qquad V(S,\tE^-)=\max\{\payoff(S),\,C_E(S)\},
+\end{equation}
+and the pre-announcement exercise region by $\mathcal E_{\tE^-}=\{S>0:\ C_E(S)\le\payoff(S)\}$.  The results
+below use the compensation \eqref{eq:mart}; the fact that the log price has independent increments that do not
+depend on its level; the standing assumptions $\sigma>0$, $r\ge0$ and $q\ge0$ of Section~\ref{sec:model}; and,
+where stated, a condition on the support of the law of $Z$.
+
+\begin{lemma}[Convexity preservation]\label{lem:convex}
+Let $\payoff:(0,\infty)\to[0,\infty)$ be convex with $\payoff(s)\le a+bs$ for constants $a,b\ge0$.  In the
+Kou-SEJ model $S\mapsto V(S,t)$ is convex for every $t\in[0,T]$, $S\mapsto C_E(S)$ is convex, and the same
+holds for the European value.
+\end{lemma}
+
+The proof (Appendix~\ref{app:convex}) writes \eqref{eq:snell} as a supremum over stopping times of expectations
+of convex functions of $S$, which is possible because the log price has independent increments.  Convexity
+preservation is classical \citep{bergman1996,elkaroui1998}, and \citet{ekstromtysk2007} show that with jumps it can
+fail when the jump law depends on the state; in exponential L\'evy and additive models it is elementary, and
+Lemma~\ref{lem:convex} is included because Theorem~\ref{thm:noexercise}(ii) and Corollary~\ref{cor:boundary} use it.
+
+\begin{theorem}[No exercise at the announcement instant]\label{thm:noexercise}
+Let $\payoff$ be as in Lemma~\ref{lem:convex} and let the announcement jump be compensated as in
+\eqref{eq:ejump-dyn}--\eqref{eq:mart}.
+\begin{enumerate}
+\item[(i)] For every $S>0$,
+\begin{equation}\label{eq:jensen}
+C_E(S)\ \ge\ \E\big[\payoff\big(Se^{Z-\kE}\big)\big]\ \ge\ \payoff(S),
+\end{equation}
+and hence $V(\cdot,\tE^-)=C_E$.  If, in addition, the law of $Z$ has full support, as $\DE(\pE,\etaE{1},\etaE{2})$
+with $0<\pE<1$ and the Gaussian law do, and $\payoff$ is not affine on $(0,\infty)$, in particular for the put
+$(K-s)^+$, the call $(s-K)^+$ and every nonnegative combination of them, then the second inequality is strict for
+every $S>0$ and $\mathcal E_{\tE^-}=\emptyset$.
+\item[(ii)] Moreover $C_E(S)\ge V(S,\tE)$ for every $S>0$: the announcement optionality $V(S,\tE^-)-V(S,\tE)$
+is nonnegative at every spot.
+\end{enumerate}
+\end{theorem}
+
+The proof (Appendix~\ref{app:noexercise}) is Jensen's inequality: $\E[Se^{Z-\kE}]=S$ by \eqref{eq:mart}, and
+$V(\cdot,\tE)\ge\payoff$ because immediate exercise is feasible; part (i) uses only the convexity of the payoff, part
+(ii) Lemma~\ref{lem:convex}, and the strictness comes from the full support of the law of $Z$.  Without full support
+the strict inequality can fail.  For $\pE=0$ the announcement can only lower the price, and when $r>0$ exercising
+the put immediately before it is optimal at every spot $S\le e^{\kE}S^*(\tE)$, where $S^*(\tE)$ is the put's exercise
+boundary just after the announcement: the post-announcement price $Se^{Z-\kE}$ then lies in the exercise region with
+probability one, so $C_E(S)=K-S$.  For $\pE=1$ the same happens to the call when $q>0$.  Every announcement law that
+Sections~\ref{sec:verification}--\ref{sec:results} estimate, calibrate or use for verification has $0<\pE<1$: the
+sign splits of Section~\ref{sec:estimation} are shares of up moves in samples with moves of both signs, the firm's
+split falls back to the symmetric law when one sign is missing, and the pre-registered family and the
+maximum-likelihood fit bound $\pE$ away from $0$ and $1$.  Economically, the holder of a put never exercises into
+such an announcement, because the announcement is a free, mean-preserving spread of the price and the put is convex
+in it; the only motive for exercising a put shortly before the announcement is the interest on the strike over the
+remaining interval, and Corollary~\ref{cor:boundary} shows that this motive loses as the interval shrinks.
+Numerically, the projection in the announcement step of Section~\ref{sec:method} is never active for vanilla
+payoffs, by the weak inequalities in (i), a consistency check that costs nothing (Section~\ref{sec:verification}).
+
+\begin{corollary}[Collapse of the put boundary before the announcement]\label{cor:boundary}
+Consider the American put, $\payoff(s)=(K-s)^+$, with $r\ge0$, $q\ge0$ and $\pE>0$.  For $t<T$ let
+$\mathcal E_t=\{S>0:\ V(S,t)=(K-S)^+\}$ and $S^*(t)=\sup\mathcal E_t$, with $S^*(t)=0$ if $\mathcal E_t=\emptyset$.
+Then $\mathcal E_t$ is either empty or an interval $(0,S^*(t)]$, and
+\begin{equation}\label{eq:collapse}
+\lim_{t\uparrow\tE}S^*(t)=0 .
+\end{equation}
+\end{corollary}
+
+In the proof (Appendix~\ref{app:collapse}), for fixed $S\in(0,K)$ the strategy ``hold through the announcement and
+exercise immediately after it'' is worth $e^{-r(\tE-t)}\E[(K-S_{\tE})^+]$, which converges to
+$\E[(K-Se^{Z-\kE})^+]>K-S$ as $t\uparrow\tE$, the inequality being strict because $\pE>0$ lets $Se^{Z-\kE}$ exceed
+$K$ with positive probability, so $S$ leaves the exercise region before $\tE$; the proof gives no rate.
+At $\tE$ itself the boundary is that of the Kou model without announcement, so $S^*$ falls to zero as $t\uparrow\tE$ and
+jumps back to the no-event boundary at $\tE$.  Figure~\ref{fig:boundary} in Section~\ref{sec:verif-american} shows this shape; on a finite grid the
+collapse appears as the exercise region reaching the lower edge of the grid and then emptying.  The same argument,
+with $\pE<1$ in place of $\pE>0$, shows for the call with $q>0$ that every fixed $S$ leaves the exercise region as
+$t\uparrow\tE$, so that the call boundary $S^{**}(t)=\inf\mathcal E_t$ tends to infinity; the region is an interval
+$[S^{**}(t),\infty)$ because $V-(S-K)$ is convex, nonnegative and bounded by $K$, hence nonincreasing in $S$.
+
+\begin{proposition}[Monotonicity in the announcement date; \citealp{leung2014}]\label{prop:monotone}
+Let $\payoff$ be as in Lemma~\ref{lem:convex} and fix $(\Theta,\pE,\etaE{1},\etaE{2})$.  The time-$0$ American
+price is nonincreasing in the announcement date: if $0<\tE'<\tE<T$, then $V^{\tE'}(S,0)\ge V^{\tE}(S,0)$ for
+every $S>0$, where the superscript indicates the model's announcement date.  The European price is the same for
+both dates (Proposition~\ref{prop:cf}(v)).
+\end{proposition}
+
+The result is due to \citet[Proposition~6.1]{leung2014}, who prove it for the American put in the model without
+dividends; Proposition~\ref{prop:monotone} states it for $q\ge0$ and for every convex payoff of linear growth.  I
+state it because it organizes the numerical results of Section~\ref{sec:verification} (Table~\ref{tab:verif-sej-american}),
+and Appendix~\ref{app:monotone} gives a short proof that couples the two models on one probability space.  Together
+with Proposition~\ref{prop:cf}(v) it says that the announcement date affects the option only through the
+early-exercise premium.
+
+\begin{remark}[Relation to \citet{leung2014}]\label{rem:new}
+The model, the closed-form European price behind Proposition~\ref{prop:cf}(i), Proposition~\ref{prop:monotone}
+and the two-stage formulation of the American problem, which they solve by Fourier space time stepping, are theirs
+\citep[Section~6]{leung2014}, as is the remark, by Jensen's inequality, that an imminent announcement leaves the put
+no exercise region; Theorem~\ref{thm:noexercise} states it for every convex payoff that is not affine and every
+announcement law of full support and adds part~(ii), and Corollary~\ref{cor:boundary} proves the collapse of the put
+boundary that their numerical boundaries show.  What this paper adds on the pricing side is the finite-difference
+realization of Section~\ref{sec:method} and its verification (Section~\ref{sec:verification}).
+\end{remark}

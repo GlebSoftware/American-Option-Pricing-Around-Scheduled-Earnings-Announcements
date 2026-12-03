@@ -1,0 +1,305 @@
+{
+  "selection": "the 60 symbols with the most quotes in the options database",
+  "symbols": [
+    {
+      "act_symbol": "ADBE",
+      "n_quotes": 131345,
+      "n_snapshots": 920
+    },
+    {
+      "act_symbol": "NFLX",
+      "n_quotes": 130618,
+      "n_snapshots": 913
+    },
+    {
+      "act_symbol": "LRCX",
+      "n_quotes": 130552,
+      "n_snapshots": 920
+    },
+    {
+      "act_symbol": "LMT",
+      "n_quotes": 130211,
+      "n_snapshots": 918
+    },
+    {
+      "act_symbol": "ULTA",
+      "n_quotes": 129962,
+      "n_snapshots": 916
+    },
+    {
+      "act_symbol": "AMGN",
+      "n_quotes": 129918,
+      "n_snapshots": 921
+    },
+    {
+      "act_symbol": "HUM",
+      "n_quotes": 129268,
+      "n_snapshots": 918
+    },
+    {
+      "act_symbol": "HD",
+      "n_quotes": 128936,
+      "n_snapshots": 917
+    },
+    {
+      "act_symbol": "ISRG",
+      "n_quotes": 128820,
+      "n_snapshots": 918
+    },
+    {
+      "act_symbol": "BKNG",
+      "n_quotes": 128688,
+      "n_snapshots": 919
+    },
+    {
+      "act_symbol": "ACN",
+      "n_quotes": 128662,
+      "n_snapshots": 920
+    },
+    {
+      "act_symbol": "GS",
+      "n_quotes": 128602,
+      "n_snapshots": 919
+    },
+    {
+      "act_symbol": "NVDA",
+      "n_quotes": 128408,
+      "n_snapshots": 920
+    },
+    {
+      "act_symbol": "BIIB",
+      "n_quotes": 128306,
+      "n_snapshots": 919
+    },
+    {
+      "act_symbol": "V",
+      "n_quotes": 128062,
+      "n_snapshots": 916
+    },
+    {
+      "act_symbol": "COST",
+      "n_quotes": 127944,
+      "n_snapshots": 919
+    },
+    {
+      "act_symbol": "BLK",
+      "n_quotes": 127227,
+      "n_snapshots": 917
+    },
+    {
+      "act_symbol": "CMG",
+      "n_quotes": 127214,
+      "n_snapshots": 919
+    },
+    {
+      "act_symbol": "MA",
+      "n_quotes": 126866,
+      "n_snapshots": 917
+    },
+    {
+      "act_symbol": "STZ",
+      "n_quotes": 126848,
+      "n_snapshots": 912
+    },
+    {
+      "act_symbol": "INTU",
+      "n_quotes": 126840,
+      "n_snapshots": 918
+    },
+    {
+      "act_symbol": "NOW",
+      "n_quotes": 126776,
+      "n_snapshots": 873
+    },
+    {
+      "act_symbol": "AVGO",
+      "n_quotes": 126766,
+      "n_snapshots": 918
+    },
+    {
+      "act_symbol": "DPZ",
+      "n_quotes": 126634,
+      "n_snapshots": 904
+    },
+    {
+      "act_symbol": "DIA",
+      "n_quotes": 126327,
+      "n_snapshots": 920
+    },
+    {
+      "act_symbol": "NOC",
+      "n_quotes": 125810,
+      "n_snapshots": 917
+    },
+    {
+      "act_symbol": "CHTR",
+      "n_quotes": 125052,
+      "n_snapshots": 920
+    },
+    {
+      "act_symbol": "MSFT",
+      "n_quotes": 124946,
+      "n_snapshots": 912
+    },
+    {
+      "act_symbol": "DE",
+      "n_quotes": 124858,
+      "n_snapshots": 920
+    },
+    {
+      "act_symbol": "UNP",
+      "n_quotes": 124662,
+      "n_snapshots": 917
+    },
+    {
+      "act_symbol": "REGN",
+      "n_quotes": 124265,
+      "n_snapshots": 915
+    },
+    {
+      "act_symbol": "UNH",
+      "n_quotes": 123876,
+      "n_snapshots": 915
+    },
+    {
+      "act_symbol": "URI",
+      "n_quotes": 123734,
+      "n_snapshots": 917
+    },
+    {
+      "act_symbol": "ALGN",
+      "n_quotes": 122848,
+      "n_snapshots": 921
+    },
+    {
+      "act_symbol": "VRTX",
+      "n_quotes": 122712,
+      "n_snapshots": 914
+    },
+    {
+      "act_symbol": "AMZN",
+      "n_quotes": 122206,
+      "n_snapshots": 918
+    },
+    {
+      "act_symbol": "SPGI",
+      "n_quotes": 122108,
+      "n_snapshots": 914
+    },
+    {
+      "act_symbol": "MCD",
+      "n_quotes": 121870,
+      "n_snapshots": 918
+    },
+    {
+      "act_symbol": "LLY",
+      "n_quotes": 121682,
+      "n_snapshots": 917
+    },
+    {
+      "act_symbol": "BA",
+      "n_quotes": 121562,
+      "n_snapshots": 920
+    },
+    {
+      "act_symbol": "GOOGL",
+      "n_quotes": 120639,
+      "n_snapshots": 916
+    },
+    {
+      "act_symbol": "GOOG",
+      "n_quotes": 120416,
+      "n_snapshots": 919
+    },
+    {
+      "act_symbol": "MCK",
+      "n_quotes": 120290,
+      "n_snapshots": 917
+    },
+    {
+      "act_symbol": "RH",
+      "n_quotes": 119918,
+      "n_snapshots": 864
+    },
+    {
+      "act_symbol": "ADSK",
+      "n_quotes": 119322,
+      "n_snapshots": 919
+    },
+    {
+      "act_symbol": "CI",
+      "n_quotes": 119218,
+      "n_snapshots": 918
+    },
+    {
+      "act_symbol": "AAPL",
+      "n_quotes": 119070,
+      "n_snapshots": 922
+    },
+    {
+      "act_symbol": "KLAC",
+      "n_quotes": 118820,
+      "n_snapshots": 917
+    },
+    {
+      "act_symbol": "CAT",
+      "n_quotes": 117790,
+      "n_snapshots": 919
+    },
+    {
+      "act_symbol": "ILMN",
+      "n_quotes": 117760,
+      "n_snapshots": 918
+    },
+    {
+      "act_symbol": "FDX",
+      "n_quotes": 117532,
+      "n_snapshots": 918
+    },
+    {
+      "act_symbol": "NSC",
+      "n_quotes": 117196,
+      "n_snapshots": 916
+    },
+    {
+      "act_symbol": "CRM",
+      "n_quotes": 117164,
+      "n_snapshots": 917
+    },
+    {
+      "act_symbol": "SPY",
+      "n_quotes": 117046,
+      "n_snapshots": 914
+    },
+    {
+      "act_symbol": "ADP",
+      "n_quotes": 116794,
+      "n_snapshots": 921
+    },
+    {
+      "act_symbol": "LOW",
+      "n_quotes": 116158,
+      "n_snapshots": 921
+    },
+    {
+      "act_symbol": "ANET",
+      "n_quotes": 115832,
+      "n_snapshots": 918
+    },
+    {
+      "act_symbol": "GD",
+      "n_quotes": 115502,
+      "n_snapshots": 914
+    },
+    {
+      "act_symbol": "TSCO",
+      "n_quotes": 115290,
+      "n_snapshots": 915
+    },
+    {
+      "act_symbol": "HON",
+      "n_quotes": 115280,
+      "n_snapshots": 919
+    }
+  ]
+}

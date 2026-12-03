@@ -1,0 +1,349 @@
+% D_data.tex -- data appendix: cleaning rules, every intermediate count, the parity tolerance rule, the background
+% volatility window and the tercile cut points.  Every number is a macro (\Dat... from tables/data_macros.tex,
+% \Samp... from tables/sample_macros.tex, \DatTim... from tables/sample_timing_macros.tex, written by
+% code/scripts/sample_timing.py and input by sections/07_data.tex) or sits in a table written by a script:
+%   tables/data_coverage.tex (data_tables.py), tables/data_parity_check.tex (data_ohlcv_subset.py),
+%   tables/data_{snapshots,events,renames,parity_rule,inputs,filters,terciles}.tex (data_sample_tables.py);
+%   tables/sample_summary.tex (sample_quotes.py); figures/fig_parity.pdf, fig_coverage.pdf (data_tables.py) and
+%   figures/fig_sample.pdf (sample_quotes.py), the last two moved here from Section 7.
+% \DataFloatAnywhere{file}: input a script-written table whose float is [t] only with placement [tbp] (now needed only
+% for tables/data_parity_check.tex); the redefinition is local to the group.
+\providecommand{\DataFloatAnywhere}[1]{%
+  \begingroup
+  \let\DataOrigTable\table
+  \let\DataOrigEndTable\endtable
+  \renewenvironment{table}[1][]{\DataOrigTable[tbp]}{\DataOrigEndTable}%
+  \input{#1}%
+  \endgroup}
+\section{Data details}\label{app:data}
+
+This appendix documents the rules and counts behind Section~\ref{sec:data}, in the order in which the scripts
+apply them.  Appendix~\ref{app:data-scripts} names the scripts.
+
+\subsection{Snapshot calendar}\label{app:data-snapshots}
+
+The database's \texttt{date} column is a snapshot label, not necessarily a trading day.  I compared every label
+with an NYSE trading-day calendar (the exchange's published holidays, including Good Fridays, Juneteenth from 2022
+and the closure for the national day of mourning in January 2025) and mapped each of the \DatNonTradingLabels{}
+labels that are not trading days to its effective date, the previous trading day.  The Saturday labels of 2019
+carry the Friday chain, including the contracts that expired that Friday.  A label whose effective date already
+had a snapshot is redundant: the \DatRedundant{} redundant labels, all of them holidays or weekend copies, were
+dropped from every derived table, and the other \DatNonTradingKept{} labels were kept under their effective date.
+Two fingerprint tests support the rule.  For the \DatTopSymbols{} most-quoted symbols, \DatDupTwentyPairs{} labels
+were bit-identical to the previous snapshot, all of them redundant labels; for the whole snapshot,
+\DatDupFullPairs{} label was.  The label of the closure in January 2025 was a stale copy of the previous trading day
+for the first two expirations but with a reselected third expiration, so the bit-identity test missed it and
+the trading-day calendar caught it.  Table~\ref{tab:data-snapshots} lists the regimes, the labels and the other
+anomalies: \DatPartial{} partial snapshots, \DatStaleNegRows{} rows that expired before their label (on
+\DatStaleNegDates{} labels) and \DatZeroDteRows{} rows expiring on the label date.  The parity and implied-volatility
+calculations use only contracts with at least one calendar day to expiration from the effective date.
+
+\input{tables/data_snapshots}
+
+Some of the partial snapshots are alphabetical halves of one chain collected over two days, which is why the matching
+of Section~\ref{sec:data-events} works symbol by symbol.  Table~\ref{tab:data-coverage} summarizes the structure of
+the database by year, and Figure~\ref{fig:coverage} shows the cadence regimes and the days to expiration at which
+monthly and weekly expirations were quoted.  The coverage of trading days rose from \DatCoveredMWFPct\% in the
+Monday--Wednesday--Friday regime to \DatCoveredDailyPct\% in the daily regime.  From 2020 on, three or more expirations
+were quoted on \DatExpShareThreePct\% of the symbol-dates, and the median days to expiration of a weekly series at its
+last quote was \DatWeeklyLastDTE.  An expiration is monthly if it falls
+on the third Friday of its month, or on the Thursday before it when that Friday is an exchange holiday; every other
+expiration is a weekly.  Weeklies made up \DatWeeklyCellPct\% of the (date, symbol, expiration) cells in each year from
+2020 on.
+
+\input{tables/data_coverage}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_coverage.pdf}
+\caption{Structure of the option-quote database.  (a)~Snapshots per month, by cadence regime: weekly
+Saturday-dated snapshots in 2019, Monday--Wednesday--Friday snapshots from \DatRegMWFFirst{} to \DatRegMWFLast{},
+daily snapshots from \DatRegDailyFirst.  (b)~Quoted (date, symbol, expiration) cells by calendar days to expiration at the
+snapshot, per year, in 7-day bins, split into monthly (third-Friday) and weekly expirations; the dotted line marks
+\DatInsideDays{} days.  Weekly expirations are almost never quoted inside that line.}
+\label{fig:coverage}
+\end{figure}
+
+\subsection{Earnings calendar, firm identifiers and matching}\label{app:data-calendar}
+
+Table~\ref{tab:data-events} follows the earnings calendar to the matched announcements.  I kept the \DatCalOptRows{}
+rows of the \DatCalOptSymbols{} symbols that appear in the option database and dropped the \DatCalWeekend{} of them dated
+on a weekend.  The superseded projections described in Section~\ref{sec:data-events} are visible in the whole table:
+\DatCalRollRows{} rows follow the previous row of the same symbol by less than \DatClusterDays{} days,
+\DatCalRollNullPct\% of them without a timing flag; merging them produced \DatCalMultiRowEvents{} announcements in the
+window that were merged from more than one calendar row.  Of the announcements with a missing timing flag, treated as
+made after the close, \DatWhenImputedKept{} are in the final sample, where they carry a flag.  Of the \DatOptSymbols{} symbols of the option database, \DatOptSymbolsNoCal{} have no calendar row at
+all, \DatEtfNoEarnings{} of them flagged as exchange-traded funds.  The exchange-traded-fund flag
+of the DoltHub symbol table is current rather than point-in-time, and \DatEtfFlagWithEarnings{} symbols that it
+flags announced earnings in the sample window because an exchange-traded fund later reused the ticker of a
+delisted or renamed company, so I did not use the flag; the operational rule is the presence of calendar rows.
+
+Firm identifiers matter for the firm's past announcement moves and for its trailing return series.  I linked a
+ticker change into one firm history only when both tickers are in the database, the old ticker stops being quoted
+before the new one starts (or the new one is a reused ticker split at a known date), the old holders kept their
+shares one for one, and the surviving company is predominantly the old one.  The link date is the day after the
+old ticker's last snapshot, because the vendor switched tickers at month ends.  Table~\ref{tab:data-renames} lists
+the \DatRenamesAccepted{} linked changes, the \DatRenamesExcluded{} changes left unlinked by design, the
+\DatRenamesRejected{} rejected candidate and the \DatReuseSplits{} reused tickers whose earlier rows belong to a
+different company.  The \DatEventsClean{} announcements in the window belong to \DatFirmsClean{} firms.
+
+\input{tables/data_events}
+
+The matching ran symbol by symbol, so a partial snapshot served the symbols it contains:
+\DatPrePartialSample{} events of the primary sample used a partial snapshot at $d_{\mathrm{pre}}$ and
+\DatPostPartialSample{} at $d_{\mathrm{post}}$.  Most unmatched announcements belong to symbols that the vendor did
+not quote around the announcement: the vendor's list of symbols changed over time, and a row in the calendar did not
+imply quotes.  Of the remaining \DatUnmatchedOthers{} unmatched announcements, \DatGapOthers{} fell into the one long
+interruption of the database, between the snapshots of \DatGapLast{} and \DatGapNext{}.  In the primary sample, $d_{\mathrm{pre}}$ fell at most one trading day before $T_{\mathrm{pre}}$ for
+\DatLagPreLeOnePct\% of the events and $d_{\mathrm{post}}$ at most one trading day after $T_{\mathrm{post}}$ for
+\DatLagPostLeOnePct\%.  \DatENotTradingDay{} events of the primary sample have an
+announcement date that is an exchange holiday; the timing rule of Section~\ref{sec:data-events} handles them
+without change.  The number of ordinary trading-day returns between the two snapshots besides the announcement
+return (Panel~C of Table~\ref{tab:data-events}) is the diffusion term that the realized announcement variance
+removes.
+
+\paragraph{Announcements without a timing flag.}  Section~\ref{sec:data-events} compares the \DatTimInSampleImp{}
+announcements with a primary expiration whose timing was imputed with the \DatTimInSampleFlag{} whose timing was
+flagged.  The smaller fall of the at-the-money implied volatility of the nearest expiration from $d_{\mathrm{pre}}$ to
+$d_{\mathrm{post}}$ is not a matter of price level or of the flag that the others carry: by development-sample tercile
+of the spot its medians were \DatTimFallImpTerc{} volatility points with an imputed timing against
+\DatTimFallFlagTerc{} with a flag, and the median was \DatTimFallAMC{} points for the reports flagged after the close
+and \DatTimFallBMO{} for those flagged before the open.  Two other statistics point the same way.  The two-expiry
+decomposition of Section~\ref{sec:est-q} was negative for \DatTimNegImpPct\% of the imputed-timing announcements,
+against \DatTimNegFlagPct\%, and the root-mean-square realized move was \DatTimRmsImpPct\%, against
+\DatTimRmsFlagPct\%, as expected when for some of them both snapshots follow the release.  The post-freeze check of
+Section~\ref{sec:data-events} repeated the evaluation of Section~\ref{sec:results} with the frozen prices on the
+common sample without its \DatTimCommonImpDev{} development and \DatTimCommonImpHold{} holdout events with an imputed
+timing.  The vega-scaled event-average RMSE of BS-HV became \DatTimRmseVegaBSHVDev{} and \DatTimRmseVegaBSHVHold{}
+(\DatTimRmseVegaBSHVDevFull{} and \DatTimRmseVegaBSHVHoldFull{} with them), that of DJ-hist
+\DatTimRmseVegaDJhistDev{} and \DatTimRmseVegaDJhistHold{} (\DatTimRmseVegaDJhistDevFull{} and
+\DatTimRmseVegaDJhistHoldFull), and that of Kou-SEJ-Q \DatTimRmseVegaKouQDev{} and \DatTimRmseVegaKouQHold{}
+(\DatTimRmseVegaKouQDevFull{} and \DatTimRmseVegaKouQHoldFull).  DJ-hist reduced the RMSE of BS-HV by
+\DatTimPOneDJhistDev\% and \DatTimPOneDJhistHold\% (a component of P1; \DatTimPOneDJhistDevFull\% and
+\DatTimPOneDJhistHoldFull\% with them), and Kou-SEJ-Q that of Kou-SEJ-P by \DatTimPFiveKouQDev\% and
+\DatTimPFiveKouQHold\% (P5; \DatTimPFiveKouQDevFull\% and \DatTimPFiveKouQHoldFull\%).  Under the pre-registered metric
+the largest move of a component of P1 or P5 was \DatTimPredMaxDiff{} percentage points, and none changed its verdict.  Without the
+\DatTimPremImpDev{} development and \DatTimPremImpHold{} holdout announcements with an imputed timing and a
+decomposition, the premium ratio was \DatTimPremDev{} \DatTimPremDevCI{} over \DatTimPremDevN{} announcements in the
+development period and \DatTimPremHold{} \DatTimPremHoldCI{} over \DatTimPremHoldN{} in the holdout.
+\texttt{sample\_timing.py} computes these numbers with the functions of the main analysis, after checking that on the
+full sample they reproduce its stored results.
+
+\input{tables/data_renames}
+
+\subsection{Parity-implied spot and the tolerance rule}\label{app:data-parity}
+
+The parity calculation treats the quotes as European with $q=0$, uses the 1-month rate of the effective date and
+measures time in calendar days ($T=\mathrm{DTE}/365$); a call--put pair is valid when both bids are positive and
+both asks exceed the bids.  The spot of a symbol-date uses the nearest expiration with at least one day to
+expiration and at least \DatParityMinPairs{} valid pairs, and among its pairs the \DatParityPairsN{} with the
+smallest $\abs{C_{\mathrm{mid}}-P_{\mathrm{mid}}}$.  Over all \DatParityRows{} symbol-dates, the median number of valid
+pairs was \DatParityMedPairs, the median dispersion \DatParityMedDispPct\% and its 90th percentile
+\DatParityPNinetyDispPct\%, and \DatParityOkPct\% of the symbol-dates passed the plain rule of at
+least \DatParityMinPairs{} pairs and dispersion at most \DatParityDispMaxPct\%.
+
+For the event dates I read the exact bid and ask of the parity pairs from the database and applied the tolerance
+rule of Section~\ref{sec:data-spot}: at least \DatParityMinPairs{} valid pairs and
+\[
+  \text{dispersion}\times S \;\le\; \max\bigl(\DatParityDispMaxPct\%\cdot S,\; 2\,h_{\mathrm{ATM}}\bigr),
+\]
+where $h_{\mathrm{ATM}}$ is the mean half-spread of the call and put quotes of the pairs used.  At
+$d_{\mathrm{pre}}$ the median $h_{\mathrm{ATM}}$ of the matched announcements was \$\DatHalfSpreadMed{} and the median
+tolerance \DatTolMedPct\% of the spot.
+Because the tolerance is never below \DatParityDispMaxPct\% of the spot, the rule accepts every spot that the plain
+rule accepts (\DatParityPlainNotAdj{} exceptions).  Of the \DatSpotBoth{} matched announcements with a parity spot on
+both dates, \DatParityAdj{} passed the tolerance rule on both and \DatParityPlain{} the plain rule;
+\DatParityAdjNotPlain{} passed only the tolerance rule.  Table~\ref{tab:data-parity-rule} shows that the difference
+comes from the low-priced stocks, whose at-the-money spreads are wide relative to the spot, so that mids that differ
+by a fraction of the spread give parity values that differ by more than \DatParityDispMaxPct\%: among the events of the
+primary sample the plain rule would have rejected \DatPlainFailLowPct\% of those in the lowest price tercile and
+\DatPlainFailHighPct\% of those in the highest, and among the events with a kept quote it would have removed
+\DatKeptFailPlain{} (\DatKeptFailPlainPct\%).
+
+\input{tables/data_parity_rule}
+
+\paragraph{Spot-consistency screen.}  Let $S_{t-1}$ and $S_{t+1}$ be the parity spots of the same ticker, within one
+firm identity, at the previous and at the next snapshot at which it has one.  The screen statistic of the parity
+spot $S_t$ is
+\[
+  c_t=\begin{cases}\min\bigl(\abs{\ln(S_t/S_{t-1})},\ \abs{\ln(S_t/S_{t+1})}\bigr) & \text{if the two log ratios
+  have the same sign},\\ 0 & \text{otherwise},\end{cases}
+\]
+and the spot fails when $c_t>\ln\DatScreenFactor=\DatScreenThresh$.  The statistic is large only for a jump that
+reverts at the next snapshot: an announcement move that persists leaves the post-event spot close to the next one,
+and $c_t$ close to zero.  The first and the last spot of a series have one neighbor and are not tested.  I set the
+threshold from the distribution of $c_t$ over the \DatScreenSpotsTested{} of the \DatScreenSpots{} parity spots
+that have two neighbors, before the sample was rebuilt and without reference to any pricing error.  Its 99.99th
+percentile is \DatScreenPctile.  The largest value that passes is \DatScreenGapLo{} (\DatScreenGapLoSym{} on
+\DatScreenGapLoDate, a spot from two pairs with a dispersion of \DatScreenGapLoDispPct\%), and the \DatScreenFail{}
+spots that fail have values from \DatScreenGapHi{} to \DatScreenGapMax; \DatScreenSame{} of them equal the parity
+spot of \DatScreenSameSym{} on the same day.  Every threshold between \DatScreenGapLo{} and \DatScreenGapHi{}, that
+is every factor between \DatScreenFactorLo{} and \DatScreenFactorHi, rejects the same spots.  A wrong chain that
+persists for several snapshots would escape the statistic; no spot departs from its ticker's level by more than the
+factor and returns within two to \DatScreenRunMax{} snapshots (\DatScreenRuns{} such runs).
+
+The screen changed the inputs in three places.  The announcement of \DatScreenRemovedSym{} on
+\DatScreenRemovedDate{} left the primary sample: its post-event spot gave it a log move of
+\DatScreenRemovedMove{}, which had entered the past moves, the historical announcement variance and the past-move
+tercile of the firm's \DatScreenRemovedLater{} later announcements; none of its quotes had passed the quote
+filters.  The other announcement with a failing spot had already failed the tolerance rule.  And
+\DatScreenHVSeries{} failing spots left the firms' return series, which lowered $\sigma_{\mathrm{HV}}$ of
+\DatScreenHVEvents{} announcements of \DatScreenHVSym{} from \DatScreenHVOld\% to \DatScreenHVNew\%.  Section~\ref{sec:data-spot} and
+deviation~(viii) of Section~\ref{sec:res-design} state when the screen was added and how the main study was priced
+again; the tercile cut points of Table~\ref{tab:data-terciles} are those of the corrected development sample.
+
+Table~\ref{tab:data-parity} and Figure~\ref{fig:parity} compare the parity spot with the daily close of the
+\DatPChkSymbols{} most-quoted symbols (\DatOhlcvRows{} closes downloaded one trading day per request,
+\DatOhlcvRequests{} requests).  Over the \DatPChkN{} common symbol-dates the median absolute deviation was \DatPChkMedPct\%
+and its 95th percentile \DatPChkPNinetyFivePct\%, \DatPChkWithinPct\% of the deviations were below
+\DatParityDispMaxPct\%, and \DatPChkSplitLike{} looked like an unadjusted split.  The weakest year was \DatPChkWorstYear, in which \DatPChkWorstYearPct\% of the
+deviations were below \DatParityDispMaxPct\%; the monthly 95th percentile peaked at \DatPChkMaxMonthPct\% in
+\DatPChkMaxMonth{} (Figure~\ref{fig:parity}, panel~b).  The check covers liquid names only.
+
+\DataFloatAnywhere{tables/data_parity_check}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_parity.pdf}
+\caption{Parity-implied spot against the daily close (DoltHub OHLCV) for the \DatPChkSymbols{} most-quoted
+symbols.  (a)~A random draw of the common symbol-dates, log scales, with the 45-degree line.  (b)~Median and 95th
+percentile of $\abs{S_{\mathrm{parity}}/\mathrm{close}-1}$ by month.}
+\label{fig:parity}
+\end{figure}
+
+\subsection{Background volatility and event-level inputs}\label{app:data-hv}
+
+The background volatility $\sigma_{\mathrm{HV}}$ of an event comes from the firm's own series of parity-implied
+spots, so that it measures the same object as the spot used for pricing.  The series contains every
+non-redundant snapshot at which the firm's spot passed the tolerance rule (\DatHVSeriesRows{} firm-dates), less the
+\DatScreenHVSeries{} spots that fail the spot-consistency screen of Appendix~\ref{app:data-parity}; because
+the exact half-spread was read from the database only for the event dates, the series uses an approximate
+$h_{\mathrm{ATM}}$, half the median relative spread of the expiration times the mean of the at-the-money call and
+put mids.  A return $\ret_i=\ln\bigl((S_i+D_i)/S_{i-1}\bigr)$ runs between consecutive snapshots of the firm, with
+$D_i$ the dividends going ex in the interval and a split adjustment where a split falls in it; $g_i$ is the
+number of trading days it spans.  The window of an event contains the returns that end on or before
+$d_{\mathrm{pre}}$ and start at most \DatHVWindow{} trading days before it, minus three groups: returns spanning more
+than \DatHVMaxGap{} trading days; returns that overlap the interval from \DatEventPad{} trading day before
+$T_{\mathrm{pre}}$ to \DatEventPad{} trading day after $T_{\mathrm{post}}$ of any announcement of the firm in the
+cleaned calendar, matched or not (the current one included); and returns that overlap the corresponding interval
+around announcement dates projected backward from the firm's first calendar announcement in steps of
+\DatProjStep{} days, which stand in for the announcements before \DatCalFirst{}, where the calendar has no rows (the
+timing of a projected date is unknown, so the interval covers both timings).  The estimator is
+\[
+  \sigma_{\mathrm{HV}}^2 \;=\; 252\,\frac{\sum_i \ret_i^2}{\sum_i g_i},
+\]
+a zero-mean variance per trading day, annualized, that weights each return by the time it spans; it requires at
+least ten returns covering at least twenty trading days.  It was available for \DatHVAvail{} of the \DatMatched{}
+matched announcements, with a median of \DatHVMedianPct\% and a median of \DatHVMedianN{} returns in the window;
+\DatHVBeforeCal{} windows reached back before the start of the calendar, and \DatHVProj{} windows excluded returns
+around a projected date.  For the first months of 2020 the window reaches into the weekly regime of 2019, whose
+returns span about a week each.  Table~\ref{tab:data-inputs} reports these and the other event-level inputs for
+the events with a kept quote.
+
+\input{tables/data_inputs}
+
+The at-the-money implied volatilities that enter the two-expiry decomposition and the at-the-money column of
+Table~\ref{tab:sample-summary} were computed per snapshot, symbol and expiration at the strike nearest the parity
+spot, as the mean of the call and the put implied volatilities, with $q=0$ and $T=\mathrm{DTE}/365$, the
+convention of the parity calculation.  The quote-level implied volatilities of Section~\ref{sec:data-filters} use
+trading time and the dividend yield of the option's life instead.  For a given price the two conventions give
+nearly the same total implied variance $\sigma^2T$ (they differ through the discount and dividend terms), so the
+annualized volatilities differ mainly by the ratio of the two time measures.  The two-expiry decomposition,
+however, depends on the ratio of the two maturities, which weekends and holidays change; it is computed in
+calendar time.
+
+\subsection{Quote filters}\label{app:data-filters}
+
+The implied volatilities of the quotes were inverted by bisection to machine precision.  Table~\ref{tab:data-filters}
+complements the cumulative funnel of Table~\ref{tab:sample-funnel}.  Panel~A counts the quotes that fail each filter
+on its own: the spread filter and the delta filter are the binding ones.  The strikes rule acts on whole (event,
+expiration) pairs; applied last, it removed comparatively few quotes but many events
+(Section~\ref{sec:data-filters}).  Panel~B concerns the quotes whose mid lies
+at or below the European lower bound and that therefore have no European implied volatility.  They were deep in the
+money (median $\ln(K/S)$ of \DatLBPutLogm{} for the puts and \DatLBCallLogm{} for the calls) and close to the bound
+(median shortfall \DatLBPutShortfall{} and \DatLBCallShortfall{} of the half-spread).  Most of them had an ask at or above the bound (\DatLBPutAskPct\% of the puts
+and \DatLBCallAskPct\% of the calls), so the mid fell below the bound by a fraction of the spread;
+\DatLBPutDivPct\% of the puts had an ex-dividend date in their life; and at the vendor's delta only
+\DatLBPutVendorDeltaPct\% of the puts and \DatLBCallVendorDeltaPct\% of the calls would have passed the delta filter, so
+the bound filter removed few quotes that the delta filter would have kept.  \DatAboveUB{} quotes had a mid at or
+above the upper bound.  Panel~C links the kept quotes to $d_{\mathrm{post}}$; the \DatPostOnlyContracts{} post-event
+quotes on contracts that were not quoted at $d_{\mathrm{pre}}$ are not used.  Panel~D is the secondary sample.  Its
+settlement spot is, in order of preference, the parity spot of the expiration day that passes the tolerance rule,
+the same one trading day earlier, and the expiration-day parity spot that fails the rule (flagged as not
+validated).  \DatSettleNone{} (event, weekly expiration) pairs have no settlement spot; \DatSettleNoSnap{} of them
+had no snapshot on the expiration day or the trading day before, \DatSettleNoneTwentyTwo{} of those in 2022.
+
+On the kept quotes, inverted again with time measured in calendar days, my implied volatilities differ from the
+vendor's by a median of \DatVendorCalMedAbsDiff{} volatility points, against \SampVendorMedAbsDiff{} in trading time, so
+most of the gap reflects the vendor's calendar-time convention.  On all pre-event quotes with an implied volatility,
+the correlation between my implied volatilities and the vendor's was only \DatVendorAllCorr, against \SampVendorCorr{}
+on the kept quotes; the difference comes mostly from
+quotes that the filters remove, whose implied volatility is poorly determined (far from the money, wide spreads,
+mids near a bound).  As a check
+of the quote pipeline, \SampCheckEvents{} randomly drawn events were rebuilt from the raw rows with an independent
+scalar implementation (Brent's method for the implied volatility, closed-form Greeks, row-by-row filter logic): the
+contracts, the filter flags and the post-event links agreed exactly, and the largest implied-volatility difference
+was \SampCheckMaxIVDiff.
+
+\input{tables/data_filters}
+
+Table~\ref{tab:sample-summary} describes the kept primary sample by announcement year, and Figure~\ref{fig:sample} by
+announcement quarter, by the pre-registered bins of $\abs{\Delta_{\mathrm{BS}}}$ and days to expiration, and by
+log-moneyness; \DatKeptTwoExp{} events had two or more kept expirations.
+
+\input{tables/sample_summary}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\textwidth]{fig_sample.pdf}
+\caption{The kept primary sample.  (a)~Events with at least one kept quote per announcement quarter, development
+(2020--2021) and holdout (from 2022).  The third quarter of 2024 is thin because the database has no snapshot
+between \DatGapLast{} and \DatGapNext{}, and the last quarter ends on \DatWindowLast.  (b)~Kept quotes by the
+pre-registered bins of $\abs{\Delta_{\mathrm{BS}}}$ (rows) and of days to expiration at $d_{\mathrm{pre}}$
+(columns).  (c)~Distribution of $\ln(K/S_{\mathrm{pre}})$ of the kept calls and puts.}
+\label{fig:sample}
+\end{figure}
+
+\subsection{Tercile cut points}\label{app:data-terciles}
+
+The pre-registered cuts by price level, past announcement moves, VIX and relative spread use terciles whose cut
+points were computed on the development events with a primary expiration and applied unchanged to the holdout
+(Table~\ref{tab:data-terciles}).  The price variable is the parity spot at $d_{\mathrm{pre}}$, a proxy for size and
+liquidity because the data contain no market capitalization; the past-move variable is the mean absolute realized
+move of the firm's earlier announcements in the sample and needs at least one of them; the spread variable is the
+median, over the event's primary expirations, of the median relative spread of the expiration's quotes at
+$d_{\mathrm{pre}}$.  The remaining pre-registered cut, by the ratio of option-implied to historical announcement
+variance, follows the same rule and is defined only for the events with at least \DatMinPast{} past announcements.
+The moneyness and maturity bins are fixed intervals of $\abs{\Delta_{\mathrm{BS}}}$ and of days to expiration and need
+no cut points.  The filters of Section~\ref{sec:data-filters} kept at least one quote for \DatKeptVixOnePct\%,
+\DatKeptVixTwoPct\% and \DatKeptVixThreePct\% of the events with a primary expiration by VIX tercile, and for
+\DatKeptMoveOnePct\%, \DatKeptMoveTwoPct\% and \DatKeptMoveThreePct\% by tercile of the firm's past announcement moves.
+
+\input{tables/data_terciles}
+
+\subsection{Scripts}\label{app:data-scripts}
+
+The data pipeline consists of scripts in \texttt{code/scripts/}, run in this order.  \texttt{data\_coverage.py}
+builds the snapshot calendar and the coverage index of every (date, symbol, expiration) cell;
+\texttt{data\_parity\_spot.py} computes the parity spots and at-the-money implied volatilities;
+\texttt{data\_rates.py}, \texttt{data\_earnings.py} and \texttt{data\_ohlcv\_subset.py} download the rates and VIX,
+the earnings calendar, symbol table, dividends and splits, and the closing prices, with every request logged and
+every file recorded with its retrieval time and checksum; \texttt{data\_ohlcv\_subset.py} also writes
+Table~\ref{tab:data-parity}, and \texttt{data\_tables.py} writes Table~\ref{tab:data-coverage} and
+Figures~\ref{fig:coverage} and~\ref{fig:parity}.  \texttt{sample\_events.py}
+cleans the calendar, links firm identifiers, matches the snapshots, applies the tolerance rule and the
+spot-consistency screen and computes the event-level inputs; \texttt{sample\_quotes.py} pulls the quotes of the sample with one key-table join per year,
+computes the implied volatilities and the filter flags and writes Tables~\ref{tab:sample-funnel}
+and~\ref{tab:sample-summary} and Figure~\ref{fig:sample}; \texttt{data\_sample\_tables.py} writes the other tables
+of this appendix and the numbers quoted in Section~\ref{sec:data}.  As a check, \texttt{data\_sample\_tables.py}
+also recomputes \DatChecksN{} of the counts and cut points reported here from the derived files by a second route (the funnel
+counts, the kept sample, the tercile cut points, the plain-rule failures, the unmatched announcements, and the
+spots and announcements that fail the consistency screen, from an independent reimplementation of the screen); all
+\DatChecksAgree{} agreed with the values written by the earlier scripts.  \texttt{sample\_timing.py}, run after the
+analysis of Section~\ref{sec:results}, writes the post-freeze check of the announcements without a timing flag
+(Appendix~\ref{app:data-calendar}).  The recent announcements of
+Section~\ref{sec:recent} come from \texttt{data\_recent.py}.  The pricing scripts read the quote and event files
+described here; Appendix~\ref{app:numerics} states the solver settings they use.
+
+% keep the tables and figures of this appendix ahead of the next one
+\ifdefined\FloatBarrier\FloatBarrier\fi

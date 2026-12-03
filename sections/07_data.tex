@@ -1,0 +1,228 @@
+% 07_data.tex -- the data of the main study (announcements 2020-2025) and, in one paragraph, of the recent ones.
+% Every number is a macro written by a script: \Samp... in tables/sample_macros.tex (code/scripts/sample_quotes.py,
+% input below), \Dat... in tables/data_macros.tex (code/scripts/data_sample_tables.py, loaded by main.tex).
+% \DatTim... in tables/sample_timing_macros.tex (code/scripts/sample_timing.py, input below; a post-freeze check).
+% Table: tables/sample_funnel.tex (sample_quotes.py; placement [tbp] set by the script).  The table
+% tables/sample_summary.tex and the figures figures/fig_coverage.pdf (data_tables.py) and figures/fig_sample.pdf
+% (sample_quotes.py) are in Appendix D.
+\input{tables/sample_macros}
+\InputIfFileExists{tables/sample_timing_macros}{}{}
+\section{Data}\label{sec:data}
+
+The empirical part rests on four public sources: end-of-day option quotes, an earnings calendar that records
+whether each report came before the open or after the close, Treasury yields and the VIX.  This section
+describes the sources, the features of the option data that shaped the design, the construction of the
+announcement sample and the quote filters.  Appendix~\ref{app:data} gives the cleaning rules and every
+intermediate count.  All downloads are frozen with their retrieval dates, and every derived file is written by
+a script from the frozen inputs (see the data and code availability statement).
+
+\subsection{Option quotes}\label{sec:data-options}
+
+The quotes come from the \texttt{options} database that the DoltHub user \texttt{post-no-preference} publishes
+\citep{dolthuboptions}.  I used it in its state of \DatOptLast{}, frozen as a single file.  It holds
+\DatOptRows{} end-of-day quotes on \DatOptSymbols{} underlying symbols, taken on \DatOptDates{} snapshot dates
+from \DatOptFirst{} to \DatOptLast{}.  A row is one listed contract on one date, with its closing bid and ask and the
+vendor's Black--Scholes implied volatility and Greeks.  The database has no trade prices, volumes, open interest or
+prices of the underlying, so I inferred the underlying price from put--call parity (Section~\ref{sec:data-spot}), and
+I recomputed implied volatilities and Greeks from the quotes (Section~\ref{sec:data-filters}).  Over the whole
+database, \DatOptZeroBidPct\% of the quotes had a zero bid, and the median relative spread
+$(\text{ask}-\text{bid})/\text{mid}$ of the quotes with a positive bid was \DatOptMedSpreadPct\%.
+
+Three features of the database shaped the design (Appendix~\ref{app:data-snapshots}).  First, its cadence changed
+twice: \DatRegWeeklyN{} weekly snapshots in 2019, \DatRegMWFN{} snapshots on Mondays, Wednesdays and Fridays from
+\DatRegMWFFirst{} to \DatRegMWFLast{}, which covered \DatCoveredMWFPct\% of the trading days of that period, and
+\DatRegDailyN{} daily snapshot labels from \DatRegDailyFirst{} to \DatRegDailyLast{}.  Under the three-day cadence the
+last close before an announcement often had no snapshot, which is why the event matching allows a lag of up to
+\DatMaxLag{} trading days.  Second, the vendor quoted only a few expirations per symbol and date, \DatExpMean{} on
+average from 2020 on, the nearest with a median of \DatNearDTE{} days to expiration, and weekly expirations dropped out
+of the feed in their last days: only \DatWeeklyInsidePct\% of the weekly series were ever quoted with fewer than
+\DatInsideDays{} days to expiration, against \DatMonthlyInsidePct\% of the monthly series.  The weekly expiration right
+after an announcement was therefore usually quoted before the announcement but not after it; such weeklies form a
+secondary sample that is evaluated on the settlement payoff.  Third, a snapshot dated on a weekend or a holiday carried
+the closing quotes of the previous trading day; I mapped every snapshot to its effective trading date and dropped the
+\DatRedundant{} snapshots whose effective date already had one.
+
+\subsection{Earnings announcements and event dates}\label{sec:data-events}
+
+Announcement dates come from the DoltHub database \texttt{earnings} \citep{dolthubearnings}, in its table
+\texttt{earnings\_calendar} as retrieved on \DatRetrieved{}: \DatCalRows{} rows for \DatCalSymbols{} symbols, each with a
+date and a timing flag that reads `Before market open', `After market close' or is missing (\DatCalNullPct\% of the
+rows).  The table starts on \DatCalFirst{}, which fixes the start of the sample.  The calendar also keeps superseded
+projections that rolled forward week by week before a firm confirmed its date, so I treated rows of one symbol less than
+\DatClusterDays{} days apart as one announcement and kept the last date, preferring a row with a timing flag.  This left
+\DatEventsClean{} announcements by \DatEventsSymbols{} symbols between \DatWindowFirst{} and \DatWindowLast{}
+(Table~\ref{tab:sample-funnel}, Panel~A; Table~\ref{tab:data-events} in Appendix~\ref{app:data-calendar}).
+
+The timing flag places the announcement jump between two closes.  For a report after the close of day~$E$, the
+last close before it, $T_{\mathrm{pre}}$, is the close of the last trading day on or before $E$ and the first
+close after it, $T_{\mathrm{post}}$, that of the first trading day after $E$; for a report before the open of $E$,
+$T_{\mathrm{pre}}$ is the close of the last trading day before $E$ and $T_{\mathrm{post}}$ the close of the first
+trading day on or after $E$.  When the flag was missing (\DatWhenImputed{} announcements, \DatWhenImputedPct\%), I
+treated the report as made after the close, as the design prescribes, and flagged it.  The pre-event snapshot
+$d_{\mathrm{pre}}$ was the latest snapshot on or before $T_{\mathrm{pre}}$ in which the symbol was quoted, and the
+post-event snapshot $d_{\mathrm{post}}$ the earliest on or after $T_{\mathrm{post}}$, each at most \DatMaxLag{} trading
+days away.  \DatMatched{} announcements matched on both sides, \DatMatchedDev{} in the development period and
+\DatMatchedHold{} in the holdout; of the \DatUnmatched{} that did not, \DatUnmatchedAbsent{} were announcements of symbols
+that the vendor did not quote within \DatAbsentDays{} calendar days of the announcement.  In the primary sample,
+$d_{\mathrm{pre}}$ fell on $T_{\mathrm{pre}}$ itself for \DatLagPreZeroPct\% of the events and $d_{\mathrm{post}}$ on
+$T_{\mathrm{post}}$ for \DatLagPostZeroPct\%, so the return from $d_{\mathrm{pre}}$ to $d_{\mathrm{post}}$ usually contains
+one ordinary trading day besides the announcement (\DatDiffOnePct\% of the events), whose diffusion the realized
+announcement variance of Section~\ref{sec:estimation} removes.  Ticker changes matter only for a firm's history: I linked
+\DatRenamesAccepted{} changes in which the old holders kept their shares one for one and the surviving company was
+predominantly the old one (FB to META, for example) and split the histories of \DatReuseSplits{} tickers that a different
+company had used earlier (Table~\ref{tab:data-renames} in Appendix~\ref{app:data-calendar}).
+
+A report without a timing flag that in fact came before the open has its pre-event snapshot after the release.
+Some of the \DatTimInSampleImp{} such announcements with a primary expiration (Section~\ref{sec:data-filters}) look
+mis-timed: the at-the-money implied volatility of their nearest expiration fell from $d_{\mathrm{pre}}$ to
+$d_{\mathrm{post}}$ by a median of \DatTimFallImp{} volatility points, against \DatTimFallFlag{} for the announcements
+with a flag, and it did not fall at all for \DatTimNoFallImpPct\% of them, against \DatTimNoFallFlagPct\%.  The design
+keeps them.  \emph{A check added after the freeze, and not pre-registered,} drops them: \DatTimCommonImp{} of the
+\DatTimCommonAll{} events of the common sample of Section~\ref{sec:res-design}.  Over the nine models of the common sample,
+both samples and both metrics, the largest change in an event-average RMSE was \DatTimRmseMaxDiff{} volatility points; no
+verdict of P1 or P5 changed, and the premium ratio \eqref{eq:premium} was \DatTimPremDev{} in the development sample and
+\DatTimPremHold{} in the holdout, against \DatTimPremDevFull{} and \DatTimPremHoldFull{} with them
+(Appendix~\ref{app:data-calendar}).
+
+\subsection{Spot, interest rates and dividends}\label{sec:data-spot}
+
+For every snapshot and symbol I computed a parity-implied spot from the nearest expiration with at least one
+day to expiration and at least \DatParityMinPairs{} strikes at which both the call and the put had a positive bid
+below the ask.  Among those strikes, the \DatParityPairsN{} nearest the money (smallest
+$\abs{C_{\mathrm{mid}}-P_{\mathrm{mid}}}$) give $S_k=C_{\mathrm{mid}}-P_{\mathrm{mid}}+Ke^{-rT}$; the spot $S$ is their
+median and the dispersion their range divided by the median.  The relation ignores dividends and the
+early-exercise premia of the American quotes; the dispersion statistic and the check against closing prices
+below measure the consequence.
+
+The design written before the sample was built accepted a spot when at least \DatParityMinPairs{} pairs were
+valid and the dispersion was at most \DatParityDispMaxPct\% of the spot.  For low-priced stocks that bound is
+tighter than the quotes allow (in the lowest price tercile the median at-the-money half-spread was
+\DatHalfSpreadRelLowPct\% of the spot, against \DatHalfSpreadRelHighPct\% in the highest; Table~\ref{tab:data-parity-rule} in Appendix~\ref{app:data-parity}),
+so I replaced it by a tolerance rule: at least \DatParityMinPairs{} valid pairs and a dispersion, in dollars, of at most the
+larger of \DatParityDispMaxPct\% of the spot and twice the at-the-money half-spread.  \emph{This is a deviation from the
+pre-registered design}, made while building the sample, before any pricing error was computed.  The plain rule is kept
+as a flag on every event; it would have removed \DatKeptFailPlain{} (\DatKeptFailPlainPct\%) of the events of the final
+sample (Appendix~\ref{app:data-parity}).
+
+A spot can pass the tolerance rule and still be wrong: on a few dates the database files the chain of another
+underlying under a ticker, and the parity pairs then agree closely on the other underlying's price.  A
+spot-consistency screen therefore rejects a parity spot that lies more than a factor of \DatScreenFactor{} above both
+the previous and the next parity spot of the same ticker, or more than that factor below both, a jump that reverts at
+the next snapshot.  Of the \DatScreenSpotsTested{} spots with two neighbors, \DatScreenFail{} failed, \DatScreenSame{} of
+them the parity spot of \DatScreenSameSym{} on the same day.  They belong to \DatScreenEvents{} matched announcements,
+\DatScreenEventsTol{} of which had passed the tolerance rule: \DatScreenRemovedSym{} on \DatScreenRemovedDate, whose
+post-event spot was \DatScreenRemovedSpotPost{} against \DatScreenRemovedSpotPre{} at the pre-event snapshot and
+\DatScreenRemovedSpotNext{} at the next one.  An announcement with a failing spot leaves the sample, and its move
+enters no later announcement's history; a failing spot also leaves the return series of the background volatility.
+\emph{I added this screen after the main study had been priced}, when a check of the estimation inputs turned up the
+move of \DatScreenRemovedSym.  The threshold was set from the parity series alone.  The screen corrects a data error
+and is recorded as an amendment of the specification freeze; both samples were then priced again on the corrected
+inputs with unchanged code (Appendix~\ref{app:data-parity}).  For the \DatPChkSymbols{} most-quoted symbols the median absolute deviation of the
+parity spot from the daily close of the \texttt{ohlcv} table of the DoltHub database \texttt{stocks}
+\citep{dolthubstocks} was \DatPChkMedPct\% (Table~\ref{tab:data-parity} and Figure~\ref{fig:parity} in Appendix~\ref{app:data-parity}).
+
+The interest rate is the 1-month Treasury constant-maturity yield from the table \texttt{us\_treasury} of the
+DoltHub database \texttt{rates} \citep{dolthubrates}, completed with the FRED series DGS1MO \citep{freddgs1mo}
+(\DatRateFred{} calendar days, counting days carried forward from a FRED value) and carried forward on the
+\DatRateFfill{} trading days without a value in either source; I used the yield of $d_{\mathrm{pre}}$ (of
+$d_{\mathrm{post}}$ for post-event quotes) as a continuously compounded rate.  It ranged from \DatRateMinPct\% to
+\DatRateMaxPct\% between 2019 and mid-2025.  The VIX close at $d_{\mathrm{pre}}$, from the FRED series VIXCLS
+\citep{fredvixcls}, defines the VIX terciles.  Dividends come from the \texttt{dividend} table of the DoltHub database
+\texttt{stocks} (\DatDivRows{} cash dividends of \DatDivSymbols{} symbols).  When an ex-dividend date fell in an option's
+life, I set the dividend yield of that option to $q=D/(S\,T)$, with $D$ the dividends going ex in the life and $T$ the
+time to expiration in trading years, and otherwise $q=0$; \DatKeptDivPct\% of the kept quotes had an ex-dividend date in
+their life.  Splits come from the \texttt{split} table, with duplicated rows removed; no sample event had a split
+between $d_{\mathrm{pre}}$ and $d_{\mathrm{post}}$.  The realized announcement move is
+$\ln\bigl((S_{\mathrm{post}}+D)/S_{\mathrm{pre}}\bigr)$, with parity-implied spots at both snapshots and $D$ the dividends
+going ex between them, adjusted for splits.
+
+\subsection{Expirations and quote filters}\label{sec:data-filters}
+
+For each matched announcement whose spot passed the tolerance rule and the consistency screen on both dates, the
+primary expirations were those quoted at both $d_{\mathrm{pre}}$ and $d_{\mathrm{post}}$ that expire on or after
+$T_{\mathrm{post}}$, so that the announcement lies in the option's life, with \DatDTEMin{} to \DatDTEMax{} calendar days
+to expiration at $d_{\mathrm{pre}}$.  There were \SampEventExpPrimary{} such (event, expiration) pairs in
+\SampEventsInSample{} events.  These events form the primary sample; Section~\ref{sec:estimation} estimates the
+announcement laws and the variance premium on all of them, development and holdout together.  Weekly expirations at most \DatWeeklyMaxDays{} days after the announcement that were
+quoted at $d_{\mathrm{pre}}$ but were not primary form the secondary sample (\SampWeeklyEventExp{} pairs).
+
+For every quote I computed the mid, the relative spread, and the European Black--Scholes implied volatility of
+the mid, the bid and the ask by bisection, at the parity spot, the 1-month rate, the dividend yield of the
+option's life and the time to expiration in trading years.  The options are American; the European inversion is a
+quoting convention that expresses pricing errors in volatility units and supplies the delta for the moneyness filter
+and the vega that converts dollar errors, not a pricing model.  On the kept quotes my implied volatilities had a
+correlation of \SampVendorCorr{} with the vendor's (Appendix~\ref{app:data-filters}).
+
+\input{tables/sample_funnel}
+
+I applied the filters of the pre-registered design in the following order: bid $>0$; ask $>$ bid; relative spread
+at most \DatSpreadMax\% (at most \DatSpreadCore\% for a core subsample); mid at least \$\DatMidMin; a mid strictly
+inside the European no-arbitrage bounds, so that an implied volatility exists; implied volatility in
+$(\DatIVLo,\DatIVHi)$; $\DatDeltaLo\le\abs{\Delta_{\mathrm{BS}}}\le\DatDeltaHi$ at the quote's own implied
+volatility; and, for each (event, expiration) pair, at least \DatMinStrikes{} strikes passing every other filter on
+the call side and on the put side.  Table~\ref{tab:sample-funnel} follows the quotes through the filters.  Of
+\SampQuotesPulled{} pre-event quotes, \SampQuotesKept{} (\SampQuotesKeptPct\%) were kept, in \SampEventsKept{} events,
+\SampEventExpKept{} (event, expiration) pairs and \SampFirmsKept{} firms.  The spread and delta filters removed most
+quotes; the strikes rule then removed whole pairs: \DatEventsQuoteOk{} events had at least one quote that passed every
+quote-level filter, but only \SampEventsKept{} had a pair with \DatMinStrikes{} such calls and \DatMinStrikes{} such
+puts.  Applying the rule to each side separately would have kept \DatOwnSideQuotes{} quotes in \DatOwnSideEvents{}
+events; the sample follows the rule as written, and the one-sided variant is stored as a flag.  The
+\SampBelowLBPuts{} puts and \SampBelowLBCalls{} calls that passed the first four filters with a mid at or below the
+European lower bound were deep in the money, and for puts such a mid is what an early-exercise premium allows
+(Table~\ref{tab:data-filters} in Appendix~\ref{app:data-filters}).
+
+The filters changed the composition of the sample.  The spread filter is relative, so it removed most quotes of
+low-priced and illiquid names: by development-sample tercile of the spot, \DatKeptPriceOnePct\%, \DatKeptPriceTwoPct\% and
+\DatKeptPriceThreePct\% of the events with a primary expiration kept at least one quote, and by tercile of the event's
+median relative spread \DatKeptSpreadOnePct\%, \DatKeptSpreadTwoPct\% and \DatKeptSpreadThreePct\% (Appendix~\ref{app:data-terciles}
+gives the shares by VIX and past-move tercile).  The results of Section~\ref{sec:results} therefore concern the liquid,
+higher-priced part of the optionable cross-section, and the pre-registered spread cut rests mainly on the first two
+terciles.
+
+\subsection{The sample}\label{sec:data-sample}
+
+Table~\ref{tab:sample-summary} and Figure~\ref{fig:sample} in Appendix~\ref{app:data-filters} describe the kept sample by
+year, quarter, moneyness and days to expiration.  The median kept quote had
+\SampMedianDTE{} days to expiration and a relative spread of \SampMedianSpread\%, and \DatKeptMonthlyPct\% of the kept
+(event, expiration) pairs were standard monthly expirations.  The median event had an at-the-money implied volatility
+of \SampMedianATMIV\% and a straddle-implied move of \SampMedianStraddle\% against a median absolute realized move of
+\SampMedianAbsMove\%; the straddle prices the option's whole remaining life, several weeks of ordinary diffusion besides
+the announcement, so these two numbers do not measure the same object.  The delta filter kept strikes close to the
+money: the 1st and 99th percentiles of $\ln(K/S_{\mathrm{pre}})$ were \DatKeptLogmLo{} and \DatKeptLogmHi.  Each event
+carries the inputs the models need at $d_{\mathrm{pre}}$ (Table~\ref{tab:data-inputs} in Appendix~\ref{app:data-hv}): the background volatility
+$\sigma_{\mathrm{HV}}$ of Section~\ref{sec:est-background}, available for \DatHVAvailKeptPct\% of the kept events; the
+two-expiry decomposition of Section~\ref{sec:est-q}, available for \DatDJAvailKeptPct\% and negative for \DatDJNegKeptPct\%
+of the events where it was available; and the firm's past announcement moves.  Because the calendar starts on
+\DatCalFirst{}, firm histories are short early in the sample: only \DatPastFourDevPct\% of the development events had the
+\DatMinPast{} past announcements that DJ-hist and Kou-SEJ-P require, against \DatPastFourHoldPct\% of the holdout events.
+
+The development sample consists of the announcements from \DatWindowFirst{} to \DatDevLast{}, with
+\SampEventsKeptDev{} events and \SampQuotesKeptDev{} kept quotes; the holdout consists of those from
+\DatHoldFirst{} to \DatWindowLast{}, with \SampEventsKeptHold{} events and \SampQuotesKeptHold{} quotes.  The filters,
+the tercile cut points (Table~\ref{tab:data-terciles} in Appendix~\ref{app:data-terciles}) and the specification choices were fixed on the development
+sample, and the analysis plan with the predictions tested in Section~\ref{sec:results} was written before any
+pricing error was computed.  The two periods differed beyond the history length: the median 1-month rate rose from
+\DatRateMedDevPct\% to \DatRateMedHoldPct\%, the median VIX at $d_{\mathrm{pre}}$ fell from \DatVixMedDev{} to
+\DatVixMedHold, and the median background volatility from \DatHVMedDevPct\% to \DatHVMedHoldPct\%.  After the
+announcement, \SampPostOkPct\% of the kept quotes had a post-event quote of the same contract that passed the quote
+filters (\SampPostLinkedPct\% had one at all), so every post-event comparison runs on a smaller set of quotes than the
+pre-event one; on the linked kept quotes the median change in implied volatility from $d_{\mathrm{pre}}$ to
+$d_{\mathrm{post}}$ was \DatIVChangeMed{} volatility points, as expected when the announcement variance leaves the
+options' remaining life.
+
+\subsection{Announcements after April 2025}\label{sec:data-recent}
+
+The frozen database ends on \DatOptLast{}.  For the announcements from \DatRecFirst{} to \DatRecLast{} I queried the
+live table \texttt{option\_chain} of the same DoltHub database on \DatRetrievedRecent{}.  I started from a seed list
+of \DatRecSeed{} large, actively traded firms with large past announcement moves; the \DatRecUniverse{} of them with at
+least one announcement in the window and quotes at the time of collection form the universe.  Of
+their \DatRecIndex{} announcements, \DatRecBoth{} had both a pre-event and a post-event chain and \DatRecNoSnap{} had
+no snapshot within the probed days.  In this period the database quoted a handful of expirations per symbol and
+date at roughly constant tenors, the nearest about two weeks out, so no earnings-week weekly is available.  The
+spot is parity-implied as above (median absolute deviation from the close \DatRecPChkMedPct\%), and the rate is the
+1-month Treasury yield of the snapshot date.  Section~\ref{sec:recent} states the remaining differences in design
+and reports the results.  The latest snapshot, of \DatRecSnapshot, also gives model prices for all
+\DatRecUpcoming{} announcements scheduled after it; Appendix~\ref{app:exante} records them before the events.
+
+% keep the tables and figures of this section ahead of the next one
+\ifdefined\FloatBarrier\FloatBarrier\fi

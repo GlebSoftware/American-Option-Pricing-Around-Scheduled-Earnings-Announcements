@@ -1,0 +1,163 @@
+code\scripts\recent_price.py:495: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  rows = (["\multicolumn{7}{l}{\emph{A. Third expiration (out of sample for every model except Mkt-ATM)}} \\\\"]
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:495: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  rows = (["\multicolumn{7}{l}{\emph{A. Third expiration (out of sample for every model except Mkt-ATM)}} \\\\"]
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:495: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  rows = (["\multicolumn{7}{l}{\emph{A. Third expiration (out of sample for every model except Mkt-ATM)}} \\\\"]
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:495: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  rows = (["\multicolumn{7}{l}{\emph{A. Third expiration (out of sample for every model except Mkt-ATM)}} \\\\"]
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:495: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  rows = (["\multicolumn{7}{l}{\emph{A. Third expiration (out of sample for every model except Mkt-ATM)}} \\\\"]
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:495: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  rows = (["\multicolumn{7}{l}{\emph{A. Third expiration (out of sample for every model except Mkt-ATM)}} \\\\"]
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:495: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  rows = (["\multicolumn{7}{l}{\emph{A. Third expiration (out of sample for every model except Mkt-ATM)}} \\\\"]
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:495: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  rows = (["\multicolumn{7}{l}{\emph{A. Third expiration (out of sample for every model except Mkt-ATM)}} \\\\"]
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:495: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  rows = (["\multicolumn{7}{l}{\emph{A. Third expiration (out of sample for every model except Mkt-ATM)}} \\\\"]
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:495: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  rows = (["\multicolumn{7}{l}{\emph{A. Third expiration (out of sample for every model except Mkt-ATM)}} \\\\"]
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:495: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  rows = (["\multicolumn{7}{l}{\emph{A. Third expiration (out of sample for every model except Mkt-ATM)}} \\\\"]
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+code\scripts\recent_price.py:496: SyntaxWarning: "\m" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\m"? A raw string is also an option.
+  + rows + ["\midrule", "\multicolumn{7}{l}{\emph{B. Two shortest expirations (ATM fitted by Mkt-ATM, "
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+{"n_events_priced": 164, "n_events_common": 141, "n_quotes_common": 3184, "qflag": {"two_expiry": 162, "fallback_hv": 2, "fail": 1}, "status": {"ok": 165}, "runtime_s": 100.648379}
+BS-HV          RMSE_ev  11.93  bias  -7.86  inside  14.2
+BS-IVlong      RMSE_ev   2.83  bias  -1.43  inside  64.0
+Mkt-ATM        RMSE_ev   2.40  bias  -0.55  inside  73.1
+DJ-hist        RMSE_ev   8.08  bias  -0.95  inside  22.5
+DJ-implied     RMSE_ev   2.97  bias  -0.90  inside  62.8
+Kou-SEJ-P      RMSE_ev   8.18  bias  -1.30  inside  23.8
+Kou-SEJ-Q      RMSE_ev   3.00  bias  -0.79  inside  63.3
+Kou-SEJ-Q-Am   RMSE_ev   2.83  bias  -0.28  inside  65.4
+P1 holds | DJ-hist 32\%; DJ-implied 75\%; Kou-SEJ-P 31\%; Kou-SEJ-Q 75\%
+P2a fails | Kou-SEJ-Q wing 79\%, ATM 81\%
+P2b fails | top tercile 70\%, bottom 77\%
+P3 holds | Mkt-ATM 1.20 vs best other 1.61
+P4 fails | VIX 3.48/3.29/3.23; spread 2.60/3.39/3.91
+P5 holds | DJ 2.97 vs 8.08; Kou 3.00 vs 8.18
+P6 fails | wing -5.6\%, ATM -11.2\%
+P7 holds | BS-HV bias -7.4/-7.1/-9.2; DJ wing$-$ATM -0.5
+P8 fails | ratio 1.01 [0.88, 1.16]; VIX low/high 0.77/1.29; MAE P 4.3 vs Q 4.3
+EEP {'n': 1632, 'median': 0.17088387372099234, 'p95': 1.2252285043329767, 'median_pct': 0.9241579350164123, 'p95_pct': 2.1434578350602633} | exante {'n': 24, 'n_ok': 22, 'stamp': '2026-10-13T23:26:31+00:00', 'sha256_table': 'e318e749763a2544708799cf543de7b7bf9081853d9aedcfc009994c917aebdf', 'median_mkt_move': 6.245901193666599, 'median_move_P': 6.239948589547102}
+
+# ---- run of 2026-10-15T12:46:08Z: code/scripts/recent_price.py --workers 8, after the amendment of 2026-10-15T12:45:56Z (spec_freeze.json)
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+{"n_events_priced": 164, "n_events_common": 141, "n_quotes_common": 3184, "qflag": {"two_expiry": 162, "fallback_hv": 2, "fail": 1}, "status": {"ok": 165}, "runtime_s": 887.151781}
+BS-HV          RMSE_ev  11.93  bias  -7.86  inside  14.2
+BS-IVlong      RMSE_ev   2.83  bias  -1.43  inside  64.0
+Mkt-ATM        RMSE_ev   2.40  bias  -0.55  inside  73.1
+DJ-hist        RMSE_ev   8.08  bias  -0.95  inside  22.5
+DJ-implied     RMSE_ev   2.97  bias  -0.90  inside  62.8
+Kou-SEJ-P      RMSE_ev   8.18  bias  -1.30  inside  23.8
+Kou-SEJ-Q      RMSE_ev   3.00  bias  -0.79  inside  63.3
+Kou-SEJ-Q-Am   RMSE_ev   2.83  bias  -0.28  inside  65.4
+P1 holds | DJ-hist 32\%; DJ-implied 75\%; Kou-SEJ-P 31\%; Kou-SEJ-Q 75\%
+P2a fails | Kou-SEJ-Q wing 79\%, ATM 81\%
+P2b fails | top tercile 70\%, bottom 77\%
+P3 holds | Mkt-ATM 1.20 vs best other 1.61
+P4 fails | VIX 3.48/3.29/3.23; spread 2.60/3.39/3.91
+P5 holds | DJ 2.97 vs 8.08; Kou 3.00 vs 8.18
+P6 fails | gain $1-$RMSE ratio, wing -5.6\%, ATM -11.2\%
+P7 holds | BS-HV bias -7.4/-7.1/-9.2; DJ wing$-$ATM -0.5
+P8 fails | ratio 1.01 [0.88, 1.16]; VIX low/high 0.77/1.29; MAE P 4.3 vs Q 4.3
+EEP {'n': 1632, 'median': 0.17088387372099234, 'p95': 1.2252285043329767, 'median_pct': 0.9241579350164123, 'p95_pct': 2.1434578350602633} | exante {'n': 24, 'n_ok': 24, 'stamp': '2026-10-15T13:01:14+00:00', 'sha256_table': 'c50765812debd1c043dcc0b74dae2d9bef1a36cf3b068aae590886a8cb97f729', 'median_mkt_move': 9.486231713393986, 'median_move_P': 10.131782576041081}
+
+# ---- run of 2026-10-15T13:02:07Z: code/scripts/recent_price.py --workers 8, re-run to check that the run of 2026-10-15T12:46:08Z is reproduced
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+'created' timestamp seems very low; regarding as unix timestamp
+'modified' timestamp seems very low; regarding as unix timestamp
+{"n_events_priced": 164, "n_events_common": 141, "n_quotes_common": 3184, "qflag": {"two_expiry": 162, "fallback_hv": 2, "fail": 1}, "status": {"ok": 165}, "runtime_s": 760.487498}
+BS-HV          RMSE_ev  11.93  bias  -7.86  inside  14.2
+BS-IVlong      RMSE_ev   2.83  bias  -1.43  inside  64.0
+Mkt-ATM        RMSE_ev   2.40  bias  -0.55  inside  73.1
+DJ-hist        RMSE_ev   8.08  bias  -0.95  inside  22.5
+DJ-implied     RMSE_ev   2.97  bias  -0.90  inside  62.8
+Kou-SEJ-P      RMSE_ev   8.18  bias  -1.30  inside  23.8
+Kou-SEJ-Q      RMSE_ev   3.00  bias  -0.79  inside  63.3
+Kou-SEJ-Q-Am   RMSE_ev   2.83  bias  -0.28  inside  65.4
+P1 holds | DJ-hist 32\%; DJ-implied 75\%; Kou-SEJ-P 31\%; Kou-SEJ-Q 75\%
+P2a fails | Kou-SEJ-Q wing 79\%, ATM 81\%
+P2b fails | top tercile 70\%, bottom 77\%
+P3 holds | Mkt-ATM 1.20 vs best other 1.61
+P4 fails | VIX 3.48/3.29/3.23; spread 2.60/3.39/3.91
+P5 holds | DJ 2.97 vs 8.08; Kou 3.00 vs 8.18
+P6 fails | gain $1-$RMSE ratio, wing -5.6\%, ATM -11.2\%
+P7 holds | BS-HV bias -7.4/-7.1/-9.2; DJ wing$-$ATM -0.5
+P8 fails | ratio 1.01 [0.88, 1.16]; VIX low/high 0.77/1.29; MAE P 4.3 vs Q 4.3
+EEP {'n': 1632, 'median': 0.17088387372099234, 'p95': 1.2252285043329767, 'median_pct': 0.9241579350164123, 'p95_pct': 2.1434578350602633} | exante {'n': 24, 'n_ok': 24, 'stamp': '2026-10-15T13:15:20+00:00', 'sha256_table': 'c50765812debd1c043dcc0b74dae2d9bef1a36cf3b068aae590886a8cb97f729', 'median_mkt_move': 9.486231713393986, 'median_move_P': 10.131782576041081}

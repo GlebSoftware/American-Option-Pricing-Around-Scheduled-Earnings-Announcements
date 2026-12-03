@@ -1,0 +1,34 @@
+% Written by code/scripts/data_sample_tables.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{The parity tolerance rule against the plain 1\% rule.  At each snapshot the spot is the median of $C_{\mathrm{mid}}-P_{\mathrm{mid}}+Ke^{-rT}$ over the three call--put pairs nearest the money of the nearest expiration with at least two valid pairs; the dispersion is the range of the three values over their median.  The plain rule requires at least two pairs and dispersion $\leq 1\%$; the tolerance rule requires at least two pairs and dispersion $\times S\leq\max(1\%\,S,\ 2\times$ ATM half-spread$)$, the ATM half-spread being the mean half-spread of the call and put quotes of the three pairs.  Upper panel: events with a primary expiration (tolerance rule and spot-consistency screen at both dates), by development-sample price tercile; half-spreads and dispersions at $d_{\mathrm{pre}}$; `fail' counts events that fail the plain rule at $d_{\mathrm{pre}}$ or $d_{\mathrm{post}}$.}
+\label{tab:data-parity-rule}
+\small
+\setlength{\tabcolsep}{5pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Price tercile at $d_{\mathrm{pre}}$} & \\
+\cmidrule(lr){2-4}
+ & 1 (low) & 2 & 3 (high) & All \\
+\midrule
+Spot range (USD) & 0.55--36.61 & 36.61--89.14 & 89.15--5,020.81 & \\
+Events with a primary expiration & 6,480 & 7,245 & 7,879 & 21,604 \\
+\quad median ATM half-spread (USD) & 0.22 & 0.45 & 0.79 & 0.46 \\
+\quad median ATM half-spread / spot (\%) & 1.23 & 0.76 & 0.41 & 0.66 \\
+\quad median dispersion of the parity spots (\%) & 0.79 & 0.56 & 0.26 & 0.44 \\
+\quad fail the plain 1\% rule & 3,736 & 3,314 & 1,173 & 8,223 \\
+\quad fail the plain 1\% rule (\%) & 57.7 & 45.7 & 14.9 & 38.1 \\
+Events with $\geq 1$ kept quote & 1,892 & 3,052 & 5,052 & 9,996 \\
+\quad fail the plain 1\% rule & 271 & 271 & 142 & 684 \\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Matched announcements (29,127)}} \\
+Parity spot on both dates & \multicolumn{4}{r}{27,274} \\
+Tolerance rule on both dates & \multicolumn{4}{r}{23,852} \\
+\quad and the spot-consistency screen on both dates & \multicolumn{4}{r}{23,851} \\
+Plain 1\% rule on both dates & \multicolumn{4}{r}{15,479} \\
+Pass the tolerance rule, fail the plain rule & \multicolumn{4}{r}{8,373} \\
+Pass the plain rule, fail the tolerance rule & \multicolumn{4}{r}{0} \\
+\bottomrule
+\end{tabular}}
+\end{table}

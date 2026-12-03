@@ -1,0 +1,39 @@
+% availability.tex -- input by main.tex under \section*{Data and code availability}.
+% Dates and counts are macros of tables/data_macros.tex (code/scripts/data_sample_tables.py): \DatRetrieved and
+% \DatRetrievedRecent are the retrieval dates recorded in data/raw/MANIFEST.json and data/raw/MANIFEST_recent.json;
+% \DatOptFirst, \DatOptLast and \DatOptRows describe the frozen options file.  The code repository is the public
+% GitHub repository named below; the archive of the frozen derived inputs has no DOI yet, which a later version adds.
+Option quotes are end-of-day bid and ask snapshots from the public DoltHub \texttt{options} database of the
+user \texttt{post-no-preference} \citep{dolthuboptions}, table \texttt{option\_chain}, in the state of
+\DatOptLast{}, which I used as a single frozen file (\DatOptRows{} rows, snapshots from \DatOptFirst{} to
+\DatOptLast{}); the database's own implied-volatility and Greek columns are not used.  For the announcements after
+\DatOptLast{} (Section~\ref{sec:recent}) I queried the live \texttt{option\_chain} table of the same database through
+its SQL interface on \DatRetrievedRecent{}; those chains, the volatility history and the rates of that period are
+frozen in \path{data/raw/}, listed with their checksums in \path{data/raw/MANIFEST_recent.json}, and every
+query is logged with its time in \path{output/recent_api_calls.jsonl}.  Earnings
+announcement dates, with their before-open or after-close timing, come from the DoltHub \texttt{earnings} database
+\citep{dolthubearnings}, table \texttt{earnings\_calendar}; daily Treasury constant-maturity yields from the
+DoltHub \texttt{rates} database \citep{dolthubrates}, table \texttt{us\_treasury}, completed with the one-month
+series DGS1MO from FRED \citep{freddgs1mo} where the DoltHub table has no value; and the closing prices of the
+cross-check of the parity-implied spot, the cash dividends and the splits from the \texttt{ohlcv},
+\texttt{dividend} and \texttt{split} tables of the DoltHub \texttt{stocks} database \citep{dolthubstocks}.  The VIX
+close is the FRED series VIXCLS \citep{fredvixcls}.  The earnings, rates and stocks databases and the FRED series
+were retrieved on \DatRetrieved{}; every retrieved file is frozen in \path{data/raw/} with its query or URL,
+retrieval time and checksum in \path{data/raw/MANIFEST.json}, so that the results do not depend on later
+revisions of the sources.
+
+{\emergencystretch=3em  % room for the line break inside the long repository address
+The solver, the estimators, the data-processing pipeline and the scripts that regenerate every table, figure and
+quoted number of this paper from the frozen raw data (\path{code/scripts/build_all.py} runs them in order and
+checks that a re-run reproduces the files) are available in the public code repository
+\url{https://github.com/GlebSoftware/American-Option-Pricing-Around-Scheduled-Earnings-Announcements}.\par}
+
+A replication archive of the version used for this paper, with the frozen derived inputs (coverage index,
+parity-implied spots, at-the-money implied volatilities, event sample and priced sample), the pre-registration \path{output/preregistration.md}, the
+freeze record \path{output/spec_freeze.json} and the hash of the ex-ante prices of Appendix~\ref{app:exante}, will be
+deposited at Zenodo, and its DOI will be added in a later version of this paper.  The options database itself is
+distributed by its maintainer on DoltHub and is not part of the archive; the archive will record the snapshot dates,
+the row count and the SHA-256 checksum of the file I used, so that the same state of the database can be identified.  The
+derived data sets and the other downloads will be included as far as the terms of their sources allow
+redistribution; for any that are not, the archive will keep the query and the retrieval record of the manifest, and
+the scripts regenerate the derived data from the sources.

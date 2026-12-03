@@ -1,0 +1,71 @@
+{
+  "n_dates": 895,
+  "workers": 6,
+  "wall_seconds": 318.9,
+  "sum_worker_seconds": 1695.2,
+  "mean_read_seconds_per_date": 0.537,
+  "mean_total_seconds_per_date": 1.894,
+  "parity_rows": 1248308,
+  "parity_ok_rows": 855680,
+  "parity_ok_share": 0.6854718547025254,
+  "median_n_pairs_valid": 5.0,
+  "median_dispersion": 0.004416130061440281,
+  "p90_dispersion": 0.03021974189260339,
+  "share_dispersion_le_1pct": 0.6854726557868731,
+  "median_dte_used": 16.0,
+  "atm_iv_rows": 2896390,
+  "atm_iv_valid_rows": 2885935,
+  "atm_iv_median": 0.36752661188185193,
+  "atm_iv_share_in_005_3": 0.9954640086452446,
+  "vendor_vol_vs_own_atm": {
+    "n": 2836534,
+    "median_ratio_call": 1.0036004355525552,
+    "median_abs_diff_call": 0.00860842338698653,
+    "median_ratio_put": 0.9920666608789441,
+    "median_abs_diff_put": 0.00872572829940399
+  },
+  "by_year": {
+    "2019": {
+      "n": 43026,
+      "parity_ok_share": 0.9150513642913587,
+      "median_dispersion": 0.0013944437732338424,
+      "median_n_pairs_valid": 5.0
+    },
+    "2020": {
+      "n": 221072,
+      "parity_ok_share": 0.6707814648621264,
+      "median_dispersion": 0.00494286895577755,
+      "median_n_pairs_valid": 5.0
+    },
+    "2021": {
+      "n": 209491,
+      "parity_ok_share": 0.7219164546448296,
+      "median_dispersion": 0.00404226464853785,
+      "median_n_pairs_valid": 5.0
+    },
+    "2022": {
+      "n": 208698,
+      "parity_ok_share": 0.6736959625870875,
+      "median_dispersion": 0.00421652398072663,
+      "median_n_pairs_valid": 5.0
+    },
+    "2023": {
+      "n": 210483,
+      "parity_ok_share": 0.6800169134799485,
+      "median_dispersion": 0.004223399889293622,
+      "median_n_pairs_valid": 5.0
+    },
+    "2024": {
+      "n": 250072,
+      "parity_ok_share": 0.6548913912793115,
+      "median_dispersion": 0.005163498257037506,
+      "median_n_pairs_valid": 6.0
+    },
+    "2025": {
+      "n": 105466,
+      "parity_ok_share": 0.6569131284015701,
+      "median_dispersion": 0.0054769156832742295,
+      "median_n_pairs_valid": 6.0
+    }
+  }
+}

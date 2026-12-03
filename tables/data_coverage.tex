@@ -1,0 +1,46 @@
+\begin{table}[tbp]
+\centering
+\caption{Structure of the option-quote database by snapshot year. Snapshots are end-of-day chains; `effective' counts distinct trading days after mapping weekend- and holiday-dated snapshots to the preceding trading day and dropping bit-identical copies. DTE is calendar days from the snapshot label to expiration; shares are of (date, symbol, expiration) cells. Weeklies are expirations that are not the standard third-Friday monthly. Spreads are $(\mathrm{ask}-\mathrm{bid})/\mathrm{mid}$ over quotes with bid $>0$; `core' restricts to $0.15\le\abs{\Delta}\le 0.85$ and mid $\ge 0.20$ (vendor delta). The 2019 snapshots are weekly (Saturday-dated); 2025 ends on 22 April.}
+\label{tab:data-coverage}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrrrrrr}
+\toprule
+ & 2019 & 2020 & 2021 & 2022 & 2023 & 2024 & 2025 & All \\
+\midrule
+\multicolumn{9}{l}{\emph{Snapshots}} \\
+Snapshot dates & 48 & 155 & 156 & 151 & 155 & 183 & 79 & 927 \\
+Effective trading days & 47 & 152 & 151 & 146 & 149 & 176 & 74 & 895 \\
+Holiday/weekend copies dropped & 1 & 3 & 5 & 5 & 6 & 7 & 5 & 32 \\
+Trading days covered (\%) & 18.7 & 60.1 & 59.5 & 58.2 & 59.6 & 69.8 & 98.7 &  \\
+Symbols per snapshot (median) & 1,053 & 1,635 & 1,517 & 1,521 & 1,520 & 1,525 & 1,525 &  \\
+Quotes per snapshot (median, 000s) & 36.8 & 89.3 & 92.6 & 90.6 & 90.3 & 93.2 & 71.3 &  \\
+\midrule
+\multicolumn{9}{l}{\emph{Expirations per (symbol, date)}} \\
+Mean & 2.30 & 2.35 & 2.35 & 2.34 & 2.36 & 2.35 & 2.37 &  \\
+Share with 3 or more (\%) & 39.5 & 34.9 & 34.7 & 33.7 & 36.1 & 34.9 & 37.3 &  \\
+Nearest expiration: median DTE & 13 & 14 & 14 & 14 & 14 & 14 & 15 &  \\
+\midrule
+\multicolumn{9}{l}{\emph{DTE of quoted expirations (\% of cells)}} \\
+0--7 & 6.6 & 10.1 & 10.3 & 10.1 & 10.3 & 9.1 & 8.9 &  \\
+8--14 & 19.7 & 13.8 & 13.2 & 13.4 & 13.4 & 12.5 & 12.0 &  \\
+15--30 & 27.8 & 30.8 & 30.0 & 29.6 & 29.5 & 30.4 & 30.2 &  \\
+31--45 & 14.2 & 16.7 & 16.8 & 18.1 & 17.2 & 18.5 & 21.9 &  \\
+46--60 & 22.4 & 23.2 & 24.0 & 22.4 & 23.1 & 22.1 & 20.4 &  \\
+61--90 & 7.0 & 5.4 & 5.6 & 6.2 & 6.4 & 7.4 & 6.6 &  \\
+Weeklies, share of cells (\%) & 27.7 & 17.3 & 16.7 & 15.9 & 15.8 & 15.9 & 15.9 &  \\
+Weeklies quoted inside 11 DTE (\%) & 0.0 & 7.0 & 5.1 & 0.2 & 2.7 & 1.5 & 0.1 &  \\
+Monthlies quoted inside 11 DTE (\%) & 68.4 & 76.6 & 77.5 & 80.9 & 78.9 & 78.8 & 54.4 &  \\
+\midrule
+\multicolumn{9}{l}{\emph{Quotes}} \\
+Median relative spread, all (\%) & 15.7 & 22.2 & 19.4 & 18.6 & 16.1 & 22.4 & 24.5 & 20.0 \\
+Median relative spread, core (\%) & 12.7 & 22.6 & 19.0 & 18.0 & 15.6 & 22.5 & 25.0 &  \\
+Zero-bid quotes (\%) & 12.4 & 17.5 & 19.5 & 16.6 & 19.4 & 15.1 & 10.1 & 16.9 \\
+Vendor IV missing (\%) & 0.3 & 1.2 & 0.7 & 0.8 & 0.7 & 0.4 & 0.7 & 0.7 \\
+\midrule
+\multicolumn{9}{l}{\emph{Parity-implied spot (per symbol-date)}} \\
+Valid call--put pairs, nearest expiry (median) & 5 & 5 & 5 & 5 & 5 & 6 & 6 & 5 \\
+Pass filter ($\geq 2$ pairs, dispersion $\leq 1\%$) (\%) & 91.5 & 67.1 & 72.2 & 67.4 & 68.0 & 65.5 & 65.7 & 68.5 \\
+\bottomrule
+\end{tabular}
+\end{table}

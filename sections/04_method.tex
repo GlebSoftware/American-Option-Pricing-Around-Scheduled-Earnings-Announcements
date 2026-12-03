@@ -1,0 +1,360 @@
+% 04_method.tex -- Section 4: the numerical method (grid, operators, jump integral, IMEX-CNAB, announcement
+% step, LCP solvers, complexity, Algorithm 1).  Proofs not given inline are in Appendix A.  No number in this
+% file is a numerical result; the verification section quantifies everything that is claimed here.
+\section{Numerical method}\label{sec:method}
+
+This section discretizes the problem of Section~\ref{sec:pricing}: the grid and the discrete operators, the jump
+quadrature, the IMEX-CNAB time stepping, the announcement step and the solvers of the complementarity problem.
+
+\subsection{Operator splitting, grid and discrete operators}
+
+Following \citet{salmi2014}, I split $\Lop=\Dop+\Jop$ into the whole differential operator, which is treated
+implicitly, and the integral, which is treated explicitly:
+\begin{equation}\label{eq:split}
+\Dop u=\tfrac12\sigma^2\,\partial_{xx}u+\mu\,\partial_xu-(r+\lambda)\,u,\qquad
+\Jop u=\lambda\int_{\R}u(x+y,\tau)\,f_Y(y)\,\dd y,
+\end{equation}
+with $\mu$ the drift \eqref{eq:mu}.  The implicit part thus contains the drift, the discounting and the term
+$-\lambda u$; only the nonlocal part is explicit.  \citet{salmi2014} analyze the multistep IMEX schemes of
+\citet{ascher1995} and \citet{frank1997} for this PIDE in families whose parameter divides the term $-\lambda u$
+between the implicit and the explicit part; \eqref{eq:split} is the member with $-\lambda u$ wholly implicit.
+\citet{kwonlee2011a} use a different second-order scheme, a three-time-level IMEX-midpoint scheme in which the
+integral and the zeroth-order term are explicit.
+
+The grid is uniform in $x$,
+\begin{equation}\label{eq:grid}
+x_i=x_c+\big(i-\tfrac{\Mx}{2}\big)\dx,\qquad i=0,\dots,\Mx,\qquad x_c=\ln K,\qquad
+L=\tfrac12\Mx\,\dx,
+\end{equation}
+with $\Mx$ even, so that $\ln K$ is the center node and the kink of the payoff lies on a node.  The price at $S_0$
+is read off the node when $\ln S_0$ is one and is otherwise a cubic spline in $x$ through the grid values.  The
+verification ladders at $S_0\ne K$ center the grid at $x_c=\ln S_0$ instead; then $\dx$ is adjusted from $2L/\Mx$
+so that $\ln K$ is also a node (Appendix~\ref{app:num-grid}).  The
+half-width $L$ is the sum of a diffusive reach proportional to $\sigma\sqrt T$ and of jump reaches proportional
+to $1/\min(\eta_1,\eta_2)$ and $1/\min(\etaE{1},\etaE{2})$; the constants are design parameters whose effect
+Section~\ref{sec:verification} reports.  With $S_i=e^{x_i}$ and $\payoff_i=\payoff(S_i)$, the second-order
+central discretization of $\Dop$ is the tridiagonal operator
+\begin{equation}\label{eq:D}
+(D\mathbf V)_i=\frac{\sigma^2}{2\dx^2}\big(V_{i+1}-2V_i+V_{i-1}\big)+\frac{\mu}{2\dx}\big(V_{i+1}-V_{i-1}\big)
+-(r+\lambda)V_i,\qquad 1\le i\le\Mx-1,
+\end{equation}
+and the matrices of the time stepping are
+\begin{equation}\label{eq:A}
+A=I-\tfrac{\dtau}{2}D,\qquad B=I+\tfrac{\dtau}{2}D,
+\end{equation}
+where the rows $i=0$ and $i=\Mx$ of $A$ are rows of the identity and the corresponding entries of the
+right-hand side carry the far-field values \eqref{eq:bc} at the new time level.
+
+\begin{proposition}[M-matrix]\label{prop:mmatrix}
+Let $\sigma>0$ and $\mu$ be as in \eqref{eq:mu}.  If
+\begin{equation}\label{eq:peclet}
+\dx\le\frac{\sigma^2}{\abs{\mu}}\qquad(\text{no condition when }\mu=0),
+\end{equation}
+then for every $\dtau>0$ the matrix $A$ has a positive diagonal, non-positive off-diagonal entries and is
+strictly diagonally dominant by rows, with row excess $a_{ii}-\sum_{j\ne i}\abs{a_{ij}}=1+\tfrac{\dtau}{2}(r+\lambda)\ge1$
+in the interior rows.  Consequently $A$ is a nonsingular M-matrix and $A^{-1}\ge0$ entrywise.
+\end{proposition}
+
+The proof is in Appendix~\ref{app:mmatrix}.  Condition \eqref{eq:peclet} says that the cell P\'eclet number
+$2\abs{\mu}\dx/\sigma^2$ is at most two; it is independent of $\dtau$ and, for the parameter ranges of this paper, far
+from binding.  Three consequences follow.
+First, a nonsingular M-matrix is a P-matrix, so the discrete complementarity problem \eqref{eq:dlcp} below has
+exactly one solution for every right-hand side \citep{cottle1992}.  Second, the convergence theorem for projected
+successive over-relaxation of \citet{cryer1971} covers symmetric positive definite matrices, and $A$ is nonsymmetric
+whenever $\mu\ne0$.  When \eqref{eq:peclet} holds strictly, however, a positive diagonal scaling $\mathbf V=\Pi\mathbf y$
+makes the
+interior block of $A$ symmetric and strictly diagonally dominant, hence positive definite, and leaves both the
+complementarity problem and the projected SOR iterates unchanged (Appendix~\ref{app:mmatrix}); the theorem of
+\citet{cryer1971} then gives convergence for every relaxation parameter in $(0,2)$.  Third, the sign structure is the
+one under which the elimination algorithm of \citet{brennanschwartz1977} returns the exact solution of the put's
+complementarity problem when its contact set is an interval at the in-the-money end \citep{jaillet1990}.  I use the
+splitting of \citet{ikonen2004} as the default solver and the other two, which solve \eqref{eq:dlcp} itself, as
+cross-checks (Section~\ref{sec:lcp}).
+
+\subsection{The jump integral}\label{sec:jump}
+
+The integral in \eqref{eq:split} is approximated by replacing $u$ on the grid by its piecewise-linear
+interpolant $I_h\mathbf V$, by the far-field form \eqref{eq:bc} outside the grid, and by integrating both
+exactly against $f_Y$.  Let $\psi_k(y)=\pos{1-\abs{y-k\dx}/\dx}$ denote the hat function centered at $k\dx$.
+
+\begin{lemma}[Hat-function weights for the double-exponential kernel]\label{lem:weights}
+Define
+\begin{equation}\label{eq:weights}
+\begin{aligned}
+w_k&=\int_{\R}\psi_k(y)\,f_Y(y)\,\dd y,\\
+w_k^{-}&=\int_{(k-1)\dx}^{k\dx}\frac{y-(k-1)\dx}{\dx}\,f_Y(y)\,\dd y,\qquad
+w_k^{+}=\int_{k\dx}^{(k+1)\dx}\frac{(k+1)\dx-y}{\dx}\,f_Y(y)\,\dd y,
+\end{aligned}
+\end{equation}
+so that $w_k=w_k^-+w_k^+$, $k\in\mathbb Z$.  Then:
+\begin{enumerate}
+\item[(i)] (Exact mass.)  $\sum_{k\in\mathbb Z}w_k=1$, and $\int_{\R}I_h\mathbf V(x_i+y)f_Y(y)\,\dd y=\sum_jw_{j-i}V_j$
+for every grid function whose interpolant is defined on the whole line.
+\item[(ii)] (Geometric structure.)  With $\rho_1=e^{-\eta_1\dx}$ and $\rho_2=e^{-\eta_2\dx}$,
+\begin{equation}\label{eq:geom}
+\begin{aligned}
+w_k&=A_1\rho_1^{\,k}\ \ (k\ge1),\qquad w_k=A_2\rho_2^{\,\abs{k}}\ \ (k\le-1),\\
+A_1&=\frac{4p\,\sinh^2(\eta_1\dx/2)}{\eta_1\dx},\qquad A_2=\frac{4(1-p)\,\sinh^2(\eta_2\dx/2)}{\eta_2\dx},
+\end{aligned}
+\end{equation}
+\begin{equation}\label{eq:w0}
+w_0=p\Big(1-\frac{1-e^{-\eta_1\dx}}{\eta_1\dx}\Big)+(1-p)\Big(1-\frac{1-e^{-\eta_2\dx}}{\eta_2\dx}\Big),
+\end{equation}
+and the half weights $w_k^{\pm}$ are geometric with the same ratios on each side.  In terms of the partial
+moments $G_0(a,b)=\int_a^bf_Y$ and $G_1(a,b)=\int_a^byf_Y(y)\,\dd y$, with $y_k=k\dx$,
+\begin{equation}\label{eq:halfhat}
+w_k^{-}=\frac{G_1(y_{k-1},y_k)-y_{k-1}G_0(y_{k-1},y_k)}{\dx},\qquad
+w_k^{+}=\frac{y_{k+1}G_0(y_k,y_{k+1})-G_1(y_k,y_{k+1})}{\dx},
+\end{equation}
+whose primitives are elementary (Appendix~\ref{app:weights}); this form also covers a shifted density.
+\item[(iii)] (Trapezoid weights.)  The point-sampled weights $w^{\mathrm{tr}}_k=\dx f_Y(k\dx)$ for $k\ne0$ and
+$w^{\mathrm{tr}}_0=\tfrac{\dx}{2}\big(f_Y(0^+)+f_Y(0^-)\big)$ have total mass
+\begin{equation}\label{eq:trapmass}
+\begin{aligned}
+\sum_kw^{\mathrm{tr}}_k&=p\,\frac{\eta_1\dx}{2}\coth\frac{\eta_1\dx}{2}+(1-p)\,\frac{\eta_2\dx}{2}\coth\frac{\eta_2\dx}{2}\\
+&=1+\frac{p\,(\eta_1\dx)^2+(1-p)\,(\eta_2\dx)^2}{12}+O\big((\eta\dx)^4\big).
+\end{aligned}
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+The proof is in Appendix~\ref{app:weights}.  Part (i) holds because the hats form a partition of unity:
+constants are integrated exactly, whatever $\dx$, so the discrete jump operator conserves probability mass
+to rounding error and no resolution condition of the form $\eta\dx\ll1$ is needed for the quadrature itself.
+Part (iii) shows what the condition would be with sampled weights: the excess mass $\varepsilon$ in
+\eqref{eq:trapmass} enters the discrete operator as $\lambda\varepsilon u$, a spurious growth rate
+$\lambda\varepsilon$ per unit time, harmless when $\eta\dx$ is small and fatal when it is not
+(Appendix~\ref{sec:verif-highvol} demonstrates both regimes, Figure~\ref{fig:kernel}).  Part (ii) is the
+structure that makes the evaluation cheap: the weights are a pure exponential on each side of the origin
+because the kernel is, so the sums over $k\ge1$ and $k\le-1$ are geometric and can be accumulated by two
+first-order recursions, as \citet{toivanen2008} observed for his quadrature.
+
+\paragraph{Edges and tails.}  On the grid, $I_h\mathbf V$ is defined on $[x_0,x_{\Mx}]$ only; the hats of the
+two edge nodes are cut in half there, so the edge columns carry the half weights $w^{+}_{-i}$ (column $j=0$) and
+$w^{-}_{\Mx-i}$ (column $j=\Mx$).  Outside the grid $u$ is replaced by the far-field form \eqref{eq:bc}, and
+the corresponding part of the integral is evaluated in closed form.  For the put, with $a_i=x_0-x_i\le0$,
+\begin{equation}\label{eq:tails}
+\mathrm{tail}^{\mathrm{put}}_i(\tau)=\int_{-\infty}^{a_i}\big(\mathsf A(\tau)-\mathsf B(\tau)e^{x_i+y}\big)f_Y(y)\,\dd y
+=(1-p)\,e^{\eta_2a_i}\Big(\mathsf A(\tau)-\mathsf B(\tau)\,\frac{\eta_2}{\eta_2+1}\,e^{x_0}\Big),
+\end{equation}
+with $(\mathsf A,\mathsf B)=(Ke^{-r\tau},e^{-q\tau})$ for the European put; the upper tail of the put vanishes.  The
+far field of the American put, $\max\{Ke^{-r\tau}-e^{x-q\tau},K-e^{x}\}$, equals its payoff branch exactly for
+$x\le x^*_\tau=\ln\big(K(1-e^{-r\tau})/(1-e^{-q\tau})\big)$, with $x^*_\tau=+\infty$ for $q=0<r$.  The solver uses
+$(\mathsf A,\mathsf B)=(K,1)$ when $x_0<x^*_\tau$, which is always the case for $q\le r$, $r>0$, and is then exact on
+the whole lower tail; otherwise it uses the European pair.  In the second case, possible only for $q>r$, the integrand is
+too small on $(-\infty,x^*_\tau)$ by at most $K(1-e^{-r\tau})$, so $\mathrm{tail}^{\mathrm{put}}_i$ is too small by
+at most $K(1-e^{-r\tau})(1-p)e^{\eta_2(x^*_\tau-x_i)}$; I do not correct this term.  For the call the lower tail
+vanishes and, with $b_i=x_{\Mx}-x_i\ge0$,
+$\mathrm{tail}^{\mathrm{call}}_i(\tau)=p\,e^{-\eta_1b_i}\big(\mathsf B(\tau)\tfrac{\eta_1}{\eta_1-1}e^{x_{\Mx}}-\mathsf A(\tau)\big)$,
+with the analogous switch for the American call (Appendix~\ref{app:tails}).
+
+\paragraph{Orientation.}  Collecting terms, the discrete jump operator is
+\begin{equation}\label{eq:corr}
+(J\mathbf V)_i=\lambda\sum_{j=0}^{\Mx}\tilde w_{ij}V_j+\lambda\,\mathrm{tail}_i(\tau),\qquad
+\tilde w_{ij}=w_{j-i}\ (0<j<\Mx),\qquad \tilde w_{i0}=w^{+}_{-i},\qquad \tilde w_{i\Mx}=w^{-}_{\Mx-i}.
+\end{equation}
+The index is $j-i$, not $i-j$: $(J\mathbf V)_i$ reads $V_j$ at the lag $y=(j-i)\dx$, so an up-jump reads a
+higher node.  A convolution, $w_{i-j}$, would implement jumps with the law of $-Y$ while the drift keeps the
+compensator of $Y$, so that the discounted price would no longer be a martingale.  A one-line check of the
+orientation is $J e^{x}=\lambda(1+\kappa)e^{x}$ up to the interpolation error of $e^{x}$ (with the tails of the
+extension $e^{x}$ added), whereas the reflected operator gives $\lambda\E[e^{-Y}]e^{x}$;
+Appendix~\ref{app:verif-checks} reports both numbers.
+
+\paragraph{Evaluation.}  The on-grid sum in \eqref{eq:corr} can be evaluated in three ways that give the same
+vector: as a dense matrix--vector product, $O(\Mx^2)$ per step; by the two first-order recursions that the geometric
+weights \eqref{eq:geom} allow, $O(\Mx)$ per step (equation \eqref{eq:recursion} of Appendix~\ref{app:num-jump}); or as a
+linear convolution with the reversed kernel by zero-padded FFT, $O(\Mx\log\Mx)$ per step (equation \eqref{eq:fft}).  In
+the FFT form the reversal implements the correlation, the padding to at least $3\Mx+1$ points prevents the deep
+in-the-money values from wrapping around onto the out-of-the-money end \citep{dhalluin2005}, and no factor $\dx$
+appears because the weights are integrals, not samples.  Appendix~\ref{app:verif-checks} reports the agreement of the
+three forms and Table~\ref{tab:verif-timing} in Appendix~\ref{sec:verif-timing} their run times.
+
+\subsection{Time stepping: IMEX-CNAB with Rannacher start}\label{sec:cnab}
+
+Let $\tau_n=n\dtau$ and $\Vn{n}\approx u(\cdot,\tau_n)$.  The scheme is Crank--Nicolson for $\Dop$ and
+second-order Adams--Bashforth for $\Jop$,
+\begin{equation}\label{eq:cnab}
+A\Vn{n+1}=B\Vn{n}+\dtau\Big(\tfrac32\,J\Vn{n}-\tfrac12\,J\Vn{n-1}\Big),\qquad n\ge2,
+\end{equation}
+the IMEX-CNAB scheme in the terminology of \citet{ascher1995}, applied to this PIDE by \citet{salmi2014}.  The tails in $J$ are evaluated at the time level at which $\mathbf V$ is taken.  Each
+step costs one evaluation of $J$ (the previous one is reused) and one tridiagonal solve.  The scheme is
+started with four IMEX-Euler half steps,
+\begin{equation}\label{eq:rannacher}
+\Big(I-\tfrac{\dtau}{2}D\Big)\Vn{k+\frac12}=\Vn{k}+\tfrac{\dtau}{2}\,J\Vn{k},\qquad k=0,\tfrac12,1,\tfrac32,
+\end{equation}
+which deliver $\Vn{1}$ and $\Vn{2}$ and the history $J\Vn{1}$ needed by \eqref{eq:cnab}.  This is the
+start-up of \citet{rannacher1984}, analyzed for option pricing by \citet{pooley2003} and \citet{giles2006}:
+Crank--Nicolson is not strongly damping, so the high-frequency content excited by the kink of the payoff
+persists and shows up as an erratic temporal order and as oscillations in the gamma near the strike; the
+implicit-Euler half steps damp it.  Section~\ref{sec:verification} reports the errors with and without the
+start-up, and Figure~\ref{fig:gamma} in Appendix~\ref{sec:verif-gamma} the gamma.  The same start-up is applied
+after the announcement step, because the Adams--Bashforth history is not valid across the condition.
+
+The stability of the explicit treatment of the integral is governed by the following scalar model, in
+which $a$ stands for the symbol of the implicit part and $\theta$ for the normalized symbol of the jump
+operator; the continuous symbol is $\theta=\cf_Y(\xi)$, the discrete one is $\theta=\sum_kw_ke^{\ii k\xi\dx}$,
+and both satisfy $\abs\theta\le1$ because the weights are nonnegative with unit sum.
+
+\begin{lemma}[Stability of CNAB for the scalar jump model]\label{lem:cnab}
+Consider $v'=-(a+\lambda)v+\lambda\theta v$ with $a\ge0$ real and $\theta\in\mathbb C$, $\abs\theta\le1$,
+discretized by \eqref{eq:cnab} with $D\mapsto-(a+\lambda)$ and $J\mapsto\lambda\theta$.  The amplification
+factors are the roots of
+\begin{equation}\label{eq:amp}
+\Big(1+\frac{\alpha}{2}\Big)z^2-\Big(1-\frac{\alpha}{2}+\frac{3\beta}{2}\Big)z+\frac{\beta}{2}=0,
+\qquad\alpha=(a+\lambda)\dtau,\quad\beta=\lambda\theta\,\dtau .
+\end{equation}
+Both roots lie in the closed unit disc for all $a\ge0$ and all $\abs\theta\le1$ if and only if
+$\lambda\dtau\le1$.  For $\lambda\dtau<1$ they lie strictly inside the disc except for the neutral mode $a=0$,
+$\theta=1$, which has the root $z=1$.  For $a=0$ and $\theta=-1$ the roots are real and of opposite sign, and
+the negative root $z_-$ has modulus
+$\abs{z_-}=\big(2\lambda\dtau-1+\sqrt{5(\lambda\dtau)^2-2\lambda\dtau+1}\big)/(2+\lambda\dtau)$, which equals one at
+$\lambda\dtau=1$, exceeds one if and only if $\lambda\dtau>1$, and is the larger of the two root moduli if and only
+if $\lambda\dtau\ge\tfrac12$.
+\end{lemma}
+
+The proof (Appendix~\ref{app:cnab}) is the root-locus form of the Schur--Cohn criterion.  Three comments.  First,
+\citet{salmi2014} prove absolute stability of their IMEX-CNAB family for $\lambda\dtau<\tfrac12$ and every value of
+their split parameter, with the differential part of the scalar model set to zero.  They also state, without a
+proof, that the member used here, with $-\lambda u$ wholly implicit, is stable for $\lambda\dtau<1$.
+Lemma~\ref{lem:cnab} proves that bound for every $a\ge0$ and every $\abs\theta\le1$, including the endpoint
+$\lambda\dtau=1$, and shows that it is sharp.  Second, the bound cannot be relaxed by keeping $\theta$ away from
+$-1$.  At $a=0$ and $\lambda\dtau=1$, \eqref{eq:amp} factors as $(3z-1)(z-\theta)=0$, so the root $z=\theta$ lies on
+the unit circle whenever $\abs\theta=1$; and, for $a=0$, $\lambda\dtau>1$ and $\theta=e^{\ii\omega}$, the root that
+equals one at $\theta=1$ has $\abs z^2=1+\lambda\dtau\,\big((\lambda\dtau)^2-1\big)\,\omega^2+O(\omega^3)$, so it
+leaves the disc for every $\theta\ne1$ on the circle close to one.  A particular kernel on a particular grid can do
+better only through $\abs{\theta(\xi)}<1$ for $\xi\ne0$ together with the damping in the symbol $a(\xi)$ of the
+implicit part, and whether this carries the scheme past $\lambda\dtau=1$ depends on the parameters and the grid.
+Appendix~\ref{app:verif-checks} reports the amplification computed with the discrete symbols of $D$ and $J$
+(including the imaginary part that the drift adds to $a$, which the lemma does not cover) for the parameters
+scanned there, and Appendix~\ref{sec:verif-highvol} a demonstration with $\lambda\dtau$ far above one; I claim
+nothing beyond the parameters scanned.  Third, in every production run of this paper $\lambda\dtau$ is orders of
+magnitude below one; the time step is set by accuracy, not by stability.
+
+\subsection{The announcement step}\label{sec:astep}
+
+The time levels must contain $\tauE$.  I therefore run two legs on the same spatial grid, $[0,\tauE]$ with
+$N_A$ steps and $[\tauE,T]$ with $N_B$ steps, $N_A+N_B=\Nt$ and $N_A/N_B\approx\tauE/(T-\tauE)$, each with its
+own $\dtau$ and its own Rannacher start.  At $\tauE$ the condition \eqref{eq:ejump} is applied once as the
+discrete operator
+\begin{equation}\label{eq:pstep}
+(\Eop^{h}\mathbf V)_i=\sum_{j=0}^{\Mx}\tilde w^{E}_{ij}V_j+\mathrm{tail}^{E}_i(\tauE),\qquad
+w^{E}_k=\int_{\R}\psi_k(y)\,f_E(y+\kE)\,\dd y,
+\end{equation}
+built exactly as \eqref{eq:corr} but from the \emph{shifted} density $f_E(\cdot+\kE)$, so that the shift by
+$\kE$ is exact rather than snapped to the grid; the partial moments of the shifted density are those of
+$f_E$ evaluated at $y+\kE$ (Appendix~\ref{app:weights}), and the tails use the far-field forms
+\eqref{eq:bc} integrated against the shifted tails of $f_E$ (Appendix~\ref{app:tails}).  Two identities
+check the construction: $\Eop^{h}\mathbf 1=\mathbf 1$ to rounding error, by Lemma~\ref{lem:weights}(i) applied
+to $f_E(\cdot+\kE)$, and $\Eop^{h}e^{x}=e^{x}$ up to the interpolation error of $e^{x}$ on the grid, which is
+second order in $\dx$, by \eqref{eq:mart}.  The second identity also checks the orientation, through the
+compensator: the reflected (convolution) operator built from the same shifted weights implements $x\mapsto x-Z+\kE$
+and returns $e^{x}\E[e^{Z}]\E[e^{-Z}]=e^{x+\kE}\E[e^{-Z}]$, a factor of about $1+\Var Z$ that does not vanish as
+$\dx\to0$, for a symmetric law as for an asymmetric one.  Since $\ln(\E[e^{Z}]\E[e^{-Z}])$ involves only the even
+cumulants of $Z$, this identity cannot see the asymmetry of the law; the skew of Figure~\ref{fig:skew} checks that.
+The operator is applied once, so I evaluate it as a dense matrix--vector product; the
+geometric structure of Lemma~\ref{lem:weights}(ii) holds on each side of the cell containing $-\kE$, so the
+recursion \eqref{eq:recursion} applies equally with the two cells adjacent to the kink treated separately.
+For the American option the projection $\mathbf V\leftarrow\max(\Eop^{h}\mathbf V,\bm\payoff)$ follows, the
+multiplier of the splitting below is reset to zero, and the second leg restarts with \eqref{eq:rannacher}.
+By Theorem~\ref{thm:noexercise} the projection is inactive for vanilla payoffs up to the interpolation error
+of $\Eop^{h}$; the solver records $\min_i\big((\Eop^{h}\mathbf V)_i-\payoff_i\big)$ and
+Section~\ref{sec:verification} reports it.
+
+\subsection{The American constraint}\label{sec:lcp}
+
+With $\mathbf b^{n}$ the right-hand side of \eqref{eq:cnab} (or of \eqref{eq:rannacher}, with $\dtau/2$ in
+place of $\dtau$), the time step of the American option is the discrete complementarity problem
+\begin{equation}\label{eq:dlcp}
+A\Vn{n+1}\ \ge\ \mathbf b^{n},\qquad \Vn{n+1}\ \ge\ \bm\payoff,\qquad
+\big(A\Vn{n+1}-\mathbf b^{n}\big)^{\!\top}\big(\Vn{n+1}-\bm\payoff\big)=0,
+\end{equation}
+with the Dirichlet rows fixed at $\max\{\text{far-field value},\payoff\}$.  By Proposition~\ref{prop:mmatrix}
+it has a unique solution.  The Brennan--Schwartz elimination and projected SOR below compute that solution, the first
+exactly under the interval condition stated with it and the second to its stopping tolerance.  The default, the
+operator splitting, solves a nearby problem instead, in which the multiplier lags by one step.
+
+\emph{Operator splitting} \citep{ikonen2004,ikonen2009}.  With a multiplier $\bm\mu^{n}\ge0$ that approximates
+$(A\Vn{n+1}-\mathbf b^{n})/\dtau$,
+\begin{equation}\label{eq:it}
+\begin{aligned}
+A\tilde{\mathbf V}^{n+1}&=\mathbf b^{n}+\dtau\,\bm\mu^{n},\qquad
+\Vn{n+1}=\max\big(\tilde{\mathbf V}^{n+1}-\dtau\,\bm\mu^{n},\ \bm\payoff\big),\\
+\bm\mu^{n+1}&=\bm\mu^{n}+\frac{\Vn{n+1}-\tilde{\mathbf V}^{n+1}}{\dtau}\ \ge0 ,
+\end{aligned}
+\end{equation}
+one tridiagonal solve and one projection per step, no iteration; the multiplier is nonnegative by
+construction, and $\bm\mu^{0}=\mathbf 0$.  This is the default.  The pair $(\Vn{n+1},\bm\mu^{n+1})$ satisfies
+$\Vn{n+1}\ge\bm\payoff$, $\bm\mu^{n+1}\ge0$ and $(\Vn{n+1}-\bm\payoff)^{\top}\bm\mu^{n+1}=0$ exactly, but
+$A\Vn{n+1}-\mathbf b^{n}=\dtau\,\bm\mu^{n+1}+\dtau(A-I)(\bm\mu^{n+1}-\bm\mu^{n})$.  The splitting therefore returns the
+solution of \eqref{eq:dlcp} with the right-hand side $\mathbf b^{n}$ replaced by
+$\mathbf b^{n}-\tfrac12\dtau^{2}D(\bm\mu^{n+1}-\bm\mu^{n})$, and differs from the solution of \eqref{eq:dlcp} by a
+splitting error that vanishes as $\dtau\to0$ on a fixed grid; Panel~C of Table~\ref{tab:verif-american} measures it
+against the other two solvers.
+
+\emph{Brennan--Schwartz elimination} \citep{brennanschwartz1977}.  For the put, factor $A$ by Gaussian
+elimination starting from the out-of-the-money end $i=\Mx$, then back-substitute from the in-the-money end,
+\begin{equation}\label{eq:bs}
+V_i=\max\Big\{\payoff_i,\ \frac{\hat b_i-\hat a_{i,i-1}V_{i-1}}{\hat a_{ii}}\Big\},\qquad i=1,2,\dots,\Mx-1,
+\end{equation}
+where hats denote the eliminated system.  \citet{jaillet1990} prove that, for a tridiagonal M-matrix and a
+contact set that is an interval at the in-the-money end, this returns the exact solution of \eqref{eq:dlcp}.
+Lemma~\ref{lem:convex} and Corollary~\ref{cor:boundary} give that structure for the exercise region of the
+continuous problem, not for the contact set of \eqref{eq:dlcp}, whose right-hand side carries the explicit jump
+term; I do not prove the discrete analogue.  I assume it, and check it a posteriori by the agreement of the
+elimination with projected SOR, which does not need it (Table~\ref{tab:verif-american}).  The call is handled by
+mirror image.
+
+\emph{Projected SOR} \citep{cryer1971}.  With relaxation parameter $\sorw\in(0,2)$,
+\begin{equation}\label{eq:psor}
+V^{(k+1)}_i=\max\Big\{\payoff_i,\ V^{(k)}_i+\sorw\big(\hat y_i-V^{(k)}_i\big)\Big\},\qquad
+\hat y_i=\frac{b_i-a_{i,i-1}V^{(k+1)}_{i-1}-a_{i,i+1}V^{(k)}_{i+1}}{a_{ii}},
+\end{equation}
+stopped when $\norm{\mathbf V^{(k+1)}-\mathbf V^{(k)}}_\infty\le\varepsilon\max\{1,\norm{\mathbf V^{(k+1)}}_\infty\}$.
+The test is on the change of the iterate; a test on the amount by which the projection moved the iterate is zero
+whenever no node is projected and positive wherever exercise is optimal, so it stops too early in the first case and
+never in the second.  PSOR converges here for every $\sorw\in(0,2)$ by the symmetrization argument after
+Proposition~\ref{prop:mmatrix}; I use it as the cross-check of the two non-iterative methods
+(Table~\ref{tab:verif-american}).
+
+For the European option the step is the tridiagonal solve $A\Vn{n+1}=\mathbf b^{n}$ alone.  In all cases the
+jump integral of the American solution uses the American far field in \eqref{eq:tails}.
+
+\subsection{Complexity and algorithm}
+
+Per time step the cost is one tridiagonal solve, $O(\Mx)$, plus one jump evaluation, $O(\Mx)$ with
+\eqref{eq:recursion}, $O(\Mx\log\Mx)$ with \eqref{eq:fft} or $O(\Mx^2)$ with the dense matrix, plus $O(\Mx)$ for
+the splitting or the elimination and $O(\Mx\times\text{sweeps})$ for PSOR.  The announcement step costs
+$O(\Mx^2)$ once in the dense form.  The whole solve is therefore $O(\Nt\Mx)$ operations and $O(\Mx)$ memory
+with the recursion, against $O(\Nt\Mx^2)$ for the dense evaluation; which one is faster at a given $\Mx$ is a
+question of constants that Table~\ref{tab:verif-timing} in Appendix~\ref{sec:verif-timing} answers.  Algorithm~\ref{alg:cnab} summarizes the
+method.
+
+\begin{algorithm}[t]
+\caption{IMEX-CNAB solver for the Kou-SEJ option (American put shown; European and call analogous)}\label{alg:cnab}
+\algreset
+\begin{algorithmic}
+\algline{\textbf{Input:} grid \eqref{eq:grid} with $\ln K$ on a node; $N_A$, $N_B$ with
+$\dtau_A=\tauE/N_A$, $\dtau_B=(T-\tauE)/N_B$; parameters $\Theta$, $\Theta_E$; payoff $\bm\payoff$.}
+\algline{Assemble $A_\ell=I-\tfrac{\dtau_\ell}{2}D$, $B_\ell=I+\tfrac{\dtau_\ell}{2}D$ for $\ell\in\{A,B\}$
+\eqref{eq:D}--\eqref{eq:A}; the weights $w_k$, $w^{\pm}_k$ and tail coefficients
+(Lemma~\ref{lem:weights}, \eqref{eq:tails}); the announcement weights $w^{E}_k$ and tails \eqref{eq:pstep}.}
+\algline{$\Vn{0}\leftarrow\bm\payoff$; $\bm\mu\leftarrow\mathbf 0$; $\tau\leftarrow0$.}
+\algline{\textbf{for} leg $\ell=A$ (up to $\tauE$) and then $\ell=B$ (up to $T$):}
+\algline{\quad Rannacher start: four IMEX-Euler half steps \eqref{eq:rannacher}, each with the Dirichlet
+rows from \eqref{eq:bc} and the step \eqref{eq:it} with $\dtau_\ell/2$; keep $\Vn{n-1}$, $\Vn{n}$, $J\Vn{n-1}$.}
+\algline{\quad \textbf{for} the remaining steps of the leg:}
+\algline{\qquad $\mathbf b\leftarrow B_\ell\Vn{n}+\dtau_\ell\big(\tfrac32J\Vn{n}-\tfrac12J\Vn{n-1}\big)$ with
+$J$ by \eqref{eq:recursion} or \eqref{eq:fft} and tails \eqref{eq:tails}; Dirichlet rows at $\tau+\dtau_\ell$.}
+\algline{\qquad $(\Vn{n+1},\bm\mu)\leftarrow$ the step \eqref{eq:it} [alternatives: \eqref{eq:bs}, \eqref{eq:psor}];
+European: solve $A_\ell\Vn{n+1}=\mathbf b$.}
+\algline{\qquad $\tau\leftarrow\tau+\dtau_\ell$.}
+\algline{\quad \textbf{if} $\ell=A$ and $\tauE\in(0,T)$: $\mathbf V\leftarrow\Eop^{h}\mathbf V$ \eqref{eq:pstep};
+record $\min_i\big(V_i-\payoff_i\big)$; $\mathbf V\leftarrow\max(\mathbf V,\bm\payoff)$; $\bm\mu\leftarrow\mathbf 0$.}
+\algline{\textbf{Output:} $u(\ln S_0,T)$, the node value if $\ln S_0$ is a node and otherwise the cubic spline in
+$x$ through $\mathbf V$; delta and gamma by central differences in $x$; the exercise boundary at each level from
+$\{i:\,V_i=\payoff_i\}$.}
+\end{algorithmic}
+\end{algorithm}
+
+Appendix~\ref{sec:verif-sign} lists the implementation errors that give a scheme that runs and returns
+plausible-looking numbers (Remark~\ref{rem:pitfalls}), with the diagnostics that expose them.

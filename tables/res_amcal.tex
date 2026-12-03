@@ -1,0 +1,44 @@
+% Written by code/scripts/results_amcal.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Post-freeze exploratory analysis, not pre-registered: a consistent American calibration. Errors on the common-sample quotes of the stratified 10\% American subsample (142 development and 545 holdout events), by $|\Delta|$ bin (Black--Scholes delta at the quote's own implied volatility), for puts and calls. Kou-SEJ-Q (European) and Kou-SEJ-Q-Am (frozen) are the frozen prices: Kou-SEJ-Q-Am adds the finite-difference early-exercise premium to the European model calibrated to European-inverted IVs of the American at-the-money quotes. Kou-SEJ-Q-AmCal has the same announcement shape, with background volatility and announcement variance chosen so that its American at-the-money prices match the market's (both inverted to IVs in the same way). Kou-SEJ-Q-deAm is the European model calibrated to at-the-money IVs de-Americanized with the binomial American Black--Scholes model, priced American. Errors are model minus market implied volatility in volatility points (European inversions of model and market prices at the quote's own $S$, $r$, $q$, $T$); per-event RMSE and mean error averaged over events. `Calib.' holds the quotes at the at-the-money strike of each of the two calibration expirations, to whose mids the three calibrated models are fitted (where those quotes passed the filters); `All' covers every $|\Delta|$ bin. `Quotes' rows give the number of quotes.}
+\label{tab:res-amcal}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrrrrr}
+\toprule
+ & \multicolumn{5}{c}{Development 2021} & \multicolumn{5}{c}{Holdout 2022--2025} \\
+\cmidrule(lr){2-6}\cmidrule(lr){7-11}
+$|\Delta|$ & 0.15--0.35 & 0.35--0.65 & 0.65--0.85 & Calib. & All & 0.15--0.35 & 0.35--0.65 & 0.65--0.85 & Calib. & All \\
+\midrule
+\multicolumn{11}{l}{\emph{A. RMSE (IV points, event average)}} \\
+Puts: quotes & 178 & 426 & 408 & 147 & 1,012 & 1,044 & 1,956 & 1,664 & 659 & 4,664 \\
+\quad Kou-SEJ-Q (European) & 2.13 & 1.39 & 3.98 & 0.69 & 3.11 & 2.86 & 1.74 & 4.91 & 0.88 & 3.56 \\
+\quad Kou-SEJ-Q-Am (frozen) & 2.13 & 1.39 & 3.98 & 0.69 & 3.10 & 2.79 & 1.91 & 5.10 & 0.98 & 3.65 \\
+\quad Kou-SEJ-Q-AmCal & 2.14 & 1.36 & 3.95 & 0.66 & 3.08 & 2.88 & 1.80 & 4.98 & 0.82 & 3.59 \\
+\quad Kou-SEJ-Q-deAm & 2.14 & 1.37 & 3.97 & 0.67 & 3.09 & 2.83 & 1.86 & 5.06 & 0.91 & 3.63 \\
+\quad CRR-HV & 10.69 & 9.30 & 10.58 & 8.93 & 10.31 & 15.55 & 13.17 & 11.84 & 13.25 & 13.26 \\
+Calls: quotes & 152 & 403 & 419 & 152 & 974 & 790 & 1,888 & 1,904 & 677 & 4,582 \\
+\quad Kou-SEJ-Q (European) & 2.27 & 1.46 & 5.10 & 0.76 & 3.90 & 3.17 & 1.82 & 6.55 & 0.89 & 5.00 \\
+\quad Kou-SEJ-Q-Am (frozen) & 2.25 & 1.38 & 4.50 & 0.70 & 3.45 & 3.19 & 1.67 & 5.49 & 0.78 & 4.25 \\
+\quad Kou-SEJ-Q-AmCal & 2.27 & 1.41 & 4.52 & 0.73 & 3.47 & 3.06 & 1.71 & 5.61 & 0.84 & 4.30 \\
+\quad Kou-SEJ-Q-deAm & 2.26 & 1.39 & 4.51 & 0.71 & 3.46 & 3.14 & 1.68 & 5.55 & 0.79 & 4.27 \\
+\quad CRR-HV & 10.11 & 9.73 & 13.10 & 9.38 & 11.62 & 12.98 & 13.87 & 17.20 & 14.05 & 15.66 \\
+\midrule
+\multicolumn{11}{l}{\emph{B. Mean error (IV points, event average)}} \\
+Puts: quotes & 178 & 426 & 408 & 147 & 1,012 & 1,044 & 1,956 & 1,664 & 659 & 4,664 \\
+\quad Kou-SEJ-Q (European) & $-$1.39 & 0.41 & 0.69 & 0.32 & 0.30 & $-$1.87 & 0.65 & 1.41 & 0.37 & 0.35 \\
+\quad Kou-SEJ-Q-Am (frozen) & $-$1.39 & 0.41 & 0.70 & 0.32 & 0.31 & $-$1.71 & 1.07 & 2.98 & 0.71 & 1.15 \\
+\quad Kou-SEJ-Q-AmCal & $-$1.41 & 0.38 & 0.66 & 0.28 & 0.27 & $-$1.93 & 0.84 & 2.81 & 0.48 & 0.95 \\
+\quad Kou-SEJ-Q-deAm & $-$1.40 & 0.39 & 0.68 & 0.30 & 0.29 & $-$1.80 & 0.97 & 2.92 & 0.61 & 1.07 \\
+\quad CRR-HV & $-$9.73 & $-$7.69 & $-$8.55 & $-$7.53 & $-$8.55 & $-$14.85 & $-$11.19 & $-$9.31 & $-$11.44 & $-$11.10 \\
+Calls: quotes & 152 & 403 & 419 & 152 & 974 & 790 & 1,888 & 1,904 & 677 & 4,582 \\
+\quad Kou-SEJ-Q (European) & 0.92 & $-$0.24 & $-$3.55 & $-$0.32 & $-$1.65 & 2.42 & $-$0.32 & $-$5.02 & $-$0.31 & $-$2.18 \\
+\quad Kou-SEJ-Q-Am (frozen) & 0.95 & $-$0.15 & $-$3.00 & $-$0.24 & $-$1.29 & 2.48 & $-$0.16 & $-$4.08 & $-$0.20 & $-$1.61 \\
+\quad Kou-SEJ-Q-AmCal & 0.92 & $-$0.19 & $-$3.02 & $-$0.28 & $-$1.32 & 2.25 & $-$0.40 & $-$4.27 & $-$0.43 & $-$1.82 \\
+\quad Kou-SEJ-Q-deAm & 0.93 & $-$0.17 & $-$3.01 & $-$0.27 & $-$1.31 & 2.39 & $-$0.26 & $-$4.16 & $-$0.30 & $-$1.70 \\
+\quad CRR-HV & $-$8.19 & $-$8.53 & $-$12.08 & $-$8.11 & $-$10.18 & $-$10.82 & $-$12.19 & $-$16.32 & $-$12.47 & $-$13.84 \\
+\bottomrule
+\end{tabular}}
+\end{table}

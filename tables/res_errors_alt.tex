@@ -1,0 +1,30 @@
+% Written by code/scripts/results_analysis.py -- do not edit by hand.
+\begin{table}[tbp]
+\centering
+\caption{Pre-event RMSE in implied-volatility points (event averages) in three other samples; the second header row gives the announcement years each column covers. Broad: every model except DJ-hist and Kou-SEJ-P (which need four prior announcements) defined, so 2020 is included. Out-of-calibration: common-sample quotes whose expiration is not one of the two expirations of the decomposition pair, to which DJ-implied and Kou-SEJ-Q are fitted at the money; Mkt-ATM uses the ATM IV of each quote's own expiration, out-of-calibration expirations included. Core: common-sample quotes with a relative spread of at most 10\%. Out-of-calibration and core quotes are subsets of the common sample, whose development part has no 2020 event.}
+\label{tab:res-errors-alt}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\resizebox{\ifdim\width>\linewidth\linewidth\else\width\fi}{!}{%
+\begin{tabular}{lrrrrrrrrr}
+\toprule
+ & \multicolumn{3}{c}{Broad sample} & \multicolumn{3}{c}{Out-of-calibration quotes} & \multicolumn{3}{c}{Core quotes (spread $\le$10\%)} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}
+Model & Dev. & Holdout & All & Dev. & Holdout & All & Dev. & Holdout & All \\
+ & 2020--2021 & 2022--2025 & 2020--2025 & 2021 & 2022--2025 & 2021--2025 & 2021 & 2022--2025 & 2021--2025 \\
+\midrule
+Events & 3,623 & 5,974 & 9,597 & 4 & 50 & 54 & 1,240 & 5,044 & 6,284 \\
+Quotes & 52,068 & 95,210 & 147,278 & 93 & 624 & 717 & 9,357 & 48,383 & 57,740 \\
+\midrule
+BS-HV & 16.07 & 16.00 & 16.02 & 15.31 & 15.38 & 15.37 & 12.36 & 15.28 & 14.71 \\
+CRR-HV & 15.43 & 14.85 & 15.07 & 15.22 & 14.82 & 14.85 & 11.62 & 14.16 & 13.65 \\
+BS-IVlong & 8.00 & 8.89 & 8.55 & 7.06 & 5.92 & 6.01 & 6.45 & 8.32 & 7.95 \\
+Mkt-ATM & 4.67 & 4.57 & 4.61 & 3.77 & 3.46 & 3.48 & 3.53 & 3.91 & 3.83 \\
+DJ-hist & -- & -- & -- & 5.61 & 8.07 & 7.89 & 8.70 & 8.49 & 8.53 \\
+DJ-implied & 4.67 & 4.58 & 4.61 & 3.76 & 4.47 & 4.42 & 3.53 & 3.91 & 3.84 \\
+Kou-SEJ-P & -- & -- & -- & 8.11 & 8.84 & 8.78 & 8.69 & 9.05 & 8.98 \\
+Kou-SEJ-Q & 4.69 & 4.65 & 4.67 & 3.62 & 4.38 & 4.32 & 3.77 & 4.09 & 4.03 \\
+Kou-SEJ-Q-prereg & 5.34 & 5.51 & 5.45 & 3.78 & 4.92 & 4.84 & 3.95 & 4.98 & 4.78 \\
+\bottomrule
+\end{tabular}}
+\end{table}

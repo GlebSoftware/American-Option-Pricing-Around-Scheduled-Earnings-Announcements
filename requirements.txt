@@ -1,0 +1,11 @@
+# The exact versions the paper was built and tested with (Python 3.14.3, Windows 11).  The package kousej alone
+# needs only numpy and scipy (code/pyproject.toml); the empirical scripts need the rest, the statement checks PyMuPDF.
+numpy==2.4.2
+scipy==1.17.1
+pandas==3.0.1
+pyarrow==23.0.1
+duckdb==1.5.6
+statsmodels==0.15.0
+matplotlib==3.10.8
+PyMuPDF==1.27.2.2
+pytest==9.0.2

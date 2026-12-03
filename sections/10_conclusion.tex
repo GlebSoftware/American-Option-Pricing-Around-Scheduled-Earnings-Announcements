@@ -1,0 +1,70 @@
+% 10_conclusion.tex -- conclusion.  Every number is a macro written by a script: \Ver... (tables/verif_macros.tex),
+% \Est... (tables/est_macros.tex), \Res... (tables/results_macros.tex) and \Fr... (tables/front_macros.tex, written
+% by code/scripts/frontmatter_macros.py, which also checks every statement of this section that is made in words).
+\section{Conclusion}\label{sec:conclusion}
+
+I have priced American equity options around scheduled earnings announcements with a Kou jump-diffusion that
+carries a double-exponential jump at the known announcement time, solved the resulting partial
+integro-differential linear complementarity problem with an IMEX-CNAB finite-difference scheme that treats the
+announcement as a jump condition inside the time stepping, and tested the solver against Fourier-cosine prices and
+published American benchmarks.  With space and time refined together, the European problem converged at observed
+order two: from the second refinement on, $\VerKouOrdAtmFineMin$ to $\VerKouOrdAtmFineMax$ at the money against the
+Kou cosine benchmark and $\VerKouOrdOffFineMin$ to $\VerKouOrdOffFineMax$ off the money, and $\VerBSSejOrdMin$ to
+$\VerBSSejOrdMax$ at every level against the Black--Scholes closed form and the product-characteristic-function
+benchmark.  In the tested range, where the spatial error dominates, the American problem converged at joint order
+about two (ratios of successive differences between $\VerAmRatioMin$ and $\VerAmRatioMax$ on the nested grids away
+from the exercise boundary, $\VerKouAmRatioAtmMin$ to $\VerKouAmRatioAtmMax$ on the at-the-money ladder of the Kou put
+and $\FrSejLadRatioMin$ to $\FrSejLadRatioMax$ through the announcement step).  Refined in time alone, the exact
+discrete complementarity problem converged at order $\VerTLBSKouOrdMin$ to $\VerTLDeepKouOrdMax$, and the
+early-exercise premium that the empirical study uses converged at joint order $\VerEEPOrdMin$ to $\VerEEPOrdMax$
+(Section~\ref{sec:verif-time}).  The American put values that \citet{salmi2011} list for the Kou test case were matched
+to within $\VerKouAmFineLitMax$ on the finest grid, and the two-decimal American prices with an announcement of
+\citet{leung2014} in $\VerLSNWithin$ of $\VerLSNAm$ cases after extrapolation.
+
+The estimation results set the limits of what a firm's history can reveal.  At the history lengths of the sample a
+firm's announcement variance is unbiased but known only to within a large fraction of its size, its
+double-exponential shape is not identified, and a background jump intensity is not identified from a trailing
+window of returns, so the models carry no background jumps (Section~\ref{sec:estimation}).  Over the announcements
+of the primary sample, the option-implied announcement variance exceeded the realized one by factors of \EstPremDev{}
+[\EstPremDevLo, \EstPremDevHi] in the development period and \EstPremHold{} [\EstPremHoldLo, \EstPremHoldHi] in the
+holdout, ratios that assume calendar-time maturities and a flat background term structure: in trading time they were
+\EstPremTrDev{} and \EstPremTrHold, and the decomposition applied after the announcement, where it should average
+zero, averaged \EstPlacPostDev{} and \EstPlacPostHold{} of the realized variance, so the development premium survives
+these checks while the holdout ratio is within their uncertainty of one.  The ratio rose with the VIX in the
+development period, from \EstPremVixLowDev{} to \EstPremVixHighDev{} across its terciles, partly through the slope of
+the background term structure, but hardly in the holdout, where it fell with the firm's past
+announcement moves, from \EstPremPastLowHold{} to \EstPremPastHighHold, and was \EstPremPriceHighHold{} in the highest
+price tercile.  The median expected absolute move was \EstAbsHistPAll\% under the double-exponential law fitted to
+the firm's past moves, lower partly by construction, \EstAbsImplGaussAll\% under the option-implied Gaussian law and
+\EstAbsRealAll\% for the realized move (Section~\ref{sec:est-premium}).
+
+Priced at the last close before the announcement with the information of that close, Kou-SEJ with the
+option-implied announcement variance (Kou-SEJ-Q) removed \ResMCKouQDev{} \ResMCKouQDevCI{} of the absolute dollar
+error of Black--Scholes with historical volatility in the development sample and \ResMCKouQHold{}
+\ResMCKouQHoldCI{} in the holdout, and the variant with the historical announcement law (Kou-SEJ-P) removed
+\ResMCKouPDev{} \ResMCKouPDevCI{} and \ResMCKouPHold{} \ResMCKouPHoldCI.  The historical variant uses no option price,
+so its share is an out-of-sample measure of the announcement jump, net of the variance risk premium and of the noise
+of short histories.  Most of the share of the option-implied variant is the at-the-money level to which it is
+fitted, which the market's at-the-money volatility, held flat across strikes, captured as well (\ResMCMktATMDev{}
+and \ResMCMktATMHold).  The gains were largest at the money, at the shortest maturities and for the firms with the
+largest past moves, and the residual of the option-implied models was largest in the money, also when the quotes are
+binned by the delta at the expiration's at-the-money volatility rather than their own, and in the top VIX tercile.  Away from the money the double-exponential law with the firm's historical shape did worse than a Gaussian
+announcement law with the same level, because its smile lay above the flat level on both sides while the market's was
+skewed toward low strikes, and the same held on the recent announcements, on an expiration that neither calibrated model
+was fitted to; on the few quotes of the main sample outside the calibration expirations it was slightly better, though not
+significantly.  After the announcement the models that share the historical background of Black--Scholes coincided with
+it, and the others differed from it through their option-implied background, not through the jump; every model with an announcement component
+predicted an implied-volatility crush of the market's order, the calibrated option-implied ones (DJ-implied and
+Kou-SEJ-Q) too large on average.  Early
+exercise mattered for calls with a dividend in their life and not for puts, also after a post-freeze recalibration
+to American quotes.  Of the \FrNpredWords{} pre-registered predictions, \FrPredHoldBoth{} held in both samples,
+\FrPredHoldOnly{} in the holdout only, and \FrPredFailBoth{} failed in both.
+
+The results do not show that earnings-week options are mispriced.  They show how much of the distance between a
+diffusion benchmark and market prices a jump of known timing and random size explains, that for pricing the
+variance of that jump is better taken from the option chain than from the firm's history, that its shape is poorly
+estimated from one firm's few announcements, and how much of the remainder a variance risk premium would have to
+account for.  The ex-ante model prices of Appendix~\ref{app:exante} will be compared with the outcomes in a later
+version.  The solver, the estimators and the scripts that regenerate every table and figure are available in the public
+code repository given in the data and code availability statement, and the frozen derived inputs will be archived with
+a DOI.

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kousej"
+version = "0.1.0"
+description = "Kou jump-diffusion with a scheduled earnings jump: COS and IMEX-CNAB finite-difference pricing of European and American options"
+readme = "README.md"
+authors = [{ name = "Gleb Alikhver" }]
+requires-python = ">=3.11"
+dependencies = ["numpy>=2.0", "scipy>=1.11"]
+
+[project.optional-dependencies]
+data = ["pandas>=3.0", "pyarrow", "duckdb"]
+plots = ["matplotlib"]
+test = ["pytest"]
+
+[project.urls]
+Repository = "https://github.com/GlebSoftware/American-Option-Pricing-Around-Scheduled-Earnings-Announcements"
+
+[tool.setuptools]
+packages = ["kousej"]

@@ -1,0 +1,11 @@
+{
+  "treasury_rows": 1611,
+  "calendar_days": 2373,
+  "trading_days": 1632,
+  "trading_days_r1m_forward_filled": 11,
+  "r_1m_min": 0.0,
+  "r_1m_max": 0.0602,
+  "vix_min": 11.54,
+  "vix_max": 82.69,
+  "n_fred_fallback_days": 20
+}

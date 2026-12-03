@@ -1,0 +1,12 @@
+895 non-redundant snapshots (32 redundant skipped), 6 workers
+  100/895 dates, 54s elapsed
+  200/895 dates, 94s elapsed
+  300/895 dates, 126s elapsed
+  400/895 dates, 157s elapsed
+  500/895 dates, 188s elapsed
+  600/895 dates, 218s elapsed
+  700/895 dates, 249s elapsed
+  800/895 dates, 280s elapsed
+  895/895 dates, 307s elapsed
+parity_spot: 1248308 rows (68.5% parity_ok); atm_iv: 2896390 rows (2885935 valid); wall 319s with 6 workers (mean 1.89s per date, read 0.54s)
+exit 0

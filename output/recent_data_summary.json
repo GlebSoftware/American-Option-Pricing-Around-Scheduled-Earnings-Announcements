@@ -1,0 +1,264 @@
+{
+  "generated_utc": "2026-10-15T18:18:35Z",
+  "event_window": [
+    "2025-05-01",
+    "2026-10-10"
+  ],
+  "n_events_index": 176,
+  "n_events_ok": 165,
+  "n_events_no_snapshot": 11,
+  "n_events_api_failure": 0,
+  "n_events_when_missing": 0,
+  "n_same_snapshot_pre_post": 0,
+  "rate_source": "DoltHub rates.us_treasury 1_month on the snapshot date (last available <= date)",
+  "spot_method": "parity-implied spot, median over the 3 ATM call/put pairs of the nearest expiration with >= 1 trading day to expiry, q = 0, American quotes treated as European for parity",
+  "iv_method": "own Black-Scholes bisection on mids at the strike nearest the parity spot; mean of call and put IV; T = trading days / 252",
+  "table": {
+    "All": {
+      "n_events": 165,
+      "med_straddle": 0.09993262367045168,
+      "med_abs_realized": 0.058399329788162375,
+      "med_iv_pre": 0.6200092113271356,
+      "med_iv_post": 0.4121160563342274
+    },
+    "by_symbol": {
+      "TSLA": {
+        "n_events": 5,
+        "med_straddle": 0.08551755730126802,
+        "med_abs_realized": 0.03276131279708643,
+        "med_iv_pre": 0.5381096343345941,
+        "med_iv_post": 0.45303419912233944
+      },
+      "NVDA": {
+        "n_events": 6,
+        "med_straddle": 0.08363716211274719,
+        "med_abs_realized": 0.028006008388477152,
+        "med_iv_pre": 0.5244211798958482,
+        "med_iv_post": 0.39608531658761204
+      },
+      "META": {
+        "n_events": 5,
+        "med_straddle": 0.0858483484316357,
+        "med_abs_realized": 0.10309840689311234,
+        "med_iv_pre": 0.5241755764186383,
+        "med_iv_post": 0.3414986306391657
+      },
+      "NFLX": {
+        "n_events": 5,
+        "med_straddle": 0.08590571984098498,
+        "med_abs_realized": 0.07780783965942267,
+        "med_iv_pre": 0.5151775039322676,
+        "med_iv_post": 0.3129943224541843
+      },
+      "AMD": {
+        "n_events": 6,
+        "med_straddle": 0.11842008687964113,
+        "med_abs_realized": 0.07122275521858346,
+        "med_iv_pre": 0.6678596268098802,
+        "med_iv_post": 0.6034306599721313
+      },
+      "AMZN": {
+        "n_events": 6,
+        "med_straddle": 0.08672671631497883,
+        "med_abs_realized": 0.07180988963771297,
+        "med_iv_pre": 0.5334444720931352,
+        "med_iv_post": 0.3215040005240589
+      },
+      "GOOGL": {
+        "n_events": 5,
+        "med_straddle": 0.07337601374067765,
+        "med_abs_realized": 0.022387376411235834,
+        "med_iv_pre": 0.462059279423207,
+        "med_iv_post": 0.32145212689414626
+      },
+      "MSFT": {
+        "n_events": 5,
+        "med_straddle": 0.0631797579894391,
+        "med_abs_realized": 0.0500018087552248,
+        "med_iv_pre": 0.3976738417319954,
+        "med_iv_post": 0.2888021750621498
+      },
+      "AAPL": {
+        "n_events": 6,
+        "med_straddle": 0.056457795754140686,
+        "med_abs_realized": 0.023417224830753307,
+        "med_iv_pre": 0.35220454693175846,
+        "med_iv_post": 0.27910519621483976
+      },
+      "PLTR": {
+        "n_events": 6,
+        "med_straddle": 0.12818319799236869,
+        "med_abs_realized": 0.08482755966125369,
+        "med_iv_pre": 0.851031523385644,
+        "med_iv_post": 0.5313642184641213
+      },
+      "COIN": {
+        "n_events": 5,
+        "med_straddle": 0.12889021312338092,
+        "med_abs_realized": 0.13941952505808372,
+        "med_iv_pre": 0.7756434745900335,
+        "med_iv_post": 0.6922612617120146
+      },
+      "AVGO": {
+        "n_events": 6,
+        "med_straddle": 0.09492524414554546,
+        "med_abs_realized": 0.07594577544901901,
+        "med_iv_pre": 0.6124420873571188,
+        "med_iv_post": 0.415124186712876
+      },
+      "SMCI": {
+        "n_events": 6,
+        "med_straddle": 0.17367604771521428,
+        "med_abs_realized": 0.1261093210081803,
+        "med_iv_pre": 0.9783231155768037,
+        "med_iv_post": 0.7393475236792117
+      },
+      "MU": {
+        "n_events": 6,
+        "med_straddle": 0.12543573023096916,
+        "med_abs_realized": 0.038989654447406284,
+        "med_iv_pre": 0.723509172702208,
+        "med_iv_post": 0.5449684643998742
+      },
+      "INTC": {
+        "n_events": 5,
+        "med_straddle": 0.13350150610501751,
+        "med_abs_realized": 0.11219519224800038,
+        "med_iv_pre": 0.7999386987030506,
+        "med_iv_post": 0.6060994418181481
+      },
+      "UBER": {
+        "n_events": 6,
+        "med_straddle": 0.0899968274449574,
+        "med_abs_realized": 0.05192851278861761,
+        "med_iv_pre": 0.5051723007302732,
+        "med_iv_post": 0.36618276728093613
+      },
+      "CRWD": {
+        "n_events": 6,
+        "med_straddle": 0.10343874361707903,
+        "med_abs_realized": 0.045376678613027153,
+        "med_iv_pre": 0.5934661920048296,
+        "med_iv_post": 0.4330514710716904
+      },
+      "HOOD": {
+        "n_events": 4,
+        "med_straddle": 0.1381628181328038,
+        "med_abs_realized": 0.10531013004360028,
+        "med_iv_pre": 0.7796018888913095,
+        "med_iv_post": 0.6706841785542668
+      },
+      "LULU": {
+        "n_events": 6,
+        "med_straddle": 0.1212309014635552,
+        "med_abs_realized": 0.12823320722748593,
+        "med_iv_pre": 0.7430003026507794,
+        "med_iv_post": 0.44715798785276717
+      },
+      "DIS": {
+        "n_events": 6,
+        "med_straddle": 0.07778753996114338,
+        "med_abs_realized": 0.07205762870736317,
+        "med_iv_pre": 0.44290870870240034,
+        "med_iv_post": 0.2695418036058545
+      },
+      "BA": {
+        "n_events": 5,
+        "med_straddle": 0.0666548556187821,
+        "med_abs_realized": 0.04474361276388994,
+        "med_iv_pre": 0.3720233096092939,
+        "med_iv_post": 0.34308501378446815
+      },
+      "ORCL": {
+        "n_events": 6,
+        "med_straddle": 0.13151742223405682,
+        "med_abs_realized": 0.11935845448261254,
+        "med_iv_pre": 0.7581511091750116,
+        "med_iv_post": 0.515638313125819
+      },
+      "CRM": {
+        "n_events": 6,
+        "med_straddle": 0.09492235704801527,
+        "med_abs_realized": 0.03371148149157567,
+        "med_iv_pre": 0.5571653051830828,
+        "med_iv_post": 0.37889227226153016
+      },
+      "ADBE": {
+        "n_events": 6,
+        "med_straddle": 0.10323274933909861,
+        "med_abs_realized": 0.037105107081856735,
+        "med_iv_pre": 0.6201562455944718,
+        "med_iv_post": 0.37291242548860615
+      },
+      "PYPL": {
+        "n_events": 5,
+        "med_straddle": 0.09513540752505024,
+        "med_abs_realized": 0.08012411083971788,
+        "med_iv_pre": 0.6318038405612112,
+        "med_iv_post": 0.34180946264490486
+      },
+      "ROKU": {
+        "n_events": 1,
+        "med_straddle": 0.04374952644221174,
+        "med_abs_realized": 0.012878561833497195,
+        "med_iv_pre": 0.26250144377499823,
+        "med_iv_post": 0.17190598380118605
+      },
+      "CVNA": {
+        "n_events": 3,
+        "med_straddle": 0.16538438616406487,
+        "med_abs_realized": 0.08734644456770639,
+        "med_iv_pre": 0.9517555843345821,
+        "med_iv_post": 0.7151371413558721
+      },
+      "MRNA": {
+        "n_events": 6,
+        "med_straddle": 0.1445579604567158,
+        "med_abs_realized": 0.040283753810589816,
+        "med_iv_pre": 0.8491734602525831,
+        "med_iv_post": 0.6949944711651652
+      },
+      "ABNB": {
+        "n_events": 6,
+        "med_straddle": 0.0971228798693369,
+        "med_abs_realized": 0.02569997531551172,
+        "med_iv_pre": 0.5984751916639507,
+        "med_iv_post": 0.35589077834114424
+      },
+      "NOW": {
+        "n_events": 5,
+        "med_straddle": 0.1035952757284431,
+        "med_abs_realized": 0.04578345052022193,
+        "med_iv_pre": 0.5963553948692979,
+        "med_iv_post": 0.4646953911267221
+      },
+      "TTD": {
+        "n_events": 5,
+        "med_straddle": 0.17453073764008642,
+        "med_abs_realized": 0.06574640879610802,
+        "med_iv_pre": 1.041733366277814,
+        "med_iv_post": 0.6125332247614861
+      }
+    }
+  },
+  "ohlcv_crosscheck": {
+    "available": true,
+    "n_events_with_close_pre": 165,
+    "median_abs_parity_vs_close_pre": 0.001194008987475903,
+    "max_abs_parity_vs_close_pre": 0.037739534660978014,
+    "n_partial_responses": 6
+  },
+  "figure_points": 165,
+  "by_year": {
+    "2025": {
+      "n": 74,
+      "med_straddle": 0.09448227639322627,
+      "med_abs_realized": 0.051908385940253474
+    },
+    "2026": {
+      "n": 91,
+      "med_straddle": 0.10771284989280755,
+      "med_abs_realized": 0.06902675163763083
+    }
+  }
+}

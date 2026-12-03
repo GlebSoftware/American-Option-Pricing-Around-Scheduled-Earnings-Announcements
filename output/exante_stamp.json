@@ -1,0 +1,71 @@
+{
+ "generated_utc": "2026-10-15T22:49:20+00:00",
+ "current": {
+  "sha256": "c50765812debd1c043dcc0b74dae2d9bef1a36cf3b068aae590886a8cb97f729",
+  "first_written": "2026-10-15T13:01:14+00:00",
+  "last_written": "2026-10-15T13:15:20+00:00",
+  "n_writes": 2,
+  "n_later_identical": 1,
+  "n_priced": 24,
+  "n_unpriced": 0,
+  "n_priced_exp_before_event": 0,
+  "symbols_exp_before_event": []
+ },
+ "first_announcement": "2026-10-20",
+ "superseded": [
+  {
+   "sha256": "e318e749763a2544708799cf543de7b7bf9081853d9aedcfc009994c917aebdf",
+   "first_written": "2026-10-13T23:26:31+00:00",
+   "last_written": "2026-10-15T01:15:14+00:00",
+   "n_writes": 2,
+   "archived": "output/exante_superseded/e318e749763a/exante_forecasts.tex",
+   "n_priced": 22,
+   "n_unpriced": 2,
+   "n_priced_exp_before_event": 20,
+   "symbols_exp_before_event": [
+    "META",
+    "AMD",
+    "AMZN",
+    "GOOGL",
+    "MSFT",
+    "AAPL",
+    "PLTR",
+    "COIN",
+    "SMCI",
+    "INTC",
+    "UBER",
+    "HOOD",
+    "BA",
+    "PYPL",
+    "ROKU",
+    "CVNA",
+    "MRNA",
+    "ABNB",
+    "NOW",
+    "TTD"
+   ]
+  }
+ ],
+ "records": [
+  {
+   "stamp": "2026-10-13T23:26:31+00:00",
+   "sha256": "e318e749763a2544708799cf543de7b7bf9081853d9aedcfc009994c917aebdf",
+   "source": "recent_price_log.txt"
+  },
+  {
+   "stamp": "2026-10-15T01:15:14+00:00",
+   "sha256": "e318e749763a2544708799cf543de7b7bf9081853d9aedcfc009994c917aebdf",
+   "source": "exante_hash.txt, recent_results.json"
+  },
+  {
+   "stamp": "2026-10-15T13:01:14+00:00",
+   "sha256": "c50765812debd1c043dcc0b74dae2d9bef1a36cf3b068aae590886a8cb97f729",
+   "source": "recent_price_log.txt"
+  },
+  {
+   "stamp": "2026-10-15T13:15:20+00:00",
+   "sha256": "c50765812debd1c043dcc0b74dae2d9bef1a36cf3b068aae590886a8cb97f729",
+   "source": "recent_price_log.txt, exante_hash.txt, recent_results.json"
+  }
+ ]
+}

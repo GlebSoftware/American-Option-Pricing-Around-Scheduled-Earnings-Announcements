@@ -1,0 +1,261 @@
+{
+  "generated_utc": "2026-10-13T19:55:05Z",
+  "source": "DoltHub SQL API https://www.dolthub.com/api/v1alpha1/post-no-preference/<db>/master?q=<sql>, db in {options, earnings, rates, stocks}, branch master",
+  "script": "code/scripts/data_recent.py",
+  "cache": {
+    "dir": "data/raw/recent_api_cache",
+    "n_responses": 495,
+    "bytes": 19816061
+  },
+  "api_calls_logged": 496,
+  "first_call_utc": "2026-10-13T18:25:28Z",
+  "last_call_utc": "2026-10-13T19:54:17Z",
+  "files": [
+    {
+      "file": "data/raw/recent_universe.csv",
+      "description": "Seed list with calendar presence (earnings_calendar since 2025-05-01) and option_chain presence on 2026-10-09; in_universe = both.",
+      "bytes": 788,
+      "sha256": "be3167e5db4605c10918f05d4b7dbdf5f5d812c1dd1ebacf7dac0e4e249bc11a",
+      "modified_utc": "2026-10-13T18:25:42Z",
+      "rows": 40,
+      "columns": [
+        "symbol",
+        "in_calendar",
+        "has_chain_2026_10_09",
+        "n_events_since_2025_05",
+        "n_quotes_2026_10_09",
+        "in_universe"
+      ]
+    },
+    {
+      "file": "data/raw/recent_earnings_calendar.csv",
+      "description": "earnings.earnings_calendar(act_symbol, date, when) for the seed symbols, date >= 2025-05-01.",
+      "bytes": 9108,
+      "sha256": "13502e157697e00a7819afe5e279ad61e5278ca76b57c27ea3c453fa1793ffca",
+      "modified_utc": "2026-10-13T18:25:29Z",
+      "rows": 260,
+      "columns": [
+        "act_symbol",
+        "date",
+        "when"
+      ]
+    },
+    {
+      "file": "data/raw/recent_upcoming_chains.parquet",
+      "description": "Full option_chain at the latest available snapshot (probe order 2026-10-12, 2026-10-09, 2026-10-08) for universe symbols with an announcement 2026-10-13..2026-11-30; + snapshot_date, event_date, event_when, retrieved_utc.",
+      "bytes": 155185,
+      "sha256": "39734aae3ba42f96fa5032f8293a9c021a6ca3b0fd483413e6c6f4b7282478d4",
+      "modified_utc": "2026-10-13T19:12:08Z",
+      "rows": 4230,
+      "columns": [
+        "date",
+        "act_symbol",
+        "expiration",
+        "strike",
+        "call_put",
+        "bid",
+        "ask",
+        "vol",
+        "delta",
+        "gamma",
+        "theta",
+        "vega",
+        "rho",
+        "snapshot_date",
+        "event_date",
+        "event_when",
+        "retrieved_utc"
+      ],
+      "retrieved_utc_min": "2026-10-13T19:09:13Z",
+      "retrieved_utc_max": "2026-10-13T19:12:07Z",
+      "date_min": "2026-10-12",
+      "date_max": "2026-10-12",
+      "snapshot_date_min": "2026-10-12",
+      "snapshot_date_max": "2026-10-12",
+      "event_date_min": "2026-10-20",
+      "event_date_max": "2026-11-18"
+    },
+    {
+      "file": "data/raw/recent_upcoming_events.csv",
+      "description": "One row per upcoming symbol: next event, snapshot date used, quote and expiration counts.",
+      "bytes": 1224,
+      "sha256": "5fd573ee00a93700eb42d4ba56554a849383ba7d6830983ec18b8dd75ba3a95f",
+      "modified_utc": "2026-10-13T19:12:08Z",
+      "rows": 24,
+      "columns": [
+        "symbol",
+        "event_date",
+        "event_when",
+        "snapshot_date",
+        "n_quotes",
+        "n_expirations",
+        "extra_events_in_window"
+      ]
+    },
+    {
+      "file": "data/raw/recent_upcoming_calendar.csv",
+      "description": "All earnings_calendar events of universe symbols 2026-10-13..2026-11-30.",
+      "bytes": 709,
+      "sha256": "5eeb7775b1aa6e0f125a8fb18ad1e0d44c3a164fb23f1685f20be8cdfc9445f8",
+      "modified_utc": "2026-10-13T19:09:12Z",
+      "rows": 24,
+      "columns": [
+        "symbol",
+        "event_date",
+        "event_when"
+      ]
+    },
+    {
+      "file": "data/raw/recent_chains.parquet",
+      "description": "Full option_chain at d_pre and d_post for every universe announcement 2025-05-01..2026-10-10; + event_date, event_when, leg, retrieved_utc.",
+      "bytes": 976240,
+      "sha256": "ae37b229b1f2a5686a395693cc103c7d615830e8e2d26d9f695af146bb572eb7",
+      "modified_utc": "2026-10-13T19:37:26Z",
+      "rows": 50116,
+      "columns": [
+        "date",
+        "act_symbol",
+        "expiration",
+        "strike",
+        "call_put",
+        "bid",
+        "ask",
+        "vol",
+        "delta",
+        "gamma",
+        "theta",
+        "vega",
+        "rho",
+        "event_date",
+        "event_when",
+        "leg",
+        "retrieved_utc"
+      ],
+      "retrieved_utc_min": "2026-10-13T19:13:59Z",
+      "retrieved_utc_max": "2026-10-13T19:37:24Z",
+      "date_min": "2025-04-30",
+      "date_max": "2026-10-01",
+      "event_date_min": "2025-05-01",
+      "event_date_max": "2026-09-30"
+    },
+    {
+      "file": "data/raw/recent_events_index.csv",
+      "description": "One row per event: when kind, d_pre/d_post found, quote counts, probe trail, status.",
+      "bytes": 22575,
+      "sha256": "38e065f223ce3cf79e7222a9c8586bcab6b235a09439cc4791ae5ebcc244c179",
+      "modified_utc": "2026-10-13T19:37:26Z",
+      "rows": 176,
+      "columns": [
+        "symbol",
+        "event_date",
+        "event_when",
+        "when_kind",
+        "d_pre",
+        "d_post",
+        "n_pre",
+        "n_post",
+        "probes_pre",
+        "probes_post",
+        "status",
+        "retrieved_utc"
+      ]
+    },
+    {
+      "file": "data/raw/recent_volhist.parquet",
+      "description": "options.volatility_history for universe symbols, date >= 2025-04-01 (daily hv_*, iv_*).",
+      "bytes": 235463,
+      "sha256": "c1a407f96ed311392086bc262f21ffb592b2aedf91d3cf57bebade18756f95f8",
+      "modified_utc": "2026-10-13T19:47:22Z",
+      "rows": 11419,
+      "columns": [
+        "date",
+        "act_symbol",
+        "hv_current",
+        "hv_week_ago",
+        "hv_month_ago",
+        "hv_year_high",
+        "hv_year_high_date",
+        "hv_year_low",
+        "hv_year_low_date",
+        "iv_current",
+        "iv_week_ago",
+        "iv_month_ago",
+        "iv_year_high",
+        "iv_year_high_date",
+        "iv_year_low",
+        "iv_year_low_date",
+        "retrieved_utc"
+      ],
+      "retrieved_utc_min": "2026-10-13T19:37:37Z",
+      "retrieved_utc_max": "2026-10-13T19:47:20Z",
+      "date_min": "2025-04-01",
+      "date_max": "2026-10-12"
+    },
+    {
+      "file": "data/raw/recent_rates.parquet",
+      "description": "rates.us_treasury (CMT curve) date >= 2025-04-01; 1_month used as r.",
+      "bytes": 21098,
+      "sha256": "f32e97b453adf7c8cb75282f25d15f86568e3162cb15598ae3da935a90664026",
+      "modified_utc": "2026-10-13T19:13:58Z",
+      "rows": 382,
+      "columns": [
+        "date",
+        "1_month",
+        "2_month",
+        "3_month",
+        "6_month",
+        "1_year",
+        "2_year",
+        "3_year",
+        "5_year",
+        "7_year",
+        "10_year",
+        "20_year",
+        "30_year",
+        "retrieved_utc"
+      ],
+      "retrieved_utc_min": "2026-10-13T19:13:57Z",
+      "retrieved_utc_max": "2026-10-13T19:13:57Z",
+      "date_min": "2025-04-01",
+      "date_max": "2026-10-09"
+    },
+    {
+      "file": "data/raw/recent_ohlcv.parquet",
+      "description": "stocks.ohlcv rows between d_pre and d_post (inclusive) per event; optional/partial.",
+      "bytes": 19616,
+      "sha256": "92dfba8417b49dc5e53a250d50ed9428ee973049c5b3f70ad414dc6751835b1f",
+      "modified_utc": "2026-10-13T19:54:18Z",
+      "rows": 335,
+      "columns": [
+        "date",
+        "act_symbol",
+        "open",
+        "high",
+        "low",
+        "close",
+        "volume",
+        "partial",
+        "retrieved_utc"
+      ],
+      "retrieved_utc_min": "2026-10-13T19:48:52Z",
+      "retrieved_utc_max": "2026-10-13T19:54:17Z",
+      "date_min": "2025-04-30",
+      "date_max": "2026-10-01"
+    },
+    {
+      "file": "output/recent_api_calls.jsonl",
+      "description": "Append-only log of every network call (UTC time, db, SQL, status, rows, elapsed).",
+      "bytes": 139856,
+      "sha256": "35dc3f19a36a043b47c394abdec16684e0e539e92544e54bae3ed66da2f01fb0",
+      "modified_utc": "2026-10-13T19:54:17Z",
+      "rows": 496
+    }
+  ],
+  "this_run": {
+    "network_calls": 0,
+    "cached_queries": 0,
+    "failed_queries": 0,
+    "network_seconds": 0.0,
+    "failures": []
+  }
+}
